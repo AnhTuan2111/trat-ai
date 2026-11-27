@@ -1,0 +1,2 @@
+model/vietocr/mix1500.pth syn_test CER 0.43% (23/5338 chữ), sai 18/200 dòng, 88 ms mỗi dòng trên CUDA:0
+model/vietocr/mix1500.pth sample CER 0.17% (1/602 chữ), sai 1/19 dòng, 122 ms mỗi dòng trên CUDA:0

@@ -1,0 +1,4 @@
+model/vietocr/mix3000.pth real_test CER 0.08% (59/69702 chữ), sai 44/1214 dòng, 130 ms mỗi dòng trên CUDA:0
+model/vietocr/mix3000.pth real_test_scan CER 0.20% (137/69702 chữ), sai 117/1214 dòng, 119 ms mỗi dòng trên CUDA:0
+model/vietocr/mix3000.pth syn_test CER 0.21% (11/5338 chữ), sai 8/200 dòng, 60 ms mỗi dòng trên CUDA:0
+model/vietocr/mix3000.pth sample CER 0.33% (2/602 chữ), sai 2/19 dòng, 80 ms mỗi dòng trên CUDA:0

@@ -1,0 +1,20 @@
+# Kiểm tra mỗi lần push: Python biên dịch được, giao diện web dựng được.
+# Biến cấu hình (khi có bước triển khai) khai ở Settings > CI/CD > Variables, cùng tên với .env.example.
+stages: [check]
+
+python:
+  stage: check
+  image: python:3.12-slim
+  script:
+    - python -m compileall -q trat scripts server tools
+
+web:
+  stage: check
+  image: node:24-alpine
+  cache:
+    key: web-npm
+    paths: [web/.npm/]
+  script:
+    - cd web
+    - npm ci --cache .npm --prefer-offline
+    - npm run build

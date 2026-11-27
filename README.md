@@ -1,0 +1,29 @@
+# Trát
+
+Đọc văn bản hành chính tiếng Việt (bản scan, ảnh chụp, PDF đã ký số) bằng AI, chạy trên CPU, không cần mạng khi chạy.
+Chữ *trát* (劄) là từ Hán Việt, thời xưa dùng để chỉ văn bản hành chính.
+
+Mục tiêu và kế hoạch: [docs/vision.md](docs/vision.md). Cách dựng: [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Cài đặt (Windows, PowerShell)
+
+```powershell
+uv venv --python 3.12
+uv pip install -r requirements.txt
+# chỉ máy có GPU, để train
+uv pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+cd web; npm ci; npm run build; cd ..
+Copy-Item .env.example .env
+```
+
+Lần chạy đầu tải model PaddleOCR và weights gốc của VietOCR. Từ đó chạy không cần mạng; kiểm tra bằng
+`python tools/offline_check.py <ảnh trang>`.
+
+## Chạy
+
+```powershell
+.\start.ps1
+```
+
+Rồi mở `http://127.0.0.1:8000` (host và port lấy từ `.env`). Các lệnh khác chạy từ thư mục gốc, ví dụ
+`python -m scripts.read_page pages/1.jpg`.

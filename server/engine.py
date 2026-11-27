@@ -1,0 +1,127 @@
+"""Gọi model: đọc chữ cả trang, tìm chỗ điền số và ngày, tìm con dấu.
+
+Các model nạp một lần rồi giữ trong bộ nhớ. PaddlePaddle và VietOCR không chạy an toàn khi nhiều request cùng gọi,
+nên mọi lần chạy đi qua một khoá: request sau đợi request trước xong.
+"""
+import threading
+import time
+
+import cv2
+import numpy as np
+from PIL import Image
+
+from trat import pdf_text
+from trat.layout_rules import HEADER_RATIO, Piece, find_fields
+from trat.recognizer import load_recognizer
+
+TASKS = [
+    {"id": "ocr", "name": "Đọc chữ cả trang", "code": "OCR",
+     "description": "PaddleOCR tìm từng dòng chữ, VietOCR đọc chữ trong dòng. Trả về chữ, độ tự tin và toạ độ."},
+    {"id": "fields", "name": "Tìm chỗ điền số và ngày", "code": "FIELDS",
+     "description": "PDF có lớp text thì đọc thẳng, không thì OCR phần đầu trang. Lấy Quốc hiệu làm mốc theo Nghị định 30."},
+    {"id": "seal", "name": "Tìm con dấu", "code": "SEAL",
+     "description": "Lọc vùng màu đỏ hình tròn, kèm model PP-DocLayout-M. Bản scan đen trắng thì chỉ còn model."},
+]
+
+
+class Engine:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self._detector = None
+        self._layout = None
+        self._recognizers: dict[str | None, object] = {}
+
+    def detector(self):
+        if self._detector is None:
+            from paddleocr import TextDetection
+            self._detector = TextDetection(model_name="PP-OCRv6_small_det", device="cpu")
+        return self._detector
+
+    def layout(self):
+        if self._layout is None:
+            from paddleocr import LayoutDetection
+            self._layout = LayoutDetection(model_name="PP-DocLayout-M", device="cpu")
+        return self._layout
+
+    def recognizer(self, weights: str | None):
+        if weights not in self._recognizers:
+            self._recognizers[weights] = load_recognizer("vgg_seq2seq", weights, device="cpu")
+        return self._recognizers[weights]
+
+    def read_lines(self, image: Image.Image, weights: str | None, bottom: int | None = None) -> list[dict]:
+        """Tìm dòng rồi đọc từng dòng. bottom giới hạn vùng đọc từ đầu trang xuống, để đọc ít dòng hơn."""
+        region = image if bottom is None else image.crop((0, 0, image.width, bottom))
+        polys = self.detector().predict(np.array(region)[:, :, ::-1].copy())[0]["dt_polys"]
+        recognizer = self.recognizer(weights)
+        lines = []
+        for poly in polys:
+            box = [float(poly[:, 0].min()), float(poly[:, 1].min()), float(poly[:, 0].max()), float(poly[:, 1].max())]
+            text, score = recognizer.predict(region.crop(box), return_prob=True)
+            lines.append({"kind": "line", "text": text, "score": round(float(score), 3), "box": [round(v) for v in box]})
+        lines.sort(key=lambda line: (line["box"][1], line["box"][0]))
+        return lines
+
+    def run(self, task: str, image: Image.Image, pdf_page, weights: str | None) -> dict:
+        with self.lock:
+            start = time.time()
+            if task == "ocr":
+                result = {"items": self.read_lines(image, weights)}
+                result["summary"] = f"{len(result['items'])} dòng"
+            elif task == "fields":
+                result = self._fields(image, pdf_page, weights)
+            elif task == "seal":
+                result = self._seals(image)
+            else:
+                raise ValueError(f"không có tác vụ {task}")
+            result["seconds"] = round(time.time() - start, 2)
+            return result
+
+    def _fields(self, image: Image.Image, pdf_page, weights: str | None) -> dict:
+        if pdf_page is not None and pdf_text.has_good_text(pdf_page):
+            route, pieces, lines = "text", pdf_text.pieces(pdf_page), []
+            fields = find_fields(pieces, image.width, image.height)
+        else:
+            route = "ocr"
+            lines = self.read_lines(image, weights, bottom=int(image.height * HEADER_RATIO))
+            pieces = [Piece(line["text"], tuple(line["box"])) for line in lines]
+            fields = find_fields(pieces, image.width, image.height, image)
+        items = list(lines)
+        labels = {"number": "Dòng số", "date": "Dòng ngày"}
+        for key, field in fields.items():
+            if not field:
+                continue
+            items.append({"kind": key, "text": field["text"], "box": [round(v) for v in field["box"]],
+                          "filled": field["filled"], "label": labels[key]})
+            items.append({"kind": "point", "label": "Chỗ điền số" if key == "number" else "Chỗ điền ngày",
+                          "point": [round(v) for v in field["point"]]})
+            if field.get("month_point"):
+                items.append({"kind": "point", "label": "Chỗ điền tháng", "point": [round(v) for v in field["month_point"]]})
+        found = [labels[k].lower() + (" (đã điền)" if f["filled"] else " (còn trống)") for k, f in fields.items() if f]
+        summary = ", ".join(found) if found else "không thấy Quốc hiệu hay dòng số, ngày"
+        fields_json = {k: ({**f, "box": [round(v) for v in f["box"]]} if f else None) for k, f in fields.items()}
+        return {"items": items, "route": route, "fields": fields_json,
+                "summary": ("đọc lớp text: " if route == "text" else "OCR: ") + summary}
+
+    def _seals(self, image: Image.Image) -> dict:
+        items = []
+        for box in red_circles(image):
+            items.append({"kind": "seal", "label": "Màu đỏ", "box": box})
+        for found in self.layout().predict(np.array(image)[:, :, ::-1].copy())[0]["boxes"]:
+            if found["label"] == "seal" and found["score"] > 0.5:
+                items.append({"kind": "seal", "label": "PP-DocLayout-M", "score": round(float(found["score"]), 3),
+                              "box": [round(v) for v in found["coordinate"]]})
+        return {"items": items, "summary": f"{len(items)} khung con dấu" if items else "không thấy con dấu"}
+
+
+def red_circles(image: Image.Image) -> list[list[int]]:
+    """Con dấu đỏ trên bản scan màu: lọc điểm đỏ theo HSV, nở ra cho liền nét, giữ vùng gần vuông và đủ lớn."""
+    hsv = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2HSV)
+    mask = (((hsv[..., 0] < 10) | (hsv[..., 0] > 165)) & (hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8) * 255
+    mask = cv2.dilate(mask, np.ones((9, 9), np.uint8))
+    count, _, stats, _ = cv2.connectedComponentsWithStats(mask)
+    boxes = []
+    for i in range(1, count):
+        x, y, w, h, _ = stats[i]
+        if w > 60 and h > 60 and 0.6 < w / h < 1.6:
+            boxes.append([int(x), int(y), int(x + w), int(y + h)])
+    return boxes

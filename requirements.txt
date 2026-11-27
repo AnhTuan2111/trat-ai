@@ -1,0 +1,19 @@
+# Versions pinned to the ones the lab was tested with (27/11/2026).
+# torch and torchvision come from the CUDA 12.6 index on a GPU machine:
+#   uv pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# paddlepaddle 3.3.1 crashes on Windows CPU (oneDNN ConvertPirAttribute2RuntimeAttribute), keep 3.2.2.
+paddlepaddle==3.2.2
+paddleocr==3.7.0
+paddlex==3.7.2
+vietocr==0.3.13
+numpy<2
+opencv-python-headless==4.11.0.86
+pillow==10.2.0
+pypdfium2==5.15.2
+lmdb==3.0.0
+matplotlib==3.11.2
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.4
+python-dotenv

@@ -1,0 +1,45 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Web
+web/node_modules/
+web/dist/
+
+# Secrets and local settings: copy .env.example to .env
+.env
+*.local
+
+# Data, models and run output live on disk or on the server volume, never in Git
+app_data/
+data/
+datasets/
+out/
+model/
+experiments/data/
+experiments/models/
+experiments/lists/
+experiments/run_all.out
+pages/*
+!pages/public/
+pages/public/*
+!pages/public/sources.txt
+train_*/
+valid_*/
+backup/
+
+# Tool output
+.hallmark/shots/
+.tmp/
+*.log
+.hallmark/
+
+# Claude Code entry file: imports AGENTS.md and points to private memory outside the repo
+CLAUDE.md
+
+# Lệnh dựng logo, chủ repo hay sửa tay ở máy
+tools/make_logo.py
+
+# Script dựng thiết kế Figma qua Figwright, chỉ giữ ở máy
+tools/figma/
