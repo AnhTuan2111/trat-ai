@@ -14,6 +14,7 @@ nếu chia lẫn thì điểm test đẹp giả.
 """
 import argparse
 import random
+import re
 import zlib
 from pathlib import Path
 
@@ -64,8 +65,21 @@ def page_lines(page, dpi: int):
                 start = i
 
 
+# Một số PDF có lớp text hỏng: lẫn các mẩu như "g gp y", "pqy" không hiện trên ảnh (gặp ở 47/2026/NQ-CP, 28/11/2026).
+# Tiếng Việt không có từ nào chỉ gồm g, p, q, y từ hai chữ trở lên; một chữ đứng riêng như "điểm g" thì vẫn hợp lệ.
+GARBAGE = re.compile(r"(?<![\w/.-])(?=[gpqy]*[gpq])[gpqy]{2,}(?![\w/.-])")
+# văn bản có quá tỷ lệ này số dòng dính mẩu rác thì bỏ cả văn bản, vì các dòng còn lại cũng có thể lệch với ảnh
+MAX_GARBAGE = 0.05
+
+
 def keep(text: str) -> bool:
-    return 3 <= len(text) <= 100 and all(c in VOCAB for c in text) and "__" not in text and ".." not in text
+    return (3 <= len(text) <= 100 and all(c in VOCAB for c in text) and "__" not in text and ".." not in text
+            and not GARBAGE.search(text))
+
+
+def garbage_ratio(pdf) -> float:
+    texts = [text for number in range(min(len(pdf), MAX_PAGES)) for _, text in page_lines(pdf[number], 150)]
+    return sum(bool(GARBAGE.search(text)) for text in texts) / max(len(texts), 1)
 
 
 def main() -> None:
@@ -82,6 +96,9 @@ def main() -> None:
     for path in sorted(source.glob("*.pdf")):
         pdf = pdf_text.open_pdf(path)
         if not pdf_text.has_good_text(pdf[0]):
+            continue
+        if (ratio := garbage_ratio(pdf)) > MAX_GARBAGE:
+            print(f"{path.name[:40]:<40} bỏ: {ratio:.0%} số dòng của lớp text có mẩu rác")
             continue
         is_test = path.stem in test_docs
         rng = random.Random(zlib.crc32(path.name.encode()))
