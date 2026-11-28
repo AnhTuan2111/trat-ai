@@ -6,12 +6,17 @@ PDF có lớp text thì đọc thẳng; bản scan thì OCR cả trang (PP-OCRv6
 có số ký hiệu, ngày, loại văn bản, trích yếu; trang cuối có người ký. --ocr-copies N thêm bản OCR cho N văn bản có
 lớp text, để model gặp cả chữ có lỗi OCR như khi đọc bản scan thật.
 
+Văn bản ký số thường để trống số và ngày trong lớp text ("Số: /2025/QĐ-UBND", "ngày tháng 9 năm 2025"): hệ thống
+ký số đóng số và ngày lên trang như một con dấu, không ghi vào lớp text. Gặp chỗ trống như vậy thì OCR thêm phần đầu
+trang (HEADER của chiều cao) và đặt chữ OCR đó lên trước chữ lớp text.
+
 Ghi ra <thư mục>/text/<docid>.json (nguồn "text") và <docid>.ocr.json (nguồn "ocr"), mỗi tệp gồm chữ trang đầu và
 trang cuối, mỗi hàng chữ một dòng. Chạy lại thì bỏ qua tệp đã có.
 """
 import argparse
 import json
 import random
+import re
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +24,11 @@ import torch
 
 from trat import pdf_text
 from trat.layout_rules import Piece
+
+HEADER = 0.35
+# dòng số chỉ có "/..." mà không có con số trước dấu "/", hay dòng ngày thiếu số ngày
+BLANK_NUMBER = re.compile(r"Số\s*:?\s*/", re.IGNORECASE)
+BLANK_DATE = re.compile(r"ngày\s+tháng|ngày\s*\.{2,}|tháng\s+năm\s+\d{4}", re.IGNORECASE)
 
 
 def to_lines(pieces: list[Piece]) -> str:
@@ -66,6 +76,16 @@ def page_text(page, ocr: FullPageOCR | None) -> str:
     return to_lines(ocr.pieces(pdf_text.render(page)) if ocr else pdf_text.pieces(page))
 
 
+def needs_header_ocr(text: str) -> bool:
+    head = "\n".join(text.splitlines()[:15])
+    return bool(BLANK_NUMBER.search(head) or BLANK_DATE.search(head))
+
+
+def header_text(page, ocr: FullPageOCR) -> str:
+    image = pdf_text.render(page)
+    return to_lines(ocr.pieces(image.crop((0, 0, image.width, int(image.height * HEADER)))))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
@@ -95,9 +115,15 @@ def main() -> None:
         pdf = pdf_text.open_pdf(args.folder / "pdf" / f"{docid}.pdf")
         use = ocr if source == "ocr" else None
         first = page_text(pdf[0], use)
+        header = False
+        if source == "text" and needs_header_ocr(first):
+            if ocr is None:
+                ocr = FullPageOCR(args.weights)
+            first = header_text(pdf[0], ocr) + "\n" + first
+            header = True
         last = page_text(pdf[len(pdf) - 1], use) if len(pdf) > 1 else ""
-        target.write_text(json.dumps({"docid": docid, "source": source, "pages": len(pdf), "first": first,
-                                      "last": last}, ensure_ascii=False), encoding="utf-8")
+        target.write_text(json.dumps({"docid": docid, "source": source, "pages": len(pdf), "header_ocr": header,
+                                      "first": first, "last": last}, ensure_ascii=False), encoding="utf-8")
         print(f"{number}/{len(jobs)} {docid} {source}", flush=True)
 
 
