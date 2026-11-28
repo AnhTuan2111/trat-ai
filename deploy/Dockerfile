@@ -18,9 +18,9 @@ ENV PYTHONUTF8=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     TRAT_HOST=0.0.0.0 \
     TRAT_PORT=8000
-# libgomp1 cho paddlepaddle, libglib2.0-0 cho opencv
+# libgomp1 cho paddlepaddle; libglib2.0-0 và libgl1 cho opencv, vì paddlex kéo theo bản opencv-python cần libGL
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 \
+ && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 libgl1 \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt .
