@@ -15,6 +15,7 @@ robots.txt của trang cho phép tải; mỗi request cách nhau một giây.
 """
 import argparse
 import html
+import http.client
 import json
 import re
 import time
@@ -116,7 +117,7 @@ def download(folder: Path) -> None:
             continue
         try:
             data = get(row["pdfs"][0])
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:  # IncompleteRead khi máy chủ cắt kết nối giữa chừng
             print(f"bỏ PDF {row['docid']}: {error}")
             continue
         if data.startswith(b"%PDF") and len(data) <= MAX_BYTES:
