@@ -82,11 +82,16 @@ def execute(job: dict, command: list[str], cwd: Path) -> int:
     reader = threading.Thread(target=read, daemon=True)
     reader.start()
 
+    last = [time.time()]
+
     def flush() -> None:
         with lock:
             text, pending[:] = "".join(pending), []
-        if not text:
+        # VietOCR 50 iter mới in một dòng, có lúc hơn 10 phút; không có log mới thì mỗi phút vẫn gửi một lần rỗng để
+        # máy chủ biết worker còn sống (server/worker.py coi việc im lặng quá 10 phút là hỏng)
+        if not text and time.time() - last[0] < 60:
             return
+        last[0] = time.time()
         try:
             with call("POST", f"/api/worker/jobs/{job['id']}/log", text.encode("utf-8")) as response:
                 if json.loads(response.read()).get("stop"):

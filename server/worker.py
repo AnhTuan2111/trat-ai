@@ -134,8 +134,12 @@ async def append_log(job_id: str, request: Request):
     text = (await request.body()).decode("utf-8", errors="replace")
     with (jobs.LOGS / f"{job_id}.log").open("a", encoding="utf-8") as file:
         file.write(text)
+    stop = job["status"] == "stopped" or job_id in jobs._stopped
+    if job["status"] == "failed" and not stop:
+        # việc bị coi là hỏng vì worker im lặng lâu (expire) hay vì máy chủ khởi động lại, mà worker vẫn đang chạy nó
+        store.save_job({**job, "status": "running", "finished": None})
     _touch(job)
-    return {"stop": job["status"] == "stopped" or job_id in jobs._stopped}
+    return {"stop": stop}
 
 
 @router.put("/jobs/{job_id}/files/{name}")
