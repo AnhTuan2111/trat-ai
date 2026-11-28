@@ -192,9 +192,8 @@ def _loop() -> None:
     while True:
         if worker.enabled():
             worker.expire()
-        # có GPU worker thì việc fine-tune để worker nhận, máy chủ chỉ chạy các việc còn lại
-        queued = [job for job in store.list_jobs() if job["status"] == "queued"
-                  and not (job["kind"] == "finetune" and worker.enabled())]
+        # có GPU worker thì việc fine-tune và chấm điểm để worker nhận, máy chủ chỉ chạy các việc còn lại
+        queued = [job for job in store.list_jobs() if job["status"] == "queued" and not worker.handles(job)]
         if not queued:
             _wake.wait(5)
             _wake.clear()

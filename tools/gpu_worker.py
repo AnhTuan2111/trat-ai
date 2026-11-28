@@ -1,4 +1,5 @@
-"""GPU worker: chạy trên máy có GPU, tự hỏi máy chủ Trát để nhận việc fine-tune, train xong gửi model về.
+"""GPU worker: chạy trên máy có GPU, tự hỏi máy chủ Trát để nhận việc fine-tune và chấm điểm, xong thì gửi kết quả
+về.
 
     python tools/gpu_worker.py
 
@@ -7,8 +8,8 @@ Cấu hình trong .env của máy này (chép từ .env.example):
     TRAT_WORKER_TOKEN   token khớp với biến cùng tên trên máy chủ
     TRAT_WORKER_NAME    tên hiện ở trang Hàng chờ; để trống thì lấy tên máy
 
-Mỗi việc chạy trong thư mục .worker/<id>: tải dataset về, gọi scripts.finetune như khi train ở máy này, mỗi vài giây
-gửi log lên, xong thì gửi model và xoá thư mục. API phía máy chủ ghi ở server/worker.py.
+Mỗi việc chạy trong thư mục .worker/<id>: tải dataset về, gọi scripts.finetune hay scripts.score như khi chạy ở máy
+này, mỗi vài giây gửi log lên, xong thì gửi kết quả và xoá thư mục. API phía máy chủ ghi ở server/worker.py.
 """
 import io
 import json
@@ -55,21 +56,22 @@ def log(message: str) -> None:
     print(time.strftime("%H:%M:%S"), message, flush=True)
 
 
-def run(job: dict) -> None:
-    folder = WORK / job["id"]
-    shutil.rmtree(folder, ignore_errors=True)
-    folder.mkdir(parents=True)
-    with call("GET", f"/api/worker/jobs/{job['id']}/bundle", timeout=600) as response:
-        tarfile.open(fileobj=io.BytesIO(response.read())).extractall(folder, filter="data")
-    export = folder / "out" / "model.pth"
-    command = [sys.executable, "-m", "scripts.finetune", "--root", str(folder),
-               "--train", str(folder / job["train"]), "--val", str(folder / job["val"]),
-               "--iters", str(job["iters"]), "--lr", str(job["lr"]), "--batch-size", str(job["batch_size"]),
-               "--name", job["name"], "--export", str(export)]
-    log(f"train {job['name']}: {job['iters']} iter")
-    # chạy trong thư mục của việc để LMDB tạm (train_<tên>, valid_<tên>) nằm ở đó; PYTHONPATH để import được trat/
+def fetch_weights(job: dict) -> Path:
+    """Weights của model cần chấm. Mỗi lần train xong máy chủ xếp bốn việc chấm cùng một model, nên giữ bản đã tải
+    trong .worker/cache, cùng cỡ thì dùng lại thay vì tải lại 85 MB."""
+    local = WORK / "cache" / job["weights"]
+    if not local.exists() or local.stat().st_size != job["weights_size"]:
+        local.parent.mkdir(parents=True, exist_ok=True)
+        with call("GET", f"/api/worker/jobs/{job['id']}/weights", timeout=600) as response:
+            local.write_bytes(response.read())
+    return local
+
+
+def execute(job: dict, command: list[str], cwd: Path) -> int:
+    """Chạy lệnh, năm giây gửi log lên một lần; máy chủ báo người dùng bấm Dừng thì tắt tiến trình."""
+    # PYTHONPATH để import được trat/ và scripts/ khi chạy trong thư mục của việc
     env = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"}
-    process = subprocess.Popen(command, cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+    process = subprocess.Popen(command, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
     pending, lock, stop = [], threading.Lock(), threading.Event()
 
     def read():
@@ -98,16 +100,40 @@ def run(job: dict) -> None:
         time.sleep(5)
         flush()
         if stop.is_set():
-            log("người dùng bấm Dừng trên web, tắt tiến trình train")
+            log("người dùng bấm Dừng trên web, tắt tiến trình")
             process.kill()
     reader.join(timeout=10)
     flush()
-    code = process.returncode
-    if code == 0 and export.exists():
-        for local, remote in ((export, "model.pth"), (export.with_suffix(".log"), "train.log")):
-            if local.exists():
-                with local.open("rb") as file:
-                    call("PUT", f"/api/worker/jobs/{job['id']}/files/{remote}", file.read(), timeout=600).close()
+    return process.returncode
+
+
+def run(job: dict) -> None:
+    folder = WORK / job["id"]
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    with call("GET", f"/api/worker/jobs/{job['id']}/bundle", timeout=600) as response:
+        tarfile.open(fileobj=io.BytesIO(response.read())).extractall(folder, filter="data")
+    if job.get("kind") == "score":
+        command = [sys.executable, "-m", "scripts.score", str(folder / job["set"]), "--root", str(folder / job["root"]),
+                   "--device", "cuda:0", "--quiet"]
+        if job["weights"]:
+            command += ["--weights", str(fetch_weights(job))]
+        log(job["name"])
+        code = execute(job, command, folder)
+    else:
+        export = folder / "out" / "model.pth"
+        command = [sys.executable, "-m", "scripts.finetune", "--root", str(folder),
+                   "--train", str(folder / job["train"]), "--val", str(folder / job["val"]),
+                   "--iters", str(job["iters"]), "--lr", str(job["lr"]), "--batch-size", str(job["batch_size"]),
+                   "--name", job["name"], "--export", str(export)]
+        log(f"train {job['name']}: {job['iters']} iter")
+        # chạy trong thư mục của việc để LMDB tạm (train_<tên>, valid_<tên>) nằm ở đó
+        code = execute(job, command, folder)
+        if code == 0 and export.exists():
+            for local, remote in ((export, "model.pth"), (export.with_suffix(".log"), "train.log")):
+                if local.exists():
+                    with local.open("rb") as file:
+                        call("PUT", f"/api/worker/jobs/{job['id']}/files/{remote}", file.read(), timeout=600).close()
     _, body = post_json(f"/api/worker/jobs/{job['id']}/finish", {"returncode": code})
     log(f"xong {job['name']}: {json.loads(body)['status']}")
     shutil.rmtree(folder, ignore_errors=True)

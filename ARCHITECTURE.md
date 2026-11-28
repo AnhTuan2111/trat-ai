@@ -65,7 +65,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `start.ps1` nạp `.env` rồi bật server.
 - Đặt `TRAT_ADMIN_PASSWORD` thì mọi đường `/api` cần đăng nhập (`server/auth.py`): một tài khoản lấy từ biến môi trường,
   cookie phiên ký bằng HMAC, không lưu ở server. Để trống thì không cần đăng nhập.
-- Đặt `TRAT_GPU_WORKER=1` thì server không tự chạy việc fine-tune mà để GPU worker nhận (`server/worker.py`,
+- Đặt `TRAT_GPU_WORKER=1` thì server không tự chạy việc fine-tune và chấm điểm mà để GPU worker nhận (`server/worker.py`,
   `tools/gpu_worker.py`). Vì sao làm vậy: [docs/decisions/0001-gpu-worker.md](docs/decisions/0001-gpu-worker.md).
 
 ## Deploy
