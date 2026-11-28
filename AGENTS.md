@@ -26,7 +26,7 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 ## Làm luôn hay hỏi trước
 
 - **Hỏi trước** khi: viết code cho thiết kế chưa được duyệt; làm việc ra bên ngoài, dùng chung hay khó hoàn tác (commit,
-  push, mở hay merge merge request, xoá dữ liệu hay model, tốn tiền thuê GPU); chọn giữa các thiết kế; nới phạm vi của
+  push, xoá dữ liệu hay model, tốn tiền thuê GPU); chọn giữa các thiết kế; nới phạm vi của
   một issue.
 - **Làm luôn**: việc chủ repo đã duyệt trong cuộc trò chuyện và các việc kéo theo hiển nhiên (test, sửa CI, cập nhật tài
   liệu); đọc, tìm, chạy lab trên dữ liệu ở máy.
@@ -43,9 +43,9 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
   test.
 - Mọi thứ phải chạy được khi không có mạng, sau khi đã tải model. `python tools/offline_check.py <ảnh trang>` phải báo
   0 lần gọi ra mạng.
-- Mỗi thay đổi code có một issue ghi thiết kế và kế hoạch. Nhánh `<issue>-<slug>`, commit `type(scope): tóm tắt
-  (#<issue>)`, một merge request cho một issue, merge bằng merge commit khi CI xanh và chủ repo đã duyệt. Thay đổi chỉ
-  ở tài liệu thì commit thẳng lên `main` với tiêu đề `docs: tóm tắt`, sau khi chủ repo đã đọc.
+- Mỗi thay đổi code có một issue ghi thiết kế và kế hoạch. Repo chỉ có nhánh `main`: không tách nhánh, không merge
+  request. Commit `type(scope): tóm tắt (#<issue>)`, thay đổi chỉ ở tài liệu thì `docs: tóm tắt`. Mỗi lần push lên
+  `main` thì pipeline build và deploy lại, nên chỉ push khi chủ repo đã duyệt; push chỉ để lưu thì thêm `-o ci.skip`.
 - Commit chỉ mang tên chủ repo: không dòng co-author hay "generated with".
 - Không ghi bí mật vào Git, tài liệu, issue hay log. Cấu hình ở máy nằm trong `.env` (chép từ `.env.example`), cấu hình
   CI nằm trong CI/CD variables.
