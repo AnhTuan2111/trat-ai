@@ -5,6 +5,7 @@ Chạy từ thư mục gốc của repo:
 rồi mở http://localhost:8000
 """
 import shutil
+import threading
 import time
 from pathlib import Path
 
@@ -72,6 +73,7 @@ def logout(response: Response):
 @app.on_event("startup")
 def start_jobs():
     jobs.start()
+    threading.Thread(target=provider.warmup, daemon=True).start()
 
 
 def original(file: dict) -> Path:

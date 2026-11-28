@@ -272,3 +272,15 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
 
 
 HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify}
+
+
+def warmup() -> None:
+    """Nạp sẵn model khi máy chủ khởi động: lần gọi đầu khỏi chờ nạp, vì hệ thống chỉ chờ trat-extract 20 giây."""
+    try:
+        if docs.available():
+            docs.doc_type("Quyết định")
+            docs.fields("Số: 1/QĐ-UBND")
+        engine.detector()
+        engine.recognizer(models.weights_path(store.get_setting("default_model", "base")))
+    except Exception as error:  # nạp sẵn hỏng thì lần gọi đầu nạp lại, không làm chết máy chủ
+        print(f"không nạp sẵn được model của provider: {error!r}", flush=True)
