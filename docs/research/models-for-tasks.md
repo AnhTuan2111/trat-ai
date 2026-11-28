@@ -41,6 +41,37 @@ khung con dấu; còn thiếu khối chữ ký, dấu kết thúc "./.", dòng "
   dùng Qwen3-1.7B cho bài toán tiếng Việt ([arXiv 2604.17794](https://arxiv.org/abs/2604.17794)). Việc cần làm: tự
   đo vài model 1-4B qua llama.cpp trên CPU của máy chủ, chấm trên trích yếu, ghi số token mỗi giây.
 
+## BamiBERT
+
+Đọc ngày 28/11/2026 từ model card, `config.json` và bài báo
+([model card](https://huggingface.co/Qualcomm-AI-Research/BamiBERT), [arXiv 2607.02259](https://arxiv.org/abs/2607.02259)).
+
+- Cùng nhóm tác giả với PhoBERT, ra tháng 7/2026. Kiến trúc RoBERTa cỡ base: 12 lớp, hidden 768, vocab 20.481 token,
+  tệp weights 412 MB ở float32, tính ra khoảng 103 triệu tham số (PhoBERT-base 135 triệu, phần lớn chênh do vocab lớn hơn).
+- Đọc tối đa 2.048 token, PhoBERT 256 token. Nhận chữ thô, không cần tách từ bằng RDRSegmenter của VnCoreNLP (công cụ
+  này chạy bằng Java).
+- Train sẵn trên 129 GB chữ tiếng Việt, 20 epoch, dữ liệu tới tháng 12/2022. Model card ghi có thể lệch về tiếng miền
+  Bắc.
+- Bài báo so trên 8 bộ dữ liệu, chỉ với các model cỡ base, không có PhoBERT-base-v2 hay PhoBERT-large. Nhận dạng thực
+  thể (PhoNER_COVID19) F1 94,90 so với 94,20 của PhoBERT-base; suy luận câu (ViNLI) accuracy 81,01 so với 78,00; phân
+  loại chủ đề (UIT-VSFC Topic) 89,34 so với 89,24. Sáu bộ còn lại là bình luận mạng xã hội. Không có bộ nào là văn bản
+  hành chính hay pháp luật, không có số đo tốc độ.
+- Model card ghi `transformers<=5.5.0`.
+
+Giấy phép gồm BSD 3-Clause Clear và Responsible AI License của Qualcomm
+([RAIL](https://www.qualcomm.com/site/responsible-ai-license), bản 17/2/2026). Model card ghi model dành cho nghiên cứu và
+giáo dục. RAIL không cấm dùng thương mại, nhưng:
+
+- cấm hai mươi nhóm việc, trong đó có dùng cho quân đội, kể cả dự án do tổ chức quân đội tài trợ hay đặt hàng, và ra
+  quyết định hoàn toàn tự động ảnh hưởng tới quyền lợi pháp lý của một người;
+- xếp vào nhóm rủi ro cao các việc liên quan tới dịch vụ công thiết yếu, quản lý tư pháp và quá trình dân chủ; Qualcomm
+  khuyên không dùng, ai dùng thì tự chịu rủi ro và phải bồi thường cho Qualcomm nếu có kiện tụng;
+- Qualcomm giữ quyền theo dõi việc dùng, điều này chỉ áp vào dịch vụ trên mạng của Qualcomm, không áp vào bản chạy
+  không mạng.
+
+Trát chỉ gợi ý (mỗi trường có độ tin cậy), người dùng mới quyết định. Khách hàng là cơ quan nhà nước, có thể có cơ quan
+thuộc quân đội, nên trước khi đưa BamiBERT vào sản phẩm phải để công ty quyết.
+
 ## Làm gì trước
 
 Trích thông tin và phân loại có dữ liệu ngay: mỗi văn bản trên vanban.chinhphu.vn đã có đáp án do cơ quan nhập. Phần
