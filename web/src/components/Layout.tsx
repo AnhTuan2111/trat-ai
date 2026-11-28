@@ -2,10 +2,11 @@
 // theo cách các công cụ MLOps hay chia: Chạy thử đứng đầu, rồi nhóm Dữ liệu (tệp, dataset, gắn label), nhóm Train
 // (experiment, model), cuối cùng là nhóm Hệ thống (hàng chờ, đánh giá). Màn hình hẹp hơn 64rem thì menu thu vào một
 // nút ở thanh trên.
-import { Box, Database, FlaskConical, FolderOpen, ListTodo, Menu, ScanText, Stamp, Tag, X, type LucideIcon } from 'lucide-react'
+import { Box, Database, FlaskConical, FolderOpen, ListTodo, LogOut, Menu, ScanText, Stamp, Tag, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { api, type Job } from '../api'
+import { useAuth } from './AuthGate'
 import { AskHost, TooltipHost } from './Overlay'
 import { TratMark } from './TratMark'
 import { useSlidePill } from './useSlidePill'
@@ -99,6 +100,22 @@ function Brand({ size }: { size: 'md' | 'sm' }) {
   )
 }
 
+// chỉ hiện khi máy chủ bật đăng nhập; chạy ở máy cá nhân thì không có phiên để thoát
+function Logout() {
+  const auth = useAuth()
+  if (!auth?.me.required) return null
+  return (
+    <button
+      type="button"
+      onClick={auth.logout}
+      className="press flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-side-muted hover:bg-side-active hover:text-side-ink focus-visible:outline-2 focus-visible:outline-son"
+    >
+      <LogOut className="size-4" aria-hidden />
+      Đăng xuất {auth.me.user}
+    </button>
+  )
+}
+
 export function Layout() {
   const active = useActiveJobs()
   const [open, setOpen] = useState(false)
@@ -112,6 +129,9 @@ export function Layout() {
           <Brand size="md" />
         </div>
         <Nav active={active.length} />
+        <div className="mt-auto">
+          <Logout />
+        </div>
       </aside>
 
       <header className="top-0 z-(--z-sticky-nav) flex h-14 items-center justify-between bg-side px-4 max-lg:sticky lg:hidden">
@@ -130,6 +150,9 @@ export function Layout() {
       {open && (
         <div id="mobile-menu" className="bg-side px-3.5 pt-2 pb-5 lg:hidden">
           <Nav active={active.length} />
+          <div className="mt-6">
+            <Logout />
+          </div>
         </div>
       )}
 

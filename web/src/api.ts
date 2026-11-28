@@ -83,8 +83,12 @@ export type Overview = {
   recent_runs: Run[]
 }
 
+// máy chủ trả 401 khi phiên đăng nhập hết hạn hay bị xoá; AuthGate nghe sự kiện này để quay về trang đăng nhập
+export const UNAUTHORIZED = 'trat:unauthorized'
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init)
+  if (response.status === 401 && !url.startsWith('/api/auth/')) window.dispatchEvent(new Event(UNAUTHORIZED))
   if (!response.ok) {
     const body = await response.json().catch(() => ({}))
     throw new Error(body.detail ?? `${response.status} ${response.statusText}`)
@@ -98,7 +102,12 @@ const json = (body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 })
 
+export type Me = { user: string | null; required: boolean }
+
 export const api = {
+  me: () => request<Me>('/api/auth/me'),
+  login: (username: string, password: string) => request<{ user: string }>('/api/auth/login', json({ username, password })),
+  logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
   overview: () => request<Overview>('/api/overview'),
   files: () => request<FileItem[]>('/api/files'),
   upload: (files: File[]) => {

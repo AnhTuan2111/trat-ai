@@ -8,7 +8,7 @@ import shutil
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -19,14 +19,47 @@ from .store import FILES, ROOT
 
 from trat import pdf_text
 
-from . import jobs, labels, models, store
+from . import auth, jobs, labels, models, store, worker
 from .engine import TASKS, Engine
 
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 MAX_BYTES = 80 * 1024 ** 2
 
 app = FastAPI(title="Trát")
+app.middleware("http")(auth.guard)
+app.include_router(worker.router)
 engine = Engine()
+
+
+class Login(BaseModel):
+    username: str
+    password: str
+
+
+@app.get("/api/auth/me")
+def me(request: Request):
+    if not auth.enabled():
+        return {"user": None, "required": False}
+    user = auth.session_user(request)
+    if not user:
+        raise HTTPException(401, "chưa đăng nhập")
+    return {"user": user, "required": True}
+
+
+@app.post("/api/auth/login")
+def login(body: Login, request: Request, response: Response):
+    if not auth.check_password(body.username, body.password):
+        time.sleep(1)  # làm chậm việc đoán mật khẩu
+        raise HTTPException(401, "Sai tên đăng nhập hoặc mật khẩu.")
+    response.set_cookie(auth.COOKIE, auth.make_cookie(body.username), max_age=auth.LIFETIME, httponly=True,
+                        samesite="lax", secure=auth.is_https(request))
+    return {"user": body.username}
+
+
+@app.post("/api/auth/logout")
+def logout(response: Response):
+    response.delete_cookie(auth.COOKIE)
+    return {"ok": True}
 
 
 @app.on_event("startup")

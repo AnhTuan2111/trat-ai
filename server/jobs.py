@@ -142,6 +142,10 @@ def stop(job_id: str) -> None:
     if job["status"] == "queued":
         store.save_job({**job, "status": "stopped", "finished": time.time()})
         return
+    from . import worker
+    if job["status"] == "running" and job.get("worker"):
+        worker.stop(job)
+        return
     process = _running.get(job_id)
     if process:
         _stopped.add(job_id)
@@ -177,10 +181,20 @@ def _after(job: dict, log: Path) -> None:
                 file.write(f"{job['params']['model']} {key} {cer[-1]}\n")
 
 
+def after_worker(job: dict) -> None:
+    """GPU worker gửi kết quả xong (server/worker.py): làm các việc thêm như khi chạy ở máy này."""
+    _after(job, LOGS / f"{job['id']}.log")
+
+
 def _loop() -> None:
+    from . import worker
     LOGS.mkdir(parents=True, exist_ok=True)
     while True:
-        queued = [job for job in store.list_jobs() if job["status"] == "queued"]
+        if worker.enabled():
+            worker.expire()
+        # có GPU worker thì việc fine-tune để worker nhận, máy chủ chỉ chạy các việc còn lại
+        queued = [job for job in store.list_jobs() if job["status"] == "queued"
+                  and not (job["kind"] == "finetune" and worker.enabled())]
         if not queued:
             _wake.wait(5)
             _wake.clear()

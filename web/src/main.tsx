@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { Toaster } from 'sonner'
+import { AuthGate } from './components/AuthGate'
 import { Layout } from './components/Layout'
 import './index.css'
 import { ChecksPage, DatasetsPage } from './pages/Datasets'
@@ -45,6 +46,7 @@ function OldJob() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <AuthGate>
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
@@ -70,6 +72,7 @@ createRoot(document.getElementById('root')!).render(
         </Route>
       </Routes>
     </BrowserRouter>
+    </AuthGate>
     <ThemedToaster />
   </StrictMode>,
 )

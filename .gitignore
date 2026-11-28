@@ -43,3 +43,6 @@ tools/make_logo.py
 
 # Script dựng thiết kế Figma qua Figwright, chỉ giữ ở máy
 tools/figma/
+
+# Thư mục làm việc tạm của GPU worker
+.worker/

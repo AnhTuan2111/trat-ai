@@ -1,6 +1,8 @@
 # Chạy trên máy chủ, trong thư mục DEPLOY_PATH. Job deploy của .gitlab-ci.yml chép tệp này lên và ghi .env bên cạnh:
 #   TRAT_IMAGE  image của lần deploy này
 #   TRAT_BIND   địa chỉ và cổng mở trên máy chủ, dạng <ip>:<cổng>; chỉ nên là địa chỉ mạng nội bộ
+#   TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD, TRAT_SECRET   tài khoản đăng nhập web lab và khoá ký cookie (server/auth.py)
+#   TRAT_WORKER_TOKEN   token của GPU worker; có token thì việc fine-tune chờ worker nhận (server/worker.py)
 # Mọi thư mục dữ liệu nằm cạnh tệp này, nên dựng lại container không mất model hay label.
 name: trat
 services:
@@ -16,6 +18,12 @@ services:
       OMP_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
+      TRAT_ADMIN_USER: ${TRAT_ADMIN_USER:-admin}
+      TRAT_ADMIN_PASSWORD: ${TRAT_ADMIN_PASSWORD:?missing TRAT_ADMIN_PASSWORD}
+      TRAT_SECRET: ${TRAT_SECRET:?missing TRAT_SECRET}
+      TRAT_WORKER_TOKEN: ${TRAT_WORKER_TOKEN:-}
+      # máy chủ chỉ có CPU, nên việc fine-tune luôn để GPU worker nhận
+      TRAT_GPU_WORKER: "1"
     volumes:
       - ./model:/app/model
       - ./app_data:/app/app_data
