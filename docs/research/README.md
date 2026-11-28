@@ -30,6 +30,20 @@ Mười tác vụ của hệ thống, tác vụ nào đã làm và model ứng v
   phải bản scan thật; bước giả lập nằm ở `trat/scan.py`. `syn_test` là 200 dòng tự sinh. Chỉ train trên dòng thật
   thì model quên kiểu chữ tự sinh (syn_test quay về 5,5%); trộn hai nguồn thì giữ được cả hai.
 
+- 28/11/2026, bộ dòng thật thứ hai `datasets/gov`: 110 văn bản tải từ vanban.chinhphu.vn (link ở
+  `pages/gov/sources.txt`), 48 văn bản có lớp text, chia theo cụm văn bản ở `pages/gov/split.txt`, cắt bằng
+  `python -m scripts.pdf_lines pages/gov datasets/gov --test ... --val ...`. Một văn bản có lớp text hỏng đã bị bộ lọc
+  bỏ (issue #7); tập test còn 954 dòng, 53.239 chữ. Train trên GPU worker, chấm bằng `scripts.score --device cuda:0`.
+
+| Model | Train trên | real_test | real_test_scan | syn_test | gov_test | gov_test_scan |
+|---|---|---|---|---|---|---|
+| mix1500lr3 | `mix_train`, 1500 iter, lr 3e-4 | 0,08% | 0,17% | 0,21% | 0,07% (38 chữ) | 0,16% (83 chữ) |
+| mix3000lr3 | `mix_train`, 3000 iter, lr 3e-4 | 0,09% | 0,20% | 0,13% | 0,08% (42 chữ) | 0,20% (107 chữ) |
+| mixgov1500lr3 | `mix_train` và `gov_train`, 1500 iter, lr 3e-4 | 0,08% | 0,18% | 0,45% | 0,05% (28 chữ) | 0,15% (78 chữ) |
+
+  Thêm dòng thật của văn bản mới giảm lỗi trên văn bản mới, giữ nguyên trên bộ cũ, nhưng đọc dòng tự sinh kém đi
+  (`syn_test` từ 0,21% lên 0,45%). `mixgov1500lr3` thành model mặc định ngày 28/11/2026.
+
 ## Chỗ điền số và ngày
 
 Chạy `python -m scripts.eval_fields pages/public` trên 21 PDF có lớp text, mỗi PDF thêm ba bản scan giả lập: dòng số
