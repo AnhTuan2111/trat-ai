@@ -1,5 +1,5 @@
 """Công việc nền: chạy các lệnh trong scripts/ (make_lines, pdf_lines, finetune, score, eval_fields, seal_check)
-như gõ lệnh, nhưng do máy chủ gọi và ghi nhật ký vào app_data/jobs/<id>.log.
+như gõ lệnh, nhưng do máy chủ gọi và ghi log vào app_data/jobs/<id>.log.
 
 Mỗi lúc chỉ chạy một công việc: fine-tune chiếm gần hết 6 GB của GPU, chấm điểm chiếm CPU, chạy song song thì
 cái nào cũng chậm. Công việc sau xếp hàng chờ.
@@ -21,19 +21,19 @@ LOGS = DATA / "jobs"
 PYTHON = sys.executable
 
 KINDS = {
-    "make_lines": "Sinh dữ liệu tự sinh",
+    "make_lines": "Sinh ảnh dòng chữ",
     "pdf_lines": "Cắt dòng thật từ PDF",
     "finetune": "Fine-tune VietOCR",
     "score": "Chấm điểm model",
     "eval_fields": "Đánh giá tìm chỗ điền",
-    "seal_check": "Kiểm tra tìm con dấu",
+    "seal_check": "Đánh giá tìm con dấu",
 }
 
 
 def _slug(text: str) -> str:
     slug = re.sub(r"[^A-Za-z0-9_-]+", "_", text).strip("_")
     if not slug:
-        raise ValueError("tên chỉ dùng chữ không dấu, số, gạch dưới")
+        raise ValueError("tên chỉ dùng chữ không dấu, số, gạch dưới, gạch nối")
     return slug
 
 
@@ -64,15 +64,17 @@ def build(kind: str, params: dict, job_id: str) -> tuple[str, list[str]]:
         name = _slug(params["name"])
         if (ROOT / "model" / "vietocr" / f"{name}.pth").exists():
             raise ValueError(f"đã có model tên {name}, đặt tên khác để khỏi ghi đè")
-        _check_roles(params["train"], "train", "Bộ train")
-        _check_roles(params["val"], "val", "Bộ val")
+        _check_roles(params["train"], "train", "Ô Train")
+        _check_roles(params["val"], "val", "Ô Val")
         if set(params["train"]) & set(params["val"]):
-            raise ValueError("một bộ không được vừa làm train vừa làm val")
+            raise ValueError("một dataset không được vừa làm train vừa làm val")
         train = ROOT / "experiments" / "lists" / f"{name}_train.txt"
         val = ROOT / "experiments" / "lists" / f"{name}_val.txt"
-        if not labels.combine(params["train"], train) or not labels.combine(params["val"], val):
-            raise ValueError("bộ train hay bộ val đang trống")
-        return (f"Fine-tune {name}, {params['iters']} vòng",
+        if not labels.combine(params["train"], train):
+            raise ValueError("dataset chọn ở ô Train đang trống")
+        if not labels.combine(params["val"], val):
+            raise ValueError("dataset chọn ở ô Val đang trống")
+        return (f"Fine-tune {name}, {params['iters']} iter",
                 ["-m", "scripts.finetune", "--root", ".", "--train", train.relative_to(ROOT).as_posix(),
                  "--val", val.relative_to(ROOT).as_posix(), "--iters", str(int(params["iters"])),
                  "--lr", str(float(params["lr"])), "--batch-size", str(int(params["batch_size"])),
@@ -81,13 +83,13 @@ def build(kind: str, params: dict, job_id: str) -> tuple[str, list[str]]:
         weights = models.weights_path(params["model"])
         role = labels.role_of(params["set"])
         if role == "draft":
-            raise ValueError("bộ này là label nháp do model tự đọc, chưa sửa nên chấm trên nó không đo được gì; "
-                             "sửa xong rồi đánh dấu là tập test trước")
+            raise ValueError("dataset này là label nháp do model tự đọc, chưa ai sửa, nên chấm trên nó không đo "
+                             "được gì; sửa xong thì gán split Test ở trang Gắn label rồi mới chấm")
         if role in ("train", "val"):
-            raise ValueError(f"bộ này là tập {role}, dùng để train; chỉ chấm trên tập test")
+            raise ValueError(f"dataset này là tập {role}; chỉ chấm trên tập test")
         seen = models.trained_on(params["model"])
         if seen and labels.key_of(ROOT / params["set"]) in seen["keys"]:
-            raise ValueError("model này đã học trên chính bộ này lúc train, điểm chấm sẽ đẹp giả")
+            raise ValueError("model này đã học dataset này lúc train, nên điểm chấm trên nó không dùng được")
         command = ["-m", "scripts.score", params["set"], "--root", labels.root_of(params["set"]).relative_to(ROOT).as_posix() or "."]
         if weights:
             command += ["--weights", params["model"]]
@@ -99,7 +101,7 @@ def build(kind: str, params: dict, job_id: str) -> tuple[str, list[str]]:
             command += ["--weights", params["model"]]
         return f"Đánh giá tìm chỗ điền, model {params['model']}", command
     if kind == "seal_check":
-        return "Kiểm tra tìm con dấu", ["-m", "scripts.seal_check", _pdf_folder(params["source"], job_id)]
+        return "Đánh giá tìm con dấu", ["-m", "scripts.seal_check", _pdf_folder(params["source"], job_id)]
     raise ValueError(f"không có loại công việc {kind}")
 
 
@@ -107,7 +109,7 @@ ROLE_NAMES = {"train": "tập train", "val": "tập val", "test": "tập test", 
 
 
 def _check_roles(set_ids: list[str], wanted: str, field: str) -> None:
-    """Bộ train chỉ nhận tập train, bộ val chỉ nhận tập val. Lần 27/11 chọn nhầm real_test làm train, nên chặn ở đây."""
+    """Ô Train chỉ nhận tập train, ô Val chỉ nhận tập val. Lần 27/11 chọn nhầm real_test làm train, nên chặn ở đây."""
     for set_id in set_ids:
         role = labels.role_of(set_id)
         if role != wanted:
@@ -205,7 +207,7 @@ def _loop() -> None:
         store.save_job(job)
         try:
             _after(job, log)
-        except Exception as error:  # việc phụ hỏng thì ghi vào nhật ký, không làm chết vòng chạy
+        except Exception as error:  # việc phụ hỏng thì ghi vào log, không làm chết vòng chạy
             with log.open("a", encoding="utf-8") as output:
                 output.write(f"\n[lỗi sau khi chạy] {error}\n")
 
@@ -230,7 +232,7 @@ def read_log(job_id: str, tail: int = 0) -> str:
 
 
 def metrics(job_id: str) -> dict:
-    """Điểm loss và độ chính xác trong nhật ký fine-tune, để vẽ biểu đồ."""
+    """Điểm loss và độ chính xác trong log fine-tune, để vẽ biểu đồ."""
     train, valid = [], []
     for line in read_log(job_id).splitlines():
         if m := re.search(r"iter: (\d+) - train loss: ([\d.]+)", line):

@@ -16,7 +16,7 @@ from trat.recognizer import load_recognizer
 
 TASKS = [
     {"id": "ocr", "name": "Đọc chữ cả trang", "code": "OCR",
-     "description": "PaddleOCR tìm từng dòng chữ, VietOCR đọc chữ trong dòng. Trả về chữ, độ tự tin và toạ độ."},
+     "description": "PaddleOCR tìm từng dòng chữ, VietOCR đọc chữ trong dòng. Trả về chữ, confidence và toạ độ."},
     {"id": "fields", "name": "Tìm chỗ điền số và ngày", "code": "FIELDS",
      "description": "PDF có lớp text thì đọc thẳng, không thì OCR phần đầu trang. Lấy Quốc hiệu làm mốc theo Nghị định 30."},
     {"id": "seal", "name": "Tìm con dấu", "code": "SEAL",
@@ -105,7 +105,7 @@ class Engine:
     def _seals(self, image: Image.Image) -> dict:
         items = []
         for box in red_circles(image):
-            items.append({"kind": "seal", "label": "Màu đỏ", "box": box})
+            items.append({"kind": "seal", "label": "Lọc màu đỏ", "box": box})
         for found in self.layout().predict(np.array(image)[:, :, ::-1].copy())[0]["boxes"]:
             if found["label"] == "seal" and found["score"] > 0.5:
                 items.append({"kind": "seal", "label": "PP-DocLayout-M", "score": round(float(found["score"]), 3),

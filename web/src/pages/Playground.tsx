@@ -75,7 +75,7 @@ export function PlaygroundPage() {
     setSaving(true)
     try {
       const created = await api.runToLabels(result.id)
-      toast.success('Đã tạo bộ nháp')
+      toast.success('Đã tạo dataset nháp')
       navigate(`/labels/edit?set=${encodeURIComponent(created.id)}`)
     } catch (error) {
       toast.error((error as Error).message)
@@ -140,7 +140,7 @@ export function PlaygroundPage() {
         <section className={cx(card, 'overflow-hidden')}>
           <div className="flex flex-wrap items-center gap-2.5 px-4 py-3">
             <h2 className="max-w-full truncate text-base" title={result?.summary}>{result ? (items.every((item) => item.kind === 'line') ? `${items.length} dòng` : result.summary) : file ? file.name : 'Kết quả'}</h2>
-            {result?.route && <Chip className="shrink-0">{result.route === 'text' ? 'Lớp text PDF' : 'OCR'}</Chip>}
+            {result?.route && <Chip className="shrink-0">{result.route === 'text' ? 'PDF có lớp text' : 'OCR'}</Chip>}
             <span className="flex-1" />
             {result && <span className="measured shrink-0 text-xs text-muted">{String(result.seconds).replace('.', ',')} giây trên CPU</span>}
             {result && items.some((item) => item.kind === 'line') && (
@@ -163,7 +163,7 @@ export function PlaygroundPage() {
         <section className={cx(card, 'flex max-h-[calc(100vh-170px)] flex-col p-3 xl:sticky xl:top-6')}>
           <div className="flex items-baseline justify-between px-1 pt-1 pb-3">
             <h2 className="text-base">{result && !items.every((item) => item.kind === 'line') ? 'Model tìm được' : 'Chữ model đọc được'}</h2>
-            {items.some((item) => item.score !== undefined) && <span className="text-xs text-muted">độ tự tin</span>}
+            {items.some((item) => item.score !== undefined) && <span className="text-xs text-muted">confidence</span>}
           </div>
           {result ? (
             <ItemList run={result} active={active} selected={selected} onActive={setActive} onSelect={setSelected} />

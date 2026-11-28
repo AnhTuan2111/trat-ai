@@ -1,4 +1,4 @@
-// Chip trạng thái của công việc nền, thời gian chạy, và tiến độ fine-tune lấy từ nhật ký
+// Chip trạng thái của công việc nền, thời gian chạy, và tiến độ fine-tune lấy từ log
 import type { Job } from '../api'
 import { cx } from './ui'
 
@@ -31,7 +31,7 @@ export function duration(job: Job) {
 
 export const isActive = (job: Job) => job.status === 'running' || job.status === 'queued'
 
-// thanh tiến độ: vòng đã chạy trên tổng số vòng
+// thanh tiến độ: iter đã chạy trên tổng số iter
 export function Progress({ value, total }: { value: number; total: number }) {
   const ratio = total ? Math.min(1, value / total) : 0
   return (

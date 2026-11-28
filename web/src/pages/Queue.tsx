@@ -1,5 +1,5 @@
 // Hàng chờ: mọi công việc nền (train, chấm, tạo dữ liệu, đánh giá), mới nhất ở trên. Việc đang chờ hay đang chạy
-// dừng được ngay trên dòng của nó. Trang chi tiết có nhật ký cập nhật liên tục và biểu đồ loss nếu là fine-tune.
+// dừng được ngay trên dòng của nó. Trang chi tiết có log cập nhật liên tục và biểu đồ loss nếu là fine-tune.
 import { ChevronLeft } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -181,7 +181,7 @@ export function JobDetailPage() {
           <Link to="/models" className="ml-2 text-ink-2 underline decoration-field underline-offset-4 hover:text-son">Xem điểm</Link>
         </p>
       )}
-      <Panel title="Nhật ký" bodyClass="p-4">
+      <Panel title="Log" bodyClass="p-4">
         <pre ref={logBox} className="measured max-h-[60vh] overflow-auto rounded-lg bg-sunken px-3.5 py-3 text-xs leading-relaxed whitespace-pre-wrap text-ink-2">
           {log || 'Chưa có dòng nào.'}
         </pre>

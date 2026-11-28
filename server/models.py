@@ -15,7 +15,7 @@ PADDLE_MODELS = Path(os.environ.get("PADDLE_PDX_CACHE_HOME") or ROOT / "model" /
 
 PADDLE_ROLES = {
     "PP-OCRv6_small_det": "Tìm dòng chữ (detection)",
-    "PP-DocLayout-M": "Phân tích bố cục, có lớp con dấu",
+    "PP-DocLayout-M": "Phân tích bố cục, nhận ra con dấu",
 }
 
 
@@ -34,7 +34,7 @@ def _scores() -> dict[str, dict[str, str]]:
 
 
 def sidecar(path: Path) -> Path:
-    """Tệp <model>.pth.json ghi model đã học trên bộ label nào; trang Train ghi ra sau mỗi lần fine-tune."""
+    """Tệp <model>.pth.json ghi model đã học trên dataset nào; trang Experiment ghi ra sau mỗi lần fine-tune."""
     return path.with_name(path.name + ".json")
 
 

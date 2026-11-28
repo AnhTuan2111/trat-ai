@@ -5,8 +5,8 @@ import type { Tone } from './components/ui'
 // title: chữ hiện khi rê chuột lên chip, thay cho dòng giải thích dài trên trang
 export const ROLES: Record<SetRole, { name: string; tone: Tone; title: string }> = {
   draft: { name: 'Nháp', tone: 'person', title: 'Chữ do model tự đọc, chưa ai kiểm tra' },
-  train: { name: 'Train', tone: 'plain', title: 'Model học trên bộ này' },
-  val: { name: 'Val', tone: 'plain', title: 'Dùng chọn checkpoint tốt nhất trong lúc train' },
+  train: { name: 'Train', tone: 'plain', title: 'Model học trên dataset này' },
+  val: { name: 'Val', tone: 'plain', title: 'Dùng để chọn checkpoint tốt nhất trong lúc train' },
   test: { name: 'Test', tone: 'bad', title: 'Không bao giờ dùng để train, chỉ để chấm điểm' },
   other: { name: 'Chưa rõ', tone: 'plain', title: 'Chưa gán split' },
 }

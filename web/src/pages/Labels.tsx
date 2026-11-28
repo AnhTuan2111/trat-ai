@@ -18,15 +18,15 @@ export function LabelsPage() {
   return (
     <>
       <PageHeader title="Gắn label" />
-      <Panel title="Bộ chờ kiểm tra">
+      <Panel title="Dataset chờ kiểm tra">
         {error && !sets ? (
           <ErrorNote message={error} onRetry={reload} />
         ) : !sets ? (
           <SkeletonRows rows={4} />
         ) : queue.length === 0 ? (
-          <Empty title="Không có bộ nào chờ kiểm tra" action={<Link to="/try" className={buttonClass()}>Chạy thử một trang</Link>} />
+          <Empty title="Không có dataset nào chờ kiểm tra" action={<Link to="/try" className={buttonClass()}>Chạy thử một trang</Link>} />
         ) : (
-          <Table head={['Bộ', 'Số dòng', 'Tạo lúc', '']}>
+          <Table head={['Dataset', 'Số dòng', 'Tạo lúc', '']}>
             {queue.map((set) => (
               <tr key={set.id} onClick={() => navigate(`/labels/edit?set=${encodeURIComponent(set.id)}`)} className="cursor-pointer hover:bg-paper">
                 <Td>
@@ -125,7 +125,7 @@ function LabelRow({ set, line, onChanged }: { set: string; line: LabelLine; onCh
         variant="ghost"
         className="w-9 px-0! text-muted opacity-50 group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-son-soft hover:text-son"
         aria-label={`Xoá dòng ${line.index + 1}`}
-        title="Xoá dòng này khỏi bộ"
+        title="Xoá dòng này khỏi dataset"
         onClick={remove}
       >
         <Trash2 className="size-4" aria-hidden />
@@ -142,7 +142,7 @@ function SplitPicker({ set, role, onChanged }: { set: string; role: SetRole; onC
   useEffect(() => setNext(role), [role])
 
   async function apply() {
-    if (next === 'test' && !(await ask({ title: 'Gán bộ này vào Test?', body: 'Bộ Test chỉ dùng để chấm điểm, không dùng để train.', ok: 'Gán vào Test' }))) return
+    if (next === 'test' && !(await ask({ title: 'Gán dataset này vào Test?', body: 'Tập test chỉ dùng để chấm điểm, không dùng để train.', ok: 'Gán vào Test' }))) return
     setBusy(true)
     try {
       await api.setRole(set, next)
@@ -160,7 +160,7 @@ function SplitPicker({ set, role, onChanged }: { set: string; role: SetRole; onC
 
   return (
     <div className="flex items-center gap-2">
-      <select className="input w-36!" aria-label="Split của bộ này" value={next} onChange={(event) => setNext(event.target.value as SetRole)}>
+      <select className="input w-36!" aria-label="Split của dataset này" value={next} onChange={(event) => setNext(event.target.value as SetRole)}>
         {(['draft', 'train', 'val', 'test'] as SetRole[]).map((option) => (
           <option key={option} value={option}>{ROLES[option].name}</option>
         ))}
@@ -225,7 +225,7 @@ export function LabelEditorPage() {
             ))}
           </ol>
         ) : (
-          <Empty title={query ? 'Không có dòng nào khớp' : 'Bộ này trống'} />
+          <Empty title={query ? 'Không có dòng nào khớp' : 'Dataset này trống'} />
         )}
       </Panel>
     </>

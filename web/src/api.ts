@@ -141,12 +141,12 @@ export const labelImageUrl = (set: string, index: number, image: string) =>
   `/api/labels/image?${new URLSearchParams({ set, index: String(index), image })}`
 
 export const jobKindName: Record<string, string> = {
-  make_lines: 'Sinh dữ liệu tự sinh',
+  make_lines: 'Sinh ảnh dòng chữ',
   pdf_lines: 'Cắt dòng thật từ PDF',
   finetune: 'Fine-tune VietOCR',
   score: 'Chấm điểm model',
   eval_fields: 'Đánh giá tìm chỗ điền',
-  seal_check: 'Kiểm tra tìm con dấu',
+  seal_check: 'Đánh giá tìm con dấu',
 }
 
 export const pageUrl = (fileId: string, page: number) => `/api/files/${fileId}/pages/${page}.png`

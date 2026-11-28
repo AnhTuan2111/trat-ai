@@ -6,7 +6,7 @@
 // aria-label thì chữ đó gắn vào aria-description để trình đọc màn hình vẫn đọc được.
 //
 // Hỏi lại: ask({ title, body, ok, danger }) trả về Promise<boolean>, vẽ bằng thẻ <dialog> nên giữ focus trong hộp,
-// Esc là huỷ. Chỉ dùng cho việc không hoàn tác được (xoá tệp, dừng việc đang chạy, gán vào Test).
+// Esc là huỷ. Chỉ dùng cho việc không hoàn tác được (xoá tệp, dừng việc đang chạy) và việc gán vào Test.
 import { useEffect, useRef, useState } from 'react'
 import { Button } from './ui'
 

@@ -52,16 +52,16 @@ function TrainForm({ sets, onCreated }: { sets: LabelSet[]; onCreated: () => voi
     <Panel title="Run mới" className="xl:sticky xl:top-8">
       <form onSubmit={submit} className="space-y-4 p-5">
         <Field group label="Train">
-          <CheckList label="Train" items={sets.filter((set) => set.role === 'train').map(item)} value={train} onChange={setTrain} empty="Chưa có bộ train." />
+          <CheckList label="Train" items={sets.filter((set) => set.role === 'train').map(item)} value={train} onChange={setTrain} empty="Chưa có dataset train." />
         </Field>
         <Field group label="Val">
-          <CheckList label="Val" items={sets.filter((set) => set.role === 'val').map(item)} value={val} onChange={setVal} empty="Chưa có bộ val." />
+          <CheckList label="Val" items={sets.filter((set) => set.role === 'val').map(item)} value={val} onChange={setVal} empty="Chưa có dataset val." />
         </Field>
         <Field label="Tên run">
           <input className="input measured" value={name} onChange={(event) => setName(event.target.value)} />
         </Field>
         <div className="grid grid-cols-3 gap-3">
-          <Field label="Số vòng"><input type="number" min={50} step={50} className="input measured" value={iters} onChange={(event) => setIters(+event.target.value)} /></Field>
+          <Field label="Iter"><input type="number" min={50} step={50} className="input measured" value={iters} onChange={(event) => setIters(+event.target.value)} /></Field>
           <Field label="lr"><input type="number" step="0.00005" className="input measured" value={lr} onChange={(event) => setLr(+event.target.value)} /></Field>
           <Field label="Batch"><input type="number" min={1} className="input measured" value={batch} onChange={(event) => setBatch(+event.target.value)} /></Field>
         </div>
@@ -78,7 +78,7 @@ function TrainForm({ sets, onCreated }: { sets: LabelSet[]; onCreated: () => voi
 function RunTable({ jobs, models }: { jobs: Job[]; models: Recognizer[] }) {
   if (!jobs.length) return <Empty title="Chưa có run nào" />
   return (
-    <Table head={['Run', 'Train', 'Val', 'Vòng', 'lr', 'Trạng thái', 'Thời gian', 'CER real_test']}>
+    <Table head={['Run', 'Train', 'Val', 'Iter', 'lr', 'Trạng thái', 'Thời gian', 'CER real_test']}>
       {jobs.map((job) => {
         const model = models.find((item) => item.id === `model/vietocr/${String(job.params.name)}.pth`)
         const cer = model?.trained_on?.keys.includes('real_test') ? 'đã học' : model?.scores.real_test
@@ -96,7 +96,7 @@ function RunTable({ jobs, models }: { jobs: Job[]; models: Recognizer[] }) {
             <Td className="measured">{String(job.params.lr)}</Td>
             <Td><JobStatusBadge status={job.status} /></Td>
             <Td className="measured text-xs whitespace-nowrap text-muted">{duration(job)}</Td>
-            <Td className={cer === 'đã học' ? 'whitespace-nowrap text-xs text-muted' : 'measured text-ink-2'}>{cer ?? ''}</Td>
+            <Td className={cer === 'đã học' ? 'whitespace-nowrap text-xs text-muted' : 'measured text-ink-2'}>{cer?.replace('.', ',') ?? ''}</Td>
           </tr>
         )
       })}

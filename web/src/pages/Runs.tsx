@@ -24,7 +24,7 @@ export function RunTable({ runs }: { runs: Run[] }) {
           </Td>
           <Td className="text-ink-2">{taskName[run.task] ?? run.task}</Td>
           <Td className="measured text-xs text-ink-2">{run.model}</Td>
-          <Td className="measured text-xs whitespace-nowrap text-ink-2">{run.seconds} giây</Td>
+          <Td className="measured text-xs whitespace-nowrap text-ink-2">{String(run.seconds).replace('.', ',')} giây</Td>
           <Td className="text-ink-2">{run.summary}</Td>
         </tr>
       ))}

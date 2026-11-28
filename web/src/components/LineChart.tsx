@@ -6,7 +6,7 @@ export function LineChart({ title, series, height = 220 }: { title: string; seri
   const all = series.flatMap((s) => s.points)
   const width = 560
   const pad = { left: 48, right: 12, top: 12, bottom: 26 }
-  if (!all.length) return <div className="grid h-40 place-items-center text-muted">Chưa có số liệu, đợi vài chục vòng đầu.</div>
+  if (!all.length) return <div className="grid h-40 place-items-center text-muted">Chưa có số liệu, đợi vài chục iter đầu.</div>
   const xs = all.map((p) => p[0])
   const ys = all.map((p) => p[1])
   const [x0, x1] = [Math.min(...xs), Math.max(...xs)]
@@ -37,8 +37,8 @@ export function LineChart({ title, series, height = 220 }: { title: string; seri
             <text x={pad.left - 6} y={sy(tick) + 4} textAnchor="end" fontSize="10" style={label}>{tick.toFixed(3)}</text>
           </g>
         ))}
-        <text x={pad.left} y={height - 6} fontSize="10" style={label}>vòng {x0}</text>
-        <text x={width - pad.right} y={height - 6} textAnchor="end" fontSize="10" style={label}>vòng {x1}</text>
+        <text x={pad.left} y={height - 6} fontSize="10" style={label}>iter {x0}</text>
+        <text x={width - pad.right} y={height - 6} textAnchor="end" fontSize="10" style={label}>iter {x1}</text>
         {series.map((s) =>
           s.points.length ? (
             <polyline key={s.name} fill="none" style={{ stroke: s.color }} strokeWidth="2" strokeDasharray={s.dashed ? '5 4' : undefined}

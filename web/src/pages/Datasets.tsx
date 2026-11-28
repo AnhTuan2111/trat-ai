@@ -1,6 +1,6 @@
 // Dataset: các bộ label đã kiểm tra, xếp theo split (train, val, test), và hai cách tạo bộ mới:
-// cắt dòng thật từ PDF có lớp text (pdf_lines.py) và sinh ảnh tự sinh (make_lines.py).
-// Trang Kiểm tra chỗ điền (eval_fields.py, seal_check.py) cũng ở đây vì dùng chung ô chọn nguồn PDF.
+// cắt dòng thật từ PDF có lớp text (pdf_lines.py) và sinh ảnh dòng chữ (make_lines.py).
+// Trang Đánh giá (eval_fields.py, seal_check.py) cũng ở đây vì dùng chung ô chọn nguồn PDF.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -26,7 +26,7 @@ function SourceField({ value, onChange }: { value: string; onChange: (next: stri
   return (
     <Field label="Nguồn PDF">
       <select className="input" value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="public">pages/public (30 văn bản)</option>
+        <option value="public">pages/public</option>
         <option value="uploads">PDF ở trang Tệp</option>
       </select>
     </Field>
@@ -90,7 +90,7 @@ function SyntheticForm({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false)
 
   return (
-    <Panel title="Sinh ảnh tự sinh">
+    <Panel title="Sinh ảnh dòng chữ">
       <form className="space-y-4 p-5" onSubmit={async (event) => {
         event.preventDefault()
         setBusy(true)
@@ -187,7 +187,7 @@ export function ChecksPage() {
 
   return (
     <>
-      <PageHeader title="Kiểm tra chỗ điền" />
+      <PageHeader title="Đánh giá" />
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <Panel title="Chỗ điền số và ngày">
           <form className="space-y-4 p-5" onSubmit={async (event) => {

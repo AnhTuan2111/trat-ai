@@ -86,7 +86,7 @@ export function ModelsPage() {
         action={
           missing.length > 0 && (
             <Button variant="outline" busy={busy === 'all'} onClick={() => score(missing, 'all')}
-              title="CER trên tập test, thấp hơn là tốt hơn. Ô trống là cặp model, tập test chưa chấm">
+              title="CER trên tập test, thấp hơn là tốt hơn. Ô trống là model chưa được chấm trên tập test đó.">
               Chấm {missing.length} ô trống
             </Button>
           )
@@ -114,7 +114,7 @@ export function ModelsPage() {
                   return (
                     <Td key={set.id} className="whitespace-nowrap">
                       {seen ? (
-                        <span title="Model đã học bộ này lúc train, điểm không dùng được" className="text-xs text-muted">
+                        <span title="Model đã học dataset này lúc train, điểm không dùng được" className="text-xs text-muted">
                           {value && <span className="measured mr-2 line-through">{value.replace('.', ',')}</span>}
                           đã học
                         </span>

@@ -1,6 +1,7 @@
-// Khung trang theo file Figma Trat: thanh bên màu chàm đậm (cả hai theme), con dấu son và chữ Trát ở đầu, menu chia
-// theo cách các công cụ MLOps hay chia: dữ liệu (tệp, dataset, gắn label), huấn luyện (experiment, model), rồi chạy
-// thử và hàng chờ. Màn hình hẹp hơn 64rem thì menu thu vào một nút ở thanh trên.
+// Khung trang theo file Figma Trat: thanh bên màu chàm đậm (cả hai theme), con dấu son và chữ Trát ở đầu. Menu chia
+// theo cách các công cụ MLOps hay chia: Chạy thử đứng đầu, rồi nhóm Dữ liệu (tệp, dataset, gắn label), nhóm Train
+// (experiment, model), cuối cùng là nhóm Hệ thống (hàng chờ, đánh giá). Màn hình hẹp hơn 64rem thì menu thu vào một
+// nút ở thanh trên.
 import { Box, Database, FlaskConical, FolderOpen, ListTodo, Menu, ScanText, Stamp, Tag, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -21,7 +22,7 @@ const groups: { title: string; items: { to: string; label: string; icon: LucideI
     ],
   },
   {
-    title: 'Huấn luyện',
+    title: 'Train',
     items: [
       { to: '/experiments', label: 'Experiment', icon: FlaskConical },
       { to: '/models', label: 'Model', icon: Box },
@@ -31,7 +32,7 @@ const groups: { title: string; items: { to: string; label: string; icon: LucideI
     title: 'Hệ thống',
     items: [
       { to: '/queue', label: 'Hàng chờ', icon: ListTodo },
-      { to: '/checks', label: 'Kiểm tra chỗ điền', icon: Stamp },
+      { to: '/checks', label: 'Đánh giá', icon: Stamp },
     ],
   },
 ]

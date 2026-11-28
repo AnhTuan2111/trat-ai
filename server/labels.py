@@ -21,7 +21,7 @@ from .store import ROOT
 
 PATTERNS = [
     ("data/*.txt", lambda p: p.parent, "Dữ liệu tự sinh (make_lines.py)"),
-    ("datasets/*.txt", lambda p: p.parent, "Bộ label tạo trên web"),
+    ("datasets/*.txt", lambda p: p.parent, "Dataset tạo trên web"),
     ("datasets/*/*.txt", lambda p: p.parent, "Dòng thật cắt từ PDF (tạo trên web)"),
     ("experiments/data/*.txt", lambda p: p.parent, "Dòng thật cắt từ PDF (pdf_lines.py)"),
     ("experiments/lists/*.txt", lambda p: ROOT, "Danh sách gộp cho fine-tune"),
@@ -32,7 +32,7 @@ PATTERNS = [
 def _resolve(set_id: str) -> Path:
     path = (ROOT / set_id).resolve()
     if ROOT not in path.parents or path.suffix != ".txt" or not path.exists():
-        raise ValueError(f"không có bộ label {set_id}")
+        raise ValueError(f"không có dataset {set_id}")
     return path
 
 
@@ -104,7 +104,7 @@ def set_role(set_id: str, role: str) -> None:
 
 
 def _generated_lists() -> set[str]:
-    """Danh sách gộp mà trang Train tạo ra cho mỗi lần fine-tune (<tên>_train.txt, <tên>_val.txt): chỉ là bản chép
+    """Danh sách gộp mà trang Experiment tạo ra cho mỗi lần fine-tune (<tên>_train.txt, <tên>_val.txt): chỉ là bản chép
     của các bộ đã chọn, hiện ra thì dễ chọn nhầm, nên ẩn đi."""
     names = {job["params"].get("name", "") for job in store.list_jobs(1000) if job["kind"] == "finetune"}
     return {f"experiments/lists/{name}_{part}.txt" for name in names for part in ("train", "val")}
