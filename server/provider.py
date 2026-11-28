@@ -1,0 +1,274 @@
+"""Trát là một provider nói chuẩn API của OpenAI; mỗi tác vụ là một model trat-* (issue #8, docs/vision.md).
+
+Hệ thống quản lý văn bản thêm Trát làm một kết nối model (base URL, API key là TRAT_API_TOKEN), rồi chọn model trat-*
+cho tác vụ nào đã đủ tốt. Với mỗi tác vụ, hệ thống gửi:
+    tin nhắn system   luật an toàn, hướng dẫn của tác vụ, ngày hôm nay; Trát không đọc phần này
+    tin nhắn user     dữ liệu JSON giữa <du_lieu> và </du_lieu>, mô tả khuôn JSON phải trả, ảnh trang dạng base64
+và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Trường Trát chưa làm được thì trả null.
+
+    trat-ocr          OCR cả trang cho từng ảnh (PP-OCRv6 det, VietOCR model mặc định của web lab)
+    trat-sign-layout  luật bố cục trên các dòng hệ thống gửi kèm: dòng số, dòng ngày, "./.", "Nơi nhận", khối chữ ký
+    trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
+    trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo
+"""
+import base64
+import io
+import json
+import re
+import time
+import uuid
+
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
+from PIL import Image
+
+from trat.docmodel import DocModels, fold, to_date
+from trat.layout_rules import Piece
+from trat.textlines import to_lines
+
+from . import models, store
+
+router = APIRouter(prefix="/v1")
+MODELS = {
+    "trat-ocr": "Đọc chữ trang quét",
+    "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
+    "trat-extract": "Trích thông tin văn bản đến",
+    "trat-classify": "Gợi ý phân loại văn bản đi",
+}
+DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
+docs = DocModels()
+# đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
+MIN_CONFIDENCE = 0.5
+engine = None  # server/main.py gán Engine của web lab vào đây, để hai bên dùng chung model đã nạp
+
+
+def error(status: int, message: str) -> JSONResponse:
+    return JSONResponse({"error": {"message": message, "type": "invalid_request_error"}}, status_code=status)
+
+
+@router.get("/models")
+def list_models():
+    return {"object": "list", "data": [{"id": name, "object": "model", "created": 0, "owned_by": "trat", "description": text}
+                                       for name, text in MODELS.items()]}
+
+
+def read_request(body: dict) -> tuple[dict, list[Image.Image]]:
+    """JSON giữa thẻ <du_lieu> và các ảnh của tin nhắn user cuối cùng."""
+    user = next((m for m in reversed(body.get("messages", [])) if m.get("role") == "user"), {})
+    content = user.get("content") or ""
+    parts = [{"type": "text", "text": content}] if isinstance(content, str) else content
+    text, images = "", []
+    for part in parts:
+        if part.get("type") == "text":
+            text += part.get("text", "")
+        elif part.get("type") == "image_url":
+            url = (part.get("image_url") or {}).get("url", "")
+            if url.startswith("data:"):
+                images.append(Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB"))
+    match = DATA.search(text)
+    try:
+        data = json.loads(match[1]) if match else {}
+    except json.JSONDecodeError:
+        data = {}
+    return data, images
+
+
+@router.post("/chat/completions")
+def chat_completions(body: dict):
+    model = body.get("model", "")
+    if model not in MODELS:
+        return error(400, f"không có model {model}; các model của Trát: {', '.join(MODELS)}")
+    data, images = read_request(body)
+    started = time.time()
+    output = HANDLERS[model](data, images)
+    content = json.dumps(output, ensure_ascii=False)
+    return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started), "model": model,
+            "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+
+def suggested(value, confidence: float, reason: str) -> dict | None:
+    if value in (None, ""):
+        return None
+    return {"value": value, "confidence": round(max(0.0, min(confidence, 1.0)), 3), "reason": reason[:160]}
+
+
+# ---- trat-ocr
+
+def ocr(data: dict, images: list[Image.Image]) -> dict:
+    model_id = store.get_setting("default_model", "base")
+    weights = models.weights_path(model_id)
+    pages = []
+    for number, image in enumerate(images, 1):
+        lines = engine.read_lines(image, weights)
+        text = to_lines([Piece(line["text"], tuple(line["box"])) for line in lines if line["text"].strip()])
+        pages.append({"no": number, "text": text, "quality": "GOOD" if text.strip() else "BLANK"})
+    return {"pages": pages}
+
+
+# ---- trat-extract, trat-classify
+
+def catalog(data: dict, key: str) -> list[str]:
+    """Danh mục hệ thống cho phép; phần tử có thể là chuỗi hay object có tên."""
+    items = (data.get("catalogs") or {}).get(key) or []
+    return [i if isinstance(i, str) else str(i.get("name") or i.get("label") or i.get("value") or "") for i in items]
+
+
+def pick(value: str, choices: list[str]) -> str | None:
+    """Giá trị trong danh mục khớp value khi bỏ dấu và viết thường; danh mục trống thì giữ value."""
+    if not choices:
+        return value
+    return next((c for c in choices if fold(c).strip() == fold(value).strip()), None)
+
+
+MARKS = {"urgency": ["HỎA TỐC", "THƯỢNG KHẨN", "KHẨN"], "secrecy": ["TUYỆT MẬT", "TỐI MẬT", "MẬT"]}
+
+
+def mark(text: str, kind: str, choices: list[str]) -> dict | None:
+    """Dấu mức khẩn, mức mật in hoa ở phần đầu văn bản; không có dấu thì "Thường" với độ tin cậy 0,6."""
+    head = "\n".join(text.splitlines()[:20])
+    for word in MARKS[kind]:
+        if re.search(rf"(?<![\wÀ-ỹ]){word}(?![\wÀ-ỹ])", head):
+            value = pick(word.capitalize(), choices) or pick(word.title(), choices) or (None if choices else word.capitalize())
+            if value:
+                return suggested(value, 0.85, f"Phần đầu văn bản có dấu {word}")
+    normal = pick("Thường", choices)
+    return suggested(normal, 0.6, "Không thấy dấu mức khẩn, mức mật") if normal else None
+
+
+def split_text(text: str) -> tuple[str, str]:
+    """Hệ thống gửi chữ phần đầu và trang cuối liền nhau; phần cuối đưa riêng để model thấy được người ký."""
+    return (text, "") if len(text) < 2500 else (text, text[-1500:])
+
+
+VV = re.compile(r"^\s*v\s*/\s*v\b", re.M)
+
+
+def doc_type(first: str, last: str, choices: list[str], reason: str) -> dict | None:
+    # hướng dẫn của hệ thống: có dòng "V/v ..." mà không ghi tên loại thì là Công văn
+    if VV.search(fold("\n".join(first.splitlines()[:25]))):
+        value = pick("Công văn", choices)
+        if value:
+            return suggested(value, 0.9, "Có dòng V/v, không ghi tên loại văn bản")
+    name, confidence = docs.doc_type(first, last)
+    value = pick(name, choices) if name != "Khác" else None
+    return suggested(value, confidence, reason)
+
+
+def extract(data: dict, images: list[Image.Image]) -> dict:
+    text = data.get("text") or ""
+    empty = {k: None for k in ("issuingOrgName", "parentOrgName", "symbolNumber", "documentDate", "docType", "abstractText",
+                               "signerName", "signerTitle", "urgency", "secrecy")}
+    if not text.strip() or not docs.available():
+        return empty
+    first, last = split_text(text)
+    found = {f: v for f, v in docs.fields(first, last).items() if v[1] >= MIN_CONFIDENCE}
+    out = dict(empty)
+    if "number" in found:
+        value, confidence = found["number"]
+        out["symbolNumber"] = suggested(re.sub(r"^\s*số\s*:?\s*", "", value, flags=re.I).replace(" ", ""), confidence,
+                                        "Dòng số ký hiệu ở phần đầu văn bản")
+    if "date" in found:
+        value, confidence = found["date"]
+        day = to_date(value)
+        if day:
+            d, m, y = day.split("-")
+            out["documentDate"] = suggested(f"{y}-{m}-{d}", confidence, f"Dòng ngày: {value}")
+    if "summary" in found:
+        value, confidence = found["summary"]
+        out["abstractText"] = suggested(" ".join(value.split()), confidence, "Dòng trích yếu dưới tên loại văn bản")
+    if "signer" in found:
+        value, confidence = found["signer"]
+        out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký cuối văn bản")
+    out["docType"] = doc_type(first, last, catalog(data, "docTypes"), "Phân loại theo nội dung và thể thức")
+    out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
+    out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
+    return out
+
+
+def classify(data: dict, images: list[Image.Image]) -> dict:
+    text = "\n".join(t for t in (data.get("abstract") or "", data.get("text") or "") if t)
+    out = {"docType": None, "field": None, "urgency": None, "secrecy": None, "abstractText": None}
+    if not text.strip() or not docs.available():
+        return out
+    first, last = split_text(text)
+    out["docType"] = doc_type(first, last, catalog(data, "docTypes"), "Phân loại theo trích yếu và dự thảo")
+    out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
+    out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
+    return out
+
+
+# ---- trat-sign-layout
+
+NUMBER = re.compile(r"^\s*so\s*[:.]?\s*(\S*/|\.{2,}|#|$)")
+DATE = re.compile(r"ngay\s*[\d.…_ ]*\s*thang\s*[\d.…_ ]*\s*nam")
+TITLE_PREFIX = re.compile(r"^\s*(tm|kt|tl|tuq|q|ttl)\s*\.")
+
+
+def signer_names(data: dict) -> list[str]:
+    out = []
+    for s in data.get("signers") or []:
+        out.append(s if isinstance(s, str) else str(s.get("name") or s.get("fullName") or s.get("userName") or ""))
+    return out
+
+
+def sign_layout(data: dict, images: list[Image.Image]) -> dict:
+    """Mốc theo Nghị định 30/2020/NĐ-CP: dòng số ở cột trái phần đầu trang 1, dòng ngày ở cột phải, "./." cuối nội
+    dung, "Nơi nhận:" bên trái, khối chữ ký bên phải gồm các dòng chức vụ in hoa rồi họ tên người ký."""
+    pages = data.get("pages") or []
+    main = data.get("fileRole") != "APPENDIX_SEPARATE"
+    out = {"numberLine": None, "dateLine": None, "signBlocks": [], "endMark": None, "recipientsLine": None,
+           "appendices": [], "scanned": [], "notes": [], "confidence": None}
+    lines = [(p.get("no", i + 1), line) for i, p in enumerate(pages) for line in p.get("lines") or []]
+    if not lines:
+        return out
+    first_page = lines[0][0]
+    for page, line in lines:
+        text, box = fold(line.get("text", "")), line.get("box") or [0, 0, 0, 0]
+        if page == first_page and box[1] < 35 and main:
+            if out["numberLine"] is None and NUMBER.search(text):
+                out["numberLine"] = line.get("id")
+            if out["dateLine"] is None and DATE.search(text) and box[0] > 35:
+                out["dateLine"] = line.get("id")
+        if text.rstrip().endswith("./."):
+            out["endMark"] = line.get("id")
+        if re.match(r"^\s*noi nhan\s*:?", text):
+            out["recipientsLine"] = line.get("id")
+    # khối chữ ký: cột phải, từ ngang dòng "Nơi nhận" trở xuống (không có thì sau "./.", không có nữa thì trang cuối);
+    # vài dòng chức vụ in hoa liền nhau rồi tới dòng họ tên viết hoa chữ đầu mỗi tiếng
+    names = signer_names(data)
+    index = {l.get("id"): k for k, (_, l) in enumerate(lines)}
+    if out["recipientsLine"] is not None:
+        k = index[out["recipientsLine"]]
+        page, top = lines[k][0], (lines[k][1].get("box") or [0, 0, 0, 0])[1] - 3
+        tail = [x for x in lines[k - 8 if k >= 8 else 0:] if x[0] == page and (x[1].get("box") or [0, 0, 0, 0])[1] >= top]
+    elif out["endMark"] is not None:
+        tail = lines[index[out["endMark"]] + 1:]
+    else:
+        tail = [x for x in lines if x[0] == lines[-1][0]]
+    block: dict | None = None
+    for _, line in tail:
+        text, box = line.get("text", "").strip(), line.get("box") or [0, 0, 0, 0]
+        folded = fold(text)
+        letters = [c for c in text if c.isalpha()]
+        if box[0] < 40 or len(letters) < 2 or folded.startswith("(") or ("ky" in folded and "ghi ro" in folded):
+            continue
+        is_title = (text == text.upper() and len(letters) >= 3) or TITLE_PREFIX.match(folded)
+        words = text.replace(".", " ").split()
+        is_name = 2 <= len(words) <= 6 and all(w[0].isupper() for w in words if w[0].isalpha()) and not any(c.isdigit() for c in text)
+        if is_title and (block is None or block["nameLine"] is None):
+            block = block or {"titleLines": [], "nameLine": None, "signerIndex": None, "role": "MAIN"}
+            block["titleLines"].append(line.get("id"))
+        elif block and block["nameLine"] is None and is_name:
+            block["nameLine"] = line.get("id")
+            block["signerIndex"] = next((k for k, n in enumerate(names) if n and fold(n) in folded), None)
+            out["signBlocks"].append(block)
+            block = None
+    for k, b in enumerate(out["signBlocks"]):
+        b["role"] = "MAIN" if k == 0 else "OTHER"
+    found = sum(x is not None for x in (out["numberLine"], out["dateLine"])) + bool(out["signBlocks"])
+    out["confidence"] = round(0.4 + 0.15 * found, 2)
+    return out
+
+
+HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify}

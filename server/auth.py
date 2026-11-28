@@ -4,6 +4,7 @@ Tài khoản và khoá lấy từ biến môi trường, không ghi trong repo:
     TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD   một tài khoản duy nhất; để trống mật khẩu thì tắt đăng nhập (chạy ở máy cá nhân)
     TRAT_SECRET                            khoá ký cookie phiên; đổi khoá thì mọi người phải đăng nhập lại
     TRAT_WORKER_TOKEN                      token GPU worker gửi trong header Authorization: Bearer <token>
+    TRAT_API_TOKEN                         API key của hệ thống gọi provider /v1 (server/provider.py)
 
 Cookie phiên là "<tên>.<hạn>.<chữ ký HMAC>", không lưu gì ở máy chủ. Trình duyệt gửi cookie theo mọi request cùng
 domain, kể cả thẻ <img>, nên ảnh trang và ảnh dòng chữ dưới /api cũng được bảo vệ.
@@ -71,10 +72,18 @@ def session_user(request: Request) -> str | None:
     return username
 
 
-def is_worker(request: Request) -> bool:
-    token = _env("TRAT_WORKER_TOKEN")
+def _bearer(request: Request, name: str) -> bool:
+    token = _env(name)
     header = request.headers.get("authorization", "")
     return bool(token) and hmac.compare_digest(header.encode(), f"Bearer {token}".encode())
+
+
+def is_worker(request: Request) -> bool:
+    return _bearer(request, "TRAT_WORKER_TOKEN")
+
+
+def is_api_client(request: Request) -> bool:
+    return _bearer(request, "TRAT_API_TOKEN")
 
 
 def is_https(request: Request) -> bool:
@@ -84,9 +93,13 @@ def is_https(request: Request) -> bool:
 
 async def guard(request: Request, call_next):
     """Middleware: mọi đường /api cần phiên đăng nhập, trừ /api/auth và /api/health (healthcheck của Docker và job
-    deploy gọi, không có cookie); /api/worker chỉ nhận token của worker."""
+    deploy gọi, không có cookie); /api/worker chỉ nhận token của worker; /v1 (provider) chỉ nhận
+    TRAT_API_TOKEN."""
     path = request.url.path
-    if path.startswith("/api/worker/"):
+    if path.startswith("/v1/"):
+        if not is_api_client(request):
+            return JSONResponse({"error": {"message": "sai API key của Trát", "type": "invalid_api_key"}}, status_code=401)
+    elif path.startswith("/api/worker/"):
         if not is_worker(request):
             return JSONResponse({"detail": "sai token của GPU worker"}, status_code=401)
     elif enabled() and path.startswith("/api/") and not path.startswith("/api/auth/") and path != "/api/health":

@@ -20,7 +20,6 @@ import json
 import random
 import re
 import time
-import unicodedata
 import zlib
 from collections import Counter
 from pathlib import Path
@@ -28,20 +27,11 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
 
+from trat import docmodel
+from trat.docmodel import FIELDS, LABELS, fold, to_date
+
 BASE = "model/bamibert"
 MIN_DOCS = 8
-FIELDS = ["number", "date", "summary", "signer"]
-LABELS = ["O"] + [f"{prefix}-{field}" for field in FIELDS for prefix in ("B", "I")]
-FIRST_TOKENS, LAST_TOKENS = 896, 384
-
-
-def fold(text: str) -> str:
-    """Bỏ dấu, viết thường, giữ nguyên độ dài để vị trí trên chuỗi này dùng được cho chuỗi gốc."""
-    out = []
-    for char in text:
-        base = unicodedata.normalize("NFD", char)[0].lower()
-        out.append("d" if base in "đð" else base)
-    return "".join(out)
 
 
 def words_pattern(value: str) -> str:
@@ -61,10 +51,6 @@ def find_date(date: str, folded: str) -> tuple[int, int] | None:
     day, month, year = (int(x) for x in date.split("-"))
     match = re.search(rf"ngay\s*0?{day}\s*thang\s*0?{month}\s*nam\s*{year}", folded)
     return match.span() if match else None
-
-
-def build_text(doc: dict) -> str:
-    return doc["first"] + ("\n\n" + doc["last"] if doc["last"] else "")
 
 
 def load(folder: Path):
@@ -97,19 +83,6 @@ def split(folder: Path, docs: list[dict]) -> dict:
     parts = {name: sorted(ids) for name, ids in parts.items()}
     path.write_text(json.dumps(parts, ensure_ascii=False, indent=1), encoding="utf-8")
     return parts
-
-
-def encode(tokenizer, doc: dict):
-    """Giữ FIRST_TOKENS token đầu của trang đầu và LAST_TOKENS token cuối của trang cuối, kèm offset về chuỗi gốc."""
-    text = build_text(doc)
-    enc = tokenizer(text, return_offsets_mapping=True, add_special_tokens=False)
-    cut = len(doc["first"])
-    first = [i for i, (a, _) in enumerate(enc["offset_mapping"]) if a < cut][:FIRST_TOKENS]
-    last = [i for i, (a, _) in enumerate(enc["offset_mapping"]) if a >= cut][-LAST_TOKENS:]
-    keep = first + last
-    ids = [tokenizer.cls_token_id] + [enc["input_ids"][i] for i in keep] + [tokenizer.sep_token_id]
-    offsets = [(0, 0)] + [enc["offset_mapping"][i] for i in keep] + [(0, 0)]
-    return text, ids, offsets
 
 
 def spans(doc: dict, text: str) -> dict:
@@ -185,28 +158,7 @@ def same(a: str, b: str) -> bool:
 
 
 def extract(item, logits) -> dict:
-    """Ghép các token liền nhau cùng trường thành một đoạn, lấy đoạn dài nhất của mỗi trường."""
-    tags = [LABELS[i] for i in logits.argmax(-1).tolist()]
-    best: dict[str, tuple[int, int]] = {}
-    current, start, end = None, 0, 0
-    for tag, (a, b) in list(zip(tags, item["offsets"])) + [("O", (0, 0))]:
-        field = tag[2:] if tag != "O" else None
-        if field and (tag.startswith("B") or field != current):
-            if current and (end - start) > (best[current][1] - best[current][0] if current in best else -1):
-                best[current] = (start, end)
-            current, start, end = field, a, b
-        elif field and field == current:
-            end = b
-        else:
-            if current and (end - start) > (best[current][1] - best[current][0] if current in best else -1):
-                best[current] = (start, end)
-            current = None
-    return {f: item["text"][a:b] for f, (a, b) in best.items()}
-
-
-def to_date(span: str) -> str:
-    m = re.search(r"ngay\s*(\d{1,2})\s*thang\s*(\d{1,2})\s*nam\s*(\d{4})", fold(span))
-    return f"{int(m[1]):02d}-{int(m[2]):02d}-{m[3]}" if m else ""
+    return {f: value for f, (value, _) in docmodel.extract(logits.softmax(-1), item["offsets"], item["text"]).items()}
 
 
 def rule_fields(text: str) -> dict:
@@ -245,7 +197,7 @@ def main() -> None:
         counts = Counter(d["meta"]["type"] for d in docs if part_of[d["docid"]] == "train")
         classes = sorted(t for t, n in counts.items() if n >= MIN_DOCS) + ["Khác"]
         for doc in docs:
-            text, ids, offsets = encode(tokenizer, doc)
+            text, ids, offsets = docmodel.encode(tokenizer, doc["first"], doc["last"])
             label = classes.index(doc["meta"]["type"]) if doc["meta"]["type"] in classes else len(classes) - 1
             items[part_of[doc["docid"]]].append({"ids": ids, "label": label, "doc": doc})
         model = AutoModelForSequenceClassification.from_pretrained(BASE, num_labels=len(classes))
@@ -271,7 +223,7 @@ def main() -> None:
     else:
         aligned = Counter()
         for doc in docs:
-            text, ids, offsets = encode(tokenizer, doc)
+            text, ids, offsets = docmodel.encode(tokenizer, doc["first"], doc["last"])
             found = spans(doc, text)
             for field, span in found.items():
                 aligned[field] += span is not None

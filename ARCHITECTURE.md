@@ -68,6 +68,15 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Đặt `TRAT_GPU_WORKER=1` thì server không tự chạy việc fine-tune và chấm điểm mà để GPU worker nhận (`server/worker.py`,
   `tools/gpu_worker.py`). Vì sao làm vậy: [docs/decisions/0001-gpu-worker.md](docs/decisions/0001-gpu-worker.md).
 
+## Provider cho hệ thống quản lý văn bản
+
+- `server/provider.py` mở `/v1/models` và `/v1/chat/completions` theo chuẩn API của OpenAI, xác thực bằng
+  `TRAT_API_TOKEN`. Hệ thống thêm Trát làm một kết nối model rồi chọn model `trat-*` cho từng tác vụ.
+- `trat-ocr` OCR cả trang bằng model VietOCR mặc định của web lab; `trat-sign-layout` dùng luật bố cục trên các dòng hệ
+  thống gửi kèm; `trat-extract`, `trat-classify` dùng hai bản BamiBERT ở `model/doc/type` và `model/doc/fields`
+  (`trat/docmodel.py`).
+- Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
+
 ## Deploy
 
 - `deploy/Dockerfile` dựng một image: stage đầu build `web/`, stage sau cài Python, torch bản CPU và `requirements.txt`.

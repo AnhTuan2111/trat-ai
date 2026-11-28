@@ -24,33 +24,12 @@ import torch
 
 from trat import pdf_text
 from trat.layout_rules import Piece
+from trat.textlines import to_lines
 
 HEADER = 0.35
 # dòng số chỉ có "/..." mà không có con số trước dấu "/", hay dòng ngày thiếu số ngày
 BLANK_NUMBER = re.compile(r"Số\s*:?\s*/", re.IGNORECASE)
 BLANK_DATE = re.compile(r"ngày\s+tháng|ngày\s*\.{2,}|tháng\s+năm\s+\d{4}", re.IGNORECASE)
-
-
-def to_lines(pieces: list[Piece]) -> str:
-    """Gom mẩu chữ thành hàng theo toạ độ y, trong hàng xếp theo x; hai cột cùng hàng cách nhau bằng " | "."""
-    rows: list[list[Piece]] = []
-    for piece in sorted(pieces, key=lambda p: (p.box[1] + p.box[3]) / 2):
-        if rows:
-            last = rows[-1][-1]
-            overlap = min(last.box[3], piece.box[3]) - max(last.box[1], piece.box[1])
-            if overlap > 0.5 * min(last.box[3] - last.box[1], piece.box[3] - piece.box[1]):
-                rows[-1].append(piece)
-                continue
-        rows.append([piece])
-    lines = []
-    for row in rows:
-        row.sort(key=lambda p: p.box[0])
-        height = max(p.box[3] - p.box[1] for p in row)
-        text = row[0].text
-        for left, right in zip(row, row[1:]):
-            text += (" | " if right.box[0] - left.box[2] > 3 * height else " ") + right.text
-        lines.append(text)
-    return "\n".join(lines)
 
 
 class FullPageOCR:

@@ -19,7 +19,7 @@ from .store import FILES, ROOT
 
 from trat import pdf_text
 
-from . import auth, jobs, labels, models, store, worker
+from . import auth, jobs, labels, models, provider, store, worker
 from .engine import TASKS, Engine
 
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
@@ -28,7 +28,9 @@ MAX_BYTES = 80 * 1024 ** 2
 app = FastAPI(title="Trát")
 app.middleware("http")(auth.guard)
 app.include_router(worker.router)
+app.include_router(provider.router)
 engine = Engine()
+provider.engine = engine
 
 
 class Login(BaseModel):
