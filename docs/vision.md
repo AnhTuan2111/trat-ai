@@ -53,6 +53,17 @@ Phần làm mỗi tác vụ có tập test riêng để đo, phần nào kém th
 5. Cho hệ thống gọi được Trát theo khuôn JSON của nó (cách gọi còn mở, xem Câu hỏi còn mở), để hệ thống chuyển từng
    tác vụ sang Trát khi tác vụ đó đủ tốt.
 
+### Provider và model
+
+Chốt ngày 28/11/2026. Với hệ thống, Trát là một nhà cung cấp model (provider) nói chuẩn API của OpenAI, giống các nhà
+cung cấp model thuê ngoài mà hệ thống đang dùng. Mỗi tác vụ là một model của provider đó, tên bắt đầu bằng `trat-`:
+`trat-ocr`, `trat-sign-layout`, `trat-extract`, `trat-classify`... Bên trong, mỗi model là một pipeline riêng hợp với
+tác vụ của nó (OCR, luật bố cục, BamiBERT, sau này có thể là language model nhỏ). Hệ thống chọn model `trat-*` cho tác
+vụ nào đã đủ tốt, tác vụ khác vẫn dùng model thuê ngoài. Thiết kế endpoint ở issue #8.
+
+Trát chạy trên máy chủ nội bộ, hệ thống gọi tới qua mạng. Lúc trả lời, Trát không gọi ra dịch vụ hay model nào bên
+ngoài. Khi khách muốn tự chạy Trát trên máy chủ của họ thì cấu hình lại.
+
 ## Nguyên tắc
 
 - Lúc chạy: không mạng, chỉ CPU. GPU chỉ dùng để train.
@@ -63,9 +74,5 @@ Phần làm mỗi tác vụ có tập test riêng để đo, phần nào kém th
 
 ## Câu hỏi còn mở
 
-- Tên các model.
-- Hệ thống gọi Trát bằng cách nào: mỗi tác vụ một endpoint, hay để Trát đóng vai thêm một nhà cung cấp model.
-- Deploy: web lab và inference bằng CPU đặt trên máy chủ, train trên máy có GPU qua một worker tự lấy việc. Mới đề
-  xuất, chưa thiết kế.
 - Language model nhỏ nào, nếu có, làm được tóm tắt, gợi ý soạn thảo và hiểu câu hỏi tra cứu trên CPU đủ nhanh.
 - Lấy bản scan thật có đáp án ở đâu, với nhiều biến thể (thiếu chữ ngày, giấy bẩn, mờ, viết tay).
