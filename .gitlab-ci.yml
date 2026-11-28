@@ -4,7 +4,7 @@
 #   build    chỉ main: Docker của chính máy chủ deploy build deploy/Dockerfile (giữ layer cache và cache mount giữa các
 #            lần build), push image lên registry, tag là SHA ngắn của commit
 #   deploy   chỉ main: SSH vào máy chủ, chép deploy/compose.yaml, ghi .env, pull image rồi `docker compose up -d`;
-#            chỉ xanh khi máy chủ mới trả lời /api/tasks
+#            chỉ xanh khi máy chủ mới trả lời /api/health
 #
 # Repo không ghi tên máy chủ, registry hay đường dẫn: mọi thứ đó nằm trong Settings > CI/CD > Variables, đều Protected
 # vì chỉ nhánh main (được bảo vệ) mới build và deploy.
@@ -106,7 +106,7 @@ deploy:
       # nên câu trả lời chỉ có thể đến từ container mới. 60 lần x 3 giây phủ start_period 60 giây cộng ba lần kiểm tra hỏng.
       ssh "$DEPLOY_USER@$DEPLOY_HOST" sh -s <<'REMOTE'
       for i in $(seq 1 60); do
-        if docker exec trat python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/tasks', timeout=5)" 2>/dev/null; then
+        if docker exec trat python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)" 2>/dev/null; then
           echo "trat trả lời sau khoảng $((i * 3)) giây"; exit 0
         fi
         sleep 3

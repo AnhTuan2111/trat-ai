@@ -36,6 +36,11 @@ class Login(BaseModel):
     password: str
 
 
+@app.get("/api/health")
+def health():
+    return {"ok": True}
+
+
 @app.get("/api/auth/me")
 def me(request: Request):
     if not auth.enabled():

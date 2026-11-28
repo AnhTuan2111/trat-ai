@@ -83,12 +83,13 @@ def is_https(request: Request) -> bool:
 
 
 async def guard(request: Request, call_next):
-    """Middleware: mọi đường /api cần phiên đăng nhập, trừ /api/auth; /api/worker chỉ nhận token của worker."""
+    """Middleware: mọi đường /api cần phiên đăng nhập, trừ /api/auth và /api/health (healthcheck của Docker và job
+    deploy gọi, không có cookie); /api/worker chỉ nhận token của worker."""
     path = request.url.path
     if path.startswith("/api/worker/"):
         if not is_worker(request):
             return JSONResponse({"detail": "sai token của GPU worker"}, status_code=401)
-    elif enabled() and path.startswith("/api/") and not path.startswith("/api/auth/"):
+    elif enabled() and path.startswith("/api/") and not path.startswith("/api/auth/") and path != "/api/health":
         if not session_user(request):
             return JSONResponse({"detail": "chưa đăng nhập"}, status_code=401)
     return await call_next(request)
