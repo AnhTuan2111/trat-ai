@@ -4,6 +4,8 @@
 `experiments/scores/all.txt` và `out/eval_base.log`. Tệp sau không có trong Git; nó là output của lệnh ở mục Chỗ điền
 số và ngày.
 
+Mười tác vụ của hệ thống, tác vụ nào đã làm và model ứng viên cho từng tác vụ: [models-for-tasks.md](models-for-tasks.md).
+
 ## Đọc chữ trong dòng
 
 - Character dictionary của phần recognition trong PP-OCRv5, PP-OCRv6 và latin PP-OCRv5 thiếu khoảng 90 chữ tiếng Việt

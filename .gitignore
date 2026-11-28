@@ -25,6 +25,11 @@ pages/*
 !pages/public/
 pages/public/*
 !pages/public/sources.txt
+!pages/gov/
+pages/gov/*
+!pages/gov/sources.txt
+!pages/gov/split.txt
+!pages/gov/scan_only.txt
 train_*/
 valid_*/
 backup/
