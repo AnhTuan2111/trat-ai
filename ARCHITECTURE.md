@@ -63,6 +63,15 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `web/` dựng ra `web/dist/`, FastAPI phục vụ luôn trang này.
 - `start.ps1` nạp `.env` rồi bật máy chủ.
 
+## Deploy
+
+- `deploy/Dockerfile` dựng một image: stage đầu build `web/`, stage sau cài Python, torch bản CPU và `requirements.txt`.
+  Model và dữ liệu không nằm trong image.
+- `deploy/compose.yaml` chạy image đó, gắn `model/`, `app_data/` và các thư mục dữ liệu ở mục dưới vào container bằng
+  bind mount, nên dựng lại container không mất gì.
+- `.gitlab-ci.yml`: merge request chỉ chạy bước kiểm tra; commit trên `main` thì build image trên máy chủ deploy, push
+  lên registry rồi deploy. Máy chủ, registry, đường dẫn đều là CI/CD variables, không ghi trong repo.
+
 ## Dữ liệu trên ổ (không có trong Git)
 
 - `data/`, `datasets/`, `experiments/data/`, `experiments/lists/`, `out/`: tệp label (mỗi dòng `<đường dẫn ảnh>\t<chữ>`)

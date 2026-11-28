@@ -1,0 +1,39 @@
+# Chạy trên máy chủ, trong thư mục DEPLOY_PATH. Job deploy của .gitlab-ci.yml chép tệp này lên và ghi .env bên cạnh:
+#   TRAT_IMAGE  image của lần deploy này
+#   TRAT_BIND   địa chỉ và cổng mở trên máy chủ, dạng <ip>:<cổng>; chỉ nên là địa chỉ mạng nội bộ
+# Mọi thư mục dữ liệu nằm cạnh tệp này, nên dựng lại container không mất model hay label.
+name: trat
+services:
+  app:
+    image: ${TRAT_IMAGE:?missing TRAT_IMAGE}
+    container_name: trat
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: "True"
+    volumes:
+      - ./model:/app/model
+      - ./app_data:/app/app_data
+      - ./data:/app/data
+      - ./datasets:/app/datasets
+      - ./out:/app/out
+      - ./pages:/app/pages
+      - ./experiments/data:/app/experiments/data
+      - ./experiments/lists:/app/experiments/lists
+      - ./experiments/scores:/app/experiments/scores
+    ports:
+      - "${TRAT_BIND:?missing TRAT_BIND}:8000"
+    # app-network là mạng của reverse proxy dùng chung trên máy chủ: proxy trỏ tới trat:8000 theo tên container
+    networks: [default, app-network]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/tasks', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    mem_limit: 4g
+    cpus: 2.0
+
+networks:
+  app-network:
+    external: true

@@ -1,6 +1,29 @@
-# Kiểm tra mỗi lần push: Python biên dịch được, giao diện web dựng được.
-# Biến cấu hình (khi có bước triển khai) khai ở Settings > CI/CD > Variables, cùng tên với .env.example.
-stages: [check]
+# Pipeline của Trát.
+#
+#   check    mọi merge request và mọi commit trên main: Python biên dịch được, giao diện web dựng được
+#   build    chỉ main: Docker của chính máy chủ deploy build deploy/Dockerfile (giữ layer cache và cache mount giữa các
+#            lần build), push image lên registry, tag là SHA ngắn của commit
+#   deploy   chỉ main: SSH vào máy chủ, chép deploy/compose.yaml, ghi .env, pull image rồi `docker compose up -d`;
+#            chỉ xanh khi máy chủ mới trả lời /api/tasks
+#
+# Repo không ghi tên máy chủ, registry hay đường dẫn: mọi thứ đó nằm trong Settings > CI/CD > Variables, đều Protected
+# vì chỉ nhánh main (được bảo vệ) mới build và deploy.
+#   BUILD_RUNNER_TAG   tag của runner có socket Docker trên máy chủ deploy; runner này chỉ nhận job của nhánh bảo vệ
+#   REGISTRY           tên máy registry, để docker login
+#   IMAGE_REPO         đường dẫn image không kèm tag, ví dụ <registry>/<project>/trat
+#   HARBOR_ROBOT_USER, HARBOR_ROBOT_PASSWORD   tài khoản robot push được image (bật Expand variable reference = off,
+#                      vì tên robot có dấu $)
+#   DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH      máy chủ, người dùng SSH, thư mục stack
+#   SSH_DEPLOY_KEY     (File) khoá riêng SSH của DEPLOY_USER, dành riêng cho Trát
+#   TRAT_BIND          <ip>:<cổng> mở trên máy chủ cho container, ghi vào .env
+#   TRAT_URL           địa chỉ người dùng mở, hiện ở mục Environments
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages: [check, build, deploy]
 
 python:
   stage: check
@@ -18,3 +41,81 @@ web:
     - cd web
     - npm ci --cache .npm --prefer-offline
     - npm run build
+
+build:
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "merge_request_event"
+  tags: [$BUILD_RUNNER_TAG]
+  image: docker:28-cli
+  interruptible: true
+  variables:
+    # Dockerfile chỉ cần tệp của commit này
+    GIT_DEPTH: "1"
+  before_script:
+    # login nằm trong container của job; máy chủ deploy tự login registry bằng tài khoản chỉ được pull
+    - printf '%s' "$HARBOR_ROBOT_PASSWORD" | docker login "$REGISTRY" -u "$HARBOR_ROBOT_USER" --password-stdin
+  script:
+    - docker build
+        --file deploy/Dockerfile
+        --tag "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
+        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+        .
+    - docker push "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "merge_request_event"
+  needs: [build]
+  tags: [$BUILD_RUNNER_TAG]
+  image: alpine:3.22
+  # Hai pipeline không deploy cùng lúc, và lần deploy đang chạy không bị pipeline mới huỷ giữa chừng
+  resource_group: trat-deploy
+  interruptible: false
+  environment:
+    name: main
+    url: $TRAT_URL
+  variables:
+    TRAT_IMAGE: "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
+  before_script:
+    - |
+      for v in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH SSH_DEPLOY_KEY TRAT_BIND IMAGE_REPO; do
+        eval "val=\${$v:-}"
+        [ -n "$val" ] || { echo "Thiếu biến CI/CD $v (Settings > CI/CD > Variables, Protected)"; exit 1; }
+      done
+    - apk add --no-cache openssh-client
+    - install -m 700 -d ~/.ssh
+    # Biến kiểu File chứa đường dẫn tệp; OpenSSH từ chối khoá thiếu dòng trống sau dòng END, mà GitLab lưu tệp không có nó
+    - printf '%s\n' "$(tr -d '\r' < "$SSH_DEPLOY_KEY")" > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+  script:
+    - ssh "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
+    - scp deploy/compose.yaml "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/compose.yaml"
+    # .env đi qua stdin của ssh, không nằm trên dòng lệnh, nên không hiện trong log
+    - printf 'TRAT_IMAGE=%s\nTRAT_BIND=%s\n' "$TRAT_IMAGE" "$TRAT_BIND"
+        | ssh "$DEPLOY_USER@$DEPLOY_HOST" "umask 077 && cat > '$DEPLOY_PATH/.env'"
+    - ssh "$DEPLOY_USER@$DEPLOY_HOST" "cd '$DEPLOY_PATH' && docker compose pull && docker compose up -d --remove-orphans && docker compose ps"
+    - |
+      # Hỏi mỗi 3 giây thay vì chờ Docker báo healthy (30 giây mới kiểm tra một lần). `up -d` đã thay container cũ,
+      # nên câu trả lời chỉ có thể đến từ container mới. 60 lần x 3 giây phủ start_period 60 giây cộng ba lần kiểm tra hỏng.
+      ssh "$DEPLOY_USER@$DEPLOY_HOST" sh -s <<'REMOTE'
+      for i in $(seq 1 60); do
+        if docker exec trat python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/tasks', timeout=5)" 2>/dev/null; then
+          echo "trat trả lời sau khoảng $((i * 3)) giây"; exit 0
+        fi
+        sleep 3
+      done
+      echo "trat không lên. 150 dòng log cuối:"
+      docker logs --tail 150 trat
+      exit 1
+      REMOTE
+    - |
+      # Chỉ tới đây khi bản mới đã chạy. Giữ lại image đang chạy, xoá các bản cũ hơn; registry vẫn giữ bản cũ để quay lại.
+      # Không dùng -f, nên Docker tự từ chối xoá image còn container dùng. Dọn hỏng thì deploy vẫn xanh.
+      ssh "$DEPLOY_USER@$DEPLOY_HOST" "REPO='$IMAGE_REPO' sh -s" <<'REMOTE' || true
+      docker images "$REPO" --format '{{.CreatedAt}}|{{.Repository}}:{{.Tag}}' | sort -r | tail -n +2 \
+        | cut -d'|' -f2 | xargs -r docker rmi 2>/dev/null || true
+      echo "$REPO: còn $(docker images "$REPO" -q | sort -u | wc -l) image"
+      REMOTE

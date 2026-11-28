@@ -1,0 +1,23 @@
+# Build context của deploy/Dockerfile là thư mục gốc. Thứ bỏ ở đây không gửi cho Docker, và sửa nó thì không làm hỏng
+# cache của các lớp COPY: sửa tài liệu hay dữ liệu thì không build lại gì.
+.git
+.github
+.gitlab-ci.yml
+.venv
+.env
+.hallmark
+**/__pycache__
+**/*.md
+docs
+deploy
+web/node_modules
+web/dist
+app_data
+data
+datasets
+experiments
+model
+out
+pages
+backup
+tools/figma
