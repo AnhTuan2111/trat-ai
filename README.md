@@ -7,6 +7,8 @@ Mục tiêu và kế hoạch: [docs/vision.md](docs/vision.md). Cách dựng: [A
 
 ## Cài đặt (Windows, PowerShell)
 
+Cần Python 3.12 và Node 24.
+
 ```powershell
 uv venv --python 3.12
 uv pip install -r requirements.txt
@@ -16,7 +18,7 @@ cd web; npm ci; npm run build; cd ..
 Copy-Item .env.example .env
 ```
 
-Lần chạy đầu tải model PaddleOCR và weights gốc của VietOCR. Từ đó chạy không cần mạng; kiểm tra bằng
+Lần chạy đầu tải model PaddleOCR và weights gốc của VietOCR. Từ đó Trát chạy không cần mạng. Muốn kiểm tra thì chạy
 `python tools/offline_check.py <ảnh trang>`.
 
 ## Chạy

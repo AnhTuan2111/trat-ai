@@ -16,29 +16,18 @@ Chữ *trát* (劄) là từ Hán Việt, thời xưa dùng để chỉ văn b�
 
 ## Làm được gì
 
-- **Đọc chữ cả trang.** PP-OCRv6 tìm dòng chữ, VietOCR đọc từng dòng. Bản VietOCR fine-tune sai 0,08% số ký tự trên
-  tập test gồm các dòng thật cắt từ PDF.
-- **Tìm chỗ điền số và ngày** theo bố cục văn bản quy định ở Nghị định 30/2020/NĐ-CP. PDF có lớp text thì đọc thẳng,
-  bản scan thì đi qua OCR.
-- **Tìm con dấu** trên trang scan.
-- **Web lab** để thử model trên tệp thật, gắn label, gom dataset, fine-tune và so model trên cùng một tập test.
+- Đọc chữ cả trang: PP-OCRv6 tìm dòng chữ, VietOCR đọc từng dòng. Bản VietOCR fine-tune sai 0,08% số ký tự trên tập
+  test gồm các dòng thật cắt từ PDF ([cách đo](../docs/research/README.md)).
+- Tìm chỗ điền số và ngày theo bố cục văn bản quy định ở Nghị định 30/2020/NĐ-CP. PDF có lớp text thì đọc thẳng, bản scan
+  thì đi qua OCR.
+- Tìm con dấu trên trang scan.
+- Có web lab để thử model trên tệp thật, gắn label, gom dataset, fine-tune và so model trên cùng một tập test.
 
-Các tác vụ khác (trích thông tin, phân loại, tóm tắt) đang làm, kế hoạch ở [docs/vision.md](../docs/vision.md).
+Các tác vụ khác (trích thông tin, phân loại, tóm tắt) chưa làm; kế hoạch ở [docs/vision.md](../docs/vision.md).
 
 ## Chạy thử
 
-Cần Python 3.12 và Node 24. Trên Windows, PowerShell:
-
-```powershell
-uv venv --python 3.12
-uv pip install -r requirements.txt
-cd web; npm ci; npm run build; cd ..
-Copy-Item .env.example .env
-.\start.ps1
-```
-
-Rồi mở `http://127.0.0.1:8000`. Lần chạy đầu tải model PaddleOCR và weights gốc của VietOCR; từ đó Trát chạy không cần
-mạng, kiểm tra bằng `python tools/offline_check.py <ảnh trang>`.
+Các bước cài và chạy trên Windows ghi ở [README.md](../README.md).
 
 ## Đọc thêm
 

@@ -8,7 +8,8 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 
 ## Tìm gì ở đâu
 
-- Hiện có gì: [ARCHITECTURE.md](ARCHITECTURE.md). Chỉ ghi sự thật, sửa cùng lúc với thay đổi làm nó đúng.
+- Hiện có gì: [ARCHITECTURE.md](ARCHITECTURE.md). Tệp đó chỉ ghi sự thật; code đổi thì sửa nó cùng lúc với thay đổi
+  ấy.
 - Mục tiêu, các tác vụ cần phục vụ, câu hỏi còn mở: [docs/vision.md](docs/vision.md). Là ý định, chưa phải sự thật.
 - Quy ước kỹ thuật: [docs/conventions.md](docs/conventions.md).
 - Đã đo, đã tìm hiểu gì, kèm nguồn: [docs/research/](docs/research/README.md).
@@ -20,7 +21,7 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 - Trả lời bằng tiếng Việt có dấu, ngắn, chữ thường ngày, câu đầu là câu trả lời. Thuật ngữ giữ tiếng Anh.
 - Đưa một đề xuất kèm lý do, không liệt kê mọi phương án. Mỗi lần hỏi một câu, và câu hỏi tự đứng được: hỏi về cái gì,
   hiện thế nào, vì sao hỏi, chọn mỗi phương án thì ra sao.
-- Không gọi trống mã nội bộ: nói nó là gì ("issue #3, tác vụ tìm vị trí ký").
+- Không nhắc mã nội bộ trần mà nói nó là gì ("issue #3, tác vụ tìm vị trí ký").
 - Tách điều đọc được trong code hay đo được với điều suy ra; điều suy ra thì nói rõ là suy ra.
 
 ## Làm luôn hay hỏi trước
@@ -35,8 +36,8 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 
 ## Luật làm việc
 
-- Tìm hiểu trước khi thiết kế: đọc dự án mã nguồn mở đã trưởng thành và bài báo từ nguồn gốc, so sánh, đề xuất một cách,
-  rồi chờ duyệt.
+- Tìm hiểu trước khi thiết kế: đọc các dự án mã nguồn mở đã có nhiều người dùng và paper gốc, so sánh, đề xuất
+  một cách, rồi chờ duyệt.
 - Mọi con số trong tài liệu hay issue đến từ một lần chạy lặp lại được: ghi lệnh, dữ liệu, model. Kết quả trên dữ liệu
   tự sinh hay giả lập thì nói rõ.
 - Tập test chia theo văn bản, không chia theo dòng, và không bao giờ dùng để train. Chỉ so hai model trên cùng một tập
