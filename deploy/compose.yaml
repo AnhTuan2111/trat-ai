@@ -11,6 +11,11 @@ services:
     environment:
       TZ: Asia/Ho_Chi_Minh
       PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: "True"
+      # paddle và torch mở số thread bằng số lõi của cả máy chủ, không nhìn giới hạn cpus bên dưới; nhiều thread giành
+      # 2 CPU thì một trang đọc hơn 15 phút, đặt bằng cpus thì còn khoảng 1 phút rưỡi
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
     volumes:
       - ./model:/app/model
       - ./app_data:/app/app_data
