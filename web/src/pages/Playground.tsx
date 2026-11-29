@@ -1,68 +1,145 @@
-// Chạy thử, theo màn Chạy thử trong Figma: thanh công cụ (tệp, tác vụ, model, nút Chạy) ở trên, ảnh trang có khung
-// model tìm được bên trái, danh sách dòng bên phải. Chạy xong có dòng chữ thì gửi sang Gắn label thành bộ nháp.
-// Đường dẫn ?file=<id> mở sẵn một tệp, ?run=<id> mở lại kết quả một lần chạy cũ.
+// Trang Chạy thử, theo các màn Playground trong Figma (Flow 1): thanh công cụ (tệp, Tải tệp lên, chọn model trat-*,
+// nút Chạy), bên trái ảnh trang, bên phải kết quả với ba tab: Trường (đọc theo từng trường), JSON (output hệ thống sẽ
+// nhận) và Gọi API (lệnh curl gọi lại đúng request đó). Máy chủ dựng đầu vào như hệ thống quản lý văn bản dựng
+// (server/playground.py), nên kết quả ở đây giống kết quả khi chạy thật.
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
-import { api, pageUrl, type FileItem, type Recognizer, type Run, type Task } from '../api'
-import { ItemList, PageOverlay } from '../components/ResultViewer'
-import { Button, buttonClass, Chip, cx, Empty, PageHeader, Tabs } from '../components/ui'
-import { modelName } from '../meaning'
+import { api, pageUrl, type FileItem, type ModelId, type TryResult } from '../api'
+import { CodeBlock, FieldRow } from '../components/blocks'
+import { DropZone } from '../components/DropZone'
+import { Badge, Button, buttonClass, Empty, PageHeader, Panel, SkeletonRows, Tabs } from '../components/ui'
+
+const MODELS: { id: ModelId; name: string }[] = [
+  { id: 'trat-ocr', name: 'trat-ocr' },
+  { id: 'trat-extract', name: 'trat-extract' },
+  { id: 'trat-classify', name: 'trat-classify' },
+  { id: 'trat-sign-layout', name: 'trat-sign-layout' },
+]
+type View = 'fields' | 'json' | 'api'
+type Suggested = { value: string; confidence: number } | null
+
+const EXTRACT_FIELDS: [string, string][] = [
+  ['symbolNumber', 'Số ký hiệu'], ['documentDate', 'Ngày ban hành'], ['docType', 'Loại văn bản'], ['abstractText', 'Trích yếu'],
+  ['signerName', 'Người ký'], ['urgency', 'Độ khẩn'], ['secrecy', 'Độ mật'], ['signerTitle', 'Chức vụ người ký'],
+  ['issuingOrgName', 'Cơ quan ban hành'],
+]
+const CLASSIFY_FIELDS: [string, string][] = [['docType', 'Loại văn bản'], ['urgency', 'Độ khẩn'], ['secrecy', 'Độ mật'], ['field', 'Lĩnh vực']]
+// trường Trát chưa làm, luôn trả null
+const NOT_DONE = ['signerTitle', 'issuingOrgName', 'field']
+const LAYOUT_FIELDS: [string, string][] = [['numberLine', 'Dòng số'], ['dateLine', 'Ngày ban hành'], ['endMark', 'Dấu kết thúc'], ['recipientsLine', 'Nơi nhận']]
+
+const seconds = (n: number) => `${n.toFixed(1).replace('.', ',')} giây`
+
+function curl(request: Record<string, unknown>, short: boolean) {
+  let body = JSON.stringify(request)
+  if (short && body.length > 600) body = body.slice(0, 560) + '…'
+  return `curl ${window.location.origin}/v1/chat/completions \\\n  -H "Authorization: Bearer $TRAT_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${body.replace(/'/g, "'\\''")}'`
+}
+
+function Fields({ result }: { result: TryResult }) {
+  const out = result.output as Record<string, unknown>
+  if (result.model === 'trat-ocr') {
+    if (!result.boxes.length) return <Empty title="Không đọc được dòng chữ nào trên trang này." />
+    return (
+      <div>
+        {result.boxes.map((box, index) => (
+          <FieldRow key={index} name={`Dòng ${index + 1}`} value={box.label} confidence={box.score} />
+        ))}
+      </div>
+    )
+  }
+  if (result.model === 'trat-sign-layout') {
+    const text = (id: unknown) => (typeof id === 'string' ? result.line_text?.[id] ?? id : null)
+    const blocks = (out.signBlocks as { titleLines: string[]; nameLine: string }[]) ?? []
+    return (
+      <div>
+        {LAYOUT_FIELDS.map(([key, name]) => <FieldRow key={key} name={name} value={text(out[key])} />)}
+        {blocks.map((block, index) => (
+          <FieldRow key={index} name={`Khối chữ ký ${index + 1}`} value={[...block.titleLines.map(text), text(block.nameLine)].join(' / ')} />
+        ))}
+        <FieldRow name="Độ tin cậy chung" value={out.confidence == null ? null : String(out.confidence).replace('.', ',')} />
+      </div>
+    )
+  }
+  const fields = result.model === 'trat-extract' ? EXTRACT_FIELDS : CLASSIFY_FIELDS
+  return (
+    <div>
+      {fields.map(([key, name]) => {
+        const item = out[key] as Suggested
+        return <FieldRow key={key} name={name} value={item ? item.value : null} confidence={item ? item.confidence : null} empty={NOT_DONE.includes(key) ? 'chưa làm' : undefined} />
+      })}
+    </div>
+  )
+}
+
+function Overlay({ result }: { result: TryResult }) {
+  const { width, height, url } = result.image
+  const stroke = Math.max(2, width / 500)
+  return (
+    <div className="relative mx-auto" style={{ maxWidth: width }}>
+      <img src={url} alt="Trang đã chạy" className="block w-full bg-sheet shadow-sm" />
+      {result.boxes.length > 0 && (
+        <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 size-full" role="img" aria-label="Các khung model tìm được">
+          {result.boxes.map((item, index) => {
+            const [x0, y0, x1, y1] = item.box
+            return (
+              <rect key={index} x={x0} y={y0} width={x1 - x0} height={y1 - y0} strokeWidth={stroke}
+                style={{ stroke: 'var(--color-son)', fill: 'transparent' }}>
+                <title>{item.label}</title>
+              </rect>
+            )
+          })}
+        </svg>
+      )}
+    </div>
+  )
+}
 
 export function PlaygroundPage() {
-  const [params, setParams] = useSearchParams()
-  const [files, setFiles] = useState<FileItem[]>([])
-  const [tasks, setTasks] = useState<Task[]>([])
-  const [models, setModels] = useState<Recognizer[]>([])
-  const [fileId, setFileId] = useState(params.get('file') ?? '')
+  const [files, setFiles] = useState<FileItem[] | null>(null)
+  const [fileId, setFileId] = useState('')
+  const [model, setModel] = useState<ModelId>('trat-extract')
   const [page, setPage] = useState(0)
-  const [task, setTask] = useState('ocr')
-  const [model, setModel] = useState('')
+  const [view, setView] = useState<View>('fields')
+  const [result, setResult] = useState<TryResult | null>(null)
   const [running, setRunning] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [result, setResult] = useState<Run | null>(null)
-  const [loaded, setLoaded] = useState(false)
-  const [active, setActive] = useState<number | null>(null)
-  const [selected, setSelected] = useState<number | null>(null)
-  const navigate = useNavigate()
+  const upload = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    Promise.all([api.files(), api.tasks(), api.models()])
-      .then(([fileList, taskList, modelList]) => {
-        setFiles(fileList)
-        setTasks(taskList)
-        setModels(modelList.recognizers)
-        if (!params.get('run')) setModel(modelList.recognizers.find((item) => item.default)?.id ?? 'base')
-        if (!params.get('file') && !params.get('run') && fileList[0]) setFileId(fileList[0].id)
-        setLoaded(true)
-      })
-      .catch((error) => toast.error(error.message))
+    api.files().then((list) => {
+      setFiles(list)
+      if (list[0]) setFileId(list[0].id)
+    }).catch((error) => toast.error(error.message))
   }, [])
+  useEffect(() => setResult(null), [fileId, model, page])
 
-  useEffect(() => {
-    const runId = params.get('run')
-    if (!runId) return
-    api.getRun(runId).then((run) => {
-      setResult(run)
-      setFileId(run.file_id)
-      setPage(run.page)
-      setTask(run.task)
-      setModel(run.model)
-    })
-  }, [params])
+  const file = files?.find((item) => item.id === fileId)
 
-  const file = files.find((item) => item.id === fileId)
+  function added(saved: FileItem[]) {
+    setFiles((list) => [...saved, ...(list ?? [])])
+    if (saved[0]) {
+      setFileId(saved[0].id)
+      setPage(0)
+    }
+  }
+
+  async function uploadFiles(list: FileList | null) {
+    if (!list?.length) return
+    try {
+      added(await api.upload([...list]))
+    } catch (error) {
+      toast.error((error as Error).message)
+    } finally {
+      if (upload.current) upload.current.value = ''
+    }
+  }
 
   async function run() {
     if (!file) return
     setRunning(true)
     try {
-      const done = await api.run({ file_id: file.id, page, task, model })
-      setResult(done)
-      setActive(null)
-      setSelected(null)
-      setParams({ run: done.id }, { replace: true })
+      setResult(await api.tryModel(file.id, model, page))
     } catch (error) {
       toast.error((error as Error).message)
     } finally {
@@ -70,111 +147,81 @@ export function PlaygroundPage() {
     }
   }
 
-  async function toLabels() {
-    if (!result) return
-    setSaving(true)
-    try {
-      const created = await api.runToLabels(result.id)
-      toast.success('Đã tạo dataset nháp')
-      navigate(`/labels/edit?set=${encodeURIComponent(created.id)}`)
-    } catch (error) {
-      toast.error((error as Error).message)
-    } finally {
-      setSaving(false)
-    }
+  if (files === null) return <><PageHeader title="Chạy thử" /><Panel><SkeletonRows /></Panel></>
+  if (!files.length) {
+    return (
+      <>
+        <PageHeader title="Chạy thử" />
+        <DropZone onUploaded={added} />
+      </>
+    )
   }
 
-  function pick(id: string) {
-    setFileId(id)
-    setPage(0)
-    setResult(null)
-    setParams({ file: id }, { replace: true })
-  }
-
-  function turn(next: number) {
-    setPage(next)
-    setResult(null)
-  }
-
-  const items = result?.items ?? []
-  const card = 'min-w-0 rounded-card border border-line bg-surface shadow-sm'
+  const timing: ReactNode = result ? result.steps.map((step) => `${step.name} ${seconds(step.seconds)}`).join(', ') : null
 
   return (
     <>
-      <PageHeader title="Chạy thử" action={<Link to="/runs" className={buttonClass('ghost')}>Lịch sử</Link>} />
-
-      <div className={cx(card, 'mb-4 flex flex-wrap items-center gap-3 p-3')}>
-        <select className="input w-[300px]! max-w-full" aria-label="Tệp" value={fileId} onChange={(event) => pick(event.target.value)} disabled={!files.length}>
-          {!files.length && <option value="">Chưa có tệp</option>}
-          {files.map((item) => (
-            <option key={item.id} value={item.id}>{item.name}</option>
-          ))}
+      <PageHeader title="Chạy thử" />
+      <Panel bodyClass="flex flex-wrap items-center gap-3 p-3">
+        <select className="input w-72" aria-label="Tệp" value={fileId} onChange={(event) => { setFileId(event.target.value); setPage(0) }}>
+          {files.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-        {file && file.pages > 1 && (
-          <span className="flex items-center gap-1">
-            <Button variant="ghost" className="w-9 px-0!" aria-label="Trang trước" disabled={page === 0} onClick={() => turn(page - 1)}>
-              <ChevronLeft className="size-4" />
-            </Button>
-            <span className="measured min-w-12 text-center text-ink-2">{page + 1}/{file.pages}</span>
-            <Button variant="ghost" className="w-9 px-0!" aria-label="Trang sau" disabled={page >= file.pages - 1} onClick={() => turn(page + 1)}>
-              <ChevronRight className="size-4" />
-            </Button>
-          </span>
-        )}
-        <Tabs label="Tác vụ" value={task} onChange={setTask}
-          items={tasks.map((item) => ({ id: item.id, name: TASK_TAB[item.id] ?? item.name, title: item.description }))} />
-        <select className="input w-[240px]!" aria-label="Model đọc chữ" value={model} onChange={(event) => setModel(event.target.value)} disabled={task === 'seal'}>
-          {models.map((item) => (
-            <option key={item.id} value={item.id}>
-              {modelName(item)}{item.default ? ' (đang dùng)' : ''}
-            </option>
-          ))}
-        </select>
+        <label className={buttonClass('outline', 'cursor-pointer')}>
+          Tải tệp lên
+          <input ref={upload} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" multiple hidden onChange={(event) => uploadFiles(event.target.files)} />
+        </label>
+        <Tabs label="Model" items={MODELS} value={model} onChange={setModel} />
         <span className="flex-1" />
-        <Button variant="primary" disabled={!file} busy={running} onClick={run}>
-          {running ? 'Đang chạy' : 'Chạy'}
-        </Button>
-      </div>
+        <Button variant="primary" busy={running} disabled={!file} onClick={run}>{running ? 'Đang chạy' : 'Chạy'}</Button>
+      </Panel>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_440px]">
-        <section className={cx(card, 'overflow-hidden')}>
-          <div className="flex flex-wrap items-center gap-2.5 px-4 py-3">
-            <h2 className="max-w-full truncate text-base" title={result?.summary}>{result ? (items.every((item) => item.kind === 'line') ? `${items.length} dòng` : result.summary) : file ? file.name : 'Kết quả'}</h2>
-            {result?.route && <Chip className="shrink-0">{result.route === 'text' ? 'PDF có lớp text' : 'OCR'}</Chip>}
-            <span className="flex-1" />
-            {result && <span className="measured shrink-0 text-xs text-muted">{String(result.seconds).replace('.', ',')} giây trên CPU</span>}
-            {result && items.some((item) => item.kind === 'line') && (
-              <Button variant="outline" className="shrink-0" busy={saving} onClick={toLabels}>Gửi sang Gắn label</Button>
-            )}
-          </div>
-          <div className="max-h-[calc(100vh-220px)] min-h-96 overflow-auto bg-sunken p-4">
-            {result ? (
-              <PageOverlay run={result} active={active} selected={selected} onActive={setActive} onSelect={setSelected} />
-            ) : file ? (
-              <img src={pageUrl(file.id, page)} alt={`Trang ${page + 1} của ${file.name}`} className="mx-auto block bg-sheet shadow-sm" />
-            ) : loaded ? (
-              <Empty title="Chưa có tệp nào" action={<Link to="/files" className={buttonClass('outline')}>Thêm tệp</Link>} />
-            ) : (
-              <span className="skeleton mx-auto block aspect-[1/1.41] w-full max-w-xl" />
-            )}
-          </div>
-        </section>
+      {file && (
+        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+          <Panel
+            title={
+              <span className="flex items-center gap-2.5">
+                Trang {page + 1}/{file.pages}
+                <Badge>{file.has_text ? 'lớp text' : 'bản scan'}</Badge>
+              </span>
+            }
+            action={
+              <span className="flex items-center gap-2">
+                {timing && <span className="measured text-xs text-muted">{timing}</span>}
+                {file.pages > 1 && (
+                  <>
+                    <Button variant="ghost" className="w-9 px-0!" aria-label="Trang trước" disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronLeft className="size-4" /></Button>
+                    <Button variant="ghost" className="w-9 px-0!" aria-label="Trang sau" disabled={page >= file.pages - 1} onClick={() => setPage(page + 1)}><ChevronRight className="size-4" /></Button>
+                  </>
+                )}
+              </span>
+            }
+            bodyClass="bg-sunken p-4"
+          >
+            {result ? <Overlay result={result} /> : <img src={pageUrl(file, page)} alt={`Trang ${page + 1}`} className="mx-auto block w-full max-w-[700px] bg-sheet shadow-sm" />}
+          </Panel>
 
-        <section className={cx(card, 'flex max-h-[calc(100vh-170px)] flex-col p-3 xl:sticky xl:top-6')}>
-          <div className="flex items-baseline justify-between px-1 pt-1 pb-3">
-            <h2 className="text-base">{result && !items.every((item) => item.kind === 'line') ? 'Model tìm được' : 'Chữ model đọc được'}</h2>
-            {items.some((item) => item.score !== undefined) && <span className="text-xs text-muted">confidence</span>}
-          </div>
-          {result ? (
-            <ItemList run={result} active={active} selected={selected} onActive={setActive} onSelect={setSelected} />
-          ) : (
-            <p className="px-1 pb-2 text-muted">Bấm Chạy để xem chữ model đọc được.</p>
-          )}
-        </section>
-      </div>
+          <Panel title={`Kết quả ${model}`} bodyClass="space-y-3 px-4 pt-2 pb-4">
+            {running && <SkeletonRows rows={6} columns={2} />}
+            {!running && !result && <Empty title="Chưa chạy.">Bấm Chạy để gửi tệp này cho {model}. OCR một trang trên máy chủ mất khoảng 20 giây.</Empty>}
+            {!running && result && (
+              <>
+                <Tabs label="Dạng kết quả" value={view} onChange={setView}
+                  items={[{ id: 'fields', name: 'Trường' }, { id: 'json', name: 'JSON' }, { id: 'api', name: 'Gọi API' }]} />
+                {view === 'fields' && <Fields result={result} />}
+                {view === 'json' && <CodeBlock copy={JSON.stringify(result.output, null, 2)}>{JSON.stringify(result.output, null, 2)}</CodeBlock>}
+                {view === 'api' && (
+                  <>
+                    <p className="text-[13px] font-medium text-ink-2">Request</p>
+                    <CodeBlock copy={curl(result.request, false)}>{curl(result.request, true)}</CodeBlock>
+                    <p className="text-[13px] font-medium text-ink-2">Response, {seconds(result.steps.at(-1)?.seconds ?? 0)}</p>
+                    <CodeBlock>{JSON.stringify(result.output, null, 2)}</CodeBlock>
+                  </>
+                )}
+              </>
+            )}
+          </Panel>
+        </div>
+      )}
     </>
   )
 }
-
-// tên ngắn trên tab, đủ nghĩa khi đứng cạnh nhau; tên đầy đủ hiện khi rê chuột
-const TASK_TAB: Record<string, string> = { ocr: 'Đọc chữ', fields: 'Chỗ điền', seal: 'Con dấu' }

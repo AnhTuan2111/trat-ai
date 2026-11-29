@@ -1,6 +1,6 @@
-// Các khối giao diện dùng chung theo bộ component trong file Figma Trat (thông số shadcn/ui): tiêu đề trang kèm nút
-// đổi theme, card, nút, badge, bảng, ô nhập, trạng thái đang tải và trống.
-// Mọi màu đi qua token trong tokens.css (bg-surface, text-son...), không viết mã màu ở đây.
+// Các khối giao diện dùng chung, khớp một-một với component cùng tên trong file Figma Trat-AI (trang Components,
+// section Foundation): Button (Default, Outline, Ghost, Danger), Tab, Badge (Son, Secondary). Sửa một bên thì sửa cả
+// bên kia. Mọi màu đi qua token trong tokens.css (bg-surface, text-son...), không viết mã màu ở đây.
 import { LoaderCircle, Moon, Sun } from 'lucide-react'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { useTheme } from '../theme'
@@ -42,7 +42,7 @@ export function PageHeader({ title, description, action }: { title: string; desc
   )
 }
 
-// Tabs kiểu shadcn: nền sunken, tab đang chọn nổi lên nền surface. Dùng chọn tác vụ, lọc theo split
+// Figma "Tab": nền sunken, tab đang chọn (State=Active) nền surface viền field. Dùng chọn model, chọn loại chữ đầu vào
 export function Tabs<T extends string>({ items, value, onChange, label }: {
   items: { id: T; name: ReactNode; title?: string }[]
   value: T
@@ -52,7 +52,7 @@ export function Tabs<T extends string>({ items, value, onChange, label }: {
   const { box, pill } = useSlidePill<HTMLDivElement>('[aria-selected="true"]', value)
   return (
     <div ref={box} role="tablist" aria-label={label} className="relative inline-flex rounded-[10px] bg-sunken p-[3px]">
-      <span {...pill} className="slide-pill rounded-lg bg-surface shadow-xs" aria-hidden />
+      <span {...pill} className="slide-pill rounded-lg border border-field bg-surface shadow-xs" aria-hidden />
       {items.map((item) => (
         <button
           key={item.id}
@@ -104,12 +104,13 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   busy?: boolean
 }
 
-// Default (son), Outline, Ghost như component Button trong Figma; danger là Ghost chữ son, dùng cho nút xoá
+// Figma "Button": primary là Variant=Default (nền son), outline, ghost, danger là Variant=Danger (viền son, chữ son),
+// dùng cho thao tác không hoàn tác được như thu hồi key
 const BUTTON_LOOK = {
   primary: 'border-son bg-son text-on-son hover:bg-son/90 active:bg-son/85',
   outline: 'border-field bg-surface text-ink shadow-xs hover:bg-sunken active:bg-sunken',
   ghost: 'border-transparent text-ink-2 hover:bg-sunken hover:text-ink active:bg-sunken',
-  danger: 'border-transparent text-son hover:bg-son-soft active:bg-son-soft',
+  danger: 'border-son bg-surface text-son shadow-xs hover:bg-son-soft active:bg-son-soft',
 }
 
 // dùng chung cho thẻ button và cho Link trông như nút (không bọc button trong thẻ a)
@@ -132,19 +133,11 @@ export function Button({ variant = 'outline', busy, className, children, disable
   )
 }
 
-// Badge bo tròn: người làm (son), thứ model đo ra hay loại dữ liệu (secondary), tốt (ok), lỗi (son), bình thường
-export type Tone = 'plain' | 'person' | 'instrument' | 'ok' | 'bad'
-
-export function Chip({ tone = 'plain', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
-  const look = {
-    plain: 'border-transparent bg-sunken text-ink-2',
-    person: 'border-transparent bg-son-soft text-son',
-    instrument: 'border-transparent bg-sunken text-ink-2',
-    ok: 'border-transparent bg-ok-soft text-ok',
-    bad: 'border-transparent bg-son-soft text-son',
-  }[tone]
+// Figma "Badge": Son (nền son, chữ trắng) cho dấu hiệu cần thấy ngay như phiên bản đang chạy; Secondary cho nhãn phụ
+export function Badge({ variant = 'secondary', children, className }: { variant?: 'son' | 'secondary'; children: ReactNode; className?: string }) {
+  const look = variant === 'son' ? 'bg-son text-on-son' : 'bg-sunken text-ink-2'
   return (
-    <span className={cx('inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap', look, className)}>
+    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap', look, className)}>
       {children}
     </span>
   )
@@ -227,33 +220,5 @@ export function Field({ label, hint, children, className, group }: {
       {children}
       {hint && <span className="mt-1.5 block text-xs leading-relaxed text-muted">{hint}</span>}
     </Tag>
-  )
-}
-
-// Danh sách ô tích như component Checkbox trong Figma: mỗi dòng một ô, tên, số kèm theo màu nhạt; phần mô tả hiện khi
-// rê chuột. Dùng chọn nhiều bộ label hay nhiều văn bản; danh sách dài thì cuộn trong khung cao tối đa 16rem.
-export function CheckList({ items, value, onChange, empty, label }: {
-  items: { id: string; label: ReactNode; note?: ReactNode; detail?: string }[]
-  value: string[]
-  onChange: (next: string[]) => void
-  empty: ReactNode
-  label: string
-}) {
-  if (!items.length) return <p className="py-1.5 text-muted">{empty}</p>
-  return (
-    <div role="group" aria-label={label} className="max-h-64 overflow-y-auto">
-      {items.map((item) => (
-        <label key={item.id} title={item.detail} className="flex cursor-pointer items-center gap-2.5 py-1.5 text-ink">
-          <input
-            type="checkbox"
-            className="shrink-0"
-            checked={value.includes(item.id)}
-            onChange={(event) => onChange(event.target.checked ? [...value, item.id] : value.filter((v) => v !== item.id))}
-          />
-          <span className="min-w-0 truncate">{item.label}</span>
-          {item.note !== undefined && <span className="shrink-0 text-muted">({item.note})</span>}
-        </label>
-      ))}
-    </div>
   )
 }

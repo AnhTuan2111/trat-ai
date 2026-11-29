@@ -1,4 +1,6 @@
-/* Bảng màu "Chàm và son", lấy từ hai bộ biến "Trát / Chàm sáng" và "Trát / Chàm tối" trong file Figma Trat.
+/* Bảng màu "Chàm và son", khớp một-một với hai bộ biến "Trát / Chàm sáng" và "Trát / Chàm tối" trong file Figma
+   Trat-AI: mỗi token ở đây là một biến color/<tên> bên đó, cùng giá trị. Sửa màu thì sửa cả hai nơi. Các cặp chữ trên
+   nền đạt độ tương phản từ 4,5:1 trở lên (đo ngày 29/11/2026).
    Chàm làm nền và chữ, son (mực son của con dấu) là màu nhấn duy nhất: nút chính, mục đang chọn, việc đang chạy, lỗi.
    Giá trị đổi theo theme ở :root và :root[data-theme="dark"]; Tailwind đọc qua @theme inline nên lớp bg-paper,
    text-son... tự đổi màu khi đổi theme. */
@@ -8,23 +10,23 @@
   --surface: #fcfdff;
   --sunken: #e9edf6;
   --line: #d7ddea;
-  --field: #7c87ab;
+  --field: #5b6790;
   --ink: #0c1430;
   --ink-2: #38436a;
-  --muted: #5f6a8f;
-  --son: #d8321c;
+  --muted: #4a5478;
+  --son: #c02a15;
   --son-soft: #fce6e1;
   --on-son: #ffffff;
-  --ok: #0f7a57;
+  --ok: #0b6b4c;
   --ok-soft: #e1f3eb;
   --side: #0f1b45;
   --side-ink: #f2f4fc;
-  --side-muted: #9aa6cf;
+  --side-muted: #b8c2e6;
   --side-active: #1f2e66;
   --shadow-xs: 0 1px 2px rgb(15 27 69 / 0.06);
   --shadow-sm: 0 1px 3px rgb(15 27 69 / 0.06), 0 6px 16px rgb(15 27 69 / 0.05);
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6a8f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8321c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5478' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c02a15' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -32,7 +34,7 @@
   --surface: #121a31;
   --sunken: #070b17;
   --line: #253152;
-  --field: #5e6b94;
+  --field: #7884ad;
   --ink: #eef1fa;
   --ink-2: #b9c2dc;
   --muted: #8a95b6;
@@ -43,7 +45,7 @@
   --ok-soft: #0f2a21;
   --side: #111a38;
   --side-ink: #eef1fa;
-  --side-muted: #7883a6;
+  --side-muted: #a3acca;
   --side-active: #22305e;
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.3);

@@ -1,123 +1,85 @@
-// Khung trang theo file Figma Trat: thanh bên màu chàm đậm (cả hai theme), con dấu son và chữ Trát ở đầu. Menu chia
-// theo cách các công cụ MLOps hay chia: Chạy thử đứng đầu, rồi nhóm Dữ liệu (tệp, dataset, gắn label), nhóm Train
-// (experiment, model), cuối cùng là nhóm Hệ thống (hàng chờ, đánh giá). Màn hình hẹp hơn 64rem thì menu thu vào một
-// nút ở thanh trên.
-import { Box, Database, FlaskConical, FolderOpen, ListTodo, LogOut, Menu, ScanText, Stamp, Tag, X, type LucideIcon } from 'lucide-react'
+// Khung trang, khớp với component "Sidebar" và "Nav item" trong file Figma Trat-AI: thanh bên màu chàm đậm (cả hai
+// theme), con dấu son và chữ Trát ở đầu, bốn mục Chạy thử, Model, Benchmark, API key, cuối thanh là tên tài khoản và
+// Đăng xuất. Màn hình hẹp hơn 64rem thì menu thu vào một nút ở thanh trên.
+import { BarChart3, Box, KeyRound, LogOut, Menu, ScanText, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { api, type Job } from '../api'
 import { useAuth } from './AuthGate'
 import { AskHost, TooltipHost } from './Overlay'
 import { TratMark } from './TratMark'
 import { useSlidePill } from './useSlidePill'
 import { cx } from './ui'
 
-const groups: { title: string; items: { to: string; label: string; icon: LucideIcon }[] }[] = [
-  { title: '', items: [{ to: '/try', label: 'Chạy thử', icon: ScanText }] },
-  {
-    title: 'Dữ liệu',
-    items: [
-      { to: '/files', label: 'Tệp', icon: FolderOpen },
-      { to: '/datasets', label: 'Dataset', icon: Database },
-      { to: '/labels', label: 'Gắn label', icon: Tag },
-    ],
-  },
-  {
-    title: 'Train',
-    items: [
-      { to: '/experiments', label: 'Experiment', icon: FlaskConical },
-      { to: '/models', label: 'Model', icon: Box },
-    ],
-  },
-  {
-    title: 'Hệ thống',
-    items: [
-      { to: '/queue', label: 'Hàng chờ', icon: ListTodo },
-      { to: '/checks', label: 'Đánh giá', icon: Stamp },
-    ],
-  },
+const items: { to: string; label: string; icon: LucideIcon }[] = [
+  { to: '/try', label: 'Chạy thử', icon: ScanText },
+  { to: '/models', label: 'Model', icon: Box },
+  { to: '/benchmark', label: 'Benchmark', icon: BarChart3 },
+  { to: '/keys', label: 'API key', icon: KeyRound },
 ]
 
-function useActiveJobs() {
-  const [jobs, setJobs] = useState<Job[]>([])
-  useEffect(() => {
-    const load = () => api.jobs().then(setJobs).catch(() => undefined)
-    load()
-    const timer = setInterval(load, 5000)
-    return () => clearInterval(timer)
-  }, [])
-  return jobs.filter((job) => job.status === 'running' || job.status === 'queued')
-}
-
-// Mục đang chọn có nền trượt theo khi đổi trang (.slide-pill), như thanh chọn của iOS
-function Nav({ active }: { active: number }) {
-  const { pathname, search } = useLocation()
-  const { box, pill } = useSlidePill<HTMLElement>('[aria-current="page"]', pathname + search)
-  // trang sửa một bộ label nằm dưới /labels, nhưng mở từ Dataset (bộ train, val, test) thì menu sáng mục Dataset
-  const fromDatasets = pathname === '/labels/edit' && new URLSearchParams(search).get('from') === 'datasets'
-  const current = (to: string) => (fromDatasets ? to === '/datasets' : to === '/labels' ? pathname.startsWith('/labels') : to === '/try' ? pathname.startsWith('/try') || pathname === '/runs' : pathname.startsWith(to))
-  const link = ({ isActive }: { isActive: boolean }) =>
-    cx(
-      'press relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-[18px]',
-      'focus-visible:outline-2 focus-visible:outline-son',
-      isActive ? 'font-medium text-side-ink' : 'text-side-muted hover:bg-side-active/50 hover:text-side-ink',
-    )
+// Figma "Nav item": State=Default chữ side-muted, State=Active nền side-active, chữ side-ink và dấu son bên phải.
+// Nền mục đang chọn trượt theo khi đổi trang (.slide-pill), như thanh chọn của iOS
+function Nav() {
+  const { pathname } = useLocation()
+  const { box, pill } = useSlidePill<HTMLElement>('[aria-current="page"]', pathname)
   return (
-    <nav ref={box} aria-label="Menu chính" className="relative space-y-6">
+    <nav ref={box} aria-label="Menu chính" className="relative">
       <span {...pill} className="slide-pill rounded-lg bg-side-active" aria-hidden />
-      {groups.map((group) => (
-        <div key={group.title} className="space-y-0.5">
-          {group.title && <p className="pb-1 text-xs font-medium text-side-muted">{group.title}</p>}
-          <ul className="space-y-0.5">
-            {group.items.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className={link({ isActive: current(item.to) })} aria-current={current(item.to) ? 'page' : undefined}>
-                  <item.icon className="size-4 shrink-0" aria-hidden />
-                  <span className="flex-1 truncate">{item.label}</span>
-                  {item.to === '/queue' && active > 0 && (
-                    <span className="measured rounded-full bg-son px-1.5 text-xs leading-5 text-on-son">{active}</span>
-                  )}
-                  <span className={cx('size-1.5 shrink-0 rounded-[1.5px] bg-son transition-[opacity,transform] duration-(--dur-slide) ease-(--ease-ios)', current(item.to) ? 'opacity-100' : 'scale-0 opacity-0')} aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <ul className="space-y-0.5">
+        {items.map((item) => {
+          const current = pathname.startsWith(item.to)
+          return (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                aria-current={current ? 'page' : undefined}
+                className={cx(
+                  'press relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-[18px]',
+                  'focus-visible:outline-2 focus-visible:outline-son',
+                  current ? 'font-medium text-side-ink' : 'text-side-muted hover:bg-side-active/50 hover:text-side-ink',
+                )}
+              >
+                <item.icon className="size-4 shrink-0" aria-hidden />
+                <span className="flex-1 truncate">{item.label}</span>
+                <span className={cx('size-1.5 shrink-0 rounded-[1.5px] bg-son transition-[opacity,transform] duration-(--dur-slide) ease-(--ease-ios)', current ? 'opacity-100' : 'scale-0 opacity-0')} aria-hidden />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }
 
 function Brand({ size }: { size: 'md' | 'sm' }) {
   return (
-    <NavLink
-      to="/"
-      className="flex items-center gap-2.5 rounded-lg text-side-ink focus-visible:outline-2 focus-visible:outline-son"
-    >
+    <NavLink to="/" className="flex items-center gap-2.5 rounded-lg text-side-ink focus-visible:outline-2 focus-visible:outline-son">
       <TratMark className={size === 'md' ? 'size-9' : 'size-8'} />
       <span className="text-[20px] leading-6 font-semibold tracking-[-0.02em]">Trát</span>
     </NavLink>
   )
 }
 
-// chỉ hiện khi máy chủ bật đăng nhập; chạy ở máy cá nhân thì không có phiên để thoát
-function Logout() {
+// Figma "Sidebar", khối Account: tên tài khoản rồi mục Đăng xuất. Chỉ hiện khi máy chủ bật đăng nhập
+function Account() {
   const auth = useAuth()
   if (!auth?.me.required) return null
   return (
-    <button
-      type="button"
-      onClick={auth.logout}
-      className="press flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-side-muted hover:bg-side-active hover:text-side-ink focus-visible:outline-2 focus-visible:outline-son"
-    >
-      <LogOut className="size-4" aria-hidden />
-      Đăng xuất {auth.me.user}
-    </button>
+    <div className="space-y-0.5">
+      <p className="px-2.5 text-xs font-medium text-side-muted">{auth.me.user}</p>
+      <button
+        type="button"
+        onClick={auth.logout}
+        className="press flex w-full items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-sm leading-[18px] text-side-muted hover:bg-side-active hover:text-side-ink focus-visible:outline-2 focus-visible:outline-son"
+      >
+        <LogOut className="size-4" aria-hidden />
+        Đăng xuất
+      </button>
+    </div>
   )
 }
 
 export function Layout() {
-  const active = useActiveJobs()
   const [open, setOpen] = useState(false)
   const location = useLocation()
   useEffect(() => setOpen(false), [location.pathname])
@@ -128,9 +90,9 @@ export function Layout() {
         <div className="pl-1.5">
           <Brand size="md" />
         </div>
-        <Nav active={active.length} />
+        <Nav />
         <div className="mt-auto">
-          <Logout />
+          <Account />
         </div>
       </aside>
 
@@ -149,9 +111,9 @@ export function Layout() {
       </header>
       {open && (
         <div id="mobile-menu" className="bg-side px-3.5 pt-2 pb-5 lg:hidden">
-          <Nav active={active.length} />
+          <Nav />
           <div className="mt-6">
-            <Logout />
+            <Account />
           </div>
         </div>
       )}
