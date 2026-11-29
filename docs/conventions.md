@@ -3,9 +3,9 @@
 ## Dữ liệu
 
 - Dataset là một tệp label: mỗi dòng một ảnh, dạng `<đường dẫn ảnh tính từ thư mục gốc của dataset>\t<chữ>`. Thư
-  mục gốc suy theo chỗ đặt tệp label, bảng ở đầu `server/labels.py`.
-- Split của một dataset lấy theo tên tệp (`*_train`, `*_val`, `*_test`, `*_test_scan`, `truth`), hoặc do người gán trên
-  web lab. Tệp tên `labels` là nháp. Split do người gán lưu trong cài đặt `set_roles`.
+  mục gốc là thư mục chứa tệp label.
+- Split của một dataset lấy theo tên tệp (`*_train`, `*_val`, `*_test`, `*_test_scan`, `truth`). Tệp tên `labels` là
+  nháp.
 - Train, val, test chia theo văn bản, không theo dòng. Các dòng cùng một văn bản giống nhau về phông, cỡ chữ, độ mờ
   khi scan; chia chúng sang cả train lẫn test thì điểm test đẹp hơn thực tế.
 - Nháp là chữ model tự đọc, chưa ai kiểm tra. Nháp không bao giờ dùng để train hay chấm điểm.

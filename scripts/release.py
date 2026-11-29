@@ -1,0 +1,131 @@
+"""Phát hành một phiên bản model trat-* lên máy chủ: chép model vào model/releases/ và ghi model/releases.json (issue #9).
+
+    # phát hành bản mới, chép hai thư mục model từ máy train lên máy chủ qua SSH, rồi cho chạy ngay
+    python -m scripts.release trat-extract v5 --path type=model/doc/type-v5 --path fields=model/doc/fields-v5 \\
+        --notes "Train lại trên ..." --bench experiments/scores/doc_bench.json --bench-label v5 \\
+        --host <user>@<máy chủ> --root <thư mục stack trên máy chủ>
+
+    # quay lại bản cũ
+    python -m scripts.release trat-extract v4 --activate-only --host ... --root ...
+
+--path tên=nguồn chép tệp hay thư mục nguồn ở máy này vào model/releases/<model>/<phiên bản>/<tên>. --link tên=đường
+dẫn ghi một đường dẫn đã có sẵn trên máy chủ (tính từ model/), không chép gì, dùng khi hai model chung một thư mục
+hay khi đăng ký model đã nằm sẵn trên máy chủ. Không có --host thì làm trên chính máy này, với --root là thư mục repo
+(mặc định thư mục hiện tại).
+
+Tên phần model mà máy chủ đọc: trat-extract cần type và fields, trat-classify cần type, trat-ocr cần recognizer (tệp
+.pth của VietOCR). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
+Máy chủ đọc lại releases.json ở request sau, không cần restart.
+"""
+import argparse
+import datetime
+import json
+import shlex
+import subprocess
+import tarfile
+import tempfile
+from pathlib import Path
+
+
+def remote(host: str, command: str, data: bytes | None = None) -> bytes:
+    result = subprocess.run(["ssh", host, command], input=data, capture_output=True)
+    if result.returncode:
+        raise SystemExit(f"lỗi trên máy chủ: {command}\n{result.stderr.decode(errors='replace')}")
+    return result.stdout
+
+
+def read_releases(host: str | None, model_dir: str) -> dict:
+    path = f"{model_dir}/releases.json"
+    if host:
+        text = remote(host, f"cat {shlex.quote(path)} 2>/dev/null || true").decode()
+    else:
+        text = Path(path).read_text(encoding="utf-8") if Path(path).exists() else ""
+    return json.loads(text) if text.strip() else {"models": {}}
+
+
+def write_releases(host: str | None, model_dir: str, data: dict) -> None:
+    text = json.dumps(data, ensure_ascii=False, indent=1).encode()
+    path = f"{model_dir}/releases.json"
+    if host:
+        # ghi ra tệp tạm rồi đổi tên, để máy chủ không đọc phải tệp ghi dở
+        remote(host, f"cat > {shlex.quote(path + '.tmp')} && mv {shlex.quote(path + '.tmp')} {shlex.quote(path)}", text)
+    else:
+        Path(path + ".tmp").write_bytes(text)
+        Path(path + ".tmp").replace(path)
+
+
+def copy(host: str | None, source: Path, model_dir: str, target: str) -> None:
+    """Chép tệp hay thư mục nguồn thành model/<target>, đóng gói tar để một lệnh SSH chép xong cả thư mục."""
+    with tempfile.TemporaryFile() as buffer:
+        with tarfile.open(fileobj=buffer, mode="w") as tar:
+            tar.add(source, arcname=Path(target).name)
+        buffer.seek(0)
+        parent = f"{model_dir}/{Path(target).parent.as_posix()}"
+        command = f"mkdir -p {shlex.quote(parent)} && tar -C {shlex.quote(parent)} -xf -"
+        if host:
+            remote(host, command, buffer.read())
+        else:
+            Path(parent).mkdir(parents=True, exist_ok=True)
+            with tarfile.open(fileobj=buffer) as tar:
+                tar.extractall(parent, filter="data")
+
+
+def pairs(items: list[str]) -> dict[str, str]:
+    out = {}
+    for item in items:
+        name, _, value = item.partition("=")
+        if not name or not value:
+            raise SystemExit(f"cần dạng tên=đường dẫn: {item}")
+        out[name] = value
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model")
+    parser.add_argument("version")
+    parser.add_argument("--path", action="append", default=[], help="tên=tệp hay thư mục ở máy này, chép lên máy chủ")
+    parser.add_argument("--link", action="append", default=[], help="tên=đường dẫn có sẵn trên máy chủ, tính từ model/")
+    parser.add_argument("--notes", default="")
+    parser.add_argument("--date", default=datetime.date.today().isoformat())
+    parser.add_argument("--bench", type=Path, help="tệp kết quả của scripts.bench_doc")
+    parser.add_argument("--bench-label", help="nhãn model trong tệp đó, ví dụ v5")
+    parser.add_argument("--host", help="<user>@<máy chủ>; bỏ trống thì làm ở máy này")
+    parser.add_argument("--root", default=".", help="thư mục chứa model/ (repo, hay thư mục stack trên máy chủ)")
+    parser.add_argument("--no-activate", action="store_true", help="thêm phiên bản nhưng chưa cho chạy")
+    parser.add_argument("--activate-only", action="store_true", help="chỉ đổi phiên bản đang chạy")
+    args = parser.parse_args()
+    model_dir = f"{args.root.rstrip('/')}/model"
+    data = read_releases(args.host, model_dir)
+    entry = data.setdefault("models", {}).setdefault(args.model, {"active": None, "versions": []})
+
+    if args.activate_only:
+        if not any(v["version"] == args.version for v in entry["versions"]):
+            raise SystemExit(f"{args.model} chưa có phiên bản {args.version}")
+        entry["active"] = args.version
+    else:
+        paths = pairs(args.link)
+        for name, source in pairs(args.path).items():
+            source_path = Path(source)
+            if not source_path.exists():
+                raise SystemExit(f"không có {source}")
+            target = f"releases/{args.model}/{args.version}/{name}{source_path.suffix if source_path.is_file() else ''}"
+            print(f"chép {source} lên model/{target}")
+            copy(args.host, source_path, model_dir, target)
+            paths[name] = target
+        version = {"version": args.version, "date": args.date, "notes": args.notes, "paths": paths}
+        if args.bench:
+            scores = json.loads(args.bench.read_text(encoding="utf-8"))["scores"]
+            if args.bench_label not in scores:
+                raise SystemExit(f"{args.bench} không có nhãn {args.bench_label}; có: {', '.join(scores)}")
+            version["bench"] = scores[args.bench_label]
+        entry["versions"] = [v for v in entry["versions"] if v["version"] != args.version] + [version]
+        entry["versions"].sort(key=lambda v: v["date"], reverse=True)
+        if not args.no_activate:
+            entry["active"] = args.version
+    write_releases(args.host, model_dir, data)
+    print(f"{args.model}: đang chạy {entry['active']}, có {', '.join(v['version'] for v in entry['versions'])}")
+
+
+if __name__ == "__main__":
+    main()

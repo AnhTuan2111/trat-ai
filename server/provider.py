@@ -6,10 +6,13 @@ cho tác vụ nào đã đủ tốt. Với mỗi tác vụ, hệ thống gửi:
     tin nhắn user     dữ liệu JSON giữa <du_lieu> và </du_lieu>, mô tả khuôn JSON phải trả, ảnh trang dạng base64
 và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Trường Trát chưa làm được thì trả null.
 
-    trat-ocr          OCR cả trang cho từng ảnh (PP-OCRv6 det, VietOCR model mặc định của web lab)
+    trat-ocr          OCR cả trang cho từng ảnh (PP-OCRv6 det, VietOCR của bản đang chạy)
     trat-sign-layout  luật bố cục trên các dòng hệ thống gửi kèm: dòng số, dòng ngày, "./.", "Nơi nhận", khối chữ ký
     trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
     trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo
+
+Model nào chạy phiên bản nào đọc từ model/releases.json (server/releases.py). Mỗi request ghi một dòng vào bảng
+api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) để trang Benchmark hiện số liệu thật.
 """
 import base64
 import io
@@ -17,29 +20,47 @@ import json
 import re
 import time
 import uuid
+from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from PIL import Image
 
-from trat.docmodel import DocModels, fold, to_date
+from trat.docmodel import FIELDS_DIR, TYPE_DIR, DocModels, fold, to_date
 from trat.layout_rules import Piece
 from trat.textlines import to_lines
 
-from . import models, store
+from . import models, releases, store
 
 router = APIRouter(prefix="/v1")
 MODELS = {
     "trat-ocr": "Đọc chữ trang quét",
-    "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
     "trat-extract": "Trích thông tin văn bản đến",
     "trat-classify": "Gợi ý phân loại văn bản đi",
+    "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
+}
+# các bước bên trong mỗi model, hiện ở trang Model của web
+PIPELINES = {
+    "trat-ocr": ["PP-OCRv6_small_det tìm khung từng dòng chữ trên ảnh trang.",
+                 "VietOCR vgg_seq2seq đọc chữ trong từng khung.",
+                 "Gom các dòng cùng hàng; hai cột cùng hàng nối bằng “ | ”."],
+    "trat-extract": ["BamiBERT bản trích thông tin đọc 896 token đầu và 384 token cuối, gắn nhãn số ký hiệu, ngày, "
+                     "trích yếu, người ký.",
+                     "Loại văn bản: có dòng “V/v” thì là Công văn, không có thì BamiBERT bản phân loại chọn.",
+                     "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu.",
+                     "Đoạn có độ tin cậy dưới 0,5 trả null."],
+    "trat-classify": ["Nối trích yếu với chữ dự thảo.",
+                      "Loại văn bản: luật dòng “V/v” trước, rồi BamiBERT bản phân loại.",
+                      "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu."],
+    "trat-sign-layout": ["Chỉ dùng luật bố cục theo Nghị định 30/2020/NĐ-CP, không có model học máy.",
+                         "Dòng số và dòng ngày trong 35% phía trên trang đầu.",
+                         "Dấu “./.”, dòng “Nơi nhận”, khối chữ ký ở cột phải."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
 # đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
 MIN_CONFIDENCE = 0.5
-engine = None  # server/main.py gán Engine của web lab vào đây, để hai bên dùng chung model đã nạp
+engine = None  # server/main.py gán Engine vào đây, để trang Chạy thử và /v1 dùng chung model đã nạp
 
 
 def error(status: int, message: str) -> JSONResponse:
@@ -74,13 +95,19 @@ def read_request(body: dict) -> tuple[dict, list[Image.Image]]:
 
 
 @router.post("/chat/completions")
-def chat_completions(body: dict):
+def chat_completions(body: dict, request: Request):
     model = body.get("model", "")
     if model not in MODELS:
         return error(400, f"không có model {model}; các model của Trát: {', '.join(MODELS)}")
     data, images = read_request(body)
     started = time.time()
-    output = HANDLERS[model](data, images)
+    key_id = getattr(request.state, "api_key", "env")
+    try:
+        output = HANDLERS[model](data, images)
+    except Exception:
+        store.add_call(key_id, model, round((time.time() - started) * 1000), 500)
+        raise
+    store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
     content = json.dumps(output, ensure_ascii=False)
     return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started), "model": model,
             "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
@@ -95,13 +122,27 @@ def suggested(value, confidence: float, reason: str) -> dict | None:
 
 # ---- trat-ocr
 
+def ocr_weights() -> str | None:
+    """Weights VietOCR của bản trat-ocr đang chạy; chưa phát hành thì lấy model mặc định cũ trong cài đặt."""
+    released = releases.path("trat-ocr", "recognizer")
+    if released and released.exists():
+        return str(released)
+    return models.weights_path(store.get_setting("default_model", "base"))
+
+
+def ocr_page(image: Image.Image) -> tuple[list[dict], str]:
+    """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang. PaddlePaddle và VietOCR không chạy an toàn khi
+    nhiều request cùng gọi, nên đi qua khoá của Engine."""
+    with engine.lock:
+        lines = engine.read_lines(image, ocr_weights())
+    text = to_lines([Piece(line["text"], tuple(line["box"])) for line in lines if line["text"].strip()])
+    return lines, text
+
+
 def ocr(data: dict, images: list[Image.Image]) -> dict:
-    model_id = store.get_setting("default_model", "base")
-    weights = models.weights_path(model_id)
     pages = []
     for number, image in enumerate(images, 1):
-        lines = engine.read_lines(image, weights)
-        text = to_lines([Piece(line["text"], tuple(line["box"])) for line in lines if line["text"].strip()])
+        _, text = ocr_page(image)
         pages.append({"no": number, "text": text, "quality": "GOOD" if text.strip() else "BLANK"})
     return {"pages": pages}
 
@@ -144,13 +185,22 @@ def split_text(text: str) -> tuple[str, str]:
 VV = re.compile(r"^\s*v\s*/\s*v\b", re.M)
 
 
-def doc_type(first: str, last: str, choices: list[str], reason: str) -> dict | None:
+def type_dir(model: str) -> Path:
+    """Model phân loại của bản đang chạy; trat-classify chưa phát hành riêng thì dùng chung với trat-extract."""
+    return releases.path(model, "type") or releases.path("trat-extract", "type") or TYPE_DIR
+
+
+def fields_dir() -> Path:
+    return releases.path("trat-extract", "fields") or FIELDS_DIR
+
+
+def doc_type(model: str, first: str, last: str, choices: list[str], reason: str) -> dict | None:
     # hướng dẫn của hệ thống: có dòng "V/v ..." mà không ghi tên loại thì là Công văn
     if VV.search(fold("\n".join(first.splitlines()[:25]))):
         value = pick("Công văn", choices)
         if value:
             return suggested(value, 0.9, "Có dòng V/v, không ghi tên loại văn bản")
-    name, confidence = docs.doc_type(first, last)
+    name, confidence = docs.doc_type(type_dir(model), first, last)
     value = pick(name, choices) if name != "Khác" else None
     return suggested(value, confidence, reason)
 
@@ -159,10 +209,10 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     text = data.get("text") or ""
     empty = {k: None for k in ("issuingOrgName", "parentOrgName", "symbolNumber", "documentDate", "docType", "abstractText",
                                "signerName", "signerTitle", "urgency", "secrecy")}
-    if not text.strip() or not docs.available():
+    if not text.strip() or not docs.available(type_dir("trat-extract"), fields_dir()):
         return empty
     first, last = split_text(text)
-    found = {f: v for f, v in docs.fields(first, last).items() if v[1] >= MIN_CONFIDENCE}
+    found = {f: v for f, v in docs.fields(fields_dir(), first, last).items() if v[1] >= MIN_CONFIDENCE}
     out = dict(empty)
     if "number" in found:
         value, confidence = found["number"]
@@ -182,7 +232,7 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     if "signer" in found:
         value, confidence = found["signer"]
         out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký cuối văn bản")
-    out["docType"] = doc_type(first, last, catalog(data, "docTypes"), "Phân loại theo nội dung và thể thức")
+    out["docType"] = doc_type("trat-extract", first, last, catalog(data, "docTypes"), "Phân loại theo nội dung và thể thức")
     out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
     out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
     return out
@@ -191,10 +241,10 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
 def classify(data: dict, images: list[Image.Image]) -> dict:
     text = "\n".join(t for t in (data.get("abstract") or "", data.get("text") or "") if t)
     out = {"docType": None, "field": None, "urgency": None, "secrecy": None, "abstractText": None}
-    if not text.strip() or not docs.available():
+    if not text.strip() or not docs.available(type_dir("trat-classify")):
         return out
     first, last = split_text(text)
-    out["docType"] = doc_type(first, last, catalog(data, "docTypes"), "Phân loại theo trích yếu và dự thảo")
+    out["docType"] = doc_type("trat-classify", first, last, catalog(data, "docTypes"), "Phân loại theo trích yếu và dự thảo")
     out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
     out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
     return out
@@ -279,10 +329,10 @@ HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": ex
 def warmup() -> None:
     """Nạp sẵn model khi máy chủ khởi động: lần gọi đầu khỏi chờ nạp, vì hệ thống chỉ chờ trat-extract 20 giây."""
     try:
-        if docs.available():
-            docs.doc_type("Quyết định")
-            docs.fields("Số: 1/QĐ-UBND")
+        if docs.available(type_dir("trat-extract"), fields_dir()):
+            docs.doc_type(type_dir("trat-extract"), "Quyết định")
+            docs.fields(fields_dir(), "Số: 1/QĐ-UBND")
         engine.detector()
-        engine.recognizer(models.weights_path(store.get_setting("default_model", "base")))
+        engine.recognizer(ocr_weights())
     except Exception as error:  # nạp sẵn hỏng thì lần gọi đầu nạp lại, không làm chết máy chủ
         print(f"không nạp sẵn được model của provider: {error!r}", flush=True)

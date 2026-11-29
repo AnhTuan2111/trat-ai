@@ -8,9 +8,9 @@ Những gì đang có trên `main`. Chỉ ghi sự thật.
 trat-ai/
 ├── trat/          thư viện dùng chung, scripts/ và server/ đều import
 ├── scripts/       lệnh chạy tay hay chạy nền: python -m scripts.<tên> ...
-├── server/        FastAPI: API, hàng chờ, dataset, SQLite
+├── server/        FastAPI: trang web, provider /v1, SQLite
 ├── web/           React 19, Vite, Tailwind 4
-├── tools/         offline_check.py
+├── tools/         offline_check.py, make_logo.py
 ├── docs/          vision, conventions, research, decisions
 └── experiments/scores/   điểm CER đã chấm
 ```
@@ -58,27 +58,33 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `doc_text` | lấy chữ trang đầu, trang cuối của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
 | `train_doc` | fine-tune BamiBERT cho phân loại và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
+| `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
 
-## Web lab
+## Web
 
-- `server/` dùng FastAPI. Tệp thả lên, lịch sử chạy và cài đặt lưu trong SQLite ở `app_data/`. Mỗi lúc chỉ chạy một
-  việc nền (`server/jobs.py`). Việc nền gọi các lệnh trong `scripts/` và ghi log ở `app_data/jobs/`.
-- Mỗi dataset có một split (train, val, test, nháp), đoán theo tên tệp hay do người gán (`server/labels.py`). Server
-  không cho train trên tập test, không cho chấm model trên dataset nó đã học.
-- Lệnh `npm run build` của web build ra `web/dist/`, và FastAPI phục vụ luôn trang này.
-- `start.ps1` nạp `.env` rồi bật server.
+- `server/` dùng FastAPI, `web/` dựng bằng React; lệnh `npm run build` của web build ra `web/dist/`, và FastAPI phục vụ
+  luôn trang này. `start.ps1` nạp `.env` rồi bật server.
+- Bốn trang: Chạy thử (`/api/files`, `/api/try`, `server/playground.py`), Model (`/api/models`), Benchmark
+  (`/api/benchmark/<model>`), API key (`/api/keys`). Chạy thử dựng đầu vào như hệ thống quản lý văn bản dựng rồi gọi
+  chính các hàm của provider.
+- Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là các biến `color/*`,
+  `web/src/components/ui.tsx` và `blocks.tsx` là các component cùng tên. Sửa một bên thì sửa cả bên kia.
+- Tệp tải lên, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`).
 - Đặt `TRAT_ADMIN_PASSWORD` thì mọi đường `/api` cần đăng nhập (`server/auth.py`): một tài khoản lấy từ biến môi trường,
   cookie phiên ký bằng HMAC, không lưu ở server. Để trống thì không cần đăng nhập.
-- Đặt `TRAT_GPU_WORKER=1` thì server không tự chạy việc fine-tune và chấm điểm mà để GPU worker nhận (`server/worker.py`,
-  `tools/gpu_worker.py`). Vì sao làm vậy: [docs/decisions/0001-gpu-worker.md](docs/decisions/0001-gpu-worker.md).
+- Train và chấm điểm không có trên web: chạy các lệnh trong `scripts/` ở máy train
+  ([docs/decisions/0002-web-for-users.md](docs/decisions/0002-web-for-users.md)).
 
 ## Provider cho hệ thống quản lý văn bản
 
-- `server/provider.py` mở `/v1/models` và `/v1/chat/completions` theo chuẩn API của OpenAI, xác thực bằng
-  `TRAT_API_TOKEN`. Hệ thống thêm Trát làm một kết nối model rồi chọn model `trat-*` cho từng tác vụ.
-- `trat-ocr` OCR cả trang bằng model VietOCR mặc định của web lab; `trat-sign-layout` dùng luật bố cục trên các dòng hệ
-  thống gửi kèm; `trat-extract`, `trat-classify` dùng hai bản BamiBERT ở `model/doc/type` và `model/doc/fields`
-  (`trat/docmodel.py`).
+- `server/provider.py` mở `/v1/models` và `/v1/chat/completions` theo chuẩn API của OpenAI. Hệ thống thêm Trát làm
+  một kết nối model rồi chọn model `trat-*` cho từng tác vụ. Key là `TRAT_API_TOKEN` hay key tạo trên trang API key;
+  mỗi request ghi một dòng vào bảng `api_calls` (giờ, key, model, thời gian, mã lỗi, không có nội dung).
+- `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm;
+  `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`).
+- Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.
+  `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
+  thì dùng `model/doc/type`, `model/doc/fields` và model VietOCR trong cài đặt `default_model`.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
 
 ## Deploy

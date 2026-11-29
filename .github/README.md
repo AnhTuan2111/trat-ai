@@ -21,9 +21,12 @@ Chữ *trát* (劄) là từ Hán Việt, thời xưa dùng để chỉ văn b�
 - Tìm chỗ điền số và ngày theo bố cục văn bản quy định ở Nghị định 30/2020/NĐ-CP. PDF có lớp text thì đọc thẳng, bản scan
   thì đi qua OCR.
 - Tìm con dấu trên trang scan.
-- Có web lab để thử model trên tệp thật, gắn label, gom dataset, fine-tune và so model trên cùng một tập test.
+- Trích số ký hiệu, ngày ban hành, trích yếu, người ký và phân loại loại văn bản bằng BamiBERT fine-tune.
+- Trát là một provider nói chuẩn API của OpenAI: mỗi tác vụ là một model `trat-*` (`trat-ocr`, `trat-extract`,
+  `trat-classify`, `trat-sign-layout`), hệ thống khác gọi qua `/v1/chat/completions`.
+- Có trang web để chạy thử bốn model trên tệp thật, tạo API key, xem benchmark và lịch sử phát hành model.
 
-Các tác vụ khác (trích thông tin, phân loại, tóm tắt) chưa làm; kế hoạch ở [docs/vision.md](../docs/vision.md).
+Các tác vụ khác (tóm tắt, chuyển xử lý, văn bản liên quan) chưa làm; kế hoạch ở [docs/vision.md](../docs/vision.md).
 
 ## Chạy thử
 

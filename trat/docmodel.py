@@ -16,6 +16,7 @@ from trat import ROOT
 FIELDS = ["number", "date", "summary", "signer"]
 LABELS = ["O"] + [f"{prefix}-{field}" for field in FIELDS for prefix in ("B", "I")]
 FIRST_TOKENS, LAST_TOKENS = 896, 384
+# chỗ để model khi máy chủ chưa có model/releases.json (server/releases.py), như lúc chạy ở máy cá nhân
 TYPE_DIR = ROOT / "model" / "doc" / "type"
 FIELDS_DIR = ROOT / "model" / "doc" / "fields"
 
@@ -80,45 +81,49 @@ def to_date(span: str) -> str:
 
 
 class DocModels:
-    """Nạp hai model một lần, chạy trên CPU. Thiếu thư mục model thì available() trả False."""
+    """Nạp model theo thư mục và giữ trong bộ nhớ, chạy trên CPU. Mỗi loại (phân loại, trích thông tin) chỉ giữ một bản:
+    gọi với thư mục khác (phát hành bản mới) thì bản cũ được bỏ để khỏi tốn RAM."""
 
-    def __init__(self, type_dir: Path = TYPE_DIR, fields_dir: Path = FIELDS_DIR):
-        self.type_dir, self.fields_dir = type_dir, fields_dir
+    def __init__(self):
         self.lock = threading.Lock()
-        self._loaded = False
+        self._models: dict[str, tuple[Path, object, object]] = {}
 
-    def available(self) -> bool:
-        return (self.type_dir / "config.json").exists() and (self.fields_dir / "config.json").exists()
+    @staticmethod
+    def available(*folders: Path | None) -> bool:
+        return all(folder is not None and (folder / "config.json").exists() for folder in folders)
 
-    def _load(self):
-        if self._loaded:
-            return
+    def _get(self, kind: str, folder: Path):
+        cached = self._models.get(kind)
+        if cached and cached[0] == folder:
+            return cached[1], cached[2]
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
         import torch
         from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
         self.torch = torch
-        self.tokenizer = AutoTokenizer.from_pretrained(self.fields_dir)
-        self.type_model = AutoModelForSequenceClassification.from_pretrained(self.type_dir).eval()
-        self.fields_model = AutoModelForTokenClassification.from_pretrained(self.fields_dir).eval()
-        self.classes = json.loads((self.type_dir / "report.json").read_text(encoding="utf-8"))["classes"]
-        self._loaded = True
+        self._models.pop(kind, None)
+        loader = AutoModelForSequenceClassification if kind == "type" else AutoModelForTokenClassification
+        model = loader.from_pretrained(folder).eval()
+        tokenizer = AutoTokenizer.from_pretrained(folder)
+        self._models[kind] = (folder, model, tokenizer)
+        return model, tokenizer
 
-    def _run(self, model, first: str, last: str):
-        text, ids, offsets = encode(self.tokenizer, first, last)
+    def _run(self, model, tokenizer, first: str, last: str):
+        text, ids, offsets = encode(tokenizer, first, last)
         with self.torch.no_grad():
             logits = model(input_ids=self.torch.tensor([ids])).logits[0]
         return text, offsets, logits.float().softmax(-1)
 
-    def doc_type(self, first: str, last: str = "") -> tuple[str, float]:
+    def doc_type(self, folder: Path, first: str, last: str = "") -> tuple[str, float]:
         with self.lock:
-            self._load()
-            _, _, probs = self._run(self.type_model, first, last)
+            model, tokenizer = self._get("type", folder)
+            _, _, probs = self._run(model, tokenizer, first, last)
+        classes = json.loads((folder / "report.json").read_text(encoding="utf-8"))["classes"]
         k = int(probs.argmax())
-        return self.classes[k], float(probs[k])
+        return classes[k], float(probs[k])
 
-    def fields(self, first: str, last: str = "") -> dict[str, tuple[str, float]]:
+    def fields(self, folder: Path, first: str, last: str = "") -> dict[str, tuple[str, float]]:
         with self.lock:
-            self._load()
-            text, offsets, probs = self._run(self.fields_model, first, last)
+            model, tokenizer = self._get("fields", folder)
+            text, offsets, probs = self._run(model, tokenizer, first, last)
         return extract(probs, offsets, text)

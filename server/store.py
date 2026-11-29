@@ -1,4 +1,4 @@
-"""Lưu tệp đã thả lên, lịch sử chạy và cài đặt vào SQLite trong app_data/. Không cần máy chủ database riêng."""
+"""Lưu tệp đã thả lên, cài đặt, API key và lịch sử gọi /v1 vào SQLite trong app_data/. Không cần máy chủ database riêng."""
 import json
 import sqlite3
 import threading
@@ -22,11 +22,12 @@ def _connect() -> sqlite3.Connection:
     connection.executescript("""
         create table if not exists files (
             id text primary key, name text, kind text, pages integer, size integer, has_text integer, created real);
-        create table if not exists runs (
-            id text primary key, file_id text, file_name text, page integer, task text, model text,
-            seconds real, summary text, result text, created real);
         create table if not exists settings (key text primary key, value text);
-        create table if not exists jobs (id text primary key, created real, status text, data text);
+        create table if not exists api_keys (
+            id text primary key, name text, prefix text, hash text unique, created real, revoked real);
+        create table if not exists api_calls (
+            id integer primary key autoincrement, ts real, key_id text, model text, ms integer, status integer);
+        create index if not exists api_calls_ts on api_calls (ts);
     """)
     return connection
 
@@ -71,29 +72,6 @@ def delete_file(file_id: str) -> None:
         _db.commit()
 
 
-def add_run(run: dict) -> None:
-    with _lock:
-        _db.execute("insert into runs values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (run["id"], run["file_id"], run["file_name"], run["page"], run["task"], run["model"],
-                     run["seconds"], run["summary"], json.dumps(run, ensure_ascii=False), run["created"]))
-        _db.commit()
-
-
-def list_runs(limit: int = 200) -> list[dict]:
-    rows = _all("select id, file_id, file_name, page, task, model, seconds, summary, created from runs "
-                "order by created desc limit ?", (limit,))
-    return [dict(row) for row in rows]
-
-
-def get_run(run_id: str) -> dict | None:
-    row = _one("select result from runs where id = ?", (run_id,))
-    return json.loads(row["result"]) if row else None
-
-
-def count(table: str) -> int:
-    return _one(f"select count(*) from {table}")[0]
-
-
 def get_setting(key: str, default: str | None = None) -> str | None:
     row = _one("select value from settings where key = ?", (key,))
     return row["value"] if row else default
@@ -105,17 +83,47 @@ def set_setting(key: str, value: str) -> None:
         _db.commit()
 
 
-def save_job(job: dict) -> None:
+# ---- API key của bên gọi /v1 và lịch sử gọi. Chỉ lưu bản băm SHA-256 của key; key gốc hiện một lần lúc tạo.
+
+def add_key(key_id: str, name: str, prefix: str, digest: str) -> dict:
     with _lock:
-        _db.execute("insert into jobs values (?, ?, ?, ?) on conflict(id) do update set status = excluded.status, "
-                    "data = excluded.data", (job["id"], job["created"], job["status"], json.dumps(job, ensure_ascii=False)))
+        _db.execute("insert into api_keys values (?, ?, ?, ?, ?, null)", (key_id, name, prefix, digest, time.time()))
+        _db.commit()
+    return next(k for k in list_keys() if k["id"] == key_id)
+
+
+def find_key(digest: str) -> dict | None:
+    row = _one("select * from api_keys where hash = ? and revoked is null", (digest,))
+    return dict(row) if row else None
+
+
+def revoke_key(key_id: str) -> bool:
+    with _lock:
+        changed = _db.execute("update api_keys set revoked = ? where id = ? and revoked is null", (time.time(), key_id)).rowcount
+        _db.commit()
+    return bool(changed)
+
+
+def list_keys() -> list[dict]:
+    """Key còn dùng được, kèm số lần gọi và lần gọi gần nhất; key thu hồi thì ẩn."""
+    rows = _all("select k.id, k.name, k.prefix, k.created, count(c.id) as calls, max(c.ts) as last_used "
+                "from api_keys k left join api_calls c on c.key_id = k.id where k.revoked is null "
+                "group by k.id order by k.created desc")
+    return [dict(row) for row in rows]
+
+
+def key_usage(key_id: str) -> dict:
+    row = _one("select count(*) as calls, max(ts) as last_used from api_calls where key_id = ?", (key_id,))
+    return dict(row)
+
+
+def add_call(key_id: str, model: str, ms: int, status: int) -> None:
+    with _lock:
+        _db.execute("insert into api_calls (ts, key_id, model, ms, status) values (?, ?, ?, ?, ?)",
+                    (time.time(), key_id, model, ms, status))
         _db.commit()
 
 
-def get_job(job_id: str) -> dict | None:
-    row = _one("select data from jobs where id = ?", (job_id,))
-    return json.loads(row["data"]) if row else None
-
-
-def list_jobs(limit: int = 300) -> list[dict]:
-    return [json.loads(row["data"]) for row in _all("select data from jobs order by created desc limit ?", (limit,))]
+def calls(model: str, since: float) -> list[dict]:
+    rows = _all("select ts, ms, status from api_calls where model = ? and ts >= ? order by ts", (model, since))
+    return [dict(row) for row in rows]

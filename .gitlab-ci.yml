@@ -17,10 +17,9 @@
 #   SSH_DEPLOY_KEY     (File) khoá riêng SSH của DEPLOY_USER, dành riêng cho Trát
 #   TRAT_BIND          <ip>:<cổng> mở trên máy chủ cho container, ghi vào .env
 #   TRAT_URL           địa chỉ người dùng mở, hiện ở mục Environments
-#   TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD (Masked)   tài khoản đăng nhập web lab
+#   TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD (Masked)   tài khoản đăng nhập web
 #   TRAT_SECRET        (Masked) khoá ký cookie phiên; đổi thì mọi người phải đăng nhập lại
-#   TRAT_WORKER_TOKEN  (Masked) token GPU worker dùng để nhận việc fine-tune
-#   TRAT_API_TOKEN     (Masked) API key hệ thống quản lý văn bản dùng để gọi provider /v1
+#   TRAT_API_TOKEN     (Masked) API key của cấu hình máy chủ cho provider /v1; key khác tạo trên trang API key
 
 workflow:
   rules:
@@ -98,9 +97,8 @@ deploy:
     - ssh "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
     - scp deploy/compose.yaml "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/compose.yaml"
     # .env đi qua stdin của ssh, không nằm trên dòng lệnh, nên không hiện trong log
-    - printf 'TRAT_IMAGE=%s\nTRAT_BIND=%s\nTRAT_ADMIN_USER=%s\nTRAT_ADMIN_PASSWORD=%s\nTRAT_SECRET=%s\nTRAT_WORKER_TOKEN=%s\nTRAT_API_TOKEN=%s\n'
-        "$TRAT_IMAGE" "$TRAT_BIND" "${TRAT_ADMIN_USER:-admin}" "$TRAT_ADMIN_PASSWORD" "$TRAT_SECRET" "${TRAT_WORKER_TOKEN:-}"
-        "${TRAT_API_TOKEN:-}"
+    - printf 'TRAT_IMAGE=%s\nTRAT_BIND=%s\nTRAT_ADMIN_USER=%s\nTRAT_ADMIN_PASSWORD=%s\nTRAT_SECRET=%s\nTRAT_API_TOKEN=%s\n'
+        "$TRAT_IMAGE" "$TRAT_BIND" "${TRAT_ADMIN_USER:-admin}" "$TRAT_ADMIN_PASSWORD" "$TRAT_SECRET" "${TRAT_API_TOKEN:-}"
         | ssh "$DEPLOY_USER@$DEPLOY_HOST" "umask 077 && cat > '$DEPLOY_PATH/.env'"
     - ssh "$DEPLOY_USER@$DEPLOY_HOST" "cd '$DEPLOY_PATH' && docker compose pull && docker compose up -d --remove-orphans && docker compose ps"
     - |

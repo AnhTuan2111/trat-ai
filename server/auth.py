@@ -1,10 +1,11 @@
-"""Đăng nhập cho web lab và token cho GPU worker.
+"""Đăng nhập cho trang web và API key cho bên gọi provider /v1.
 
 Tài khoản và khoá lấy từ biến môi trường, không ghi trong repo:
     TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD   một tài khoản duy nhất; để trống mật khẩu thì tắt đăng nhập (chạy ở máy cá nhân)
     TRAT_SECRET                            khoá ký cookie phiên; đổi khoá thì mọi người phải đăng nhập lại
-    TRAT_WORKER_TOKEN                      token GPU worker gửi trong header Authorization: Bearer <token>
-    TRAT_API_TOKEN                         API key của hệ thống gọi provider /v1 (server/provider.py)
+    TRAT_API_TOKEN                         API key của cấu hình máy chủ cho /v1 (server/provider.py); không thu hồi
+                                           được trên web
+Ngoài key đó, /v1 nhận các key tạo trên trang API key: máy chủ chỉ lưu bản băm SHA-256 (bảng api_keys).
 
 Cookie phiên là "<tên>.<hạn>.<chữ ký HMAC>", không lưu gì ở máy chủ. Trình duyệt gửi cookie theo mọi request cùng
 domain, kể cả thẻ <img>, nên ảnh trang và ảnh dòng chữ dưới /api cũng được bảo vệ.
@@ -22,8 +23,11 @@ COOKIE = "trat_session"
 LIFETIME = 30 * 24 * 3600
 
 
-def _env(name: str) -> str:
+def env(name: str) -> str:
     return os.environ.get(name, "").strip()
+
+
+_env = env
 
 
 def enabled() -> bool:
@@ -72,18 +76,18 @@ def session_user(request: Request) -> str | None:
     return username
 
 
-def _bearer(request: Request, name: str) -> bool:
-    token = _env(name)
+def api_key_id(request: Request) -> str | None:
+    """"env" cho key của cấu hình máy chủ, id của key tạo trên web, hay None khi key sai hoặc đã thu hồi."""
     header = request.headers.get("authorization", "")
-    return bool(token) and hmac.compare_digest(header.encode(), f"Bearer {token}".encode())
-
-
-def is_worker(request: Request) -> bool:
-    return _bearer(request, "TRAT_WORKER_TOKEN")
-
-
-def is_api_client(request: Request) -> bool:
-    return _bearer(request, "TRAT_API_TOKEN")
+    if not header.lower().startswith("bearer "):
+        return None
+    token = header[7:].strip()
+    server_token = _env("TRAT_API_TOKEN")
+    if server_token and hmac.compare_digest(token.encode(), server_token.encode()):
+        return "env"
+    from . import store  # store mở SQLite lúc nhập; nhập ở đây để auth dùng được khi chưa có thư mục app_data
+    row = store.find_key(hashlib.sha256(token.encode()).hexdigest()) if token else None
+    return row["id"] if row else None
 
 
 def is_https(request: Request) -> bool:
@@ -93,15 +97,14 @@ def is_https(request: Request) -> bool:
 
 async def guard(request: Request, call_next):
     """Middleware: mọi đường /api cần phiên đăng nhập, trừ /api/auth và /api/health (healthcheck của Docker và job
-    deploy gọi, không có cookie); /api/worker chỉ nhận token của worker; /v1 (provider) chỉ nhận
-    TRAT_API_TOKEN."""
+    deploy gọi, không có cookie); /v1 (provider) cần API key, id của key ghi vào request.state để provider ghi lịch
+    sử gọi."""
     path = request.url.path
     if path.startswith("/v1/"):
-        if not is_api_client(request):
+        key = api_key_id(request)
+        if not key:
             return JSONResponse({"error": {"message": "sai API key của Trát", "type": "invalid_api_key"}}, status_code=401)
-    elif path.startswith("/api/worker/"):
-        if not is_worker(request):
-            return JSONResponse({"detail": "sai token của GPU worker"}, status_code=401)
+        request.state.api_key = key
     elif enabled() and path.startswith("/api/") and not path.startswith("/api/auth/") and path != "/api/health":
         if not session_user(request):
             return JSONResponse({"detail": "chưa đăng nhập"}, status_code=401)
