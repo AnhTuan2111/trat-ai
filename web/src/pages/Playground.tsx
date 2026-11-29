@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 import { api, pageUrl, type FileItem, type ModelId, type TryResult } from '../api'
 import { CodeBlock, FieldRow } from '../components/blocks'
 import { DropZone } from '../components/DropZone'
-import { Badge, Button, buttonClass, Empty, PageHeader, Panel, SkeletonRows, Tabs } from '../components/ui'
+import { Badge, Button, buttonClass, Empty, PageHeader, Panel, Select, SkeletonRows, Tabs } from '../components/ui'
 
 const MODELS: { id: ModelId; name: string }[] = [
   { id: 'trat-ocr', name: 'trat-ocr' },
@@ -163,9 +163,9 @@ export function PlaygroundPage() {
     <>
       <PageHeader title="Chạy thử" />
       <Panel bodyClass="flex flex-wrap items-center gap-3 p-3">
-        <select className="input w-72" aria-label="Tệp" value={fileId} onChange={(event) => { setFileId(event.target.value); setPage(0) }}>
+        <Select className="w-72" aria-label="Tệp" value={fileId} onChange={(event) => { setFileId(event.target.value); setPage(0) }}>
           {files.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select>
+        </Select>
         <label className={buttonClass('outline', 'cursor-pointer')}>
           Tải tệp lên
           <input ref={upload} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" multiple hidden onChange={(event) => uploadFiles(event.target.files)} />

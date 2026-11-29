@@ -16,18 +16,24 @@ export function ApiKeysPage() {
   const { data, error, reload } = useLoad(api.keys)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState('')
   const [created, setCreated] = useState<{ name: string; key: string } | null>(null)
 
   async function create(event: React.FormEvent) {
     event.preventDefault()
+    if (!name.trim()) {
+      setProblem('Nhập tên bên sẽ gọi Trát trước, ví dụ QLVB bản dev, để sau này biết key nào của ai.')
+      return
+    }
     setBusy(true)
+    setProblem('')
     try {
       const key = await api.createKey(name)
       setCreated({ name: key.name, key: key.key })
       setName('')
       reload()
-    } catch (problem) {
-      toast.error((problem as Error).message)
+    } catch (error) {
+      setProblem(`Không tạo được key: ${(error as Error).message}`)
     } finally {
       setBusy(false)
     }
@@ -58,9 +64,14 @@ export function ApiKeysPage() {
         <Panel
           title="Key đang dùng"
           action={
-            <form onSubmit={create} className="flex items-center gap-2">
-              <input className="input w-72" placeholder="Tên bên gọi, ví dụ QLVB bản dev" value={name} onChange={(event) => setName(event.target.value)} aria-label="Tên key" />
-              <Button variant="primary" type="submit" busy={busy} disabled={!name.trim()}>Tạo key</Button>
+            <form onSubmit={create} className="flex flex-col items-end gap-1.5">
+              <span className="flex items-center gap-2">
+                <input className="input w-72" placeholder="Tên bên gọi, ví dụ QLVB bản dev" value={name} aria-label="Tên key"
+                  aria-invalid={problem ? true : undefined} aria-describedby={problem ? 'key-problem' : undefined}
+                  onChange={(event) => { setName(event.target.value); setProblem('') }} />
+                <Button variant="primary" type="submit" busy={busy}>Tạo key</Button>
+              </span>
+              {problem && <span id="key-problem" role="alert" className="max-w-[26rem] text-right text-[13px] font-medium text-son">{problem}</span>}
             </form>
           }
           bodyClass="px-4 pt-2 pb-4"

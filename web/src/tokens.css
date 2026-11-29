@@ -9,7 +9,7 @@
   --paper: #f3f5fa;
   --surface: #fcfdff;
   --sunken: #e9edf6;
-  --line: #d7ddea;
+  --line: #b9c1d6;
   --field: #5b6790;
   --ink: #0c1430;
   --ink-2: #38436a;
@@ -23,6 +23,8 @@
   --side-ink: #f2f4fc;
   --side-muted: #b8c2e6;
   --side-active: #1f2e66;
+  --code: #0c1430;
+  --on-code: #f2f4fc;
   --shadow-xs: 0 1px 2px rgb(15 27 69 / 0.06);
   --shadow-sm: 0 1px 3px rgb(15 27 69 / 0.06), 0 6px 16px rgb(15 27 69 / 0.05);
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5478' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -33,11 +35,11 @@
   --paper: #0a0f1f;
   --surface: #121a31;
   --sunken: #070b17;
-  --line: #253152;
-  --field: #7884ad;
+  --line: #3a4a78;
+  --field: #94a0c6;
   --ink: #eef1fa;
   --ink-2: #b9c2dc;
-  --muted: #8a95b6;
+  --muted: #a3adcb;
   --son: #ff5b3f;
   --son-soft: #3a1611;
   --on-son: #1a0603;
@@ -47,9 +49,11 @@
   --side-ink: #eef1fa;
   --side-muted: #a3acca;
   --side-active: #22305e;
+  --code: #050811;
+  --on-code: #eef1fa;
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.3);
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a95b6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3adcb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5b3f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 
@@ -74,6 +78,8 @@
   --color-side-ink: var(--side-ink);
   --color-side-muted: var(--side-muted);
   --color-side-active: var(--side-active);
+  --color-code: var(--code);
+  --color-on-code: var(--on-code);
   /* con dấu giữ một màu ở cả hai theme */
   --color-seal: #d8321c;
   --color-sheet: #ffffff;

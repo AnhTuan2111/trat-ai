@@ -2,7 +2,7 @@
 // section Foundation): Button (Default, Outline, Ghost, Danger), Tab, Badge (Son, Secondary). Sửa một bên thì sửa cả
 // bên kia. Mọi màu đi qua token trong tokens.css (bg-surface, text-son...), không viết mã màu ở đây.
 import { LoaderCircle, Moon, Sun } from 'lucide-react'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
 import { useTheme } from '../theme'
 import { useSlidePill } from './useSlidePill'
 
@@ -39,6 +39,17 @@ export function PageHeader({ title, description, action }: { title: string; desc
         <ThemeToggle />
       </div>
     </header>
+  )
+}
+
+// Figma "Select": ô chọn kiểu .input. Chữ đang chọn đặt trong <selectedcontent> để trình duyệt có appearance:
+// base-select cắt chữ dài bằng dấu ba chấm, mũi tên giữ ở mép phải; trình duyệt cũ bỏ qua hai thẻ đó
+export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <select {...props} className={cx('input', className)}>
+      <button type="button"><selectedcontent /></button>
+      {children}
+    </select>
   )
 }
 

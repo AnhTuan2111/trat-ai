@@ -46,6 +46,7 @@ select.input {
 }
 @supports (appearance: base-select) {
   select.input, select.input::picker(select) { appearance: base-select; }
+  /* chữ đang chọn nằm trong <selectedcontent> (xem Select trong ui.tsx) để tên tệp dài cắt bằng dấu ba chấm */
   select.input {
     display: flex;
     align-items: center;

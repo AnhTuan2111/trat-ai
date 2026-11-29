@@ -20,11 +20,11 @@ export function FieldRow({ name, value, confidence, empty = 'không tìm thấy'
   )
 }
 
-// Figma "Code block": nền ink, chữ mono màu side-ink; copy thì có nút chép
+// Figma "Code block": nền code, chữ on-code (tối ở cả hai theme); copy thì có nút chép
 export function CodeBlock({ children, copy }: { children: string; copy?: string }) {
   return (
-    <div className="relative rounded-lg bg-ink">
-      <pre className="measured m-0 overflow-x-auto px-4 py-3.5 text-xs leading-[19px] whitespace-pre-wrap text-side-ink">{children}</pre>
+    <div className="relative rounded-lg bg-code">
+      <pre className="measured m-0 overflow-x-auto px-4 py-3.5 text-xs leading-[19px] whitespace-pre-wrap text-on-code">{children}</pre>
       {copy !== undefined && (
         <button
           type="button"
