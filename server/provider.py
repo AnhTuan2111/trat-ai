@@ -232,7 +232,7 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
         out["abstractText"] = suggested(" ".join(value.split()), confidence, "Dòng trích yếu dưới tên loại văn bản")
     if "signer" in found:
         value, confidence = found["signer"]
-        out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký cuối văn bản")
+        out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký")
     out["docType"] = doc_type("trat-extract", first, last, catalog(data, "docTypes"), "Phân loại theo nội dung và thể thức")
     out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
     out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
