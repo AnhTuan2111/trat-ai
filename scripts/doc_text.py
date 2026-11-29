@@ -11,8 +11,14 @@ ký số ghi số và ngày vào ô chữ ký (form widget) đặt đè lên ch�
 thì OCR thêm phần đầu trang (HEADER của chiều cao) và đặt chữ OCR đó lên trước chữ lớp text. Ảnh trang luôn render
 kèm form widget (pdf_text.open_pdf(forms=True)), không thì OCR cũng chỉ thấy chỗ trống.
 
-Ghi ra <thư mục>/text/<docid>.json (nguồn "text") và <docid>.ocr.json (nguồn "ocr"), mỗi tệp gồm chữ trang đầu và
-trang cuối, mỗi hàng chữ một dòng. Chạy lại thì bỏ qua tệp đã có.
+Khối ký không phải lúc nào cũng ở trang cuối (văn bản có phụ lục, văn bản hợp nhất), nên "last" là trang ký do
+docmodel.signing_page chọn trên lớp text; bản scan không có lớp text thì vẫn lấy trang cuối. Văn bản hợp nhất cũng để
+trống số và ngày ở khối xác thực trên trang ký, nên trang ký có chỗ trống như vậy thì OCR cả trang ký rồi thêm vào cuối
+lớp text những dòng OCR có số, ngày (with_filled).
+
+Ghi ra <thư mục>/text/<docid>.json (nguồn "text") và <docid>.ocr.json (nguồn "ocr"), hay vào --out, mỗi tệp gồm chữ
+trang đầu và trang ký, mỗi hàng chữ một dòng. Chạy lại thì bỏ qua tệp đã có. --first-from <thư mục chữ cũ> lấy lại
+chữ trang đầu từ tệp cùng tên ở thư mục đó, khỏi OCR lại trang đầu.
 """
 import argparse
 import json
@@ -24,6 +30,7 @@ import numpy as np
 import torch
 
 from trat import pdf_text
+from trat.docmodel import signing_page
 from trat.layout_rules import Piece
 from trat.textlines import to_lines
 
@@ -31,6 +38,9 @@ HEADER = 0.35
 # dòng số chỉ có "/..." mà không có con số trước dấu "/", hay dòng ngày thiếu số ngày
 BLANK_NUMBER = re.compile(r"Số\s*:?\s*/", re.IGNORECASE)
 BLANK_DATE = re.compile(r"ngày\s+tháng|ngày\s*\.{2,}|tháng\s+năm\s+\d{4}", re.IGNORECASE)
+# dòng OCR đã có số hay ngày điền đủ (chữ trong ô chữ ký)
+# ("Số: 71/VBHN-NHNN", "Hà Nội, ngày 26 tháng 5 năm 2026"); không lấy "Thông tư số 12/2023" hay ngày hiệu lực ở chú thích
+FILLED = re.compile(r"Số\s*:\s*\d|,\s*ngày\s*\d{1,2}\s*tháng\s*\d{1,2}\s*năm\s*\d{4}")
 
 
 class FullPageOCR:
@@ -66,14 +76,26 @@ def header_text(page, ocr: FullPageOCR) -> str:
     return to_lines(ocr.pieces(image.crop((0, 0, image.width, int(image.height * HEADER)))))
 
 
+def with_filled(text: str, ocr_text: str) -> str:
+    """Giữ lớp text của trang ký, thêm vào cuối những dòng OCR có số hay ngày điền đủ.
+
+    OCR cả trang ký thì đọc sai tên người ký ("Đoền Thái Sơn"), nên chỉ lấy từ OCR những dòng lớp text để trống.
+    Thêm vào cuối để chúng nằm trong LAST_TOKENS token cuối mà model đọc.
+    """
+    filled = [line for line in ocr_text.splitlines() if FILLED.search(line)]
+    return "\n".join([text] + filled)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--weights", help="weights VietOCR dùng để OCR bản scan")
     parser.add_argument("--ocr-copies", type=int, default=0)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--out", type=Path, help="thư mục ghi chữ, mặc định <thư mục>/text")
+    parser.add_argument("--first-from", type=Path, help="thư mục chữ cũ để lấy lại chữ trang đầu")
     args = parser.parse_args()
-    out = args.folder / "text"
+    out = args.out or args.folder / "text"
     out.mkdir(parents=True, exist_ok=True)
     ocr = None
     pdfs = sorted((args.folder / "pdf").glob("*.pdf"))
@@ -94,16 +116,32 @@ def main() -> None:
             ocr = FullPageOCR(args.weights)
         pdf = pdf_text.open_pdf(args.folder / "pdf" / f"{docid}.pdf", forms=True)
         use = ocr if source == "ocr" else None
-        first = page_text(pdf[0], use)
-        header = False
-        if source == "text" and needs_header_ocr(first):
+        old = args.first_from / target.name if args.first_from else None
+        if old and old.exists() and not has_text[docid]:  # bản scan: trang ký vẫn là trang cuối, chép lại nguyên tệp
+            target.write_text(old.read_text(encoding="utf-8"), encoding="utf-8")
+            continue
+        if old and old.exists():
+            saved = json.loads(old.read_text(encoding="utf-8"))
+            first, header = saved["first"], saved.get("header_ocr", False)
+        else:
+            first = page_text(pdf[0], use)
+            header = False
+            if source == "text" and needs_header_ocr(first):
+                if ocr is None:
+                    ocr = FullPageOCR(args.weights)
+                first = header_text(pdf[0], ocr) + "\n" + first
+                header = True
+        sign, sign_ocr = len(pdf) - 1, False
+        if has_text[docid] and len(pdf) > 1:
+            sign = signing_page([""] + [to_lines(pdf_text.pieces(pdf[i])) for i in range(1, len(pdf))])
+        last = page_text(pdf[sign], use) if len(pdf) > 1 else ""
+        if source == "text" and last and (BLANK_NUMBER.search(last) or BLANK_DATE.search(last)):
             if ocr is None:
                 ocr = FullPageOCR(args.weights)
-            first = header_text(pdf[0], ocr) + "\n" + first
-            header = True
-        last = page_text(pdf[len(pdf) - 1], use) if len(pdf) > 1 else ""
+            last, sign_ocr = with_filled(last, page_text(pdf[sign], ocr)), True
         target.write_text(json.dumps({"docid": docid, "source": source, "pages": len(pdf), "header_ocr": header,
-                                      "first": first, "last": last}, ensure_ascii=False), encoding="utf-8")
+                                      "sign_page": sign, "sign_ocr": sign_ocr, "first": first, "last": last},
+                                     ensure_ascii=False), encoding="utf-8")
         print(f"{number}/{len(jobs)} {docid} {source}", flush=True)
 
 

@@ -4,11 +4,12 @@
         --text before=datasets/docs/text-noforms after=datasets/docs/text --out experiments/scores/doc_bench.json
 
 Mỗi văn bản test được chấm trên ba loại chữ:
-- "qlvb": chỉ lớp text của PDF, không OCR gì thêm. Hệ thống quản lý văn bản đọc lớp text như vậy rồi gửi sang Trát,
+- "qlvb": chỉ lớp text của PDF, không OCR gì thêm, các trang nối liền rồi tách bằng server.provider.split_text như máy
+  chủ. Hệ thống quản lý văn bản đọc lớp text như vậy rồi gửi sang Trát,
   nên văn bản ký số tới tay model với số và ngày để trống (hệ thống ký số ghi hai thứ đó vào ô chữ ký, không vào lớp
   text). Chỉ có ở PDF có lớp text.
 - "<nhãn>.text": tệp <docid>.json trong thư mục chữ đó: lớp text, cộng OCR phần đầu trang khi lớp text để trống số, ngày.
-- "<nhãn>.ocr": tệp <docid>.ocr.json: OCR cả trang đầu và trang cuối.
+- "<nhãn>.ocr": tệp <docid>.ocr.json: OCR cả trang đầu và trang ký (bản scan không có lớp text thì là trang cuối).
 Chỉ chấm những văn bản có đủ tệp ở mọi thư mục chữ, để các cột so trên cùng một tập văn bản.
 
 Mỗi model ghi "<nhãn>=<thư mục phân loại>,<thư mục trích thông tin>". Một trường tính là đúng khi giá trị model trả ra
@@ -23,6 +24,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
 
 from scripts.train_doc import BASE, extract, predict_logits, rule_fields, same
+from server.provider import split_text
 from trat import docmodel, pdf_text
 from trat.docmodel import FIELDS, to_date
 from trat.textlines import to_lines
@@ -32,8 +34,9 @@ def qlvb_text(pdf_path: Path) -> dict | None:
     pdf = pdf_text.open_pdf(pdf_path)
     if not pdf_text.has_good_text(pdf[0]):
         return None
-    last = to_lines(pdf_text.pieces(pdf[len(pdf) - 1])) if len(pdf) > 1 else ""
-    return {"first": to_lines(pdf_text.pieces(pdf[0])), "last": last}
+    pages = [to_lines(pdf_text.pieces(pdf[i])) for i in range(len(pdf))]
+    first, last = split_text("\n".join(pages))  # tách như máy chủ
+    return {"first": first, "last": last}
 
 
 def correct(field: str, got: str, meta: dict) -> bool:
@@ -47,6 +50,8 @@ def main() -> None:
     parser.add_argument("--models", nargs="+", required=True)
     parser.add_argument("--text", nargs="+", required=True, help="<nhãn>=<thư mục chữ>")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--split", type=Path, help="tệp chia tập lấy danh sách test, mặc định <thư mục>/split.json; dùng bản "
+                                                   "lưu cũ để so với các lượt trước khi train đã thêm văn bản mới vào test")
     parser.add_argument("--examples", action="store_true", help="ghi thêm đáp án và giá trị model trả cho từng văn bản")
     args = parser.parse_args()
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
@@ -57,7 +62,7 @@ def main() -> None:
         except json.JSONDecodeError:
             continue
         meta[row["docid"]] = row
-    test = json.loads((args.folder / "split.json").read_text(encoding="utf-8"))["test"]
+    test = json.loads((args.split or args.folder / "split.json").read_text(encoding="utf-8"))["test"]
     dirs = dict(t.split("=", 1) for t in args.text)
 
     inputs = {}  # tên loại chữ -> {docid: {"first", "last"}}

@@ -53,7 +53,7 @@ def find_date(date: str, folded: str) -> tuple[int, int] | None:
     return match.span() if match else None
 
 
-def load(folder: Path):
+def load(folder: Path, text_dir: Path | None = None):
     meta = {}
     for line in (folder / "meta.jsonl").read_text(encoding="utf-8").splitlines():
         try:
@@ -62,7 +62,7 @@ def load(folder: Path):
             continue
         meta[row["docid"]] = row
     docs = []
-    for path in sorted((folder / "text").glob("*.json")):
+    for path in sorted((text_dir or folder / "text").glob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         if doc["docid"] in meta and doc["first"].strip():
             docs.append({**doc, "meta": meta[doc["docid"]]})
@@ -182,12 +182,13 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--lr", type=float, default=3e-5)
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--text", type=Path, help="thư mục chữ do scripts.doc_text ghi, mặc định <thư mục>/text")
     args = parser.parse_args()
     random.seed(0)
     torch.manual_seed(0)
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     tokenizer = AutoTokenizer.from_pretrained(BASE)
-    docs = load(args.folder)
+    docs = load(args.folder, args.text)
     parts = split(args.folder, docs)
     part_of = {docid: name for name, ids in parts.items() for docid in ids}
     items = {"train": [], "val": [], "test": []}

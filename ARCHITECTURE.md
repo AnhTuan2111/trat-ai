@@ -55,7 +55,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `inspect_pdf`, `plot_log` | xem nhanh PDF; vẽ đường loss từ log train |
 | `run_all.sh` | train lần lượt nhiều cấu hình rồi chấm mọi model trên cùng các tập test |
 | `gov_docs` | tải văn bản kèm đáp án (số, ngày, loại, trích yếu, người ký) từ cổng văn bản Chính phủ vào `datasets/docs` |
-| `doc_text` | lấy chữ trang đầu, trang cuối của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
+| `doc_text` | lấy chữ trang đầu và trang ký (`docmodel.signing_page`) của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
 | `train_doc` | fine-tune BamiBERT cho phân loại và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
@@ -81,7 +81,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   một kết nối model rồi chọn model `trat-*` cho từng tác vụ. Key là `TRAT_API_TOKEN` hay key tạo trên trang API key;
   mỗi request ghi một dòng vào bảng `api_calls` (giờ, key, model, thời gian, mã lỗi, không có nội dung).
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm;
-  `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`).
+  `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một
+  chuỗi; `split_text` đưa riêng đoạn quanh khối ký (`docmodel.signing_part`) để model thấy người ký.
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
   thì dùng `model/doc/type`, `model/doc/fields` và model VietOCR trong cài đặt `default_model`.

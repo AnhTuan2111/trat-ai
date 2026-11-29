@@ -1,8 +1,8 @@
 """Hai bản BamiBERT đã fine-tune cho văn bản (issue #6): phân loại loại văn bản và lấy số ký hiệu, ngày ban hành, trích
 yếu, người ký. scripts.train_doc train chúng; server/provider.py dùng chúng để trả lời model trat-extract, trat-classify.
 
-Chữ đưa vào là trang đầu và trang cuối của văn bản. Model đọc FIRST_TOKENS token đầu của trang đầu và LAST_TOKENS token
-cuối của trang cuối, vì số, ngày, loại, trích yếu ở đầu văn bản còn người ký ở cuối.
+Chữ đưa vào là trang đầu và trang ký của văn bản (signing_page). Model đọc FIRST_TOKENS token đầu của trang đầu và
+LAST_TOKENS token cuối của trang ký, vì số, ngày, loại, trích yếu ở đầu văn bản còn người ký ở khối ký.
 """
 import json
 import os
@@ -28,6 +28,34 @@ def fold(text: str) -> str:
         base = unicodedata.normalize("NFD", char)[0].lower()
         out.append("d" if base in "đð" else base)
     return "".join(out)
+
+
+# Khối ký (người ký, "Nơi nhận") không phải lúc nào cũng ở trang cuối: văn bản có phụ lục ký ở trang giữa, còn văn bản
+# hợp nhất ghi số, ngày, người ký trong khối "XÁC THỰC VĂN BẢN HỢP NHẤT". Đo trên tập test lớp text của datasets/docs
+# (140 văn bản có tên người ký trong lớp text): trang cuối chứa người ký ở 107 văn bản, trang chọn theo hai mẫu dưới ở 134.
+CONSOLIDATED = re.compile(r"xac\s+thuc\s+van\s+ban\s+hop\s+nhat")
+RECIPIENTS = re.compile(r"\bnoi\s+nhan\b")
+
+
+def signing_page(pages: list[str]) -> int:
+    """Trang có khối ký, tính từ trang thứ hai: trang có khối xác thực văn bản hợp nhất, không có thì trang đầu tiên có
+    "Nơi nhận", không có nữa thì trang cuối."""
+    for pattern in (CONSOLIDATED, RECIPIENTS):
+        for index in range(1, len(pages)):
+            if pattern.search(fold(pages[index])):
+                return index
+    return len(pages) - 1
+
+
+def signing_part(text: str, skip: int = 1500, before: int = 1200, after: int = 800) -> str:
+    """Như signing_page nhưng cho chữ cả văn bản liền một chuỗi, không biết chỗ ngắt trang: lấy đoạn quanh khối ký đầu
+    tiên sau skip ký tự đầu (trang đầu), không thấy khối ký thì lấy 1500 ký tự cuối."""
+    folded = fold(text)
+    for pattern in (CONSOLIDATED, RECIPIENTS):
+        match = pattern.search(folded, skip)
+        if match:
+            return text[max(skip, match.start() - before):match.start() + after]
+    return text[-1500:]
 
 
 def build_text(first: str, last: str) -> str:

@@ -26,7 +26,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from PIL import Image
 
-from trat.docmodel import FIELDS_DIR, TYPE_DIR, DocModels, fold, to_date
+from trat.docmodel import FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.layout_rules import Piece
 from trat.textlines import to_lines
 
@@ -178,8 +178,9 @@ def mark(text: str, kind: str, choices: list[str]) -> dict | None:
 
 
 def split_text(text: str) -> tuple[str, str]:
-    """Hệ thống gửi chữ phần đầu và trang cuối liền nhau; phần cuối đưa riêng để model thấy được người ký."""
-    return (text, "") if len(text) < 2500 else (text, text[-1500:])
+    """Hệ thống gửi chữ văn bản liền một chuỗi; đoạn quanh khối ký đưa riêng để model thấy được người ký, vì văn bản có
+    phụ lục ký ở trang giữa chứ không ở cuối (docmodel.signing_part)."""
+    return (text, "") if len(text) < 2500 else (text, signing_part(text))
 
 
 VV = re.compile(r"^\s*v\s*/\s*v\b", re.M)
