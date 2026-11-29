@@ -16,6 +16,9 @@ hay khi đăng ký model đã nằm sẵn trên máy chủ. Không có --host th
 Tên phần model mà máy chủ đọc: trat-extract cần type và fields, trat-classify cần type, trat-ocr cần recognizer (tệp
 .pth của VietOCR). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
 Máy chủ đọc lại releases.json ở request sau, không cần restart.
+
+Chạy từ Git Bash trên Windows thì đặt MSYS_NO_PATHCONV=1, không thì Git Bash đổi --root /home/... thành đường dẫn
+Windows trước khi Python nhận được.
 """
 import argparse
 import datetime
