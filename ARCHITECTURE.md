@@ -35,7 +35,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | Tệp | Làm gì |
 |---|---|
 | `__init__.py` | `ROOT` của repo; trỏ PaddleX vào `model/paddlex` và tắt bước hỏi máy chủ model, để chạy được khi không có mạng |
-| `pdf_text.py` | mở PDF, render trang, lấy chữ và toạ độ từ lớp text |
+| `pdf_text.py` | mở PDF, render trang, lấy chữ và toạ độ từ lớp text; `open_pdf(forms=True)` vẽ cả ô chữ ký của văn bản ký số |
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
@@ -54,6 +54,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `seal_check` | đo việc tìm con dấu trên PDF đã ký số |
 | `inspect_pdf`, `plot_log` | xem nhanh PDF; vẽ đường loss từ log train |
 | `run_all.sh` | train lần lượt nhiều cấu hình rồi chấm mọi model trên cùng các tập test |
+| `gov_docs` | tải văn bản kèm đáp án (số, ngày, loại, trích yếu, người ký) từ cổng văn bản Chính phủ vào `datasets/docs` |
+| `doc_text` | lấy chữ trang đầu, trang cuối của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
+| `train_doc` | fine-tune BamiBERT cho phân loại và trích thông tin |
+| `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
 
 ## Web lab
 

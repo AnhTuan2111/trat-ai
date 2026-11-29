@@ -51,6 +51,35 @@ Chạy `python -m scripts.eval_fields pages/public` trên 21 PDF có lớp text,
 đều lệch 10-20 mm, tức bắt nhầm sang dòng khác, phần lớn ở `p23`, `p26`, `p28`. OCR phần đầu trang trên CPU: trung vị
 2,54 giây, lâu nhất 3,45 giây.
 
+## Trích thông tin và phân loại
+
+29/11/2026. Hai bản BamiBERT fine-tune trên `datasets/docs`: 2.221 văn bản tải từ vanban.chinhphu.vn bằng
+`scripts.gov_docs`, đáp án là các trường cơ quan nhập trên trang chi tiết văn bản. Chữ lấy bằng `scripts.doc_text`, train
+bằng `scripts.train_doc` trên GPU laptop. Chấm bằng lệnh ghi đầu `scripts/bench_doc.py`, kết quả ở
+`experiments/scores/doc_bench.json`. Tập test chia theo văn bản, gồm 151 văn bản có lớp text và 335 bản OCR. v1 là lượt
+train đầu (994 tệp chữ), v4 là lượt bốn (2.841 tệp chữ, chữ lấy kèm ô chữ ký).
+
+Văn bản ký số không ghi số và ngày vào lớp text mà vào ô chữ ký (form widget) đặt đè lên chỗ trống; 2.050/2.221 PDF có ô
+này ở trang đầu. pdfium chỉ vẽ ô chữ ký khi mở PDF bằng `pdf_text.open_pdf(path, forms=True)`. Hệ thống quản lý văn bản
+đọc lớp text bằng PDFBox `PDFTextStripper`, không đọc ô chữ ký, nên cột "lớp text" dưới đây là chữ Trát nhận khi chạy
+thật.
+
+| Model | Chữ đầu vào | Số ký hiệu | Ngày | Trích yếu | Người ký | Loại văn bản |
+|---|---|---|---|---|---|---|
+| v1 | lớp text | 25% | 29% | 82% | 62% | 52% |
+| v4 | lớp text | 27% | 29% | 99% | 76% | 99% |
+| v1 | lớp text và OCR ô chữ ký | 73% | 78% | 78% | 61% | 52% |
+| v4 | lớp text và OCR ô chữ ký | 78% | 78% | 98% | 76% | 100% |
+| v1 | OCR cả trang, không vẽ ô chữ ký | 65% | 67% | 79% | 50% | 78% |
+| v4 | OCR cả trang, có vẽ ô chữ ký | 83% | 87% | 86% | 56% | 99% |
+
+v1 cũng tăng số ký hiệu và ngày khi chữ có ô chữ ký, nên phần tăng ở hai trường này đến từ chữ đầu vào; phần tăng ở trích
+yếu, người ký, loại văn bản đến từ model. Vẽ ô chữ ký làm người ký trên bản OCR của v4 giảm từ 60% xuống 56% (chưa xem
+từng ca).
+
+Trên máy chủ deploy (CPU, 6 nhân, không có AVX2), đo bằng request theo khuôn của hệ thống quản lý văn bản: `trat-extract`
+trung vị 13,5 giây, `trat-classify` 2,9 giây, `trat-sign-layout` 0,1 giây, `trat-ocr` 22 giây một trang.
+
 ## Con dấu
 
 Lọc màu đỏ tìm con dấu chắc hơn `PP-DocLayout-S`; model này bỏ sót con dấu trên bản scan, còn `PP-DocLayout-M` thì
