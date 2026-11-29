@@ -27,5 +27,11 @@ Lần chạy đầu tải model PaddleOCR và weights gốc của VietOCR. Từ 
 .\start.ps1
 ```
 
-Rồi mở `http://127.0.0.1:8000` (host và port lấy từ `.env`). Các lệnh khác chạy từ thư mục gốc, ví dụ
-`python -m scripts.read_page pages/1.jpg`.
+Rồi mở `http://127.0.0.1:8000` (host và port lấy từ `.env`). `TRAT_ADMIN_PASSWORD` để trống thì web không hỏi đăng
+nhập, hợp khi chạy ở máy cá nhân. Các lệnh khác chạy từ thư mục gốc, ví dụ `python -m scripts.read_page <ảnh trang>`.
+
+## Gọi từ hệ thống khác
+
+Tạo key ở trang API key, rồi gọi `POST /v1/chat/completions` như gọi API của OpenAI. Tên model là một trong bốn model
+`trat-*` mà [giới thiệu](.github/README.md) liệt kê. Chạy một model ở trang Chạy thử xong thì tab Gọi API có sẵn lệnh
+curl gửi lại request ấy, chép ra dùng được ngay.
