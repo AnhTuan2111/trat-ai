@@ -7,8 +7,9 @@ có số ký hiệu, ngày, loại văn bản, trích yếu; trang cuối có ng
 lớp text, để model gặp cả chữ có lỗi OCR như khi đọc bản scan thật.
 
 Văn bản ký số thường để trống số và ngày trong lớp text ("Số: /2025/QĐ-UBND", "ngày tháng 9 năm 2025"): hệ thống
-ký số đóng số và ngày lên trang như một con dấu, không ghi vào lớp text. Gặp chỗ trống như vậy thì OCR thêm phần đầu
-trang (HEADER của chiều cao) và đặt chữ OCR đó lên trước chữ lớp text.
+ký số ghi số và ngày vào ô chữ ký (form widget) đặt đè lên chỗ trống, không ghi vào lớp text. Gặp chỗ trống như vậy
+thì OCR thêm phần đầu trang (HEADER của chiều cao) và đặt chữ OCR đó lên trước chữ lớp text. Ảnh trang luôn render
+kèm form widget (pdf_text.open_pdf(forms=True)), không thì OCR cũng chỉ thấy chỗ trống.
 
 Ghi ra <thư mục>/text/<docid>.json (nguồn "text") và <docid>.ocr.json (nguồn "ocr"), mỗi tệp gồm chữ trang đầu và
 trang cuối, mỗi hàng chữ một dòng. Chạy lại thì bỏ qua tệp đã có.
@@ -91,7 +92,7 @@ def main() -> None:
             continue
         if source == "ocr" and ocr is None:
             ocr = FullPageOCR(args.weights)
-        pdf = pdf_text.open_pdf(args.folder / "pdf" / f"{docid}.pdf")
+        pdf = pdf_text.open_pdf(args.folder / "pdf" / f"{docid}.pdf", forms=True)
         use = ocr if source == "ocr" else None
         first = page_text(pdf[0], use)
         header = False

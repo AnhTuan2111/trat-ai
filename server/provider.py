@@ -166,8 +166,10 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     out = dict(empty)
     if "number" in found:
         value, confidence = found["number"]
-        out["symbolNumber"] = suggested(re.sub(r"^\s*số\s*:?\s*", "", value, flags=re.I).replace(" ", ""), confidence,
-                                        "Dòng số ký hiệu ở phần đầu văn bản")
+        number = re.sub(r"^\s*số\s*:?\s*", "", value, flags=re.I).replace(" ", "")
+        # văn bản ký số để trống con số trong lớp text ("/2025/QĐ-UBND"); trả nửa ký hiệu thì người dùng dễ nhận nhầm
+        if re.match(r"\d", number):
+            out["symbolNumber"] = suggested(number, confidence, "Dòng số ký hiệu ở phần đầu văn bản")
     if "date" in found:
         value, confidence = found["date"]
         day = to_date(value)

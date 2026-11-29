@@ -73,8 +73,9 @@ def extract(probs, offsets, text: str) -> dict[str, tuple[str, float]]:
 
 
 def to_date(span: str) -> str:
-    """"ngày 05 tháng 9 năm 2025" thành "05-09-2025"; không đọc được thì chuỗi rỗng."""
-    m = re.search(r"ngay\s*(\d{1,2})\s*thang\s*(\d{1,2})\s*nam\s*(\d{4})", fold(span))
+    """"ngày 05 tháng 9 năm 2025" thành "05-09-2025"; không đọc được thì chuỗi rỗng. Chữ "ngày" có thể thiếu, vì model
+    đôi khi gắn nhãn đoạn ngày bắt đầu từ con số."""
+    m = re.search(r"(?:ngay\s*)?(\d{1,2})\s*thang\s*(\d{1,2})\s*nam\s*(\d{4})", fold(span))
     return f"{int(m[1]):02d}-{int(m[2]):02d}-{m[3]}" if m else ""
 
 

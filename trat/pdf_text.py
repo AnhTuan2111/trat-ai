@@ -50,5 +50,11 @@ def has_good_text(page) -> bool:
     return "CỘNG" in text
 
 
-def open_pdf(path) -> pypdfium2.PdfDocument:
-    return pypdfium2.PdfDocument(str(path))
+def open_pdf(path, forms: bool = False) -> pypdfium2.PdfDocument:
+    """forms=True thì render vẽ cả form widget. Văn bản ký số ghi số và ngày vào ô chữ ký (widget), không vào lớp text
+    hay nội dung trang, nên thiếu bước này thì ảnh trang để trống hai chỗ đó. Mặc định tắt, vì pdf_lines lấy label từ
+    lớp text: ảnh có số mà label để trống thì dataset sai."""
+    pdf = pypdfium2.PdfDocument(str(path))
+    if forms:
+        pdf.init_forms()  # pdfium chỉ nạp form khi gọi trước lúc mở trang
+    return pdf
