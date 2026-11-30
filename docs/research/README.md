@@ -5,6 +5,7 @@
 số và ngày.
 
 Mười tác vụ của hệ thống, tác vụ nào đã làm và model ứng viên cho từng tác vụ: [models-for-tasks.md](models-for-tasks.md).
+Gợi ý lĩnh vực theo danh sách của cơ quan (issue #17): [field-suggestion.md](field-suggestion.md).
 
 ## Đọc chữ trong dòng
 

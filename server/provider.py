@@ -9,7 +9,8 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
     trat-ocr          OCR cả trang cho từng ảnh (PP-OCRv6 det, VietOCR của bản đang chạy)
     trat-sign-layout  luật bố cục trên các dòng hệ thống gửi kèm: dòng số, dòng ngày, "./.", "Nơi nhận", khối chữ ký
     trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
-    trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo
+    trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo; e5-small gợi ý lĩnh vực trong danh sách
+                      của cơ quan (trat/fieldmodel.py)
 
 Model nào chạy phiên bản nào đọc từ model/releases.json (server/releases.py). Mỗi request ghi một dòng vào bảng
 api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) để trang Benchmark hiện số liệu thật.
@@ -27,6 +28,7 @@ from fastapi.responses import JSONResponse
 from PIL import Image
 
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
+from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.textlines import to_lines
@@ -52,6 +54,8 @@ PIPELINES = {
                      "Đoạn có độ tin cậy dưới 0,5 trả null."],
     "trat-classify": ["Nối trích yếu với chữ dự thảo.",
                       "Loại văn bản: luật dòng “V/v” trước, rồi BamiBERT bản phân loại.",
+                      "Lĩnh vực: trích yếu chứa nguyên một tên trong danh sách của cơ quan thì lấy tên đó, không thì "
+                      "e5-small chọn tên gần nghĩa nhất, cosine dưới ngưỡng thì trả null.",
                       "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu."],
     "trat-sign-layout": ["Chỉ dùng luật bố cục theo Nghị định 30/2020/NĐ-CP, không có model học máy.",
                          "Dòng số và dòng ngày trong 35% phía trên trang đầu.",
@@ -59,6 +63,7 @@ PIPELINES = {
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
+field_model = FieldModel()
 # đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
 MIN_CONFIDENCE = 0.5
 engine = None  # server/main.py gán Engine vào đây, để trang Chạy thử và /v1 dùng chung model đã nạp
@@ -210,7 +215,28 @@ def fields_dir() -> Path:
     return releases.path("trat-extract", "fields") or FIELDS_DIR
 
 
+def field_dir() -> Path:
+    return releases.path("trat-classify", "field") or FIELD_DIR
+
+
+def type_line(text: str, choices: list[str]) -> str | None:
+    """Loại trong danh mục mà phần đầu văn bản có một dòng chỉ ghi tên loại đó ("BÁO CÁO", "TỜ TRÌNH"). Model loại chỉ
+    biết các loại có trên cổng Chính phủ, nên không bao giờ trả Báo cáo, Tờ trình, Kế hoạch dù dòng tên loại ghi rõ."""
+    def key(value: str) -> str:
+        return " ".join(re.sub(r"[^a-z0-9 ]", " ", fold(value)).split())
+
+    lines = {key(part) for line in text.splitlines()[:25] for part in line.split("|")}
+    found = [c for c in choices if c.strip() and key(c) in lines]
+    return max(found, key=len) if found else None
+
+
 def doc_type(model: str, first: str, last: str, choices: list[str], reason: str) -> dict | None:
+    # văn bản hợp nhất giữ dòng tên loại của văn bản gốc ("THÔNG TƯ"), chỉ số ký hiệu và khối xác thực cho biết nó là
+    # văn bản hợp nhất; model đọc cả văn bản nhận ra loại này nên để model quyết
+    consolidated = re.search(r"hop\s*nhat|vbhn", fold(first + "\n" + last))
+    title = None if consolidated else type_line(first, choices)
+    if title:
+        return suggested(title, 0.9, "Phần đầu văn bản có dòng tên loại văn bản")
     # hướng dẫn của hệ thống: có dòng "V/v ..." mà không ghi tên loại thì là Công văn
     if VV.search(fold("\n".join(first.splitlines()[:25]))):
         value = pick("Công văn", choices)
@@ -287,6 +313,43 @@ def abstract_type(abstract: str, choices: list[str]) -> dict | None:
     return suggested(value, confidence, "Phân loại theo trích yếu") if value else None
 
 
+def field_confidence(cosine: float, table: list) -> float:
+    """Tỷ lệ gợi ý đúng đo trên calib ở mốc cosine cao nhất không vượt cosine này (confidence trong report.json)."""
+    rate = next((r for mark, r in reversed(table) if cosine >= mark), None)
+    return rate if rate is not None else cosine
+
+
+def suggest_field(abstract: str, draft: str, choices: list[str]) -> dict | None:
+    """Lĩnh vực trong danh sách cơ quan gửi kèm (issue #17). Danh sách mỗi cơ quan một khác nên không có bộ phân loại cố
+    định: trích yếu (chưa có thì 25 dòng đầu dự thảo) chứa nguyên một tên trong danh sách thì lấy tên đó; không thì model
+    e5-small chọn tên có cosine cao nhất, dưới min_cosine trong report.json thì null, vì gợi ý sai tốn công người sửa hơn
+    là để trống."""
+    choices = list(dict.fromkeys(c for c in choices if c.strip()))
+    if not choices:
+        return None
+    text = abstract.strip() or "\n".join(draft.splitlines()[:25])
+    if not text.strip():
+        return None
+    hits = set(name_hits(text, choices))
+    # tên nằm trong một tên khác cũng khớp ("Tài chính" trong "Tài chính - Ngân hàng") thì giữ tên dài
+    hits = {h for h in hits if not any(h != o and words(h) in words(o) for o in hits)}
+    where = "trích yếu" if abstract.strip() else "phần đầu dự thảo"
+    if len(hits) == 1:
+        name = hits.pop()
+        return suggested(name, 0.9, f"{where.capitalize()} có tên lĩnh vực “{name}”")
+    folder = field_dir()
+    if not field_model.available(folder):
+        return None
+    scores = field_model.scores(folder, [text], choices)[0]
+    settings = field_model.settings(folder)
+    best = max(range(len(choices)), key=scores.__getitem__)
+    cosine = scores[best]
+    if cosine < settings.get("min_cosine", 0.0):
+        return None
+    reason = f"Tên trong danh sách gần nghĩa nhất với {where} (cosine {cosine:.2f})".replace(".", ",")
+    return suggested(choices[best], field_confidence(cosine, settings.get("confidence") or []), reason)
+
+
 def classify(data: dict, images: list[Image.Image]) -> dict:
     abstract, draft = data.get("abstract") or "", data.get("text") or ""
     text = "\n".join(t for t in (abstract, draft) if t)
@@ -302,6 +365,7 @@ def classify(data: dict, images: list[Image.Image]) -> dict:
     elif docs.available(type_dir("trat-classify")):
         first, last = split_text(text)
         out["docType"] = doc_type("trat-classify", first, last, choices, "Phân loại theo trích yếu và dự thảo")
+    out["field"] = suggest_field(abstract, draft, catalog(data, "fields"))
     out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
     out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
     return out
@@ -392,6 +456,8 @@ def warmup() -> None:
         if docs.available(type_dir("trat-extract"), fields_dir()):
             docs.doc_type(type_dir("trat-extract"), "Quyết định")
             docs.fields(fields_dir(), "Số: 1/QĐ-UBND")
+        if field_model.available(field_dir()):
+            field_model.scores(field_dir(), ["Báo cáo"], ["Tín dụng"])
         engine.detector()
         engine.recognizer(ocr_weights())
     except Exception as error:  # nạp sẵn hỏng thì lần gọi đầu nạp lại, không làm chết máy chủ

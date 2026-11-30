@@ -42,6 +42,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
 | `scan.py` | giả lập bản scan từ ảnh sạch |
+| `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
+| `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 
 ## Lệnh trong scripts/
 
@@ -56,11 +58,13 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `seal_check` | đo việc tìm con dấu trên PDF đã ký số |
 | `inspect_pdf`, `plot_log` | xem nhanh PDF; vẽ đường loss từ log train |
 | `run_all.sh` | train lần lượt nhiều cấu hình rồi chấm mọi model trên cùng các tập test |
-| `gov_docs` | tải văn bản kèm đáp án (số, ngày, loại, trích yếu, người ký) từ cổng văn bản Chính phủ vào `datasets/docs` |
+| `gov_docs` | tải văn bản kèm đáp án (số, ngày, loại, trích yếu, người ký) từ cổng văn bản Chính phủ vào `datasets/docs`; `fields` thu lĩnh vực qua form tìm kiếm vào `datasets/docs/fields.jsonl` |
 | `doc_text` | lấy chữ trang đầu và trang ký (`docmodel.signing_page`) của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
 | `train_doc` | fine-tune BamiBERT cho phân loại (cả văn bản hay chỉ trích yếu) và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
+| `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
+| `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
 
 ## Web
@@ -90,12 +94,19 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   thì lấy loại đó; chưa có dự thảo thì "V/v" là Công văn, còn lại hỏi model chỉ đọc trích yếu (`model/doc/type-abstract`,
   phát hành ở phần `abstract` của `trat-classify`), độ tin cậy dưới `min_confidence` trong `report.json` thì trả `null`;
   có dự thảo thì dùng model đọc cả văn bản như `trat-extract`.
+- Lĩnh vực của `trat-classify` chỉ chọn trong `catalogs.fields` hệ thống gửi kèm, vì mỗi cơ quan tự đặt danh sách
+  này; danh sách trống thì trả `null`. Trích yếu (chưa có thì 25 dòng đầu dự thảo) chứa nguyên một tên trong danh
+  sách, so sau khi bỏ dấu, thì lấy tên đó với độ tin cậy 0,9. Không thì `trat/fieldmodel.py` lấy cosine giữa trích
+  yếu và từng tên bằng e5-small đã fine-tune. Model nằm ở `model/field/field-e5-small`, phát hành ở phần `field` của
+  `trat-classify`. Cosine cao nhất dưới `min_cosine` trong `report.json` của model thì trả `null`; độ tin cậy lấy từ
+  bảng `confidence` cũng trong tệp đó.
 - Cơ quan ban hành, cơ quan chủ quản và chức vụ người ký của `trat-extract` đọc bằng luật trong `trat/heading.py`, không
   qua model: tên cơ quan là các dòng in hoa ở cột trái phần đầu, trước dòng số ký hiệu; chức vụ là các dòng in hoa ngay
   trên họ tên người ký, sau dòng "KT.", "TM.", "TL.".
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
-  thì dùng `model/doc/type`, `model/doc/fields` và model VietOCR trong cài đặt `default_model`.
+  thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small` và model VietOCR trong cài đặt
+  `default_model`.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
 
 ## Deploy

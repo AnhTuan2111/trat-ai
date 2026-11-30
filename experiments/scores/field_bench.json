@@ -1,0 +1,131 @@
+{
+ "data": "datasets\\docs\\fields.jsonl",
+ "model": "model\\field\\field-e5-small-v1",
+ "labels": 51,
+ "sizes": {
+  "calib": 1027,
+  "test": 4218,
+  "dropped_duplicates": {
+   "calib": 147,
+   "test": 603
+  }
+ },
+ "keyword": {
+  "threshold_from": "calib",
+  "top1": {
+   "full": 0.3601,
+   "sub": 0.5875,
+   "sub_by_k": {
+    "2": 0.755,
+    "3": 0.626,
+    "4": 0.607,
+    "5": 0.581,
+    "6": 0.544,
+    "7": 0.495,
+    "8": 0.493
+   }
+  },
+  "at_threshold": {
+   "threshold": 0.6667,
+   "mixed": 0.6783,
+   "sub_answered": 0.4727,
+   "sub_precision": 0.9072,
+   "sub_right": 0.4289,
+   "open_answered": 0.0723,
+   "full_answered": 0.6951,
+   "full_precision": 0.4853
+  }
+ },
+ "e5": {
+  "threshold_from": "calib",
+  "top1": {
+   "full": 0.3924,
+   "sub": 0.761,
+   "sub_by_k": {
+    "2": 0.899,
+    "3": 0.843,
+    "4": 0.788,
+    "5": 0.735,
+    "6": 0.725,
+    "7": 0.683,
+    "8": 0.647
+   }
+  },
+  "at_threshold": {
+   "threshold": 0.8426,
+   "mixed": 0.6144,
+   "sub_answered": 0.5754,
+   "sub_precision": 0.8389,
+   "sub_right": 0.4827,
+   "open_answered": 0.2539,
+   "full_answered": 0.7456,
+   "full_precision": 0.4353
+  }
+ },
+ "finetuned": {
+  "threshold_from": "report.json",
+  "top1": {
+   "full": 0.6091,
+   "sub": 0.9078,
+   "sub_by_k": {
+    "2": 0.959,
+    "3": 0.957,
+    "4": 0.942,
+    "5": 0.9,
+    "6": 0.885,
+    "7": 0.879,
+    "8": 0.829
+   }
+  },
+  "at_threshold": {
+   "threshold": 0.4546,
+   "mixed": 0.8009,
+   "sub_answered": 0.7556,
+   "sub_precision": 0.9438,
+   "sub_right": 0.7131,
+   "open_answered": 0.1114,
+   "full_answered": 0.9277,
+   "full_precision": 0.6333
+  }
+ },
+ "classify": {
+  "at_threshold": {
+   "threshold": 0.0,
+   "mixed": 0.7971,
+   "sub_answered": 0.7731,
+   "sub_precision": 0.9362,
+   "sub_right": 0.7238,
+   "open_answered": 0.1297,
+   "full_answered": 0.936,
+   "full_precision": 0.5765
+  },
+  "answered_by_name_rule": 0.2547
+ },
+ "latency_ms": {
+  "k2_names_new": {
+   "median": 28.1,
+   "p90": 37.1
+  },
+  "k2_names_cached": {
+   "median": 13.9,
+   "p90": 15.9
+  },
+  "k8_names_new": {
+   "median": 47.4,
+   "p90": 50.7
+  },
+  "k8_names_cached": {
+   "median": 13.5,
+   "p90": 14.7
+  },
+  "k51_names_new": {
+   "median": 140.1,
+   "p90": 153.1
+  },
+  "k51_names_cached": {
+   "median": 17.0,
+   "p90": 19.0
+  }
+ },
+ "seconds": 383
+}
