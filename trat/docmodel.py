@@ -76,10 +76,55 @@ def encode(tokenizer, first: str, last: str):
     return text, ids, offsets
 
 
-def extract(probs, offsets, text: str) -> dict[str, tuple[str, float]]:
-    """Ghép các token liền nhau cùng trường thành một đoạn, lấy đoạn dài nhất của mỗi trường.
-    probs là xác suất từng nhãn của từng token; độ tin cậy của đoạn là trung bình xác suất nhãn đã chọn."""
-    best = probs.argmax(-1).tolist()
+def _in_word(offsets, text: str, k: int) -> bool:
+    """Token k là mảnh nối tiếp của cùng một chữ với token k-1: hai token sát nhau, chữ cái hay chữ số dính liền."""
+    a, before = offsets[k][0], offsets[k - 1][1]
+    return 0 < a == before < len(text) and text[a].isalnum() and text[a - 1].isalnum()
+
+
+def _whole_words(tags: list[int], offsets, text: str) -> list[int]:
+    """Mảnh O dính trong một chữ với mảnh có trường thì nhận trường đó. Tokenizer cắt "III/2026" thành "/202" và "6";
+    model đôi khi gắn O cho mảnh cuối (issue #12: trích yếu mất chữ số cuối), mà một chữ không thể nửa trong nửa ngoài."""
+    tags = list(tags)
+    for k in range(1, len(tags)):
+        if tags[k] == 0 and tags[k - 1] != 0 and _in_word(offsets, text, k):
+            tags[k] = LABELS.index("I-" + LABELS[tags[k - 1]][2:])
+    for k in range(len(tags) - 1, 0, -1):
+        if tags[k - 1] == 0 and tags[k] != 0 and _in_word(offsets, text, k):
+            field = LABELS[tags[k]][2:]
+            if LABELS[tags[k]].startswith("B"):
+                tags[k - 1], tags[k] = LABELS.index("B-" + field), LABELS.index("I-" + field)
+            else:
+                tags[k - 1] = LABELS.index("I-" + field)
+    return tags
+
+
+def _viterbi(probs) -> list[int]:
+    """Dãy nhãn có tổng log xác suất lớn nhất mà vẫn hợp luật BIO: I-x chỉ đứng sau B-x hay I-x.
+    Chọn nhãn từng token một (argmax) thì một token O lẫn giữa cắt trích yếu làm hai, hay tên người ký mở bằng I- vì
+    chữ đầu có O 0.55 hơn B 0.40 (issue #12: "Văn A" thay cho "Nguyễn Văn A"); dãy hợp luật nối lại được hai chỗ đó."""
+    import numpy as np
+    logp = np.log(np.clip(np.asarray(probs, dtype=np.float64), 1e-12, 1.0))
+    inside = np.array([tag.startswith("I-") for tag in LABELS])
+    allowed = np.array([[not cur.startswith("I-") or (prev != "O" and prev[2:] == cur[2:]) for cur in LABELS]
+                        for prev in LABELS])
+    trans = np.where(allowed, 0.0, -1e9)
+    score = logp[0] + np.where(inside, -1e9, 0.0)
+    back = np.zeros(logp.shape, dtype=int)
+    for k in range(1, len(logp)):
+        total = score[:, None] + trans
+        back[k] = total.argmax(0)
+        score = total.max(0) + logp[k]
+    path = [int(score.argmax())]
+    for k in range(len(logp) - 1, 0, -1):
+        path.append(int(back[k, path[-1]]))
+    return path[::-1]
+
+
+def _spans(tags: list[int], probs, offsets, text: str) -> dict[str, tuple[str, float]]:
+    """Ghép các token liền nhau cùng trường thành một đoạn, lấy đoạn dài nhất của mỗi trường. Độ tin cậy của đoạn là
+    trung bình xác suất token thuộc trường đó (B cộng I), vì phân vân giữa B và I không phải phân vân token có thuộc
+    trường hay không."""
     found: dict[str, tuple[int, int, list[float]]] = {}
     current, start, end, scores = None, 0, 0, []
 
@@ -87,19 +132,35 @@ def extract(probs, offsets, text: str) -> dict[str, tuple[str, float]]:
         if current and (current not in found or end - start > found[current][1] - found[current][0]):
             found[current] = (start, end, scores)
 
-    for k, ((a, b), label) in enumerate(zip(offsets, best)):
+    for k, ((a, b), label) in enumerate(zip(offsets, tags)):
         tag = LABELS[label]
         field = tag[2:] if tag != "O" else None
+        if field:
+            score = float(probs[k, LABELS.index("B-" + field)] + probs[k, LABELS.index("I-" + field)])
         if field and (tag.startswith("B") or field != current):
             close()
-            current, start, end, scores = field, a, b, [float(probs[k, label])]
+            current, start, end, scores = field, a, b, [score]
         elif field and field == current:
-            end, scores = b, scores + [float(probs[k, label])]
+            end, scores = b, scores + [score]
         else:
             close()
             current = None
     close()
     return {f: (text[a:b].strip(), sum(s) / len(s)) for f, (a, b, s) in found.items() if s}
+
+
+def extract(probs, offsets, text: str) -> dict[str, tuple[str, float]]:
+    """Lấy đoạn của từng trường; probs là xác suất từng nhãn của từng token.
+    Số ký hiệu và ngày đọc theo argmax từng token, trích yếu và người ký đọc theo dãy nhãn hợp luật BIO (_viterbi).
+    Đo trên tập test datasets/docs (split-v5, lớp text, OCR và chữ QLVB), dãy hợp luật lấy lại được 4 trích yếu OCR bị
+    cắt mất phần đầu. Với số ký hiệu và ngày thì nó lại kéo rác OCR vào đầu đoạn ("| /VBHN -BNNMT", "ngày 80 tháng 6"),
+    làm hỏng 2 số và 1 ngày, nên hai trường đó giữ cách cũ. Trên chữ OCR, dãy hợp luật có khi bỏ hẳn một mảnh tên người
+    ký đứng riêng; khi đó vẫn trả đoạn argmax, vì luật tìm chức vụ người ký (trat.heading) cần tên đó để dò dòng chức vụ."""
+    by_token = _spans(_whole_words(probs.argmax(-1).tolist(), offsets, text), probs, offsets, text)
+    by_path = _spans(_whole_words(_viterbi(probs), offsets, text), probs, offsets, text)
+    out = dict(by_token)
+    out.update({f: v for f, v in by_path.items() if f in ("summary", "signer")})
+    return out
 
 
 def to_date(span: str) -> str:
