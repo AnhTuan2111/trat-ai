@@ -74,21 +74,27 @@ class Engine:
         return self._recognizers[weights]
 
     def read_lines(self, image: Image.Image, weights: str | None, bottom: int | None = None) -> list[dict]:
-        """Tìm dòng rồi đọc từng dòng. bottom giới hạn vùng đọc từ đầu trang xuống, để đọc ít dòng hơn."""
+        """Tìm dòng rồi đọc các dòng. bottom giới hạn vùng đọc từ đầu trang xuống, để đọc ít dòng hơn."""
         region = image if bottom is None else image.crop((0, 0, image.width, bottom))
         polys = self.detector().predict(np.array(region)[:, :, ::-1].copy())[0]["dt_polys"]
         recognizer = self.recognizer(weights)
-        lines = []
+        boxes, tilts, crops = [], [], []
         pixels = None
         for poly in polys:
             box = [float(poly[:, 0].min()), float(poly[:, 1].min()), float(poly[:, 0].max()), float(poly[:, 1].max())]
             tilted = abs(_angle(poly)) > TILT_DEGREES
             if tilted:
                 pixels = np.array(region) if pixels is None else pixels
-                crop = _straighten(pixels, poly)
+                crops.append(_straighten(pixels, poly))
             else:
-                crop = region.crop(box)
-            text, score = recognizer.predict(crop, return_prob=True)
+                crops.append(region.crop(box))
+            boxes.append(box)
+            tilts.append(tilted)
+        # predict_batch chỉ gom các dòng cùng chiều rộng sau khi co về chiều cao chuẩn, nên chữ ra giống hệt đọc từng dòng
+        # (đo 91/91 dòng); đệm trắng cho các dòng khác rộng vào chung lô thì model đọc thêm "- - -" ở phần đệm
+        texts, scores = recognizer.predict_batch(crops, return_prob=True) if crops else ([], [])
+        lines = []
+        for box, tilted, text, score in zip(boxes, tilts, texts, scores):
             line = {"kind": "line", "text": text, "score": round(float(score), 3), "box": [round(v) for v in box]}
             if tilted:
                 line["tilted"] = True
