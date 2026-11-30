@@ -1,0 +1,3 @@
+model/vietocr/mixgovdocs6000lr3.pth datasets/govdocs/real_test_scan.txt CER 0.14% (1849/1352215 chữ), sai 1243/24034 dòng, 101 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgovdocs2_6000lr3.pth datasets/govdocs/real_test_scan.txt CER 0.13% (1731/1352215 chữ), sai 1226/24034 dòng, 95 ms mỗi dòng trên CUDA:0
+=== xong 30/11 21:19

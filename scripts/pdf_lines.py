@@ -15,6 +15,7 @@ nếu chia lẫn thì điểm test đẹp giả.
 import argparse
 import random
 import re
+import unicodedata
 import zlib
 from pathlib import Path
 
@@ -28,6 +29,16 @@ TEST_DOCS = {"p20", "p21", "p24", "p26", "p27", "1308_qd-ttg_18072026_3-signed.s
 VAL_DOCS = {"p28", "tcbc-t9-2026.signed"}
 MAX_PAGES = 6
 VOCAB = set(load_config("vgg_seq2seq")["vocab"])
+# Vocab của VietOCR chỉ có ngoặc kép thẳng " và ', nên keep() bỏ mọi dòng có ngoặc kép cong hay gạch dài, và tập train
+# gần như không còn dòng nào có ngoặc kép; model đọc dấu " thành chữ số, như "2" thành 22 (#15). Đổi các dấu ấy về dạng
+# thẳng thì giữ được dòng mà label vẫn khớp với ảnh, vì trên ảnh hai dạng chỉ khác nét cong.
+STRAIGHT = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": "-", "—": "-"})
+
+
+def clean_text(text: str) -> str:
+    # Lớp text của nhiều PDF lưu dấu thanh tách khỏi chữ cái (dạng NFD, như "a" rồi dấu sắc riêng), các mã đó không có
+    # trong vocab nên dòng tiếng Việt bình thường cũng bị bỏ (#15). NFC gộp chữ và dấu lại thành một mã như trong vocab.
+    return unicodedata.normalize("NFC", " ".join(text.split())).translate(STRAIGHT)
 
 
 def page_lines(page, dpi: int):
@@ -61,7 +72,7 @@ def page_lines(page, dpi: int):
                                                  box[2] / scale, height - box[1] / scale)
                 # ô bảng xuống dòng thì hai dòng chữ dính vào một khung, label sẽ sai, nên bỏ
                 if box[3] - box[1] < 1.6 * line_height:
-                    yield box, " ".join(text.split())
+                    yield box, clean_text(text)
                 start = i
 
 
