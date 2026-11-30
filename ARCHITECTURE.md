@@ -83,6 +83,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm;
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một
   chuỗi; `split_text` đưa riêng đoạn quanh khối ký (`docmodel.signing_part`) để model thấy người ký.
+- Cơ quan ban hành, cơ quan chủ quản và chức vụ người ký của `trat-extract` đọc bằng luật trong `trat/heading.py`, không
+  qua model: tên cơ quan là các dòng in hoa ở cột trái phần đầu, trước dòng số ký hiệu; chức vụ là các dòng in hoa ngay
+  trên họ tên người ký, sau dòng "KT.", "TM.", "TL.".
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
   thì dùng `model/doc/type`, `model/doc/fields` và model VietOCR trong cài đặt `default_model`.

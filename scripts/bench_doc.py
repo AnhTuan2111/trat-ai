@@ -18,6 +18,7 @@ so sánh bằng luật (cụm sau "Số:", cụm "ngày ... tháng ... năm ..."
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
 import torch
@@ -26,7 +27,8 @@ from transformers import AutoModelForSequenceClassification, AutoModelForTokenCl
 from scripts.train_doc import BASE, extract, predict_logits, rule_fields, same
 from server.provider import split_text
 from trat import docmodel, pdf_text
-from trat.docmodel import FIELDS, to_date
+from trat.docmodel import FIELDS, fold, to_date
+from trat.heading import org_names, signer_title
 from trat.textlines import to_lines
 
 
@@ -42,6 +44,16 @@ def qlvb_text(pdf_path: Path) -> dict | None:
 def correct(field: str, got: str, meta: dict) -> bool:
     truth = meta.get(field, "")
     return bool(truth) and (to_date(got) == truth if field == "date" else same(got, truth))
+
+
+def same_org(got: str | None, truth: str) -> bool:
+    """Cổng ghi cơ quan ban hành dạng rút gọn ("UBND Tỉnh Ninh Bình"), văn bản ghi đủ và in hoa."""
+    def norm(value: str) -> str:
+        value = fold(value)
+        for short, full in (("ubnd", "uy ban nhan dan"), ("hdnd", "hoi dong nhan dan"), ("tp", "thanh pho")):
+            value = re.sub(rf"(?<![a-z]){short}(?![a-z])\.?", full, value)
+        return re.sub(r"[^a-z0-9]", "", value)
+    return bool(got) and bool(truth) and norm(got) == norm(truth)
 
 
 def main() -> None:
@@ -96,6 +108,14 @@ def main() -> None:
             got = [(c, extract(c, logits)) for c, logits in predict_logits(model, docs, device)]
             outputs[name] = {c["docid"]: values for c, values in got}
             scores[name] = {f: [sum(correct(f, values.get(f, ""), meta[c["docid"]]) for c, values in got), len(got)] for f in FIELDS}
+            # cơ quan ban hành, chức vụ người ký đọc bằng luật (#13); văn bản hợp nhất không có tên cơ quan ở phần đầu
+            own = [c for c, _ in got if meta[c["docid"]]["type"] != "Văn bản hợp nhất"]
+            docs_in = inputs[name]
+            scores[name]["issuer"] = [sum(same_org(org_names(docs_in[c["docid"]]["first"])[0], meta[c["docid"]]["issuer"])
+                                          for c in own), len(own)]
+            titles = [signer_title(docs_in[c["docid"]]["last"] or docs_in[c["docid"]]["first"], v.get("signer", ""))
+                      for c, v in got if v.get("signer")]
+            scores[name]["title_found"] = [sum(1 for t in titles if t), len(got)]
         del model
         model = AutoModelForSequenceClassification.from_pretrained(type_dir).to(device)
         for name, docs in items.items():

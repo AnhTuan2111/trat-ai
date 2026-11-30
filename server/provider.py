@@ -27,6 +27,7 @@ from fastapi.responses import JSONResponse
 from PIL import Image
 
 from trat.docmodel import FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
+from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.textlines import to_lines
 
@@ -233,6 +234,15 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     if "signer" in found:
         value, confidence = found["signer"]
         out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký")
+        # chức vụ đọc bằng luật quanh dòng tên nên không chắc hơn chính tên đó
+        title = signer_title(last or first, value)
+        if title:
+            out["signerTitle"] = suggested(title, min(confidence, 0.8), "Dòng chức vụ ngay trên họ tên người ký")
+    issuing, parent = org_names(first)
+    if issuing:
+        out["issuingOrgName"] = suggested(issuing, 0.8, "Tên cơ quan ở góc trên bên trái, dòng cuối trước số ký hiệu")
+    if parent:
+        out["parentOrgName"] = suggested(parent, 0.7, "Tên cơ quan ở góc trên bên trái, dòng trên tên cơ quan ban hành")
     out["docType"] = doc_type("trat-extract", first, last, catalog(data, "docTypes"), "Phân loại theo nội dung và thể thức")
     out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
     out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
@@ -259,9 +269,12 @@ TITLE_PREFIX = re.compile(r"^\s*(tm|kt|tl|tuq|q|ttl)\s*\.")
 
 
 def signer_names(data: dict) -> list[str]:
+    """Họ tên người ký; hệ thống gửi kèm chức vụ sau dấu gạch hay dấu phẩy ("Nguyễn Văn Tổng - Tổng Giám đốc") nên cắt
+    phần đó đi, không thì tên không bao giờ khớp dòng họ tên trên trang."""
     out = []
     for s in data.get("signers") or []:
-        out.append(s if isinstance(s, str) else str(s.get("name") or s.get("fullName") or s.get("userName") or ""))
+        name = s if isinstance(s, str) else str(s.get("name") or s.get("fullName") or s.get("userName") or "")
+        out.append(re.split(r"\s+[-\u2013\u2014]\s+|,", name)[0].strip())
     return out
 
 
