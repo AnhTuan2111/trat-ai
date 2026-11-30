@@ -21,14 +21,14 @@ const INPUTS = [
   { id: 'after.text', name: 'Lớp text và ô chữ ký', note: 'Lớp text cộng OCR phần đầu trang, có cả số và ngày trong ô chữ ký.' },
   { id: 'after.ocr', name: 'OCR cả trang', note: 'Bản scan: OCR cả trang đầu và trang cuối, ảnh trang có vẽ ô chữ ký.' },
 ]
-const FIELDS: Record<string, string> = { number: 'Số ký hiệu', date: 'Ngày ban hành', summary: 'Trích yếu', signer: 'Người ký', type: 'Loại văn bản' }
+const FIELDS: Record<string, string> = { number: 'Số ký hiệu', date: 'Ngày ban hành', summary: 'Trích yếu', signer: 'Người ký', issuer: 'Cơ quan ban hành', type: 'Loại văn bản' }
 
 function Accuracy({ model, data }: { model: ModelId; data: BenchmarkData }) {
   const [input, setInput] = useState('qlvb')
   const index = data.versions.findIndex((v) => v.version === data.active)
   const active = data.versions[index]
   const previous = data.versions.slice(index + 1).find((v) => v.bench)
-  const fields = model === 'trat-classify' ? ['type'] : ['number', 'date', 'summary', 'signer', 'type']
+  const fields = model === 'trat-classify' ? ['type'] : ['number', 'date', 'summary', 'signer', 'issuer', 'type']
   if (!active?.bench) {
     return <Panel title="Độ chính xác trên tập test"><Empty title="Chưa có số đo cho model này.">Phát hành bằng scripts/release.py kèm --bench để trang này hiện điểm.</Empty></Panel>
   }
