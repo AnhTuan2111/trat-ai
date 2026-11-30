@@ -6,10 +6,12 @@ from trat.layout_rules import Piece
 
 
 def to_lines(pieces: list[Piece]) -> str:
-    """Gom mẩu chữ thành hàng theo toạ độ y, trong hàng xếp theo x; hai cột cùng hàng cách nhau bằng " | "."""
+    """Gom mẩu chữ thành hàng theo toạ độ y, trong hàng xếp theo x; hai cột cùng hàng cách nhau bằng " | ". Mẩu nghiêng
+    (dấu đóng chéo) đứng riêng một hàng: hình chữ nhật bao quanh nó cao gấp mấy dòng chữ nên sẽ dính vào mọi hàng nó
+    chồng lên (issue #14)."""
     rows: list[list[Piece]] = []
     for piece in sorted(pieces, key=lambda p: (p.box[1] + p.box[3]) / 2):
-        if rows:
+        if rows and not piece.tilted and not rows[-1][-1].tilted:
             last = rows[-1][-1]
             overlap = min(last.box[3], piece.box[3]) - max(last.box[1], piece.box[1])
             if overlap > 0.5 * min(last.box[3] - last.box[1], piece.box[3] - piece.box[1]):

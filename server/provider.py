@@ -136,7 +136,8 @@ def ocr_page(image: Image.Image) -> tuple[list[dict], str]:
     nhiều request cùng gọi, nên đi qua khoá của Engine."""
     with engine.lock:
         lines = engine.read_lines(image, ocr_weights())
-    text = to_lines([Piece(line["text"], tuple(line["box"])) for line in lines if line["text"].strip()])
+    text = to_lines([Piece(line["text"], tuple(line["box"]), tilted=line.get("tilted", False))
+                     for line in lines if line["text"].strip()])
     return lines, text
 
 
@@ -166,11 +167,20 @@ def pick(value: str, choices: list[str]) -> str | None:
 MARKS = {"urgency": ["HỎA TỐC", "THƯỢNG KHẨN", "KHẨN"], "secrecy": ["TUYỆT MẬT", "TỐI MẬT", "MẬT"]}
 
 
+def _letters(text: str) -> list[str]:
+    return [c for c in text if c.isalpha()]
+
+
 def mark(text: str, kind: str, choices: list[str]) -> dict | None:
     """Dấu mức khẩn, mức mật in hoa ở phần đầu văn bản; không có dấu thì "Thường" với độ tin cậy 0,6."""
     head = "\n".join(text.splitlines()[:20])
+    # dấu đóng tay (HỎA TỐC trong mũi tên đóng chéo) OCR hay đọc sai dấu thanh, dính thêm ký tự lề: "THÒA TỐC", ") HÓA TỐC"
+    # (issue #14). Dòng ngắn đứng riêng mà chữ cái bỏ dấu đúng tên mức khẩn thì nhận; chỉ xét dòng ngắn để không bắt nhầm
+    # cụm trong câu như "tối ưu hóa tốc độ".
+    stamps = {re.sub(r"[^a-z]", "", fold(line)) for line in head.splitlines() if len(_letters(line)) <= 15}
     for word in MARKS[kind]:
-        if re.search(rf"(?<![\wÀ-ỹ]){word}(?![\wÀ-ỹ])", head):
+        loose = kind == "urgency" and word != "KHẨN" and any(re.sub(r"[^a-z]", "", fold(word)) in s for s in stamps)
+        if loose or re.search(rf"(?<![\wÀ-ỹ]){word}(?![\wÀ-ỹ])", head):
             value = pick(word.capitalize(), choices) or pick(word.title(), choices) or (None if choices else word.capitalize())
             if value:
                 return suggested(value, 0.85, f"Phần đầu văn bản có dấu {word}")

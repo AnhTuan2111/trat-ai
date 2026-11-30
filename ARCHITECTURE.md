@@ -21,7 +21,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 1. **Ảnh trang.** `trat/pdf_text.py` render PDF thành ảnh 150 DPI bằng pypdfium2. PDF có lớp text thì đọc thẳng chữ và
    toạ độ, không cần OCR.
-2. **Tìm dòng chữ.** PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng.
+2. **Tìm dòng chữ.** PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn 10 độ (dấu đóng chéo như
+   "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc, và đứng riêng một hàng khi `trat/textlines.py`
+   ghép chữ của trang.
 3. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
    `model/vietocr/base/` ngay lần đầu, từ đó không tải gì khi chạy. Bản fine-tune nằm ở `model/vietocr/`.
    Cạnh mỗi tệp `<tên>.pth` có tệp `<tên>.pth.json` ghi các dataset đã dùng để train.

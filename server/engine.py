@@ -24,6 +24,31 @@ TASKS = [
 ]
 
 
+# Khung dòng nghiêng hơn chừng này (dấu đóng chéo) thì xoay thẳng rồi mới đọc. Dòng chữ in lệch vài độ do scan thì để
+# nguyên: thử xoay mọi khung trên một trang thì sửa được 5 chữ nhưng làm hỏng 2 chữ, chưa đo trên tập test (issue #14).
+TILT_DEGREES = 10
+
+
+def _angle(poly) -> float:
+    """Góc cạnh trên của khung bốn điểm (trên trái, trên phải, dưới phải, dưới trái) so với phương ngang."""
+    dx, dy = poly[1] - poly[0]
+    return float(np.degrees(np.arctan2(dy, dx)))
+
+
+def _straighten(pixels: np.ndarray, poly) -> Image.Image:
+    """Cắt khung bốn điểm thành ảnh chữ nhật nằm ngang bằng phép biến đổi phối cảnh, như get_rotate_crop_image của
+    PaddleOCR. Cắt theo hình chữ nhật bao quanh thì VietOCR nhận chữ nằm chéo, đọc dấu "HỎA TỐC" thành "chây"."""
+    pts = np.asarray(poly, dtype=np.float32)
+    width = int(max(np.linalg.norm(pts[0] - pts[1]), np.linalg.norm(pts[2] - pts[3])))
+    height = int(max(np.linalg.norm(pts[0] - pts[3]), np.linalg.norm(pts[1] - pts[2])))
+    target = np.float32([[0, 0], [width, 0], [width, height], [0, height]])
+    out = cv2.warpPerspective(pixels, cv2.getPerspectiveTransform(pts, target), (max(width, 1), max(height, 1)),
+                              borderMode=cv2.BORDER_REPLICATE, flags=cv2.INTER_CUBIC)
+    if height >= 1.5 * max(width, 1):  # chữ dọc: quay cho nằm ngang
+        out = np.rot90(out)
+    return Image.fromarray(out)
+
+
 class Engine:
     def __init__(self):
         self.lock = threading.Lock()
@@ -54,10 +79,20 @@ class Engine:
         polys = self.detector().predict(np.array(region)[:, :, ::-1].copy())[0]["dt_polys"]
         recognizer = self.recognizer(weights)
         lines = []
+        pixels = None
         for poly in polys:
             box = [float(poly[:, 0].min()), float(poly[:, 1].min()), float(poly[:, 0].max()), float(poly[:, 1].max())]
-            text, score = recognizer.predict(region.crop(box), return_prob=True)
-            lines.append({"kind": "line", "text": text, "score": round(float(score), 3), "box": [round(v) for v in box]})
+            tilted = abs(_angle(poly)) > TILT_DEGREES
+            if tilted:
+                pixels = np.array(region) if pixels is None else pixels
+                crop = _straighten(pixels, poly)
+            else:
+                crop = region.crop(box)
+            text, score = recognizer.predict(crop, return_prob=True)
+            line = {"kind": "line", "text": text, "score": round(float(score), 3), "box": [round(v) for v in box]}
+            if tilted:
+                line["tilted"] = True
+            lines.append(line)
         lines.sort(key=lambda line: (line["box"][1], line["box"][0]))
         return lines
 
@@ -83,7 +118,7 @@ class Engine:
         else:
             route = "ocr"
             lines = self.read_lines(image, weights, bottom=int(image.height * HEADER_RATIO))
-            pieces = [Piece(line["text"], tuple(line["box"])) for line in lines]
+            pieces = [Piece(line["text"], tuple(line["box"]), tilted=line.get("tilted", False)) for line in lines]
             fields = find_fields(pieces, image.width, image.height, image)
         items = list(lines)
         labels = {"number": "Dòng số", "date": "Dòng ngày"}

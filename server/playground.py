@@ -117,7 +117,7 @@ def run(model: str, file: dict, page: int, original, page_image) -> dict:
                 pdf.close()
             else:
                 lines, _ = timed(f"trat-ocr trang {n + 1}", provider.ocr_page, Image.open(page_image(n)).convert("RGB"))
-                pieces = [Piece(line["text"], tuple(line["box"])) for line in lines]
+                pieces = [Piece(line["text"], tuple(line["box"]), tilted=line.get("tilted", False)) for line in lines]
             layout, found = layout_page(n + 1, pieces, *size)
             pages.append(layout)
             boxes.update(found)

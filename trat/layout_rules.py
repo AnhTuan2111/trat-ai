@@ -25,6 +25,8 @@ class Piece:
     box: tuple[float, float, float, float]  # x0, y0, x1, y1
     # toạ độ x của từng ký tự, có khi đọc từ lớp text PDF; OCR không có thì ước theo tỉ lệ
     xs: list[tuple[float, float]] | None = None
+    # khung nghiêng (dấu đóng chéo); box vẫn là hình chữ nhật bao quanh nên cao bất thường, không gộp hàng theo box được
+    tilted: bool = False
 
 
 @dataclass
