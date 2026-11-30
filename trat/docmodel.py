@@ -18,6 +18,7 @@ LABELS = ["O"] + [f"{prefix}-{field}" for field in FIELDS for prefix in ("B", "I
 FIRST_TOKENS, LAST_TOKENS = 896, 384
 # chỗ để model khi máy chủ chưa có model/releases.json (server/releases.py), như lúc chạy ở máy cá nhân
 TYPE_DIR = ROOT / "model" / "doc" / "type"
+ABSTRACT_DIR = ROOT / "model" / "doc" / "type-abstract"
 FIELDS_DIR = ROOT / "model" / "doc" / "fields"
 
 
@@ -130,7 +131,7 @@ class DocModels:
         from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
         self.torch = torch
         self._models.pop(kind, None)
-        loader = AutoModelForSequenceClassification if kind == "type" else AutoModelForTokenClassification
+        loader = AutoModelForTokenClassification if kind == "fields" else AutoModelForSequenceClassification
         model = loader.from_pretrained(folder).eval()
         tokenizer = AutoTokenizer.from_pretrained(folder)
         self._models[kind] = (folder, model, tokenizer)
@@ -142,9 +143,10 @@ class DocModels:
             logits = model(input_ids=self.torch.tensor([ids])).logits[0]
         return text, offsets, logits.float().softmax(-1)
 
-    def doc_type(self, folder: Path, first: str, last: str = "") -> tuple[str, float]:
+    def doc_type(self, folder: Path, first: str, last: str = "", kind: str = "type") -> tuple[str, float]:
+        """kind "abstract" là model chỉ đọc trích yếu (issue #11), giữ riêng để không đẩy model đọc cả văn bản ra khỏi bộ nhớ."""
         with self.lock:
-            model, tokenizer = self._get("type", folder)
+            model, tokenizer = self._get(kind, folder)
             _, _, probs = self._run(model, tokenizer, first, last)
         classes = json.loads((folder / "report.json").read_text(encoding="utf-8"))["classes"]
         k = int(probs.argmax())

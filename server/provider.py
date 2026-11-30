@@ -26,7 +26,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from PIL import Image
 
-from trat.docmodel import FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
+from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.textlines import to_lines
@@ -192,6 +192,10 @@ def type_dir(model: str) -> Path:
     return releases.path(model, "type") or releases.path("trat-extract", "type") or TYPE_DIR
 
 
+def abstract_dir() -> Path:
+    return releases.path("trat-classify", "abstract") or ABSTRACT_DIR
+
+
 def fields_dir() -> Path:
     return releases.path("trat-extract", "fields") or FIELDS_DIR
 
@@ -249,13 +253,45 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     return out
 
 
+def type_prefix(abstract: str, choices: list[str]) -> str | None:
+    """Loại trong danh mục mà trích yếu mở đầu bằng tên của nó ("Báo cáo tình hình ..."); nhiều loại khớp thì lấy tên dài
+    nhất ("Thông tư liên tịch" trước "Thông tư")."""
+    head = fold(" ".join(abstract.split()))
+    found = [c for c in choices if c.strip() and re.match(re.escape(fold(c.strip())) + r"(?![a-z0-9])", head)]
+    return max(found, key=len) if found else None
+
+
+def abstract_type(abstract: str, choices: list[str]) -> dict | None:
+    """Loại văn bản khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo (issue #11). Model loại đọc cả văn bản thì
+    đoán gần như bừa trên một dòng trích yếu, nên dùng model train riêng trên trích yếu; độ tin cậy dưới ngưỡng chọn trên
+    tập val (min_confidence trong report.json) thì không gợi ý."""
+    if VV.search(fold(abstract)):
+        value = pick("Công văn", choices)
+        return suggested(value, 0.9, "Trích yếu mở đầu bằng V/v") if value else None
+    folder = abstract_dir()
+    if not docs.available(folder):
+        return None
+    name, confidence = docs.doc_type(folder, abstract, "", kind="abstract")
+    threshold = json.loads((folder / "report.json").read_text(encoding="utf-8")).get("min_confidence", 0.0)
+    value = pick(name, choices) if name != "Khác" and confidence >= threshold else None
+    return suggested(value, confidence, "Phân loại theo trích yếu") if value else None
+
+
 def classify(data: dict, images: list[Image.Image]) -> dict:
-    text = "\n".join(t for t in (data.get("abstract") or "", data.get("text") or "") if t)
+    abstract, draft = data.get("abstract") or "", data.get("text") or ""
+    text = "\n".join(t for t in (abstract, draft) if t)
     out = {"docType": None, "field": None, "urgency": None, "secrecy": None, "abstractText": None}
-    if not text.strip() or not docs.available(type_dir("trat-classify")):
+    if not text.strip():
         return out
-    first, last = split_text(text)
-    out["docType"] = doc_type("trat-classify", first, last, catalog(data, "docTypes"), "Phân loại theo trích yếu và dự thảo")
+    choices = catalog(data, "docTypes")
+    prefix = type_prefix(abstract, choices)
+    if prefix:
+        out["docType"] = suggested(prefix, 0.9, "Trích yếu mở đầu bằng tên loại văn bản")
+    elif not draft.strip():
+        out["docType"] = abstract_type(abstract, choices)
+    elif docs.available(type_dir("trat-classify")):
+        first, last = split_text(text)
+        out["docType"] = doc_type("trat-classify", first, last, choices, "Phân loại theo trích yếu và dự thảo")
     out["urgency"] = mark(text, "urgency", catalog(data, "urgency"))
     out["secrecy"] = mark(text, "secrecy", catalog(data, "secrecy"))
     return out

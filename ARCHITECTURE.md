@@ -56,8 +56,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `run_all.sh` | train lần lượt nhiều cấu hình rồi chấm mọi model trên cùng các tập test |
 | `gov_docs` | tải văn bản kèm đáp án (số, ngày, loại, trích yếu, người ký) từ cổng văn bản Chính phủ vào `datasets/docs` |
 | `doc_text` | lấy chữ trang đầu và trang ký (`docmodel.signing_page`) của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
-| `train_doc` | fine-tune BamiBERT cho phân loại và trích thông tin |
+| `train_doc` | fine-tune BamiBERT cho phân loại (cả văn bản hay chỉ trích yếu) và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
+| `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
 
 ## Web
@@ -83,6 +84,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm;
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một
   chuỗi; `split_text` đưa riêng đoạn quanh khối ký (`docmodel.signing_part`) để model thấy người ký.
+- `trat-classify` chọn loại văn bản theo thứ tự: trích yếu mở đầu bằng tên một loại trong danh mục hệ thống gửi kèm
+  thì lấy loại đó; chưa có dự thảo thì "V/v" là Công văn, còn lại hỏi model chỉ đọc trích yếu (`model/doc/type-abstract`,
+  phát hành ở phần `abstract` của `trat-classify`), độ tin cậy dưới `min_confidence` trong `report.json` thì trả `null`;
+  có dự thảo thì dùng model đọc cả văn bản như `trat-extract`.
 - Cơ quan ban hành, cơ quan chủ quản và chức vụ người ký của `trat-extract` đọc bằng luật trong `trat/heading.py`, không
   qua model: tên cơ quan là các dòng in hoa ở cột trái phần đầu, trước dòng số ký hiệu; chức vụ là các dòng in hoa ngay
   trên họ tên người ký, sau dòng "KT.", "TM.", "TL.".

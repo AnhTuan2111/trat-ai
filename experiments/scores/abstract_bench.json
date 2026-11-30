@@ -1,0 +1,88 @@
+{
+ "portal": {
+  "v4": {
+   "right": 49,
+   "wrong": 331,
+   "n": 380
+  },
+  "classify": {
+   "right": 246,
+   "wrong": 73,
+   "null": 61,
+   "n": 380
+  }
+ },
+ "portal_wrong": [
+  [
+   "Văn bản hợp nhất -> Thông tư",
+   29
+  ],
+  [
+   "Văn bản hợp nhất -> Luật",
+   11
+  ],
+  [
+   "Văn bản hợp nhất -> Nghị định",
+   6
+  ],
+  [
+   "Quyết định -> Thông tư",
+   5
+  ],
+  [
+   "Nghị định -> Thông tư",
+   4
+  ],
+  [
+   "Nghị quyết -> Quyết định",
+   4
+  ],
+  [
+   "Thông tư -> Văn bản hợp nhất",
+   3
+  ],
+  [
+   "Quyết định -> Nghị quyết",
+   2
+  ],
+  [
+   "Văn bản hợp nhất -> Quyết định",
+   2
+  ],
+  [
+   "Thông tư -> Quyết định",
+   2
+  ],
+  [
+   "Văn bản hợp nhất -> Pháp lệnh",
+   1
+  ],
+  [
+   "Nghị định -> Quyết định",
+   1
+  ],
+  [
+   "Công điện -> Chỉ thị",
+   1
+  ],
+  [
+   "Thông tư -> Thông tư liên tịch",
+   1
+  ],
+  [
+   "Chỉ thị -> Nghị quyết",
+   1
+  ]
+ ],
+ "written": {
+  "v4": {
+   "wrong": 12,
+   "n": 12
+  },
+  "classify": {
+   "right": 12,
+   "n": 12
+  }
+ },
+ "written_wrong": []
+}

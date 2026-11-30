@@ -2,12 +2,17 @@
 
     python -m scripts.train_doc datasets/docs --task type   --out model/doc/type
     python -m scripts.train_doc datasets/docs --task fields --out model/doc/fields
+    python -m scripts.train_doc datasets/docs --task abstract --out model/doc/type-abstract
 
 Dữ liệu là datasets/docs: meta.jsonl (đáp án lấy từ vanban.chinhphu.vn bằng scripts.gov_docs) và text/ (chữ trang đầu,
 trang cuối do scripts.doc_text lấy ra, từ lớp text hay từ OCR). Chia train, val, test theo văn bản, ghi ở
 datasets/docs/split.json; bản OCR của một văn bản luôn nằm cùng phần với bản lớp text của nó.
 
 --task type: phân loại câu, nhãn là loại văn bản; loại có dưới MIN_DOCS văn bản gộp thành "Khác".
+--task abstract: như type nhưng đầu vào chỉ là trích yếu trong meta.jsonl (issue #11), cho lúc soạn văn bản đi khi hệ
+thống chỉ gửi trích yếu. Không cần text/, không ghi split.json: văn bản đã chia thì theo split.json, văn bản chưa chia thì
+theo mã băm docid như split(). Ghi thêm "min_confidence" vào report.json: ngưỡng nhỏ nhất mà trên tập val các dự đoán
+từ ngưỡng đó trở lên đúng ít nhất TARGET_PRECISION; dưới ngưỡng thì máy chủ trả null.
 --task fields: gắn nhãn token BIO cho số ký hiệu, ngày ban hành, trích yếu, người ký. Đáp án được dò lại vào chữ văn bản
 trên chuỗi đã bỏ dấu, viết thường (độ dài giữ nguyên nên vị trí khớp dùng thẳng cho chữ gốc); văn bản không dò ra số
 ký hiệu và ngày thì không dùng để train.
@@ -32,6 +37,7 @@ from trat.docmodel import FIELDS, LABELS, fold, to_date
 
 BASE = "model/bamibert"
 MIN_DOCS = 8
+TARGET_PRECISION = 0.9
 
 
 def words_pattern(value: str) -> str:
@@ -177,7 +183,7 @@ def rule_fields(text: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--task", choices=["type", "fields"], required=True)
+    parser.add_argument("--task", choices=["type", "fields", "abstract"], required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--lr", type=float, default=3e-5)
@@ -188,6 +194,10 @@ def main() -> None:
     torch.manual_seed(0)
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     tokenizer = AutoTokenizer.from_pretrained(BASE)
+    if args.task == "abstract":
+        model, report = train_abstract(args, tokenizer, device)
+        save(args, model, tokenizer, report)
+        return
     docs = load(args.folder, args.text)
     parts = split(args.folder, docs)
     part_of = {docid: name for name, ids in parts.items() for docid in ids}
@@ -282,11 +292,66 @@ def main() -> None:
             examples.append({"docid": c["doc"]["docid"], "source": c["doc"]["source"],
                              **{f: [got.get(f, ""), c["doc"]["meta"].get(f, "")] for f in FIELDS}})
         report["test_examples"] = examples
+    save(args, model, tokenizer, report)
+
+
+def save(args, model, tokenizer, report: dict) -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(args.out)
     tokenizer.save_pretrained(args.out)
     (args.out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k not in ("test_wrong", "test_examples")}, ensure_ascii=False, indent=1))
+
+
+def min_confidence(preds: list, target: float) -> float:
+    """Ngưỡng nhỏ nhất mà các dự đoán có độ tin cậy từ đó trở lên đúng ít nhất target."""
+    scored = sorted(((float(torch.softmax(l, -1).max()), int(l.argmax()) == c["label"]) for c, l in preds), reverse=True)
+    best, hits = 1.0, 0
+    for k, (confidence, ok) in enumerate(scored, 1):
+        hits += ok
+        if hits / k >= target:
+            best = confidence
+    return round(best, 4)
+
+
+def train_abstract(args, tokenizer, device):
+    meta = []
+    for line in (args.folder / "meta.jsonl").read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if row.get("summary", "").strip() and row.get("type"):
+            meta.append(row)
+    known = json.loads((args.folder / "split.json").read_text(encoding="utf-8"))
+    part_of = {docid: name for name, ids in known.items() for docid in ids}
+    for row in meta:
+        if row["docid"] not in part_of:
+            bucket = zlib.crc32(row["docid"].encode()) % 100
+            part_of[row["docid"]] = "test" if bucket < 15 else "val" if bucket < 25 else "train"
+    counts = Counter(r["type"] for r in meta if part_of[r["docid"]] == "train")
+    classes = sorted(t for t, n in counts.items() if n >= MIN_DOCS) + ["Khác"]
+    items = {"train": [], "val": [], "test": []}
+    for row in meta:
+        _, ids, _ = docmodel.encode(tokenizer, row["summary"], "")
+        label = classes.index(row["type"]) if row["type"] in classes else len(classes) - 1
+        items[part_of[row["docid"]]].append({"ids": ids, "label": label, "docid": row["docid"]})
+    model = AutoModelForSequenceClassification.from_pretrained(BASE, num_labels=len(classes))
+
+    def accuracy(model, val):
+        preds = predict_logits(model, val, device)
+        return sum(int(l.argmax()) == c["label"] for c, l in preds) / max(len(preds), 1)
+
+    start = time.time()
+    report = {"task": "abstract", "docs": len(meta), "classes": classes, "train_counts": dict(counts)}
+    report["val_best"] = train(model, items["train"], items["val"], args.epochs, args.lr, args.batch_size, device, accuracy)
+    report["train_seconds"] = round(time.time() - start)
+    report["min_confidence"] = min_confidence(predict_logits(model, items["val"], device), TARGET_PRECISION)
+    preds = predict_logits(model, items["test"], device)
+    kept = [(c, l) for c, l in preds if float(torch.softmax(l, -1).max()) >= report["min_confidence"]]
+    report["test"] = {"n": len(preds), "accuracy": round(sum(int(l.argmax()) == c["label"] for c, l in preds) / max(len(preds), 1), 4),
+                      "answered": len(kept), "answered_accuracy": round(sum(int(l.argmax()) == c["label"] for c, l in kept) / max(len(kept), 1), 4)}
+    return model, report
 
 
 if __name__ == "__main__":
