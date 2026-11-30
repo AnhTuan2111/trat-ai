@@ -25,11 +25,34 @@ const EXTRACT_FIELDS: [string, string][] = [
   ['issuingOrgName', 'Cơ quan ban hành'],
 ]
 const CLASSIFY_FIELDS: [string, string][] = [['docType', 'Loại văn bản'], ['urgency', 'Độ khẩn'], ['secrecy', 'Độ mật'], ['field', 'Lĩnh vực']]
-// trường Trát chưa làm, luôn trả null
-const NOT_DONE = ['signerTitle', 'issuingOrgName', 'field']
 const LAYOUT_FIELDS: [string, string][] = [['numberLine', 'Dòng số'], ['dateLine', 'Ngày ban hành'], ['endMark', 'Dấu kết thúc'], ['recipientsLine', 'Nơi nhận']]
 
 const seconds = (n: number) => `${n.toFixed(1).replace('.', ',')} giây`
+
+// chuỗi chữ lấy từ văn bản (không phải danh mục hay toạ độ) thay bằng chỗ giữ chỗ khi hiện lệnh curl mẫu (issue #19)
+const PLACEHOLDER: Record<string, string> = { text: '<chữ văn bản>', abstract: '<trích yếu>', signers: '<họ tên>' }
+
+function maskData(value: unknown, key = '', inLines = false): unknown {
+  if (key === 'catalogs') return value
+  if (Array.isArray(value)) return value.map((item) => (key === 'signers' ? PLACEHOLDER.signers : maskData(item, '', inLines || key === 'lines')))
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, maskData(v, k, inLines)]))
+  }
+  if (typeof value === 'string' && key in PLACEHOLDER) return inLines && key === 'text' ? '<chữ dòng>' : PLACEHOLDER[key]
+  return value
+}
+
+// request mẫu: cùng cấu trúc với request vừa gửi, chữ của văn bản trong <du_lieu> đã thay bằng chỗ giữ chỗ
+function maskRequest(request: Record<string, unknown>) {
+  const masked = structuredClone(request) as { messages?: { content?: { type: string; text?: string }[] }[] }
+  for (const message of masked.messages ?? []) {
+    for (const part of message.content ?? []) {
+      const found = part.type === 'text' && part.text?.match(/^<du_lieu>([\s\S]*)<\/du_lieu>$/)
+      if (found) part.text = `<du_lieu>${JSON.stringify(maskData(JSON.parse(found[1])))}</du_lieu>`
+    }
+  }
+  return masked as Record<string, unknown>
+}
 
 function curl(request: Record<string, unknown>, short: boolean) {
   let body = JSON.stringify(request)
@@ -67,7 +90,7 @@ function Fields({ result }: { result: TryResult }) {
     <div>
       {fields.map(([key, name]) => {
         const item = out[key] as Suggested
-        return <FieldRow key={key} name={name} value={item ? item.value : null} confidence={item ? item.confidence : null} empty={NOT_DONE.includes(key) ? 'chưa làm' : undefined} />
+        return <FieldRow key={key} name={name} value={item ? item.value : null} confidence={item ? item.confidence : null} />
       })}
     </div>
   )
@@ -212,7 +235,11 @@ export function PlaygroundPage() {
                 {view === 'api' && (
                   <>
                     <p className="text-[13px] font-medium text-ink-2">Request</p>
-                    <CodeBlock copy={curl(result.request, false)}>{curl(result.request, true)}</CodeBlock>
+                    <CodeBlock copy={curl(maskRequest(result.request), false)}>{curl(maskRequest(result.request), true)}</CodeBlock>
+                    <button type="button" className="press self-start text-[13px] text-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-son"
+                      onClick={() => navigator.clipboard.writeText(curl(result.request, false)).then(() => toast.success('Đã chép lệnh kèm chữ văn bản'))}>
+                      Chép kèm dữ liệu thật
+                    </button>
                     <p className="text-[13px] font-medium text-ink-2">Response, {seconds(result.steps.at(-1)?.seconds ?? 0)}</p>
                     <CodeBlock>{JSON.stringify(result.output, null, 2)}</CodeBlock>
                   </>
