@@ -56,6 +56,10 @@ function Accuracy({ model, data }: { model: ModelId; data: BenchmarkData }) {
   )
 }
 
+function seconds(ms: number) {
+  return (ms / 1000).toFixed(1).replace('.', ',')
+}
+
 function Live({ model, data }: { model: ModelId; data: BenchmarkData }) {
   const calls = data.calls
   const ok = calls.filter((c) => c[2] === 200).map((c) => c[1]).sort((a, b) => a - b)
@@ -70,16 +74,25 @@ function Live({ model, data }: { model: ModelId; data: BenchmarkData }) {
         <Stat label="Lỗi" value={`${calls.length - ok.length}/${calls.length}`} note={`${ok.filter((ms) => ms > limit).length} lần quá ${LIMIT[model]} giây`} />
       </div>
       <div className="min-w-0">
-        <p className="text-[13px] text-muted">Thời gian {recent.length} lần gọi gần nhất, đường trên cùng là mức chờ tối đa {LIMIT[model]} giây</p>
+        <p className="text-[13px] text-muted">
+          Thời gian còn dư so với mức chờ tối đa {LIMIT[model]} giây, {recent.length} lần gọi gần nhất. Cột càng cao càng nhanh, cột đỏ là lỗi hay quá giờ.
+        </p>
         {recent.length ? (
-          <div className="mt-2 flex h-[280px] items-end gap-3 overflow-x-auto border-t border-dashed border-son pl-2">
-            {recent.map(([ts, ms, status]) => (
-              <div key={ts} className="flex shrink-0 flex-col items-center gap-1" title={new Date(ts * 1000).toLocaleString('vi-VN')}>
-                <span className="measured text-xs text-ink-2">{(ms / 1000).toFixed(1).replace('.', ',')}</span>
-                <span className={status === 200 ? 'w-8 rounded bg-ink-2' : 'w-8 rounded bg-son'} style={{ height: Math.max(4, Math.min(240, (ms / limit) * 240)) }} />
-                <span className="text-xs text-muted">{new Date(ts * 1000).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}</span>
-              </div>
-            ))}
+          <div className="mt-2 flex h-[280px] items-end gap-3 overflow-x-auto pl-2">
+            {recent.map(([ts, ms, status]) => {
+              // cột là phần còn dư của mức chờ chứ không phải thời gian chạy, để đọc cùng chiều với bảng độ chính xác:
+              // cao là tốt (issue #18)
+              const spare = Math.max(0, limit - ms)
+              const failed = status !== 200 || ms > limit
+              const when = new Date(ts * 1000).toLocaleString('vi-VN')
+              return (
+                <div key={ts} className="flex shrink-0 flex-col items-center gap-1" title={`${when}: chạy ${seconds(ms)} giây`}>
+                  <span className="measured text-xs text-ink-2">{failed ? (status !== 200 ? 'lỗi' : 'quá giờ') : `còn ${seconds(spare)}`}</span>
+                  <span className={failed ? 'w-8 rounded bg-son' : 'w-8 rounded bg-ink-2'} style={{ height: failed ? 4 : Math.max(4, (spare / limit) * 240) }} />
+                  <span className="text-xs text-muted">{new Date(ts * 1000).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}</span>
+                </div>
+              )
+            })}
           </div>
         ) : (
           <Empty title="Chưa có request thật nào trong 14 ngày." />
