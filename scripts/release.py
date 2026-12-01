@@ -21,6 +21,9 @@ giữ nguyên đường dẫn, ngày và bản đang chạy:
 
     python -m scripts.release trat-ocr v3 --scores experiments/scores/ocr_scores_v3.json --host ... --root ...
 
+Phát hành thiếu cả --bench lẫn --scores thì script dừng trước khi chép gì; --activate-only cũng dừng nếu bản đó chưa
+có số đo (issue #22).
+
 Máy chủ đọc lại releases.json ở request sau, không cần restart.
 
 Chạy từ Git Bash trên Windows thì đặt MSYS_NO_PATHCONV=1, không thì Git Bash đổi --root /home/... thành đường dẫn
@@ -89,6 +92,19 @@ def pairs(items: list[str]) -> dict[str, str]:
     return out
 
 
+def read_scores(path: Path) -> list[dict]:
+    """Các dòng điểm {name, value, detail}, value là tỉ lệ 0-1; sai dạng thì dừng trước khi ghi gì lên máy chủ."""
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(rows, list) or not rows:
+        raise SystemExit(f"{path}: cần danh sách các dòng điểm, không rỗng")
+    for row in rows:
+        ok = (isinstance(row, dict) and isinstance(row.get("name"), str) and isinstance(row.get("detail"), str)
+              and isinstance(row.get("value"), (int, float)) and 0 <= row["value"] <= 1)
+        if not ok:
+            raise SystemExit(f"{path}: dòng sai dạng {row!r}; cần name, detail là chuỗi và value trong khoảng 0-1")
+    return rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("model")
@@ -109,11 +125,17 @@ def main() -> None:
     data = read_releases(args.host, model_dir)
     entry = data.setdefault("models", {}).setdefault(args.model, {"active": None, "versions": []})
 
-    scores = json.loads(args.scores.read_text(encoding="utf-8")) if args.scores else None
+    scores = read_scores(args.scores) if args.scores else None
     existing = next((v for v in entry["versions"] if v["version"] == args.version), None)
+    # không phát hành, không cho chạy bản không có số đo (issue #22): trang Benchmark, Model sẽ trống mà không ai biết bản
+    # đó tốt hơn hay kém hơn bản cũ. Kiểm trước khi chép model lên máy chủ.
+    if not args.activate_only and not args.bench and scores is None:
+        raise SystemExit(f"{args.model} {args.version}: thiếu số đo. Gắn --bench (kèm --bench-label) hay --scores khi phát hành.")
     if args.activate_only:
         if not existing:
             raise SystemExit(f"{args.model} chưa có phiên bản {args.version}")
+        if not existing.get("bench") and not existing.get("scores"):
+            raise SystemExit(f"{args.model} {args.version} chưa có số đo; gắn trước bằng --scores rồi mới cho chạy.")
         entry["active"] = args.version
     elif scores is not None and existing and not args.path and not args.link:
         # chỉ gắn điểm cho bản đã phát hành: giữ đường dẫn, ngày, bản đang chạy
