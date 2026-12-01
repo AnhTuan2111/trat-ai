@@ -30,23 +30,25 @@ def main() -> None:
     parser.add_argument("--root", type=Path, help="thư mục gốc của đường dẫn ảnh; bỏ trống thì là thư mục chứa tệp label")
     parser.add_argument("--quiet", action="store_true", help="chỉ in dòng tổng kết")
     parser.add_argument("--device", default="cpu", help="cuda:0 để chấm nhanh trên GPU; thời gian mỗi dòng khi đó không phải của CPU")
+    parser.add_argument("--batch", type=int, default=1, help="số dòng đọc một lượt; từ 2 trở lên thì nhanh hơn nhiều trên GPU")
     args = parser.parse_args()
     root = args.root or args.labels.parent
 
     recognizer = load_recognizer(args.config, args.weights, device=args.device)
     wrong_chars = total_chars = wrong_lines = count = 0
     start = time.time()
-    for line in args.labels.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        name, truth = line.split("\t", 1)
-        predicted = recognizer.predict(Image.open(root / name).convert("RGB"))
-        distance = edit_distance(predicted, truth)
-        wrong_chars, total_chars, count = wrong_chars + distance, total_chars + len(truth), count + 1
-        if distance:
-            wrong_lines += 1
-            if not args.quiet:
-                print(f"{name}\n    label: {truth}\n    model: {predicted}")
+    rows = [line.split("\t", 1) for line in args.labels.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for first in range(0, len(rows), args.batch):
+        part = rows[first:first + args.batch]
+        images = [Image.open(root / name).convert("RGB") for name, _ in part]
+        texts = [recognizer.predict(images[0])] if args.batch == 1 else recognizer.predict_batch(images)
+        for (name, truth), predicted in zip(part, texts):
+            distance = edit_distance(predicted, truth)
+            wrong_chars, total_chars, count = wrong_chars + distance, total_chars + len(truth), count + 1
+            if distance:
+                wrong_lines += 1
+                if not args.quiet:
+                    print(f"{name}\n    label: {truth}\n    model: {predicted}")
     seconds = time.time() - start
     print(f"\nCER {wrong_chars / total_chars:.2%} ({wrong_chars}/{total_chars} chữ), "
           f"sai {wrong_lines}/{count} dòng, {seconds / count * 1000:.0f} ms mỗi dòng trên {args.device.upper()}")
