@@ -62,6 +62,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `doc_text` | lấy chữ trang đầu và trang ký (`docmodel.signing_page`) của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
 | `train_doc` | fine-tune BamiBERT cho phân loại (cả văn bản hay chỉ trích yếu) và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
+| `bench_number_ocr` | so các bản trat-ocr trên dòng số ký hiệu của bản scan trong tập test, trang vẽ kèm lớp form |
 | `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |

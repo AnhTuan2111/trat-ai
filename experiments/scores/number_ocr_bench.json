@@ -1,0 +1,3248 @@
+{
+ "scans": 229,
+ "number_line_found": 208,
+ "dpi": 200,
+ "models": {
+  "v2": "model/vietocr/mixgovdocs6000lr3.pth",
+  "v3": "model/vietocr/mixgovdocs2_6000lr3.pth"
+ },
+ "scores": {
+  "v2": {
+   "exact": 174,
+   "suffix": 186,
+   "total": 208
+  },
+  "v3": {
+   "exact": 177,
+   "suffix": 193,
+   "total": 208
+  }
+ },
+ "rows": [
+  {
+   "doc": "195649",
+   "gold": "02/2018/TT-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "- Số: 02/2018/TT-TANDTC",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 02/2018/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "205345",
+   "gold": "12/2021/TTLT-BTP-VKSNDTC-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 12/2021/TTLT-BTP",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 12/2021/TTLT-BTP",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "215369",
+   "gold": "154/2025/QĐ-UBND",
+   "found": true,
+   "v2": {
+    "text": "Số: 154 /2025/QĐ-UBND",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 154 /2025/QĐ-UBND",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "216518",
+   "gold": "137/2025/QH15",
+   "found": false
+  },
+  {
+   "doc": "216547",
+   "gold": "112/2025/QH15",
+   "found": false
+  },
+  {
+   "doc": "216568",
+   "gold": "02/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 02/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 02/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "216657",
+   "gold": "02/2026/TT-TANDTC",
+   "found": false
+  },
+  {
+   "doc": "216756",
+   "gold": "04/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 04/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 04/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "216771",
+   "gold": "03/2026/TT-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 03/2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 03/2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "217242",
+   "gold": "07/2026/TTLT-VKSNDTC-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 07/2026/TTLT-VKSNDTC-TANDTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 07/2026/TTLT-VKSNDTC-TANDTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "217537",
+   "gold": "07/2026/TT-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 07/2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 07/2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "217981",
+   "gold": "19/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 19/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 19/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218006",
+   "gold": "22/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "218062",
+   "gold": "29/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "218082",
+   "gold": "246/TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 246 /TB-VPCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 246 /TB-VPCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218086",
+   "gold": "4408/VPCP-CĐS",
+   "found": true,
+   "v2": {
+    "text": "Số: 4408/VPCP-CĐS",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 4408/VPCP-CĐS",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218104",
+   "gold": "519/TTg-PL",
+   "found": true,
+   "v2": {
+    "text": "Số: 519 /TTg-PL",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 519 /TTg-PL",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218110",
+   "gold": "162/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 162/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 162/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218111",
+   "gold": "23/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 23/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 23/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218113",
+   "gold": "263/NQ-UBTVQH16",
+   "found": true,
+   "v2": {
+    "text": "Số: 263/NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 263 NN--BBVVHH66",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "218116",
+   "gold": "215/NQ-UBTVQH16",
+   "found": true,
+   "v2": {
+    "text": "Số: 215 /NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 215 /NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218127",
+   "gold": "202/NQ-UBTVQH16",
+   "found": true,
+   "v2": {
+    "text": "Số: 202/NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 202/NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218129",
+   "gold": "204/NQ-UBTVQH16",
+   "found": true,
+   "v2": {
+    "text": "Số: 204 /NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 204 /NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218133",
+   "gold": "198/NQ-UBTVQH16",
+   "found": true,
+   "v2": {
+    "text": "Số: 198 NN--BBVVHH66",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 198 NN--BBVVHH66",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "218144",
+   "gold": "51/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 51/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 51/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218151",
+   "gold": "527/TTg-CĐS",
+   "found": true,
+   "v2": {
+    "text": "Số: 527/TTg-CĐS",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 527/TTg-CĐS",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218155",
+   "gold": "168/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 168/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 168/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218157",
+   "gold": "167/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 167/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 167/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218158",
+   "gold": "157/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 157/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 157/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218167",
+   "gold": "171/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 171/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 171/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218168",
+   "gold": "66.19/2026/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 66.19/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 66.19/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218179",
+   "gold": "21/CT-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 21 /CT-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 21 /CT-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218184",
+   "gold": "164/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 164/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 164/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218185",
+   "gold": "174/2026/NĐ-CP",
+   "found": false
+  },
+  {
+   "doc": "218186",
+   "gold": "893/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 893 QQ-TTg",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 893 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218190",
+   "gold": "4692/VPCP-QHĐP",
+   "found": true,
+   "v2": {
+    "text": "Số: 4692/VPCP-QHĐP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 4692/VPCP-QHĐP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218194",
+   "gold": "178/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 178/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 178/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218196",
+   "gold": "27/2026/TT-BCT",
+   "found": false
+  },
+  {
+   "doc": "218216",
+   "gold": "920/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 920/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 920/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218222",
+   "gold": "179/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 179/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 179/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218223",
+   "gold": "135 /NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 135 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 135 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218225",
+   "gold": "923/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 9 23/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 923/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218230",
+   "gold": "154/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 154/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 154/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218231",
+   "gold": "176/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 176/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 176/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218237",
+   "gold": "09/VBHN-BNV",
+   "found": false
+  },
+  {
+   "doc": "218252",
+   "gold": "941/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 94-1/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 94-1/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218267",
+   "gold": "26/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 26/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 26/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218277",
+   "gold": "188/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 88/2026/NĐ-CP",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:188/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218298",
+   "gold": "966/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 966/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 966/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218307",
+   "gold": "22/2013/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 22 /2013/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:22 /2013/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218311",
+   "gold": "04/2026/TT-BNG",
+   "found": true,
+   "v2": {
+    "text": "Số: 04-2026/TT-BNG",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 04-/2026/TT-BNG",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218331",
+   "gold": "189/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 189/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 189/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218354",
+   "gold": "979/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 979/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 979/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218366",
+   "gold": "55/QĐ-BCĐKРBMНH",
+   "found": true,
+   "v2": {
+    "text": "Số: 55 /QĐ-BCĐKPBMHH",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 55 /QĐ-BCĐKPBMHH",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "218381",
+   "gold": "1021/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1021/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1021/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218415",
+   "gold": "31/2026/TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 3 1/2026/TT-BCT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 3 1/2026/TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218416",
+   "gold": "63/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 63/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 63/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218435",
+   "gold": "23/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 23 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 23 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218446",
+   "gold": "305/ TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 305 /TB-VPCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 305 /TB-VPCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218479",
+   "gold": "65/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 65/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 65/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218480",
+   "gold": "309/TB-VPCP",
+   "found": false
+  },
+  {
+   "doc": "218483",
+   "gold": "1091/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1091/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1091/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218498",
+   "gold": "214/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 214/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 214/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218509",
+   "gold": "217/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 217/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 217/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218518",
+   "gold": "77/2026/TT-BQP",
+   "found": true,
+   "v2": {
+    "text": "Số: 72 22226/TT-BQP",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 27 /2026/TT-BQP",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218522",
+   "gold": "159/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 159/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 159/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218532",
+   "gold": "15/2026/TT-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 25 /2026/TT-TANDTC",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 15 /2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218533",
+   "gold": "25/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 25 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 25 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218538",
+   "gold": "161 /NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 161 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 161 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218539",
+   "gold": "68/2026/TT-BTC",
+   "found": false
+  },
+  {
+   "doc": "218551",
+   "gold": "162/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 162 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 162 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218560",
+   "gold": "325/TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 325/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 325/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218568",
+   "gold": "69/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 69/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 69/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218569",
+   "gold": "70/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 70/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 70/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218580",
+   "gold": "27/CT-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 277/CT-TTg",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 27 /CT-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218583",
+   "gold": "225/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 225/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 225/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218584",
+   "gold": "32/2026/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 32/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 32/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218593",
+   "gold": "1155/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1155/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1155/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218617",
+   "gold": "232/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 232/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 232/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218628",
+   "gold": "69/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 69 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 69 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218631",
+   "gold": "241/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 241/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 241/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218638",
+   "gold": "343/TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 343/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 343/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218648",
+   "gold": "27/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 27 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 27 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218653",
+   "gold": "1184/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1 84/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1 1 84/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218658",
+   "gold": "33/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 33/2026/QĐ-TTg 1",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 33/2026/QĐ-TTg 1",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "218664",
+   "gold": "86/2026/TT-BQP",
+   "found": true,
+   "v2": {
+    "text": "Số: 86 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 86 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218689",
+   "gold": "254/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 254/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 254/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218694",
+   "gold": "260/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 260/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 260/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218701",
+   "gold": "15/2026/TT-BNV",
+   "found": true,
+   "v2": {
+    "text": "Số: 15 /2026/TT-BNV",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 15 /2026/TT-BNV",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218710",
+   "gold": "33/2026/TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số:",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số:",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "218711",
+   "gold": "34/2026/TT-BCT",
+   "found": false
+  },
+  {
+   "doc": "218714",
+   "gold": "37/2026/TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 3 7;2026/TT-BCT",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 37/2026/TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218716",
+   "gold": "36/2026/TT-BKHCN",
+   "found": true,
+   "v2": {
+    "text": "Số: 36 /2026/TT-BKHCN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 36 /2026/TT-BKHCN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218737",
+   "gold": "265/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 265/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 265/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218740",
+   "gold": "105/2026/TT-BCA",
+   "found": true,
+   "v2": {
+    "text": "Số: 105/2026/TT-BCA",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 105/2026/TT-BCA",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218743",
+   "gold": "1202/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1202 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1202 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218769",
+   "gold": "83/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 83 /2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 83 /2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218770",
+   "gold": "85/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 85/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 85/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218772",
+   "gold": "87/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 87/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 87/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218783",
+   "gold": "259/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 259/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 259/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218787",
+   "gold": "272/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 272/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 272/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218791",
+   "gold": "9584/BTC-PTHT",
+   "found": true,
+   "v2": {
+    "text": "Số: 9584/BTC-PTHT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 958+/BTC-PTHT",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218809",
+   "gold": "45/CĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 45/CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 45 /CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218824",
+   "gold": "59/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 59 VVHN-TT-BCT",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 59 /VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218828",
+   "gold": "63/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 63",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 63",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "218829",
+   "gold": "64/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 64 VVHN-TT-BCT",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 64 /VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218845",
+   "gold": "364/TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 364/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 364/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218846",
+   "gold": "6696/VPCP-CN",
+   "found": true,
+   "v2": {
+    "text": "Số: 6696/VPCP-CN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 6696/VPCP-CN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218867",
+   "gold": "371/TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 374 TT-VPCP",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 374 /TB-VPCP",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218883",
+   "gold": "05/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 05 2226/TT-NHNN",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 05 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218900",
+   "gold": "29/CT-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2 9 /CT-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2 9 /CT-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218905",
+   "gold": "188/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 188 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 188 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218909",
+   "gold": "380/TB-VPCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 380/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 380/TB-VPCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218923",
+   "gold": "103/2026/TT-BQP",
+   "found": true,
+   "v2": {
+    "text": "Số: 103 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 103 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218942",
+   "gold": "286/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 286/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 286/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218957",
+   "gold": "1328/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1328/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1328/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218960",
+   "gold": "37/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 37 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 37 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "218968",
+   "gold": "105/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 105 /2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 105 /2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219003",
+   "gold": "10/2026/TT-BNG",
+   "found": true,
+   "v2": {
+    "text": "Số: 10 /2026/TT-BNG",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 10 /2026/TT-BNG",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219021",
+   "gold": "05/2026/TT-BNG",
+   "found": true,
+   "v2": {
+    "text": "Số: 05 /2026/TT-BNG",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 05 /2026/TT-BNG",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219058",
+   "gold": "1439/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1439 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1439 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219070",
+   "gold": "1472/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1472/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1472/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219085",
+   "gold": "1485/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1485/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1485/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219092",
+   "gold": "306/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 306/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 306/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219098",
+   "gold": "208/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 208 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 208 /NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219103",
+   "gold": "112/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 112 /2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 142 /2026/TT-BTC",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219110",
+   "gold": "41/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 41/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 41/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219129",
+   "gold": "52/CĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 5 2 /CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 5 2 /CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219159",
+   "gold": "17/2026/TT-BNV",
+   "found": true,
+   "v2": {
+    "text": "Số: 17 /2026/TT-BNV",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 17 /2026/TT-BNV",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219165",
+   "gold": "40/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 40 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 40 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219178",
+   "gold": "1555/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1555/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1555/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219182",
+   "gold": "318/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 318/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 318/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219183",
+   "gold": "227/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 227/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 227/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219184",
+   "gold": "116/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 116/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 116/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219214",
+   "gold": "325/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 325/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 325/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219216",
+   "gold": "55/CĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số:55 /CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:55//ĐĐTTg",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "219232",
+   "gold": "243/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 243/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 243/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219254",
+   "gold": "12/VBHN-BTC",
+   "found": false
+  },
+  {
+   "doc": "219263",
+   "gold": "119/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 119/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 119/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219272",
+   "gold": "03/2026/TT-TTCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 03 /2026/TT-TTCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 03 /2026/TT-TTCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219273",
+   "gold": "68/2026/TT-BGDĐT",
+   "found": true,
+   "v2": {
+    "text": "Số: 68 /2026/TT-BGDĐT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 68 /2026/TT-BGDĐT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219287",
+   "gold": "13/2026/TTLT-VKSNDTC-TANDTC-BCA-BQP-BTP",
+   "found": true,
+   "v2": {
+    "text": "Số: 13 /2026/TTLT-VKSNDTC-",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 13 /2026/TTLT-VKSNDTC-",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "219296",
+   "gold": "42/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 42 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 42 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219298",
+   "gold": "12/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "219300",
+   "gold": "1669/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1669/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1669/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219302",
+   "gold": "1663/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1663/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:1663/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219310",
+   "gold": "27/2026/VBHN-NĐ-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 27- 2222/VBHN-NĐ-BTC",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 27- 22222/VBHN-NĐ-BTC",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "219319",
+   "gold": "43/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 43 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 43 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219324",
+   "gold": "34/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "219339",
+   "gold": "41/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "219341",
+   "gold": "62/CĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 62/CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 62/CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219344",
+   "gold": "1666/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1666/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1666/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219360",
+   "gold": "45/2026/TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 4 5 /2026/TT-BCT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 4 5 /2026/TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219365",
+   "gold": "124/QĐ-BCĐCCTLBHXH",
+   "found": true,
+   "v2": {
+    "text": "Số: 124/QĐ-BCĐCCTLBHXH",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 124/QĐ-BCĐCCTLBHXH",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219370",
+   "gold": "127/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 102- 2222//TT-BTC",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 102--/2026/TT-BTC",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219374",
+   "gold": "66.25/2026/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 66.25/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 66.25/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219378",
+   "gold": "1722/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1722/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1722/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219388",
+   "gold": "126/2026/TT-BQP",
+   "found": true,
+   "v2": {
+    "text": "Số: 126 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 126 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219389",
+   "gold": "2517/QĐ-BGDĐT",
+   "found": false
+  },
+  {
+   "doc": "219416",
+   "gold": "18/2026/VBHN-NĐ-BKHCN",
+   "found": true,
+   "v2": {
+    "text": "Sơ.... Ngày... 03/2..",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Sơ - Ch ngày.. 03/2.2.",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "219418",
+   "gold": "19/2026/VBHN-NĐ-BKHCN",
+   "found": true,
+   "v2": {
+    "text": "Số:19 /2026/VBHN-NĐ-BKHCN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:19 /2026/VBHN-NĐ-BKHCN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219420",
+   "gold": "346/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 346/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 346/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219438",
+   "gold": "350/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 350/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 350/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219467",
+   "gold": "1777/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1777/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1717/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219472",
+   "gold": "1775/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1775/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1775/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219481",
+   "gold": "13/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "219490",
+   "gold": "22/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "219491",
+   "gold": "23/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "219503",
+   "gold": "1790/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1790/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: /790/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219510",
+   "gold": "74/2026/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 74 2222/VBHN-TT-BCT",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 74 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219530",
+   "gold": "1799/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số:1799/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:1799/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219539",
+   "gold": "362/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 362/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 362/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219540",
+   "gold": "1808/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1808/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1808/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219582",
+   "gold": "437/NQ-UBTVQH16",
+   "found": true,
+   "v2": {
+    "text": "Số: 437 /NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 437 /NQ-UBTVQH16",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219595",
+   "gold": "1818/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1818/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1818/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219627",
+   "gold": "1837/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1837/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1837/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219641",
+   "gold": "42/2026/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 42/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 42/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219651",
+   "gold": "142/QĐ-HĐQGTPNCTN",
+   "found": true,
+   "v2": {
+    "text": "Số: 142 /QĐ-HĐQGTPNCTN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1H2 /QĐ-HĐQGTPNCTN",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219675",
+   "gold": "1870/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số:1870/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:1870/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219721",
+   "gold": "1897/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 189 F/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 189 F/QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219722",
+   "gold": "1896/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1896/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1896 QQ-TTg",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "219723",
+   "gold": "1895/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1895 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1895 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219726",
+   "gold": "1899/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1899 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1899 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219748",
+   "gold": "17/2026/TT-TANDTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 17/2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 17/2026/TT-TANDTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219768",
+   "gold": "73/2026/TT-BXD",
+   "found": true,
+   "v2": {
+    "text": "Số: 7 3 /2026/TT-BXD",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 78 /2026/TT-BXD",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219786",
+   "gold": "381/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 381/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 381/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219817",
+   "gold": "83/2026/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 83 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 83 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219818",
+   "gold": "84/2026/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 84 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 84 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219866",
+   "gold": "68/CĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 68 /CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 68 /CĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219901",
+   "gold": "85/2026/TT-BGDĐT",
+   "found": true,
+   "v2": {
+    "text": "Số:85 /2026/TT-BGDĐT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:85 /2026/TT-BGDĐT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219912",
+   "gold": "152/QÐ-UBQGANHK&TTLHK",
+   "found": true,
+   "v2": {
+    "text": "Số:152QĐ-UBQGANHK&TTLHK",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số:152QĐ-UBQGANHK&TTLHK",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "219914",
+   "gold": "48/2026/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 48/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 48/2026/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219923",
+   "gold": "07/2026/TT-TTCP",
+   "found": true,
+   "v2": {
+    "text": "Số: 07 /2026/TT-TTCP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 07 /2026/TT-TTCP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219938",
+   "gold": "51/2026/VBHN-TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 51/2026/VBHN-TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 51/2026/VBHN-TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219949",
+   "gold": "1965/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1965/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1965/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219956",
+   "gold": "36/CT-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 36/CT-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 36/CT-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219966",
+   "gold": "1969/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1969/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1969/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219967",
+   "gold": "1970/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 1970/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 1970/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "219988",
+   "gold": "112/2026/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 112 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 112 /2026/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220004",
+   "gold": "389/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 389/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 389/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220016",
+   "gold": "16437/BTC-ĐTPT",
+   "found": true,
+   "v2": {
+    "text": "Số: 46437/BTC-ĐTPT",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 16437/BTC-ĐTPT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220032",
+   "gold": "2001/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2001 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2001 /QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220034",
+   "gold": "87/2026/TT-BGDĐT",
+   "found": true,
+   "v2": {
+    "text": "Số: 87 /2026/TT-BGDĐT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 87 /2026/TT-BGDĐT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220071",
+   "gold": "135/VBHN-TT-BCT",
+   "found": true,
+   "v2": {
+    "text": "Số: 135/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 135/VBHN-TT-BCT",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220073",
+   "gold": "156/2026/TT-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 156/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 156/2026/TT-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220084",
+   "gold": "56/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 56 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 56 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220085",
+   "gold": "165/QĐ-BCĐ",
+   "found": true,
+   "v2": {
+    "text": "Số: 165",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 165",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "220086",
+   "gold": "166/QĐ-BCĐ",
+   "found": true,
+   "v2": {
+    "text": "Số: 166",
+    "exact": false,
+    "suffix": false
+   },
+   "v3": {
+    "text": "Số: 166",
+    "exact": false,
+    "suffix": false
+   }
+  },
+  {
+   "doc": "220113",
+   "gold": "60/2026/VBHN-NĐ-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 60 /2026/VBHN-NĐ-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 60 /2026/VBHN-NĐ-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220120",
+   "gold": "59/2026/VBHN-NĐ-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 55/2026/VBHN-NĐ-BTC",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 55/2026/VBHN-NĐ-BTC",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220144",
+   "gold": "173/2026/TT-BQP",
+   "found": true,
+   "v2": {
+    "text": "Số: 173 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 173 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220157",
+   "gold": "2086/QĐ-TTg",
+   "found": false
+  },
+  {
+   "doc": "220212",
+   "gold": "63/2026/VBHN-NĐ-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 63 /2026/VBHN-NĐ-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 63 /2026/VBHN-NĐ-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220213",
+   "gold": "64/2026/VBHN-NĐ-BTC",
+   "found": true,
+   "v2": {
+    "text": "Số: 64 /2026/VBHN-NĐ-BTC",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 64 /2026/VBHN-NĐ-BTC",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220226",
+   "gold": "57/2026/TT-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 57 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 57 /2026/TT-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220238",
+   "gold": "2156/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2156/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2156/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220246",
+   "gold": "2452/QĐ-NHNN",
+   "found": true,
+   "v2": {
+    "text": "Số: 2452 /QĐ-NHNN",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2452 /QĐ-NHNN",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220250",
+   "gold": "46/2026/NQ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 46/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 46/2026/NQ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220252",
+   "gold": "18175/BTC-ĐTPT",
+   "found": true,
+   "v2": {
+    "text": "Số:184 75 /BTC-ĐTPT",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số:184 75 /BTC-ĐTPT",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220273",
+   "gold": "2214/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2214/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2214/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220275",
+   "gold": "2217/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2217/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2217/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220276",
+   "gold": "2220/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2220/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2220/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220288",
+   "gold": "2228/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 222/8 /QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 222/8 /QĐ-TTg",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220293",
+   "gold": "2233/QĐ-TTg",
+   "found": true,
+   "v2": {
+    "text": "Số: 2233/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 2233/QĐ-TTg",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220340",
+   "gold": "418/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 418 /2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 418 /2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220350",
+   "gold": "50/2026/QH16",
+   "found": false
+  },
+  {
+   "doc": "220373",
+   "gold": "204/2026/TT-BQP",
+   "found": true,
+   "v2": {
+    "text": "Số: 204 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 204 /2026/TT-BQP",
+    "exact": true,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220374",
+   "gold": "19128/BTC-ĐTPT",
+   "found": true,
+   "v2": {
+    "text": "Số: 191.28/BTC-ĐTPT",
+    "exact": false,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 131.22/BTC-ĐTPT",
+    "exact": false,
+    "suffix": true
+   }
+  },
+  {
+   "doc": "220382",
+   "gold": "421/2026/NĐ-CP",
+   "found": true,
+   "v2": {
+    "text": "Số: 421/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   },
+   "v3": {
+    "text": "Số: 421/2026/NĐ-CP",
+    "exact": true,
+    "suffix": true
+   }
+  }
+ ]
+}
