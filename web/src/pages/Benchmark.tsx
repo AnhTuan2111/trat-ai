@@ -23,6 +23,16 @@ const INPUTS = [
 ]
 const FIELDS: Record<string, string> = { number: 'Số ký hiệu', date: 'Ngày ban hành', summary: 'Trích yếu', signer: 'Người ký', issuer: 'Cơ quan ban hành', type: 'Loại văn bản' }
 
+// so hai số hiệu phiên bản "v3", "v4.1" theo từng phần số
+function versionOrder(a: string, b: string) {
+  const parts = (v: string) => v.replace(/^v/, '').split('.').map(Number)
+  const [x, y] = [parts(a), parts(b)]
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0)
+  }
+  return 0
+}
+
 const share = (value: number) => `${(value * 100).toFixed(value >= 0.99 ? 2 : 1).replace('.', ',')}%`
 
 // điểm theo dòng (scores trong releases.json) cho trat-ocr, trat-classify; so với bản trước gần nhất có scores
@@ -49,7 +59,11 @@ function Accuracy({ model, data }: { model: ModelId; data: BenchmarkData }) {
   const index = data.versions.findIndex((v) => v.version === data.active)
   const active = data.versions[index]
   if (active?.scores?.length) {
-    return <ScoreList active={active} previous={data.versions.slice(index + 1).find((v) => v.scores?.length)} />
+    // bản trước là bản có scores và số hiệu lớn nhất còn nhỏ hơn bản đang chạy; không dựa vào thứ tự ngày, vì nhiều bản
+    // phát hành cùng ngày
+    const older = data.versions.filter((v) => v.scores?.length && versionOrder(v.version, active.version) < 0)
+    const previous = older.sort((a, b) => versionOrder(b.version, a.version))[0]
+    return <ScoreList active={active} previous={previous} />
   }
   const previous = data.versions.slice(index + 1).find((v) => v.bench)
   const fields = model === 'trat-classify' ? ['type'] : ['number', 'date', 'summary', 'signer', 'issuer', 'type']
