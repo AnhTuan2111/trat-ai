@@ -2,7 +2,7 @@
 // số đo, các bước bên trong và lịch sử phát hành. Phiên bản đọc từ model/releases.json trên máy chủ
 // (server/releases.py), thời gian trả lời tính từ request thật trong 7 ngày (bảng api_calls).
 import { useState } from 'react'
-import { api, type Bench, type ModelId, type ModelInfo } from '../api'
+import { api, type ModelId, type ModelInfo, type Release } from '../api'
 import { ModelCard, ReleaseRow, Stat } from '../components/blocks'
 import { Badge, ErrorNote, PageHeader, Panel, SkeletonRows } from '../components/ui'
 import { useLoad } from '../useLoad'
@@ -12,8 +12,23 @@ export const dateText = (iso: string) => iso.split('-').reverse().join('/')
 export const msText = (ms: number | null) =>
   ms == null ? 'chưa có request' : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1).replace('.', ',')} giây`
 
-// điểm tóm tắt của một phiên bản, hiện trên thẻ số đo và cột Điểm của lịch sử phát hành
-export function headline(model: ModelId, bench?: Bench): { label: string; value: string; note: string }[] {
+// so hai số hiệu phiên bản "v3", "v4.1" theo từng phần số; các bản phát hành cùng ngày nên không xếp theo ngày được
+export function versionOrder(a: string, b: string) {
+  const parts = (v: string) => v.replace(/^v/, '').split('.').map(Number)
+  const [x, y] = [parts(a), parts(b)]
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0)
+  }
+  return 0
+}
+
+export const share = (value: number) => `${(value * 100).toFixed(value >= 0.99 && value < 1 ? 2 : value >= 0.99 ? 0 : 1).replace('.', ',')}%`
+
+// điểm tóm tắt của một phiên bản, hiện trên thẻ số đo và cột Điểm của lịch sử phát hành: hai dòng đầu của scores
+// (trat-ocr, trat-classify, trat-sign-layout), hay hai trường chọn sẵn của bench (trat-extract)
+export function headline(model: ModelId, release?: Release): { label: string; value: string; note: string }[] {
+  if (release?.scores?.length) return release.scores.slice(0, 2).map((s) => ({ label: s.name, value: share(s.value), note: s.detail }))
+  const bench = release?.bench
   if (!bench) return []
   if (model === 'trat-extract') {
     return [
@@ -31,14 +46,14 @@ export function headline(model: ModelId, bench?: Bench): { label: string; value:
 }
 
 // cột Điểm của lịch sử phát hành: điểm đầu tiên của headline, viết gọn ("số ký hiệu đúng 83%")
-function shortScore(model: ModelId, bench?: Bench) {
-  const first = headline(model, bench)[0]
+function shortScore(model: ModelId, release: Release) {
+  const first = headline(model, release)[0]
   return first ? `${first.label.split(',')[0].toLowerCase()} ${first.value}` : ''
 }
 
 function Detail({ model }: { model: ModelInfo }) {
   const active = model.versions.find((v) => v.version === model.active)
-  const stats = headline(model.id, active?.bench)
+  const stats = headline(model.id, active)
   return (
     <Panel bodyClass="space-y-4 p-5">
       <div className="flex items-center gap-2.5">
@@ -59,9 +74,9 @@ function Detail({ model }: { model: ModelInfo }) {
       {model.versions.length ? (
         <div>
           <ReleaseRow head version="Bản" date="Ngày" notes="Thay đổi" score="Điểm" />
-          {model.versions.map((v) => (
+          {[...model.versions].sort((a, b) => versionOrder(b.version, a.version)).map((v) => (
             <ReleaseRow key={v.version} version={v.version} date={dateText(v.date)} notes={v.notes}
-              score={shortScore(model.id, v.bench)}
+              score={shortScore(model.id, v)}
               running={v.version === model.active} />
           ))}
         </div>

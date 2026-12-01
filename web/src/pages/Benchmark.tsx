@@ -6,7 +6,7 @@ import { api, type BenchmarkData, type ModelId, type Release } from '../api'
 import { ScoreRow } from '../components/blocks'
 import { cx, Empty, ErrorNote, PageHeader, Panel, SkeletonRows, Tabs } from '../components/ui'
 import { useLoad } from '../useLoad'
-import { percent } from './Models'
+import { percent, share, versionOrder } from './Models'
 
 const MODELS: { id: ModelId; name: string }[] = [
   { id: 'trat-ocr', name: 'trat-ocr' },
@@ -23,17 +23,6 @@ const INPUTS = [
 ]
 const FIELDS: Record<string, string> = { number: 'Số ký hiệu', date: 'Ngày ban hành', summary: 'Trích yếu', signer: 'Người ký', issuer: 'Cơ quan ban hành', type: 'Loại văn bản' }
 
-// so hai số hiệu phiên bản "v3", "v4.1" theo từng phần số
-function versionOrder(a: string, b: string) {
-  const parts = (v: string) => v.replace(/^v/, '').split('.').map(Number)
-  const [x, y] = [parts(a), parts(b)]
-  for (let i = 0; i < Math.max(x.length, y.length); i++) {
-    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0)
-  }
-  return 0
-}
-
-const share = (value: number) => `${(value * 100).toFixed(value >= 0.99 ? 2 : 1).replace('.', ',')}%`
 
 // điểm theo dòng (scores trong releases.json) cho trat-ocr, trat-classify; so với bản trước gần nhất có scores
 function ScoreList({ active, previous }: { active: Release; previous?: Release }) {

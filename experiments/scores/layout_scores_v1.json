@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Dòng số",
+  "value": 0.88889,
+  "detail": "64/72 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng ngày",
+  "value": 1.0,
+  "detail": "75/75 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng họ tên người ký",
+  "value": 0.98551,
+  "detail": "68/69 văn bản có lớp text"
+ },
+ {
+  "name": "Trỏ đúng người ký trong danh sách",
+  "value": 0.98551,
+  "detail": "68/69 văn bản có lớp text"
+ }
+]

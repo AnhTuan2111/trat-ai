@@ -45,21 +45,28 @@ MODELS = {
 # các bước bên trong mỗi model, hiện ở trang Model của web
 PIPELINES = {
     "trat-ocr": ["PP-OCRv6_small_det tìm khung từng dòng chữ trên ảnh trang.",
-                 "VietOCR vgg_seq2seq đọc chữ trong từng khung.",
+                 "Khung nghiêng hơn 10 độ (dấu đóng chéo như HỎA TỐC) được xoay thẳng rồi mới đọc.",
+                 "VietOCR vgg_seq2seq đọc các dòng của trang theo lô.",
                  "Gom các dòng cùng hàng; hai cột cùng hàng nối bằng “ | ”."],
-    "trat-extract": ["BamiBERT bản trích thông tin đọc 896 token đầu và 384 token cuối, gắn nhãn số ký hiệu, ngày, "
+    "trat-extract": ["BamiBERT bản trích thông tin đọc 896 token đầu và đoạn quanh khối ký, gắn nhãn số ký hiệu, ngày, "
                      "trích yếu, người ký.",
-                     "Loại văn bản: có dòng “V/v” thì là Công văn, không có thì BamiBERT bản phân loại chọn.",
+                     "Cơ quan ban hành, cơ quan chủ quản: dòng in hoa ở cột trái phần đầu; chức vụ người ký: dòng in hoa "
+                     "ngay trên họ tên.",
+                     "Loại văn bản: dòng tên loại có trong danh mục, rồi dòng “V/v” là Công văn, không có thì BamiBERT "
+                     "bản phân loại chọn.",
                      "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu.",
                      "Đoạn có độ tin cậy dưới 0,5 trả null."],
-    "trat-classify": ["Nối trích yếu với chữ dự thảo.",
-                      "Loại văn bản: luật dòng “V/v” trước, rồi BamiBERT bản phân loại.",
+    "trat-classify": ["Loại văn bản: trích yếu mở đầu bằng tên một loại trong danh mục thì lấy loại đó.",
+                      "Chưa có dự thảo: “V/v” là Công văn, không thì BamiBERT bản chỉ đọc trích yếu chọn, dưới ngưỡng "
+                      "tin cậy thì trả null.",
+                      "Có dự thảo: dòng tên loại trong dự thảo, không có thì BamiBERT bản đọc cả văn bản.",
                       "Lĩnh vực: trích yếu chứa nguyên một tên trong danh sách của cơ quan thì lấy tên đó, không thì "
                       "e5-small chọn tên gần nghĩa nhất, cosine dưới ngưỡng thì trả null.",
                       "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu."],
     "trat-sign-layout": ["Chỉ dùng luật bố cục theo Nghị định 30/2020/NĐ-CP, không có model học máy.",
                          "Dòng số và dòng ngày trong 35% phía trên trang đầu.",
-                         "Dấu “./.”, dòng “Nơi nhận”, khối chữ ký ở cột phải."],
+                         "Dấu “./.”, dòng “Nơi nhận”, khối chữ ký ở cột phải; họ tên khớp danh sách người ký thì trỏ "
+                         "tới người đó."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()

@@ -1,0 +1,83 @@
+{
+ "docs": 77,
+ "scores": {
+  "number": [
+   64,
+   72
+  ],
+  "date": [
+   75,
+   75
+  ],
+  "name": [
+   68,
+   69
+  ],
+  "signer": [
+   68,
+   69
+  ]
+ },
+ "wrong": [
+  {
+   "doc": "216524",
+   "field": "number",
+   "want": "Luật số: 143/2025/QH15",
+   "got": null
+  },
+  {
+   "doc": "218320",
+   "field": "number",
+   "want": "Số: 61 /2026/QĐ -UBND",
+   "got": null
+  },
+  {
+   "doc": "218356",
+   "field": "name",
+   "want": "- Bộ VHTTDL: Bộ trưởng, các Thứ trưởng, các cơ quan , Lâm Thị Phương Thanh",
+   "got": null
+  },
+  {
+   "doc": "218356",
+   "field": "signer",
+   "want": "- Bộ VHTTDL: Bộ trưởng, các Thứ trưởng, các cơ quan , Lâm Thị Phương Thanh",
+   "got": null
+  },
+  {
+   "doc": "219394",
+   "field": "number",
+   "want": "Số: 67 /2026/TT -BXD",
+   "got": null
+  },
+  {
+   "doc": "219690",
+   "field": "number",
+   "want": "Nghị quyết số: 20/2026/UBTVQH16",
+   "got": null
+  },
+  {
+   "doc": "220124",
+   "field": "number",
+   "want": "Số: 1 1000/VPCP -CN",
+   "got": null
+  },
+  {
+   "doc": "220201",
+   "field": "number",
+   "want": "Số: 1 1231/VPCP -CN",
+   "got": null
+  },
+  {
+   "doc": "220205",
+   "field": "number",
+   "want": "Số: 1 1281/VPCP -CN",
+   "got": null
+  },
+  {
+   "doc": "220210",
+   "field": "number",
+   "want": "Số: 1 1272/VPCP -CN",
+   "got": null
+  }
+ ]
+}

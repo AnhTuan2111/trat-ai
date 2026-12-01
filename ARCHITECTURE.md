@@ -62,6 +62,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `doc_text` | lấy chữ trang đầu và trang ký (`docmodel.signing_page`) của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
 | `train_doc` | fine-tune BamiBERT cho phân loại (cả văn bản hay chỉ trích yếu) và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
+| `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
@@ -108,7 +109,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small` và model VietOCR trong cài đặt
   `default_model`.
 - Mỗi phiên bản mang điểm cho trang Benchmark: `bench` theo dạng của `scripts/bench_doc.py` (trat-extract), hay
-  `scores` là các dòng `{name, value, detail}`, value 0-1, cao là tốt (trat-ocr, trat-classify), ghi bằng
+  `scores` là các dòng `{name, value, detail}`, value 0-1, cao là tốt (trat-ocr, trat-classify, trat-sign-layout), ghi bằng
   `scripts/release.py --scores`.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
 
