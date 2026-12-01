@@ -1,0 +1,197 @@
+{
+ "v3": {
+  "gov val sạch": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 16,
+   "wrong_lines": 9
+  },
+  "govdocs val sạch": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 202,
+   "wrong_lines": 56
+  },
+  "gov val scan": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 23,
+   "wrong_lines": 16
+  },
+  "govdocs val scan": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 377,
+   "wrong_lines": 260
+  },
+  "tự sinh val": {
+   "lines": 200,
+   "chars": 5358,
+   "wrong_chars": 6,
+   "wrong_lines": 6
+  },
+  "dòng số val": {
+   "lines": 116,
+   "chars": 2071,
+   "wrong_chars": 96,
+   "wrong_lines": 63,
+   "exact": 99
+  }
+ },
+ "mix25": {
+  "gov val sạch": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 16,
+   "wrong_lines": 9
+  },
+  "govdocs val sạch": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 96,
+   "wrong_lines": 55
+  },
+  "gov val scan": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 25,
+   "wrong_lines": 18
+  },
+  "govdocs val scan": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 342,
+   "wrong_lines": 243
+  },
+  "tự sinh val": {
+   "lines": 200,
+   "chars": 5358,
+   "wrong_chars": 7,
+   "wrong_lines": 7
+  },
+  "dòng số val": {
+   "lines": 116,
+   "chars": 2071,
+   "wrong_chars": 89,
+   "wrong_lines": 57,
+   "exact": 99
+  }
+ },
+ "mix50": {
+  "gov val sạch": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 16,
+   "wrong_lines": 9
+  },
+  "govdocs val sạch": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 85,
+   "wrong_lines": 53
+  },
+  "gov val scan": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 26,
+   "wrong_lines": 19
+  },
+  "govdocs val scan": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 326,
+   "wrong_lines": 247
+  },
+  "tự sinh val": {
+   "lines": 200,
+   "chars": 5358,
+   "wrong_chars": 7,
+   "wrong_lines": 7
+  },
+  "dòng số val": {
+   "lines": 116,
+   "chars": 2071,
+   "wrong_chars": 77,
+   "wrong_lines": 40,
+   "exact": 97
+  }
+ },
+ "mix75": {
+  "gov val sạch": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 15,
+   "wrong_lines": 8
+  },
+  "govdocs val sạch": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 88,
+   "wrong_lines": 54
+  },
+  "gov val scan": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 27,
+   "wrong_lines": 20
+  },
+  "govdocs val scan": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 333,
+   "wrong_lines": 255
+  },
+  "tự sinh val": {
+   "lines": 200,
+   "chars": 5358,
+   "wrong_chars": 6,
+   "wrong_lines": 6
+  },
+  "dòng số val": {
+   "lines": 116,
+   "chars": 2071,
+   "wrong_chars": 14,
+   "wrong_lines": 13,
+   "exact": 109
+  }
+ },
+ "new": {
+  "gov val sạch": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 15,
+   "wrong_lines": 8
+  },
+  "govdocs val sạch": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 89,
+   "wrong_lines": 54
+  },
+  "gov val scan": {
+   "lines": 893,
+   "chars": 54564,
+   "wrong_chars": 38,
+   "wrong_lines": 22
+  },
+  "govdocs val scan": {
+   "lines": 3966,
+   "chars": 224621,
+   "wrong_chars": 339,
+   "wrong_lines": 258
+  },
+  "tự sinh val": {
+   "lines": 200,
+   "chars": 5358,
+   "wrong_chars": 4,
+   "wrong_lines": 4
+  },
+  "dòng số val": {
+   "lines": 116,
+   "chars": 2071,
+   "wrong_chars": 10,
+   "wrong_lines": 9,
+   "exact": 111
+  }
+ }
+}
