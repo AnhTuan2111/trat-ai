@@ -95,6 +95,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   thì lấy loại đó; chưa có dự thảo thì "V/v" là Công văn, còn lại hỏi model chỉ đọc trích yếu (`model/doc/type-abstract`,
   phát hành ở phần `abstract` của `trat-classify`), độ tin cậy dưới `min_confidence` trong `report.json` thì trả `null`;
   có dự thảo thì dùng model đọc cả văn bản như `trat-extract`.
+- Tên loại trong danh mục so sau khi bỏ phần trong ngoặc (`provider.pick_type`): danh mục tách "Quyết định (cá biệt)"
+  và "Quyết định (quy phạm)" thì chọn bản quy phạm khi số ký hiệu ở phần đầu có năm giữa hai dấu "/"
+  ("12/2026/QĐ-UBND"), còn lại chọn bản cá biệt; trích yếu lúc soạn chưa có số nên luôn là bản cá biệt.
 - Lĩnh vực của `trat-classify` chỉ chọn trong `catalogs.fields` hệ thống gửi kèm, vì mỗi cơ quan tự đặt danh sách
   này; danh sách trống thì trả `null`. Trích yếu (chưa có thì 25 dòng đầu dự thảo) chứa nguyên một tên trong danh
   sách, so sau khi bỏ dấu, thì lấy tên đó với độ tin cậy 0,9. Không thì `trat/fieldmodel.py` lấy cosine giữa trích

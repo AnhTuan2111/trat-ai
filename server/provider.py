@@ -207,6 +207,30 @@ def split_text(text: str) -> tuple[str, str]:
 
 
 VV = re.compile(r"^\s*v\s*/\s*v\b", re.M)
+# số ký hiệu có năm giữa hai dấu "/" ("Số: 12/2026/QĐ-UBND", văn bản ký số để trống con số) là văn bản quy phạm pháp luật
+NORMATIVE = re.compile(r"^\s*so\s*:?\s*[\d.…_ ]*/\s*\d{4}\s*/", re.M)
+
+
+def type_base(choice: str) -> str:
+    """Tên loại trong danh mục bỏ phần trong ngoặc: "Quyết định (cá biệt)" thành "Quyết định"."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", choice).strip()
+
+
+def pick_type(name: str, choices: list[str], normative: bool = False) -> str | None:
+    """Mục trong danh mục loại văn bản ứng với tên loại trơn (issue #23). Danh mục có thể tách một loại thành "(cá biệt)"
+    và "(quy phạm)"; khớp nhiều mục thì chọn mục quy phạm khi normative, không thì mục còn lại."""
+    if not choices:
+        return name
+    found = [c for c in choices if fold(type_base(c)) == fold(name).strip()]
+    if len(found) < 2:
+        return found[0] if found else None
+    legal = [c for c in found if "quy pham" in fold(c)]
+    other = [c for c in found if c not in legal]
+    return ((legal or other) if normative else (other or legal))[0]
+
+
+def is_normative(text: str) -> bool:
+    return bool(NORMATIVE.search(fold("\n".join(text.splitlines()[:25]))))
 
 
 def type_dir(model: str) -> Path:
@@ -233,8 +257,8 @@ def type_line(text: str, choices: list[str]) -> str | None:
         return " ".join(re.sub(r"[^a-z0-9 ]", " ", fold(value)).split())
 
     lines = {key(part) for line in text.splitlines()[:25] for part in line.split("|")}
-    found = [c for c in choices if c.strip() and key(c) in lines]
-    return max(found, key=len) if found else None
+    found = [type_base(c) for c in choices if c.strip() and key(type_base(c)) in lines]
+    return pick_type(max(found, key=len), choices, is_normative(text)) if found else None
 
 
 def doc_type(model: str, first: str, last: str, choices: list[str], reason: str) -> dict | None:
@@ -246,11 +270,11 @@ def doc_type(model: str, first: str, last: str, choices: list[str], reason: str)
         return suggested(title, 0.9, "Phần đầu văn bản có dòng tên loại văn bản")
     # hướng dẫn của hệ thống: có dòng "V/v ..." mà không ghi tên loại thì là Công văn
     if VV.search(fold("\n".join(first.splitlines()[:25]))):
-        value = pick("Công văn", choices)
+        value = pick_type("Công văn", choices)
         if value:
             return suggested(value, 0.9, "Có dòng V/v, không ghi tên loại văn bản")
     name, confidence = docs.doc_type(type_dir(model), first, last)
-    value = pick(name, choices) if name != "Khác" else None
+    value = pick_type(name, choices, is_normative(first)) if name != "Khác" else None
     return suggested(value, confidence, reason)
 
 
@@ -300,23 +324,25 @@ def type_prefix(abstract: str, choices: list[str]) -> str | None:
     """Loại trong danh mục mà trích yếu mở đầu bằng tên của nó ("Báo cáo tình hình ..."); nhiều loại khớp thì lấy tên dài
     nhất ("Thông tư liên tịch" trước "Thông tư")."""
     head = fold(" ".join(abstract.split()))
-    found = [c for c in choices if c.strip() and re.match(re.escape(fold(c.strip())) + r"(?![a-z0-9])", head)]
-    return max(found, key=len) if found else None
+    found = [type_base(c) for c in choices if c.strip() and re.match(re.escape(fold(type_base(c))) + r"(?![a-z0-9])", head)]
+    # trích yếu lúc soạn chưa có số ký hiệu: chọn văn bản cá biệt
+    return pick_type(max(found, key=len), choices) if found else None
 
 
 def abstract_type(abstract: str, choices: list[str]) -> dict | None:
     """Loại văn bản khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo (issue #11). Model loại đọc cả văn bản thì
     đoán gần như bừa trên một dòng trích yếu, nên dùng model train riêng trên trích yếu; độ tin cậy dưới ngưỡng chọn trên
     tập val (min_confidence trong report.json) thì không gợi ý."""
+    # chỉ chữ viết tắt "V/v": trích yếu viết đủ "Về việc ..." trên cổng Chính phủ phần lớn là quyết định (issue #23)
     if VV.search(fold(abstract)):
-        value = pick("Công văn", choices)
+        value = pick_type("Công văn", choices)
         return suggested(value, 0.9, "Trích yếu mở đầu bằng V/v") if value else None
     folder = abstract_dir()
     if not docs.available(folder):
         return None
     name, confidence = docs.doc_type(folder, abstract, "", kind="abstract")
     threshold = json.loads((folder / "report.json").read_text(encoding="utf-8")).get("min_confidence", 0.0)
-    value = pick(name, choices) if name != "Khác" and confidence >= threshold else None
+    value = pick_type(name, choices) if name != "Khác" and confidence >= threshold else None
     return suggested(value, confidence, "Phân loại theo trích yếu") if value else None
 
 
