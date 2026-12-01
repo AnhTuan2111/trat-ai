@@ -211,6 +211,18 @@ VV = re.compile(r"^\s*v\s*/\s*v\b", re.M)
 NORMATIVE = re.compile(r"^\s*so\s*:?\s*[\d.…_ ]*/\s*\d{4}\s*/", re.M)
 
 
+# dấu hiệu thể thức ở phần đầu văn bản hành chính (Nghị định 30/2020/NĐ-CP): dòng số, quốc hiệu, tiêu ngữ
+FORMAT = re.compile(r"^\s*so\s*[:.]|cong\s*hoa\s*xa\s*hoi\s*chu\s*nghia|doc\s*lap\s*-?\s*tu\s*do", re.M)
+
+
+def has_format(text: str, choices: list[str]) -> bool:
+    """Phần đầu chữ có dấu hiệu của một văn bản: dòng số, quốc hiệu, tiêu ngữ hay dòng chỉ ghi tên một loại trong danh
+    mục (issue #25). Bản scan ký số chỉ có lớp text là vài dòng thông tin chữ ký ("Người ký: ...", email, thời gian ký);
+    hệ thống gửi mấy dòng đó sang thì model vẫn đoán ra loại, số, ngày dù chữ không nói gì về văn bản."""
+    head = "\n".join(text.splitlines()[:25])
+    return bool(FORMAT.search(fold(head))) or type_line(head, choices) is not None
+
+
 def type_base(choice: str) -> str:
     """Tên loại trong danh mục bỏ phần trong ngoặc: "Quyết định (cá biệt)" thành "Quyết định"."""
     return re.sub(r"\s*\([^)]*\)\s*$", "", choice).strip()
@@ -283,6 +295,8 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     empty = {k: None for k in ("issuingOrgName", "parentOrgName", "symbolNumber", "documentDate", "docType", "abstractText",
                                "signerName", "signerTitle", "urgency", "secrecy")}
     if not text.strip() or not docs.available(type_dir("trat-extract"), fields_dir()):
+        return empty
+    if not has_format(text, catalog(data, "docTypes")):
         return empty
     first, last = split_text(text)
     found = {f: v for f, v in docs.fields(fields_dir(), first, last).items() if v[1] >= MIN_CONFIDENCE}

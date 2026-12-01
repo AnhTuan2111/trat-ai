@@ -105,6 +105,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   yếu và từng tên bằng e5-small đã fine-tune. Model nằm ở `model/field/field-e5-small`, phát hành ở phần `field` của
   `trat-classify`. Cosine cao nhất dưới `min_cosine` trong `report.json` của model thì trả `null`; độ tin cậy lấy từ
   bảng `confidence` cũng trong tệp đó.
+- `trat-extract` trả mọi trường null khi 25 dòng đầu không có dấu hiệu thể thức nào (dòng "Số:", quốc hiệu, tiêu ngữ,
+  dòng tên loại; `provider.has_format`): bản scan ký số chỉ có lớp text là vài dòng thông tin chữ ký.
 - Cơ quan ban hành, cơ quan chủ quản và chức vụ người ký của `trat-extract` đọc bằng luật trong `trat/heading.py`, không
   qua model: tên cơ quan là các dòng in hoa ở cột trái phần đầu, trước dòng số ký hiệu; chức vụ là các dòng in hoa ngay
   trên họ tên người ký, sau dòng "KT.", "TM.", "TL.".
