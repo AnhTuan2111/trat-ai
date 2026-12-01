@@ -2,7 +2,7 @@
 // trước, theo từng loại chữ đầu vào (điểm do scripts/bench_doc.py chấm, scripts/release.py ghi vào releases.json), và
 // thời gian của các request thật trên máy chủ trong 14 ngày (bảng api_calls).
 import { useLayoutEffect, useRef, useState } from 'react'
-import { api, type BenchmarkData, type ModelId } from '../api'
+import { api, type BenchmarkData, type ModelId, type Release } from '../api'
 import { ScoreRow } from '../components/blocks'
 import { cx, Empty, ErrorNote, PageHeader, Panel, SkeletonRows, Tabs } from '../components/ui'
 import { useLoad } from '../useLoad'
@@ -23,14 +23,44 @@ const INPUTS = [
 ]
 const FIELDS: Record<string, string> = { number: 'Số ký hiệu', date: 'Ngày ban hành', summary: 'Trích yếu', signer: 'Người ký', issuer: 'Cơ quan ban hành', type: 'Loại văn bản' }
 
+const share = (value: number) => `${(value * 100).toFixed(value >= 0.99 ? 2 : 1).replace('.', ',')}%`
+
+// điểm theo dòng (scores trong releases.json) cho trat-ocr, trat-classify; so với bản trước gần nhất có scores
+function ScoreList({ active, previous }: { active: Release; previous?: Release }) {
+  const before = new Map((previous?.scores ?? []).map((s) => [s.name, s.value]))
+  return (
+    <Panel title="Độ chính xác trên tập test" bodyClass="px-4 pt-1 pb-4">
+      <ScoreRow head field="Phép đo" before={previous?.version ?? 'Bản trước'} after={`${active.version} đang chạy`} raw="" />
+      {active.scores!.map((s) => {
+        const old = before.get(s.name)
+        const up = old !== undefined && s.value - old >= 0.05
+        return (
+          <ScoreRow key={s.name} head={up ? 'up' : undefined} raw=""
+            field={<><span className="block">{s.name}</span><span className="block text-xs text-muted">{s.detail}</span></>}
+            before={old === undefined ? 'chưa đo' : share(old)} after={share(s.value)} />
+        )
+      })}
+    </Panel>
+  )
+}
+
 function Accuracy({ model, data }: { model: ModelId; data: BenchmarkData }) {
   const [input, setInput] = useState('qlvb')
   const index = data.versions.findIndex((v) => v.version === data.active)
   const active = data.versions[index]
+  if (active?.scores?.length) {
+    return <ScoreList active={active} previous={data.versions.slice(index + 1).find((v) => v.scores?.length)} />
+  }
   const previous = data.versions.slice(index + 1).find((v) => v.bench)
   const fields = model === 'trat-classify' ? ['type'] : ['number', 'date', 'summary', 'signer', 'issuer', 'type']
   if (!active?.bench) {
-    return <Panel title="Độ chính xác trên tập test"><Empty title="Chưa có số đo cho model này.">Phát hành bằng scripts/release.py kèm --bench để trang này hiện điểm.</Empty></Panel>
+    return (
+      <Panel title="Độ chính xác trên tập test">
+        {model === 'trat-sign-layout'
+          ? <Empty title="Chưa có tập test có đáp án vị trí ký.">Model này chạy bằng luật bố cục; cần một bộ văn bản có ghi sẵn dòng số, dòng ngày, khối ký đúng mới đo được.</Empty>
+          : <Empty title="Chưa có số đo cho bản đang chạy.">Phát hành bằng scripts/release.py kèm --bench hay --scores để trang này hiện điểm.</Empty>}
+      </Panel>
+    )
   }
   const now = active.bench[input] ?? {}
   const before = previous?.bench?.[input] ?? {}

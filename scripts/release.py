@@ -15,6 +15,12 @@ hay khi đăng ký model đã nằm sẵn trên máy chủ. Không có --host th
 
 Tên phần model mà máy chủ đọc: trat-extract cần type và fields, trat-classify cần type, trat-ocr cần recognizer (tệp
 .pth của VietOCR). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
+Model có điểm không theo dạng bench_doc (trat-ocr, trat-classify) thì dùng --scores: tệp json là danh sách dòng
+{name, value, detail}, value là tỉ lệ 0-1 và cao là tốt (issue #20). Chỉ có --scores mà phiên bản đã có thì chỉ gắn điểm,
+giữ nguyên đường dẫn, ngày và bản đang chạy:
+
+    python -m scripts.release trat-ocr v3 --scores experiments/scores/ocr_scores_v3.json --host ... --root ...
+
 Máy chủ đọc lại releases.json ở request sau, không cần restart.
 
 Chạy từ Git Bash trên Windows thì đặt MSYS_NO_PATHCONV=1, không thì Git Bash đổi --root /home/... thành đường dẫn
@@ -93,6 +99,7 @@ def main() -> None:
     parser.add_argument("--date", default=datetime.date.today().isoformat())
     parser.add_argument("--bench", type=Path, help="tệp kết quả của scripts.bench_doc")
     parser.add_argument("--bench-label", help="nhãn model trong tệp đó, ví dụ v5")
+    parser.add_argument("--scores", type=Path, help="tệp json các dòng {name, value, detail}, value 0-1, cao là tốt")
     parser.add_argument("--host", help="<user>@<máy chủ>; bỏ trống thì làm ở máy này")
     parser.add_argument("--root", default=".", help="thư mục chứa model/ (repo, hay thư mục stack trên máy chủ)")
     parser.add_argument("--no-activate", action="store_true", help="thêm phiên bản nhưng chưa cho chạy")
@@ -102,10 +109,15 @@ def main() -> None:
     data = read_releases(args.host, model_dir)
     entry = data.setdefault("models", {}).setdefault(args.model, {"active": None, "versions": []})
 
+    scores = json.loads(args.scores.read_text(encoding="utf-8")) if args.scores else None
+    existing = next((v for v in entry["versions"] if v["version"] == args.version), None)
     if args.activate_only:
-        if not any(v["version"] == args.version for v in entry["versions"]):
+        if not existing:
             raise SystemExit(f"{args.model} chưa có phiên bản {args.version}")
         entry["active"] = args.version
+    elif scores is not None and existing and not args.path and not args.link:
+        # chỉ gắn điểm cho bản đã phát hành: giữ đường dẫn, ngày, bản đang chạy
+        existing["scores"] = scores
     else:
         paths = pairs(args.link)
         for name, source in pairs(args.path).items():
@@ -118,10 +130,12 @@ def main() -> None:
             paths[name] = target
         version = {"version": args.version, "date": args.date, "notes": args.notes, "paths": paths}
         if args.bench:
-            scores = json.loads(args.bench.read_text(encoding="utf-8"))["scores"]
-            if args.bench_label not in scores:
-                raise SystemExit(f"{args.bench} không có nhãn {args.bench_label}; có: {', '.join(scores)}")
-            version["bench"] = scores[args.bench_label]
+            bench = json.loads(args.bench.read_text(encoding="utf-8"))["scores"]
+            if args.bench_label not in bench:
+                raise SystemExit(f"{args.bench} không có nhãn {args.bench_label}; có: {', '.join(bench)}")
+            version["bench"] = bench[args.bench_label]
+        if scores is not None:
+            version["scores"] = scores
         entry["versions"] = [v for v in entry["versions"] if v["version"] != args.version] + [version]
         entry["versions"].sort(key=lambda v: v["date"], reverse=True)
         if not args.no_activate:

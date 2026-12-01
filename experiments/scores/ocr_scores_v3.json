@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Ký tự đúng, bản scan",
+  "value": 0.99872,
+  "detail": "1.731 ký tự sai trên 1.352.215, 24.034 dòng"
+ },
+ {
+  "name": "Ký tự đúng, lớp text",
+  "value": 0.99973,
+  "detail": "30 ký tự sai trên 109.268, 2.000 dòng"
+ },
+ {
+  "name": "Ký tự đúng, văn bản cổng Chính phủ, bản scan",
+  "value": 0.99932,
+  "detail": "36 ký tự sai trên 53.239, 954 dòng"
+ },
+ {
+  "name": "Dòng có ngoặc kép, đọc đúng ngoặc",
+  "value": 0.99693,
+  "detail": "650/652 dòng"
+ }
+]

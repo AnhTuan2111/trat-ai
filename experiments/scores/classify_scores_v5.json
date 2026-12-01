@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Loại văn bản, có dự thảo",
+  "value": 0.99338,
+  "detail": "150/151 văn bản, lớp text"
+ },
+ {
+  "name": "Loại văn bản, chỉ có trích yếu",
+  "value": 0.64737,
+  "detail": "246/380 văn bản; 73 sai, 61 không gợi ý"
+ }
+]

@@ -15,12 +15,16 @@ export type ModelId = 'trat-ocr' | 'trat-extract' | 'trat-classify' | 'trat-sign
 // điểm của một phiên bản trên từng loại chữ đầu vào: trường -> [số đúng, tổng], theo scripts/bench_doc.py
 export type Bench = Record<string, Record<string, [number, number]>>
 
+// điểm theo dòng cho model không chấm bằng bench_doc (trat-ocr, trat-classify): value là tỉ lệ 0-1, cao là tốt (issue #20)
+export type Score = { name: string; value: number; detail: string }
+
 export type Release = {
   version: string
   date: string
   notes: string
   paths?: Record<string, string>
   bench?: Bench
+  scores?: Score[]
 }
 
 export type ModelInfo = {

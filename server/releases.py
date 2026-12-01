@@ -7,7 +7,8 @@ scripts/release.py ghi tệp này mỗi lần phát hành. Mỗi model có danh 
          "paths": {"type": "releases/trat-extract/v4/type", "fields": "releases/trat-extract/v4/fields"},
          "bench": {"qlvb": {"number": [41, 151], ...}, ...}}]}}}
 
-"paths" tính từ thư mục model/. Tệp đổi thì lần đọc sau thấy ngay (so mtime), nên phát hành hay quay lại bản cũ không
+Model không chấm bằng scripts/bench_doc (trat-ocr, trat-classify) có thêm "scores": danh sách {name, value, detail}, value
+là tỉ lệ 0-1, cao là tốt (issue #20). "paths" tính từ thư mục model/. Tệp đổi thì lần đọc sau thấy ngay (so mtime), nên phát hành hay quay lại bản cũ không
 cần restart máy chủ; provider.py nạp lại model khi đường dẫn đổi.
 """
 import json

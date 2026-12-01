@@ -107,6 +107,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
   thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small` và model VietOCR trong cài đặt
   `default_model`.
+- Mỗi phiên bản mang điểm cho trang Benchmark: `bench` theo dạng của `scripts/bench_doc.py` (trat-extract), hay
+  `scores` là các dòng `{name, value, detail}`, value 0-1, cao là tốt (trat-ocr, trat-classify), ghi bằng
+  `scripts/release.py --scores`.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
 
 ## Deploy
