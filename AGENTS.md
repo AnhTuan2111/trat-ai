@@ -14,7 +14,8 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 - Quy ước kỹ thuật: [docs/conventions.md](docs/conventions.md).
 - Đã đo, đã tìm hiểu gì, kèm nguồn: [docs/research/](docs/research/README.md).
 - Vì sao chọn cách này: [docs/decisions/](docs/decisions/README.md).
-- Việc cần làm và tiến độ: issue trên GitLab. Không có tệp roadmap.
+- Việc cần làm và tiến độ: issue trên GitHub (`AnhTuan2111/trat-ai`). Không có tệp roadmap. GitLab chỉ giữ code và
+  pipeline deploy, không mở issue ở đó.
 
 ## Nói chuyện với chủ repo
 
