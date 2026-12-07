@@ -44,6 +44,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `scan.py` | giả lập bản scan từ ảnh sạch |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
+| `signzone.py` | nhãn vùng ký của trat-sign-layout v2 (sign, seal, number, date, initial, ref) dựng từ ô form của PDF đã ký số, và luật đặt vùng ký của hệ thống quản lý văn bản để làm mốc so |
+| `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng; provider chưa dùng |
 
 ## Lệnh trong scripts/
 
@@ -64,6 +66,11 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
 | `number_lines` | cắt dòng số ký hiệu của bản scan trong tập train, val làm dữ liệu train trat-ocr, label là số trên cổng |
 | `bench_number_ocr` | so các bản trat-ocr trên dòng số ký hiệu của bản scan trong tập test, trang vẽ kèm lớp form; `--jobs` chia cho nhiều tiến trình |
+| `sign_labels`, `sign_negatives` | dựng nhãn vùng ký từ PDF đã ký số của `datasets/docs`; thêm trang giữa văn bản không có vùng ký |
+| `sign_review`, `sign_gold` | vẽ nhãn lên trang để soát bằng mắt; áp kết quả soát (`experiments/signzone_gold_review.json`) để dựng golden dataset |
+| `train_signzone`, `predict_signzone` | train `trat/signnet.py`, chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
+| `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
+| `bench_signzone` | chấm luật (`--rule`) hay một tệp dự đoán (`--pred`) trên golden dataset vùng ký, theo từng loại khung |
 | `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
@@ -134,6 +141,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `data/`, `datasets/`, `experiments/data/`, `experiments/lists/`, `out/`: các dataset (tệp .txt, mỗi dòng
   `<đường dẫn ảnh>\t<chữ>`) và ảnh của chúng.
 - `model/`: mọi model, git-ignore. `model/paddlex/official_models/` chứa model PaddleOCR (`PP-OCRv6_small_det`,
-  `PP-DocLayout-M`), `model/vietocr/` chứa VietOCR gốc trong `base/` và các bản fine-tune. Chép thư mục `model/` sang máy
+  `PP-DocLayout-M`), `model/vietocr/` chứa VietOCR gốc trong `base/` và các bản fine-tune, `model/signzone/` chứa các
+  bản model tìm vùng ký. Chép thư mục `model/` sang máy
   khác là đủ model, máy đó không cần tải lại.
 - `pages/public/`: PDF công khai dùng để thử, link nguồn ghi trong `pages/public/sources.txt`.

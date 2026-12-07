@@ -1,0 +1,143 @@
+"""Model tìm vùng ký trên ảnh trang chưa ký (trat-sign-layout v2, issue #29): ConvNeXt-Tiny nhìn ảnh, đầu DETR nhỏ xét
+quan hệ giữa các phần của trang rồi trả khung.
+
+Mỗi loại khung (trat.signzone.LABELS) có QUERIES query riêng, nên query nào cũng biết mình tìm gì và không cần ghép
+nhãn giữa các loại; trong một loại thì ghép khung đoán với khung đáp án bằng Hungarian matching như DETR (văn bản liên
+tịch có hai chữ ký). Mỗi query trả khung (cx, cy, w, h theo tỉ lệ trang) và xác suất trang có khung đó.
+"""
+import math
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from PIL import Image
+from scipy.optimize import linear_sum_assignment
+from torch import nn
+
+from trat.signzone import LABELS
+
+QUERIES = 2
+WIDTH, HEIGHT = 640, 896  # ảnh trang A4 dọc thu về cỡ này; trang ngang thì xoay không đổi, chỉ co lại
+MEAN = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
+STD = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
+
+
+def to_tensor(image: Image.Image, size: tuple[int, int] = (WIDTH, HEIGHT)) -> torch.Tensor:
+    """Ảnh trang thành tensor 3xHxW: chuyển xám (màu không giúp đoán chỗ ký trên bản chưa ký), co về cỡ cố định size
+    (rộng, cao); model lưu cỡ của nó trong SignNet.size."""
+    gray = image.convert("L").resize(size, Image.BILINEAR)
+    x = torch.from_numpy(np.asarray(gray, dtype=np.float32) / 255.0)[None].repeat(3, 1, 1)
+    return (x - MEAN) / STD
+
+
+class SignNet(nn.Module):
+    def __init__(self, dim: int = 128, layers: int = 2, heads: int = 4, backbone_weights: str | None = None,
+                 levels: int = 1, size: tuple[int, int] = (WIDTH, HEIGHT)):
+        """levels=2: đầu DETR đọc cả đặc trưng bước 16 điểm ảnh (384 kênh) lẫn bước 32 (768 kênh), vì ký nháy, ô số, ô
+        ngày chỉ rộng vài mm, ở bước 32 chưa tới một ô lưới."""
+        super().__init__()
+        self.size = tuple(size)
+        import torchvision
+        backbone = torchvision.models.convnext_tiny(weights=None)
+        if backbone_weights:
+            backbone.load_state_dict(torch.load(backbone_weights, map_location="cpu", weights_only=True))
+        self.features = backbone.features  # 8 khối; khối 0-5 ra bước 16 điểm ảnh, 384 kênh; khối 6-7 ra bước 32, 768 kênh
+        self.levels = levels
+        self.proj = nn.Conv2d(768, dim, 1)
+        if levels == 2:
+            self.proj16 = nn.Conv2d(384, dim, 1)
+            self.level = nn.Embedding(2, dim)
+        self.row = nn.Embedding(64, dim // 2)
+        self.col = nn.Embedding(64, dim // 2)
+        layer = nn.TransformerDecoderLayer(dim, heads, dim * 2, dropout=0.1, batch_first=True, norm_first=True)
+        self.decoder = nn.TransformerDecoder(layer, layers)
+        self.query = nn.Embedding(len(LABELS) * QUERIES, dim)
+        self.box = nn.Sequential(nn.Linear(dim, dim), nn.ReLU(), nn.Linear(dim, 4))
+        self.score = nn.Linear(dim, 1)
+
+    def head_parameters(self):
+        return [p for n, p in self.named_parameters() if not n.startswith("features.")]
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """x: Bx3xHxW. Trả boxes BxQx4 (cx, cy, w, h trong 0..1) và logits BxQ."""
+        mid = self.features[:6](x)
+        maps = [self.proj(self.features[6:](mid))]
+        if self.levels == 2:
+            maps.append(self.proj16(mid))
+        memory = []
+        for k, f in enumerate(maps):
+            b, d, h, w = f.shape
+            if self.levels == 2:  # vị trí theo tỉ lệ trang, để hai mức lưới cùng một hệ toạ độ
+                rows = torch.linspace(0, 63, h, device=f.device).round().long()
+                cols = torch.linspace(0, 63, w, device=f.device).round().long()
+            else:  # model một mức (lượt train đầu) dùng thẳng chỉ số ô lưới
+                rows, cols = torch.arange(h, device=f.device), torch.arange(w, device=f.device)
+            pos = torch.cat([self.col(cols)[None].expand(h, w, d // 2),
+                             self.row(rows)[:, None].expand(h, w, d // 2)], dim=-1).reshape(1, h * w, d)
+            tokens = f.flatten(2).transpose(1, 2) + pos
+            if self.levels == 2:
+                tokens = tokens + self.level.weight[k]
+            memory.append(tokens)
+        out = self.decoder(self.query.weight[None].expand(b, -1, -1), torch.cat(memory, dim=1))
+        return self.box(out).sigmoid(), self.score(out).squeeze(-1)
+
+
+def xyxy(box: torch.Tensor) -> torch.Tensor:
+    cx, cy, w, h = box.unbind(-1)
+    return torch.stack([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], dim=-1)
+
+
+def giou(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """GIoU từng cặp, a: Nx4, b: Nx4, dạng xyxy."""
+    lt, rb = torch.max(a[:, :2], b[:, :2]), torch.min(a[:, 2:], b[:, 2:])
+    inter = (rb - lt).clamp(min=0).prod(-1)
+    area_a, area_b = (a[:, 2:] - a[:, :2]).prod(-1), (b[:, 2:] - b[:, :2]).prod(-1)
+    union = area_a + area_b - inter
+    enclose = (torch.max(a[:, 2:], b[:, 2:]) - torch.min(a[:, :2], b[:, :2])).prod(-1)
+    return inter / union.clamp(min=1e-6) - (enclose - union) / enclose.clamp(min=1e-6)
+
+
+def loss(boxes: torch.Tensor, logits: torch.Tensor, targets: list[list[tuple[int, list[float]]]]) -> torch.Tensor:
+    """targets[i]: các (chỉ số loại, khung cx cy w h theo tỉ lệ) của ảnh i. Query không ghép với đáp án nào thì học
+    xác suất 0."""
+    present = torch.zeros_like(logits)
+    pred, want = [], []
+    for i, items in enumerate(targets):
+        for label in range(len(LABELS)):
+            gold = [box for k, box in items if k == label][:QUERIES]
+            if not gold:
+                continue
+            q = slice(label * QUERIES, (label + 1) * QUERIES)
+            g = torch.tensor(gold, device=boxes.device)
+            p = boxes[i, q]
+            cost = torch.cdist(p, g, p=1) - logits[i, q].sigmoid()[:, None]
+            rows, cols = linear_sum_assignment(cost.detach().float().cpu().numpy())
+            for r, c in zip(rows, cols):
+                present[i, label * QUERIES + r] = 1
+                pred.append(p[r])
+                want.append(g[c])
+    total = F.binary_cross_entropy_with_logits(logits, present)
+    if pred:
+        p, g = torch.stack(pred), torch.stack(want)
+        total = total + 5 * F.l1_loss(p, g) + 2 * (1 - giou(xyxy(p), xyxy(g))).mean()
+    return total
+
+
+@torch.no_grad()
+def predict(model: SignNet, image: Image.Image, device: str = "cpu", threshold: float = 0.5) -> list[dict]:
+    """Khung pixel trên ảnh gốc cho một trang, xác suất từ threshold trở lên."""
+    model.eval()
+    boxes, logits = model(to_tensor(image, model.size)[None].to(device))
+    out = []
+    for q, (box, score) in enumerate(zip(boxes[0].tolist(), logits[0].sigmoid().tolist())):
+        if score < threshold:
+            continue
+        cx, cy, w, h = box
+        out.append({"label": LABELS[q // QUERIES], "score": round(score, 3),
+                    "box": [round((cx - w / 2) * image.width, 1), round((cy - h / 2) * image.height, 1),
+                            round((cx + w / 2) * image.width, 1), round((cy + h / 2) * image.height, 1)]})
+    return out
+
+
+def count_parameters(params) -> int:
+    return sum(math.prod(p.shape) for p in params)

@@ -1,0 +1,10 @@
+[
+ {"page": "218491-p13", "drop": true,
+  "why": "khung con dấu kéo dài lên tới dòng ngày, khung chữ ký trùm cả dòng chức vụ"},
+ {"page": "218574-p13", "skip": ["initial"],
+  "why": "hai ký nháy ở dòng Lưu bị bỏ sót"},
+ {"page": "218960-p2", "skip": ["sign"],
+  "why": "chữ ký màu xám nhạt không được nhận, trang thiếu khung chữ ký"},
+ {"page": "219139-p12", "skip": ["ref"],
+  "why": "dòng Kèm theo xuống hai dòng, ô ngày ở dòng sau bị thiếu"}
+]
