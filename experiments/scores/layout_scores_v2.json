@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Dòng số",
+  "value": 0.88889,
+  "detail": "64/72 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng ngày",
+  "value": 1.0,
+  "detail": "75/75 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng họ tên người ký",
+  "value": 0.98551,
+  "detail": "68/69 văn bản có lớp text"
+ },
+ {
+  "name": "Trỏ đúng người ký trong danh sách",
+  "value": 0.98551,
+  "detail": "68/69 văn bản có lớp text"
+ },
+ {
+  "name": "Vùng chữ ký",
+  "value": 1.0,
+  "detail": "145/145 khung trên trang có lớp text, báo nhầm 0"
+ },
+ {
+  "name": "Vùng con dấu",
+  "value": 0.95597,
+  "detail": "152/159 khung trên trang có lớp text, báo nhầm 5"
+ },
+ {
+  "name": "Ô số",
+  "value": 0.93578,
+  "detail": "102/109 khung trên trang có lớp text, báo nhầm 10"
+ },
+ {
+  "name": "Ô ngày",
+  "value": 0.79259,
+  "detail": "107/135 khung trên trang có lớp text, báo nhầm 41"
+ },
+ {
+  "name": "Dòng Kèm theo",
+  "value": 0.82353,
+  "detail": "14/17 khung trên trang có lớp text, báo nhầm 7"
+ },
+ {
+  "name": "Ô số, ô ngày bản scan",
+  "value": 0.73333,
+  "detail": "11/15 khung trên trang scan, báo nhầm 4"
+ },
+ {
+  "name": "Ký nháy",
+  "value": 0.69792,
+  "detail": "67/96 khung trên 87 trang có ký nháy, báo nhầm 21"
+ }
+]

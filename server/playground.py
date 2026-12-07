@@ -5,7 +5,9 @@
     trat-extract      PDF có lớp text thì lấy lớp text (tối đa 20 trang); bản scan hay ảnh thì OCR trang đầu và trang
                       cuối trước, vì trích thông tin chỉ cần hai trang đó
     trat-classify     như trat-extract, chữ đó làm phần dự thảo, trích yếu để trống
-    trat-sign-layout  các dòng chữ của trang đầu và trang cuối kèm toạ độ theo phần trăm trang, lấy từ lớp text hay OCR
+    trat-sign-layout  tối đa 6 trang (trang 1, trang đang xem, hai trang cuối), mỗi trang kèm ảnh JPEG 100 dpi và các
+                      dòng chữ của lớp text theo phần trăm trang; bản scan không có dòng nào, vì hệ thống không OCR trước
+                      khi gọi (issue #31)
 Kết quả gồm output hệ thống sẽ nhận, request tương ứng (để trang web dựng lệnh curl), thời gian từng bước và các khung
 để vẽ lên ảnh trang. Chạy thử không ghi vào bảng api_calls, vì đó là số liệu của request thật.
 """
@@ -16,11 +18,13 @@ from PIL import Image
 
 from trat import pdf_text
 from trat.layout_rules import Piece
+from trat.signlayout import host_jpeg
 from trat.textlines import to_lines
 
 from . import provider
 
 MAX_TEXT_PAGES = 20
+MAX_LAYOUT_PAGES = 6  # hệ thống gửi trat-sign-layout tối đa 6 trang ứng viên
 
 
 def rows_of(pieces: list[Piece]) -> list[list[Piece]]:
@@ -57,24 +61,30 @@ def layout_page(number: int, pieces: list[Piece], width: int, height: int) -> tu
         if not text:
             continue
         box = [min(q.box[0] for q in row), min(q.box[1] for q in row), max(q.box[2] for q in row), max(q.box[3] for q in row)]
-        line_id = f"p{number}l{k}"
+        line_id = f"p{number}.l{k + 1}"
         boxes[line_id] = (number, box)
         lines.append({"id": line_id, "text": text, "size": 13, "upper": text.isupper(),
                       "box": [round(box[0] * 100 / width, 1), round(box[1] * 100 / height, 1),
                               round(box[2] * 100 / width, 1), round(box[3] * 100 / height, 1)]})
-    return {"no": number, "hasText": True, "lines": lines}, boxes
+    return {"page": number, "hasText": True, "lines": lines}, boxes
 
 
-def wrap(model: str, data: dict, with_image: bool = False) -> dict:
+def layout_pages(count: int, page: int) -> list[int]:
+    """Trang gửi cho trat-sign-layout (đếm từ 0): trang 1, trang đang xem thay cho trang ký, hai trang cuối."""
+    return sorted({0, page, max(count - 2, 0), count - 1})[:MAX_LAYOUT_PAGES]
+
+
+def wrap(model: str, data: dict, images: int = 0) -> dict:
     """Request hệ thống gửi cho model này; ảnh thay bằng một chuỗi giữ chỗ cho gọn."""
     content: list[dict] = [{"type": "text", "text": "<du_lieu>" + json.dumps(data, ensure_ascii=False) + "</du_lieu>"}]
-    if with_image:
+    for _ in range(images):
         content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,<ảnh trang>"}})
     return {"model": model, "messages": [{"role": "user", "content": content}]}
 
 
 def run(model: str, file: dict, page: int, original, page_image) -> dict:
-    """original: đường dẫn tệp gốc; page_image(n): đường dẫn ảnh trang n (150 DPI, vẽ kèm ô chữ ký)."""
+    """original: đường dẫn tệp gốc; page_image(n, forms=True): đường dẫn ảnh trang n (150 DPI), forms=False thì bỏ ô chữ
+    ký của văn bản ký số."""
     steps: list[dict] = []
     image = Image.open(page_image(page)).convert("RGB")
     result = {"model": model, "page": page, "boxes": [], "image": {"width": image.width, "height": image.height}}
@@ -90,7 +100,7 @@ def run(model: str, file: dict, page: int, original, page_image) -> dict:
     if model == "trat-ocr":
         lines, text = timed("trat-ocr", provider.ocr_page, image)
         result["output"] = {"pages": [{"no": page + 1, "text": text, "quality": "GOOD" if text.strip() else "BLANK"}]}
-        result["request"] = wrap(model, {"pageFrom": page + 1, "language": "vi"}, with_image=True)
+        result["request"] = wrap(model, {"pageFrom": page + 1, "language": "vi"}, images=1)
         result["boxes"] = [{"box": line["box"], "label": line["text"], "score": line["score"]} for line in lines if line["text"].strip()]
         result["source"] = "ocr"
     elif model in ("trat-extract", "trat-classify"):
@@ -108,32 +118,26 @@ def run(model: str, file: dict, page: int, original, page_image) -> dict:
         result["input"] = text
         result["source"] = "text" if is_text else "ocr"
     elif model == "trat-sign-layout":
-        pages, boxes = [], {}
-        for n in sorted({0, last}):
-            size = Image.open(page_image(n)).size
-            if is_text:
-                pdf = pdf_text.open_pdf(original)
-                pieces = pdf_text.pieces(pdf[n])
-                pdf.close()
+        numbers = layout_pages(file["pages"], page)
+        pages, images = [], []
+        pdf = pdf_text.open_pdf(original) if is_text else None
+        for n in numbers:
+            # hệ thống gọi trat-sign-layout trước khi ký, nên gửi trang chưa có ô chữ ký số, ô số, ô ngày
+            full = Image.open(page_image(n, False)).convert("RGB")
+            if pdf is not None:
+                layout, _ = layout_page(n + 1, pdf_text.pieces(pdf[n]), *full.size)
             else:
-                lines, _ = timed(f"trat-ocr trang {n + 1}", provider.ocr_page, Image.open(page_image(n)).convert("RGB"))
-                pieces = [Piece(line["text"], tuple(line["box"]), tilted=line.get("tilted", False)) for line in lines]
-            layout, found = layout_page(n + 1, pieces, *size)
+                layout = {"page": n + 1, "hasText": False, "lines": []}
             pages.append(layout)
-            boxes.update(found)
+            images.append(host_jpeg(full))
+        if pdf is not None:
+            pdf.close()
         data = {"fileRole": "MAIN", "pageCount": file["pages"], "signers": [], "pages": pages}
-        output = timed(model, provider.sign_layout, data, [])
-        result["output"] = output
+        result["output"] = timed(model, provider.sign_layout, data, images)
         result["line_text"] = {line["id"]: line["text"] for layout in pages for line in layout["lines"]}
-        result["request"] = wrap(model, data)
-        result["source"] = "text" if is_text else "ocr"
-        marks = [("numberLine", "Dòng số"), ("dateLine", "Dòng ngày"), ("endMark", "Dấu kết thúc"), ("recipientsLine", "Nơi nhận")]
-        found = [(output.get(key), label) for key, label in marks]
-        for block in output.get("signBlocks", []):
-            found += [(line_id, "Chức vụ người ký") for line_id in block["titleLines"]] + [(block["nameLine"], "Họ tên người ký")]
-        for line_id, label in found:
-            if line_id in boxes and boxes[line_id][0] == page + 1:
-                result["boxes"].append({"box": [round(v) for v in boxes[line_id][1]], "label": label})
+        result["request"] = wrap(model, data, images=len(images))
+        result["source"] = "text" if is_text else "scan"
+        result["pages"] = numbers
     else:
         raise ValueError(f"không có model {model}")
     result["steps"] = steps

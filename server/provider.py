@@ -7,7 +7,8 @@ cho tác vụ nào đã đủ tốt. Với mỗi tác vụ, hệ thống gửi:
 và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Trường Trát chưa làm được thì trả null.
 
     trat-ocr          OCR cả trang cho từng ảnh (PP-OCRv6 det, VietOCR của bản đang chạy)
-    trat-sign-layout  luật bố cục trên các dòng hệ thống gửi kèm: dòng số, dòng ngày, "./.", "Nơi nhận", khối chữ ký
+    trat-sign-layout  luật bố cục trên các dòng hệ thống gửi kèm: dòng số, dòng ngày, "./.", "Nơi nhận", khối chữ ký;
+                      thêm vùng ký theo phần trăm trang từ model tìm vùng ký và bộ chấm dòng ký nháy (trat/signlayout.py)
     trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
     trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo; e5-small gợi ý lĩnh vực trong danh sách
                       của cơ quan (trat/fieldmodel.py)
@@ -31,6 +32,8 @@ from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, s
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
+from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
+from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
 
 from . import models, releases, store
@@ -63,13 +66,17 @@ PIPELINES = {
                       "Lĩnh vực: trích yếu chứa nguyên một tên trong danh sách của cơ quan thì lấy tên đó, không thì "
                       "e5-small chọn tên gần nghĩa nhất, cosine dưới ngưỡng thì trả null.",
                       "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu."],
-    "trat-sign-layout": ["Chỉ dùng luật bố cục theo Nghị định 30/2020/NĐ-CP, không có model học máy.",
-                         "Dòng số và dòng ngày trong 35% phía trên trang đầu.",
+    "trat-sign-layout": ["Luật bố cục theo Nghị định 30/2020/NĐ-CP: dòng số và dòng ngày trong 35% phía trên trang đầu.",
                          "Dấu “./.”, dòng “Nơi nhận”, khối chữ ký ở cột phải; họ tên khớp danh sách người ký thì trỏ "
-                         "tới người đó."],
+                         "tới người đó.",
+                         "ConvNeXt-Tiny cộng đầu DETR nhìn ảnh từng trang, tìm vùng chữ ký, con dấu, ô số, ô ngày, dòng "
+                         "Kèm theo; trang scan dùng các vùng này cho trường scanned.",
+                         "Ký nháy: bộ chấm dòng chọn dòng có điểm cao nhất trên trang có lớp text, đặt ô ngay cuối dòng."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
+zone_models = ZoneModels()
+ZONES_PATH = Path(__file__).resolve().parent.parent / "model" / "signzone"
 field_model = FieldModel()
 # đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
 MIN_CONFIDENCE = 0.5
@@ -425,6 +432,16 @@ DATE = re.compile(r"ngay\s*[\d.…_ ]*\s*thang\s*[\d.…_ ]*\s*nam")
 TITLE_PREFIX = re.compile(r"^\s*(tm|kt|tl|tuq|q|ttl)\s*\.")
 
 
+def zones_path() -> Path | None:
+    """Model tìm vùng ký (trat.signnet) của bản đang chạy; chưa phát hành thì model/signzone/zones.pt nếu có."""
+    return releases.path("trat-sign-layout", "zones") or ZONES_PATH / "zones.pt"
+
+
+def initial_path() -> Path | None:
+    """Bộ chấm dòng ký nháy (scripts.train_initial --no-meta); chưa phát hành thì model/signzone/initial.pkl nếu có."""
+    return releases.path("trat-sign-layout", "initial") or ZONES_PATH / "initial.pkl"
+
+
 def signer_names(data: dict) -> list[str]:
     """Họ tên người ký; hệ thống gửi kèm chức vụ sau dấu gạch hay dấu phẩy ("Nguyễn Văn Tổng - Tổng Giám đốc") nên cắt
     phần đó đi, không thì tên không bao giờ khớp dòng họ tên trên trang."""
@@ -441,8 +458,15 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
     pages = data.get("pages") or []
     main = data.get("fileRole") != "APPENDIX_SEPARATE"
     out = {"numberLine": None, "dateLine": None, "signBlocks": [], "endMark": None, "recipientsLine": None,
-           "appendices": [], "scanned": [], "notes": [], "confidence": None}
-    lines = [(p.get("no", i + 1), line) for i, p in enumerate(pages) for line in p.get("lines") or []]
+           "appendices": [], "scanned": [], "notes": [], "confidence": None,
+           "zones": [], "initialLine": None}
+    lines = [(page_number(p, i), line) for i, p in enumerate(pages) for line in p.get("lines") or []]
+    # vùng ký theo phần trăm trang (issue #31): hệ thống chưa đọc zones, initialLine; scanned thì đã đọc
+    out["zones"], out["initialLine"] = find_zones(zone_models, zones_path(), initial_path(), pages, images,
+                                                  int(data.get("pageCount") or len(pages)))
+    text_pages = {page_number(p, i) for i, p in enumerate(pages) if p.get("hasText", True)}
+    out["scanned"] = [{"page": z["page"], "kind": z["kind"], "box": z["box"]} for z in out["zones"]
+                      if z["page"] not in text_pages and z["kind"] in SCANNED_KINDS]
     if not lines:
         return out
     first_page = lines[0][0]
@@ -453,7 +477,7 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
                 out["numberLine"] = line.get("id")
             if out["dateLine"] is None and DATE.search(text) and box[0] > 35:
                 out["dateLine"] = line.get("id")
-        if text.rstrip().endswith("./."):
+        if re.sub(r"\s+", "", text).endswith("./."):  # lớp text hay tách dấu kết thúc thành "./ ."
             out["endMark"] = line.get("id")
         if re.match(r"^\s*noi nhan\s*:?", text):
             out["recipientsLine"] = line.get("id")
@@ -505,6 +529,8 @@ def warmup() -> None:
             docs.fields(fields_dir(), "Số: 1/QĐ-UBND")
         if field_model.available(field_dir()):
             field_model.scores(field_dir(), ["Báo cáo"], ["Tín dụng"])
+        zone_models.net(zones_path())
+        zone_models.scorer(initial_path())
         engine.detector()
         engine.recognizer(ocr_weights())
     except Exception as error:  # nạp sẵn hỏng thì lần gọi đầu nạp lại, không làm chết máy chủ

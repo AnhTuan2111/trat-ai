@@ -19,3 +19,5 @@ pydantic==2.14.4
 python-dotenv
 # BamiBERT (issue #6); model card ghi transformers<=5.5.0
 transformers==5.5.0
+# bộ chấm dòng ký nháy của trat-sign-layout (issue #31) lưu bằng pickle, chỉ nạp an toàn trên đúng bản đã train
+scikit-learn==1.9.1

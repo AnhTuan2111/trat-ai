@@ -10,12 +10,13 @@ const decimal = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',')
 
 // Figma "Field row": tên trường, giá trị, độ tin cậy; trường null hiện chữ nhạt ("không tìm thấy", hay "chưa làm" với
 // trường Trát chưa làm)
+// confidence: null là model trả độ tin cậy null; bỏ trống (undefined) là trường không có độ tin cậy riêng, cột để trống
 export function FieldRow({ name, value, confidence, empty = 'không tìm thấy' }: { name: string; value: ReactNode | null; confidence?: number | null; empty?: string }) {
   return (
     <div className="flex items-start gap-3 border-b border-line px-3 py-2.5">
       <span className="w-28 shrink-0 text-[13px] text-muted">{name}</span>
       <span className={cx('min-w-0 flex-1 break-words', value === null ? 'text-muted' : 'font-medium text-ink')}>{value ?? empty}</span>
-      <span className="measured w-10 shrink-0 text-right text-xs text-muted">{confidence == null ? 'null' : decimal(confidence)}</span>
+      <span className="measured w-10 shrink-0 text-right text-xs text-muted">{confidence === undefined ? '' : confidence === null ? 'null' : decimal(confidence)}</span>
     </div>
   )
 }

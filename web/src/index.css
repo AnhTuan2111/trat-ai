@@ -221,12 +221,29 @@ dialog.ask[open]::backdrop { background: rgb(7 11 23 / 0.4); backdrop-filter: bl
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: var(--ease-ios); }
 
+/* ---------- Vùng ký trên trang Chạy thử (issue #31) ----------
+   Ô đỏ mờ như màn ký của hệ thống quản lý văn bản; trang luôn nền trắng (sheet) nên dùng màu dấu cố định ở cả hai theme.
+   Rê chuột, chọn thì nền đậm hơn; chọn bằng nút trước, sau thì ô nhấp nháy hai lần. */
+.zone {
+  background: color-mix(in oklab, var(--color-seal) 16%, transparent);
+  border: 1.5px solid var(--color-seal);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-ios), box-shadow var(--dur-short) var(--ease-ios);
+}
+.zone:hover, .zone-active { background: color-mix(in oklab, var(--color-seal) 26%, transparent); }
+.zone-active { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-seal) 35%, transparent); z-index: 1; }
+.zone:focus-visible { outline: 2px solid var(--color-son); outline-offset: 2px; z-index: 1; }
+.zone-tag { background: var(--color-seal); color: #fff; }
+@keyframes zone-pulse { 50% { background: color-mix(in oklab, var(--color-seal) 45%, transparent); } }
+.zone-pulse { animation: zone-pulse 420ms var(--ease-in-out) 2; }
+
 @media (prefers-reduced-motion: reduce) {
   .press:active:not(:disabled) { transform: none; }
   .slide-pill { transition: opacity var(--dur-short) linear, background-color var(--dur-short) linear; }
   @keyframes page-in { from { opacity: 0; } }
   @keyframes icon-in { from { opacity: 0; } }
   .expand-text { transition: none; }
+  .zone-pulse { animation-duration: 1ms; }
   dialog.ask, dialog.ask[open] { transform: none; }
   select.input::picker(select) { transform: none; }
   .spin { animation-duration: 2.4s; }

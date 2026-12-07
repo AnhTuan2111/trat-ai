@@ -87,14 +87,15 @@ def original(file: dict) -> Path:
     return next(folder.glob("original.*"))
 
 
-def page_image(file: dict, page: int) -> Path:
-    """Ảnh của một trang, vẽ ở 150 DPI kèm ô chữ ký của văn bản ký số, như ảnh hệ thống gửi cho trat-ocr."""
+def page_image(file: dict, page: int, forms: bool = True) -> Path:
+    """Ảnh của một trang, vẽ ở 150 DPI kèm ô chữ ký của văn bản ký số, như ảnh hệ thống gửi cho trat-ocr. forms=False
+    thì bỏ các ô đó, như bản chưa ký hệ thống gửi cho trat-sign-layout (issue #31)."""
     if not 0 <= page < file["pages"]:
         raise HTTPException(404, "không có trang này")
-    target = FILES / file["id"] / f"page-{page}.png"
+    target = FILES / file["id"] / (f"page-{page}.png" if forms or file["kind"] != "pdf" else f"page-{page}-unsigned.png")
     if not target.exists():
         if file["kind"] == "pdf":
-            pdf = pdf_text.open_pdf(original(file), forms=True)
+            pdf = pdf_text.open_pdf(original(file), forms=forms)
             pdf_text.render(pdf[page]).save(target)
             pdf.close()
         else:
@@ -153,8 +154,8 @@ def delete_file(file_id: str):
 
 
 @app.get("/api/files/{file_id}/pages/{page}.png")
-def get_page(file_id: str, page: int):
-    return FileResponse(page_image(need_file(file_id), page), media_type="image/png")
+def get_page(file_id: str, page: int, forms: int = 1):
+    return FileResponse(page_image(need_file(file_id), page, bool(forms)), media_type="image/png")
 
 
 class TryRequest(BaseModel):
@@ -171,7 +172,7 @@ async def try_model(body: TryRequest):
     page_image(file, body.page)  # báo 404 sớm khi trang không có
     try:
         result = await run_in_threadpool(playground.run, body.model, file, body.page, original(file),
-                                         lambda n: page_image(file, n))
+                                         lambda n, forms=True: page_image(file, n, forms))
     except ValueError as error:
         raise HTTPException(400, str(error))
     result["image"]["url"] = f"/api/files/{file['id']}/pages/{body.page}.png"

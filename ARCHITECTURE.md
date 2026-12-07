@@ -46,6 +46,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 | `signzone.py` | nhãn vùng ký của trat-sign-layout v2 (sign, seal, number, date, initial, ref) dựng từ ô form của PDF đã ký số, và luật đặt vùng ký của hệ thống quản lý văn bản để làm mốc so |
 | `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng; provider chưa dùng |
+| `signlayout.py` | vùng ký của `trat-sign-layout` theo phần trăm trang: chạy `signnet.py` trên ảnh từng trang, bộ chấm dòng của `initial.py` trên dòng chữ hệ thống gửi |
 | `initial.py` | đoán ký nháy theo dòng chữ của lớp text: đặc trưng mỗi dòng, ghép ký nháy với dòng mang nó, đặt khung ngay cuối dòng |
 
 ## Lệnh trong scripts/
@@ -72,6 +73,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `train_signzone`, `predict_signzone` | train `trat/signnet.py`, chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
 | `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
 | `train_initial`, `predict_initial` | train bộ chấm dòng cho ký nháy (HistGradientBoosting của scikit-learn, ngưỡng chọn bằng chấm chéo 5 phần theo văn bản); đoán ký nháy ở trang có lớp text, `--base` ghép với dự đoán của model nhìn ảnh |
+| `predict_sign_layout` | chạy `trat/signlayout.py` trên golden dataset theo đường đi của request (dòng theo phần trăm trang, ảnh JPEG 100 dpi) cho `bench_signzone` |
 | `bench_signzone` | chấm luật (`--rule`) hay một tệp dự đoán (`--pred`) trên golden dataset vùng ký, theo từng loại khung |
 | `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
@@ -85,7 +87,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   luôn trang này. `start.ps1` nạp `.env` rồi bật server.
 - Bốn trang: Chạy thử (`/api/files`, `/api/try`, `server/playground.py`), Model (`/api/models`), Benchmark
   (`/api/benchmark/<model>`), API key (`/api/keys`). Chạy thử dựng đầu vào như hệ thống quản lý văn bản dựng rồi gọi
-  chính các hàm của provider.
+  chính các hàm của provider. Với `trat-sign-layout`, trang Chạy thử gửi trang 1, trang đang xem và hai trang cuối, rồi
+  vẽ mỗi vùng thành một ô đỏ mờ trên các trang đó (`web/src/pages/SignLayoutView.tsx`).
 - Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là các biến `color/*`,
   `web/src/components/ui.tsx` và `blocks.tsx` là các component cùng tên. Sửa một bên thì sửa cả bên kia.
 - Tệp tải lên, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`).
@@ -99,7 +102,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `server/provider.py` mở `/v1/models` và `/v1/chat/completions` theo chuẩn API của OpenAI. Hệ thống thêm Trát làm
   một kết nối model rồi chọn model `trat-*` cho từng tác vụ. Key là `TRAT_API_TOKEN` hay key tạo trên trang API key;
   mỗi request ghi một dòng vào bảng `api_calls` (giờ, key, model, thời gian, mã lỗi, không có nội dung).
-- `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm;
+- `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm, cộng model
+  tìm vùng ký (mục dưới);
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một
   chuỗi; `split_text` đưa riêng đoạn quanh khối ký (`docmodel.signing_part`) để model thấy người ký.
 - `trat-classify` chọn loại văn bản theo thứ tự: trích yếu mở đầu bằng tên một loại trong danh mục hệ thống gửi kèm
@@ -127,6 +131,12 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Mỗi phiên bản mang điểm cho trang Benchmark: `bench` theo dạng của `scripts/bench_doc.py` (trat-extract), hay
   `scores` là các dòng `{name, value, detail}`, value 0-1, cao là tốt (trat-ocr, trat-classify, trat-sign-layout), ghi bằng
   `scripts/release.py --scores`.
+- `trat-sign-layout` giữ các trường id dòng của luật và thêm `zones`: danh sách `{page, kind, box, confidence}`, `box`
+  theo phần trăm trang. `trat/signlayout.py` chạy model tìm vùng ký trên từng ảnh hệ thống gửi kèm (ảnh thứ i ứng với
+  trang thứ i), còn ô ký nháy do bộ chấm dòng chọn trên trang có lớp text, luôn trả dòng điểm cao nhất ở `initialLine`.
+  `scanned` lấy các vùng số, ngày, chữ ký, con dấu trên trang không có lớp text. Hai model là phần `zones` (`.pt`) và
+  `initial` (`.pkl`, train bằng `train_initial --no-meta`) của bản đang chạy; chưa phát hành thì đọc
+  `model/signzone/zones.pt`, `model/signzone/initial.pkl`, không có tệp thì chỉ chạy luật.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
 
 ## Deploy

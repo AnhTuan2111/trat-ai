@@ -7,6 +7,9 @@ lớp text. negatives.jsonl không ghi dòng chữ nên đọc lại từ PDF: t
 thư mục này cũng cho meta.jsonl để biết cơ quan ban hành và loại văn bản. Ngưỡng chọn bằng chấm chéo 5 phần theo văn bản
 trên tập train (trúng trừ báo nhầm lớn nhất, chấm như scripts.bench_signzone: tâm khung đoán nằm trong khung đáp án nới 5 mm),
 tập val chỉ để xem lại. Ghi model bằng pickle cùng tệp .json bên cạnh.
+
+--no-meta bỏ hai đặc trưng cơ quan ban hành và loại văn bản (luôn mang mã 0), cho provider: request của hệ thống quản lý
+văn bản không có hai thông tin này (issue #31).
 """
 import argparse
 import json
@@ -96,6 +99,7 @@ def main() -> None:
     parser.add_argument("data", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--docs", type=Path, action="append", required=True)
+    parser.add_argument("--no-meta", action="store_true", help="bỏ đặc trưng cơ quan ban hành và loại văn bản")
     args = parser.parse_args()
     if args.out.exists():
         raise SystemExit(f"{args.out} đã có, không ghi đè")
@@ -114,8 +118,8 @@ def main() -> None:
         if row["lines"]:
             row["text"] = True
             rows.append(row)
-    codes = issuer_codes(rows, meta)
-    kinds = issuer_codes(rows, meta, "type", 40)
+    codes = {} if args.no_meta else issuer_codes(rows, meta)
+    kinds = {} if args.no_meta else issuer_codes(rows, meta, "type", 40)
 
     # nhãn dòng và độ lệch của khung so với đầu phải, giữa dòng
     xs, ys, groups, offsets = {"train": [], "val": []}, {"train": [], "val": []}, {"train": [], "val": []}, []
@@ -166,7 +170,7 @@ def main() -> None:
     with open(args.out, "wb") as f:
         pickle.dump({"model": model, "issuers": codes, "kinds": kinds, "shape": shape, "threshold": best[0], "features": FEATURES}, f)
     args.out.with_suffix(args.out.suffix + ".json").write_text(json.dumps({
-        "data": str(args.data), "train_pages": len(groups["train"]), "val_pages": len(groups["val"]),
+        "data": str(args.data), "meta": not args.no_meta, "train_pages": len(groups["train"]), "val_pages": len(groups["val"]),
         "train_lines": len(ys["train"]), "train_positive": sum(ys["train"]), "matched": matched, "unmatched": unmatched,
         "shape_mm": {k: round(v / MM, 2) for k, v in shape.items()}, "threshold": best[0],
         "cross_validation": {"hit": best[1], "total": best[2], "false": best[3]},

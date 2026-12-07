@@ -9,6 +9,7 @@ import { api, pageUrl, type FileItem, type ModelId, type TryResult } from '../ap
 import { CodeBlock, FieldRow } from '../components/blocks'
 import { DropZone } from '../components/DropZone'
 import { Badge, Button, buttonClass, Empty, PageHeader, Panel, Select, SkeletonRows, Tabs } from '../components/ui'
+import { decimal, SignLayoutView, ZONE_KIND, type Zone, type ZoneFocus } from './SignLayoutView'
 
 const MODELS: { id: ModelId; name: string }[] = [
   { id: 'trat-ocr', name: 'trat-ocr' },
@@ -37,7 +38,7 @@ function curl(request: Record<string, unknown>, short: boolean) {
   return `curl ${window.location.origin}/v1/chat/completions \\\n  -H "Authorization: Bearer $TRAT_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${body.replace(/'/g, "'\\''")}'`
 }
 
-function Fields({ result }: { result: TryResult }) {
+function Fields({ result, focus, onFocus }: { result: TryResult; focus: ZoneFocus; onFocus: (index: number) => void }) {
   const out = result.output as Record<string, unknown>
   if (result.model === 'trat-ocr') {
     if (!result.boxes.length) return <Empty title="Không đọc được dòng chữ nào trên trang này." />
@@ -52,13 +53,30 @@ function Fields({ result }: { result: TryResult }) {
   if (result.model === 'trat-sign-layout') {
     const text = (id: unknown) => (typeof id === 'string' ? result.line_text?.[id] ?? id : null)
     const blocks = (out.signBlocks as { titleLines: string[]; nameLine: string }[]) ?? []
+    const zones = (out.zones as Zone[]) ?? []
     return (
       <div>
         {LAYOUT_FIELDS.map(([key, name]) => <FieldRow key={key} name={name} value={text(out[key])} />)}
         {blocks.map((block, index) => (
           <FieldRow key={index} name={`Khối chữ ký ${index + 1}`} value={[...block.titleLines.map(text), text(block.nameLine)].join(' / ')} />
         ))}
+        <FieldRow name="Dòng ký nháy" value={text(out.initialLine)} confidence={zones.find((zone) => zone.kind === 'INITIAL')?.confidence} />
         <FieldRow name="Độ tin cậy chung" value={out.confidence == null ? null : String(out.confidence).replace('.', ',')} />
+        <p className="mt-4 mb-1 px-3 text-[13px] font-medium text-ink-2">Vùng ({zones.length})</p>
+        {!zones.length && <p className="px-3 py-2.5 text-muted">Không có vùng nào.</p>}
+        {zones.map((zone, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => onFocus(index)}
+            aria-current={focus?.index === index || undefined}
+            className="flex w-full items-center gap-3 border-b border-line px-3 py-2 text-left hover:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-son aria-[current]:bg-son-soft"
+          >
+            <span className="w-28 shrink-0 text-[13px] text-muted">Trang {zone.page}</span>
+            <span className="min-w-0 flex-1 font-medium text-ink">{ZONE_KIND[zone.kind]?.name ?? zone.kind}</span>
+            <span className="measured w-10 shrink-0 text-right text-xs text-muted">{decimal(zone.confidence)}</span>
+          </button>
+        ))}
       </div>
     )
   }
@@ -104,6 +122,7 @@ export function PlaygroundPage() {
   const [view, setView] = useState<View>('fields')
   const [result, setResult] = useState<TryResult | null>(null)
   const [running, setRunning] = useState(false)
+  const [focus, setFocus] = useState<ZoneFocus>(null)
   const upload = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -113,6 +132,8 @@ export function PlaygroundPage() {
     }).catch((error) => toast.error(error.message))
   }, [])
   useEffect(() => setResult(null), [fileId, model, page])
+  useEffect(() => setFocus(null), [result])
+  const pick = (index: number) => setFocus((f) => ({ index, token: (f?.token ?? 0) + 1 }))
 
   const file = files?.find((item) => item.id === fileId)
 
@@ -157,6 +178,7 @@ export function PlaygroundPage() {
     )
   }
 
+  const layoutResult = result?.model === 'trat-sign-layout' && !!result.pages
   const timing: ReactNode = result ? result.steps.map((step) => `${step.name} ${seconds(step.seconds)}`).join(', ') : null
 
   return (
@@ -195,9 +217,11 @@ export function PlaygroundPage() {
                 )}
               </span>
             }
-            bodyClass="bg-sunken p-4"
+            bodyClass={layoutResult ? 'p-0' : 'bg-sunken p-4'}
           >
-            {result ? <Overlay result={result} /> : <img src={pageUrl(file, page)} alt={`Trang ${page + 1}`} className="mx-auto block w-full max-w-[700px] bg-sheet shadow-sm" />}
+            {layoutResult && result?.pages
+              ? <SignLayoutView file={file} pages={result.pages} zones={(result.output.zones as Zone[]) ?? []} focus={focus} onFocus={pick} />
+              : result ? <Overlay result={result} /> : <img src={pageUrl(file, page)} alt={`Trang ${page + 1}`} className="mx-auto block w-full max-w-[700px] bg-sheet shadow-sm" />}
           </Panel>
 
           <Panel title={`Kết quả ${model}`} bodyClass="space-y-3 px-4 pt-2 pb-4">
@@ -207,7 +231,7 @@ export function PlaygroundPage() {
               <>
                 <Tabs label="Dạng kết quả" value={view} onChange={setView}
                   items={[{ id: 'fields', name: 'Trường' }, { id: 'json', name: 'JSON' }, { id: 'api', name: 'Gọi API' }]} />
-                {view === 'fields' && <Fields result={result} />}
+                {view === 'fields' && <Fields result={result} focus={focus} onFocus={pick} />}
                 {view === 'json' && <CodeBlock copy={JSON.stringify(result.output, null, 2)}>{JSON.stringify(result.output, null, 2)}</CodeBlock>}
                 {view === 'api' && (
                   <>

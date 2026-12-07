@@ -45,7 +45,7 @@ export type TryBox = { box: [number, number, number, number]; label: string; sco
 export type TryResult = {
   model: ModelId
   page: number
-  source: 'text' | 'ocr'
+  source: 'text' | 'ocr' | 'scan'
   steps: { name: string; seconds: number }[]
   output: Record<string, unknown>
   request: Record<string, unknown>
@@ -54,6 +54,8 @@ export type TryResult = {
   boxes: TryBox[]
   // trat-sign-layout: chữ của từng dòng theo id, để hiện dòng model chọn
   line_text?: Record<string, string>
+  // trat-sign-layout: các trang (đếm từ 0) đã gửi kèm request
+  pages?: number[]
 }
 
 export type ApiKey = { id: string; name: string; prefix: string; created: number; calls: number; last_used: number | null }
@@ -99,4 +101,5 @@ export const api = {
   revokeKey: (id: string) => request(`/api/keys/${id}`, { method: 'DELETE' }),
 }
 
-export const pageUrl = (file: FileItem, page: number) => `/api/files/${file.id}/pages/${page}.png`
+// unsigned: bỏ ô chữ ký số, ô số, ô ngày đã ký, như bản chưa ký hệ thống gửi cho trat-sign-layout
+export const pageUrl = (file: FileItem, page: number, unsigned = false) => `/api/files/${file.id}/pages/${page}.png${unsigned ? '?forms=0' : ''}`

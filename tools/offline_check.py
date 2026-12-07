@@ -1,4 +1,5 @@
-"""Kiểm tra lab chạy được khi không có mạng: cắt mọi kết nối ra ngoài máy rồi gọi cả ba tác vụ trên một trang.
+"""Kiểm tra lab chạy được khi không có mạng: cắt mọi kết nối ra ngoài máy rồi gọi cả ba tác vụ trên một trang, cộng
+model tìm vùng ký của trat-sign-layout khi model/signzone/zones.pt có sẵn.
 
     python tools/offline_check.py <ảnh trang>
 
@@ -52,6 +53,14 @@ def main() -> int:
         started = time.time()
         result = engine.run(task, image, None, None)
         print(f"{task}: {result.get('summary', '')}, {time.time() - started:.1f} giây")
+    zones_model = root / "model" / "signzone" / "zones.pt"
+    if zones_model.exists():
+        from trat.signlayout import ZoneModels, host_jpeg, zones
+
+        started = time.time()
+        found, _ = zones(ZoneModels(), zones_model, None, [{"page": 1, "hasText": False, "lines": []}],
+                         [host_jpeg(image)], 1)
+        print(f"sign-layout: {len(found)} vùng, {time.time() - started:.1f} giây")
 
     print(f"số lần định ra mạng: {len(blocked)}")
     for item in blocked:

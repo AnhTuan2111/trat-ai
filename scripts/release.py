@@ -14,7 +14,7 @@ hay khi đăng ký model đã nằm sẵn trên máy chủ. Không có --host th
 (mặc định thư mục hiện tại).
 
 Tên phần model mà máy chủ đọc: trat-extract cần type và fields, trat-classify cần type, trat-ocr cần recognizer (tệp
-.pth của VietOCR). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
+.pth của VietOCR), trat-sign-layout cần zones (tệp .pt của trat.signnet) và initial (tệp .pkl của scripts.train_initial). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
 Model có điểm không theo dạng bench_doc (trat-ocr, trat-classify) thì dùng --scores: tệp json là danh sách dòng
 {name, value, detail}, value là tỉ lệ 0-1 và cao là tốt (issue #20). Chỉ có --scores mà phiên bản đã có thì chỉ gắn điểm,
 giữ nguyên đường dẫn, ngày và bản đang chạy:
