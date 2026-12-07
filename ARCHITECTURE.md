@@ -46,6 +46,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 | `signzone.py` | nhãn vùng ký của trat-sign-layout v2 (sign, seal, number, date, initial, ref) dựng từ ô form của PDF đã ký số, và luật đặt vùng ký của hệ thống quản lý văn bản để làm mốc so |
 | `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng; provider chưa dùng |
+| `initial.py` | đoán ký nháy theo dòng chữ của lớp text: đặc trưng mỗi dòng, ghép ký nháy với dòng mang nó, đặt khung ngay cuối dòng |
 
 ## Lệnh trong scripts/
 
@@ -70,6 +71,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `sign_review`, `sign_gold` | vẽ nhãn lên trang để soát bằng mắt; áp kết quả soát (`experiments/signzone_gold_review.json`) để dựng golden dataset |
 | `train_signzone`, `predict_signzone` | train `trat/signnet.py`, chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
 | `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
+| `train_initial`, `predict_initial` | train bộ chấm dòng cho ký nháy (HistGradientBoosting của scikit-learn, ngưỡng chọn bằng chấm chéo 5 phần theo văn bản); đoán ký nháy ở trang có lớp text, `--base` ghép với dự đoán của model nhìn ảnh |
 | `bench_signzone` | chấm luật (`--rule`) hay một tệp dự đoán (`--pred`) trên golden dataset vùng ký, theo từng loại khung |
 | `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
