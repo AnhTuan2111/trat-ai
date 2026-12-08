@@ -1,0 +1,59 @@
+real/218574/3_0110.png
+    label: "đ) 9 Cục Thủy sản và Kiểm ngư trả Giấy phép nhập khẩu thủy sản sống
+    model: "đ)9 Cục Thủy sản và Kiểm ngư trả Giấy phép nhập khẩu thủy sản sống
+real/218667/2_0075.png
+    label: 1.3"Người nộp đơn" thực hiện các thủ tục liên quan đến quyền sở hữu công
+    model: 1.3 "Người nộp đơn" thực hiện các thủ tục liên quan đến quyền sở hữu công
+real/218704/1_0041.png
+    label: "Kỹ thuật đánh dấu "+": Kỹ thuật sơ cứu, cấp cứu, điều dưỡng các trình độ
+    model: "Kỹ thuật đánh dấu "4: Kỹ thuật sơ cứu, cấp cứu, điều dưỡng các trình độ
+real/218704/1_0045.png
+    label: Kỹ thuật đánh dấu "*":
+    model: Kỹ thuật đánh dấu "41;
+real/218704/1_0053.png
+    label: kỹ thuật có dấu "*" và chịu trách nhiệm về quyết định của mình. Thời gian cho
+    model: kỹ thuật có dấu "9" và chịu trách nhiệm về quyết định của mình. Thời gian cho
+real/218914/2_0115.png
+    label: sản phẩm khai thác cụ thể; hoàn thành hồ sơ "Thành phố sáng tạo về Ẩm thực"
+    model: sản phẩm khai thác cụ thể; hoàn thành hồ sơ "Thành phố sáng tạo về ẩm thực"
+real/218914/5_0218.png
+    label: (3) Về hồ sơ "Thành phố sáng tạo về Ẩm thực" và "Ca Huế" trình UNESCO:
+    model: (3) Về hồ sơ "Thành phố sáng tạo về Ấm thực" và "Ca Huế" trình UNESCO:
+real/219016/2_0108.png
+    label: 3 Cụm từ "người nuôi dưỡng, chăm sóc, giáo dục trẻ" được bãi bỏ theo quy định tại điểm a
+    model: 3 Cụm từ "người nuôi dưỡng, chăm sóc, giáo dục trê" được bãi bỏ theo quy định tại điểm a
+real/219016/4_0174.png
+    label: 11Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+    model: 11 Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+real/219016/4_0177.png
+    label: 12Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+    model: 12 Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+real/219749/1_0068.png
+    label: Xét đề nghị của Vụ trưởng Vụ Pháp chế và Tổng cục trưởng Tổng cục Tiêu chuẩn Đo lường Chất lượng,".
+    model: Xét đề nghị của Vụ trưởng Vụ Pháp chế và Tổng cục trưởng Tổng cục Tiêu chuẩn Đo lường Chất lượng.".
+real/219770/0_0027.png
+    label: " Căn cứ Luật Giao thông đường bộ ngày 13 tháng 11 năm 2008;
+    model: "Căn cứ Luật Giao thông đường bộ ngày 13 tháng 11 năm 2008;
+real/219770/5_0218.png
+    label: 48 Cụm từ "TC ĐBVN" được thay thế bởi cụm từ "CĐBVN" theo quy định tại khoản 3 Điều 13 Thông tư
+    model: 8 Cụm từ "TC ĐBVN" được thay thế bởi cụm từ "CĐBVN" theo quy định tại khoản 3 Điều 13 Thông tư
+real/219836/5_0226.png
+    label: 8Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bản sao có chứng thực hoặc bản sao
+    model: 8 Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bản sao có chứng thực hoặc bản sao
+real/219836/5_0228.png
+    label: 9Cụm từ "xuất trình" được thay thế bởi từ "xuất trình hoặc gửi" theo quy định tại khoản 9 Điều 1 của
+    model: 9 Cụm từ "xuất trình" được thay thế bởi từ "xuất trình hoặc gửi" theo quy định tại khoản 9 Điều 1 của
+real/219885/5_0238.png
+    label: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê" theo quy
+    model: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyển sông có đê" theo quy
+real/220052/5_0216.png
+    label: cá nhân phản ánh kịp thời về Bộ Nông nghiệp và Môi trường để xem xét, giải quyết./"
+    model: cá nhân phản ánh kịp thời về Bộ Nông nghiệp và Môi trường để xem xét, giải quyết.""
+real/220169/0_0029.png
+    label: mục tiêu tăng trưởng "2 con số", phát triển kinh tế - xã hội, bảo đảm quốc phòng,
+    model: mục tiêu tăng trưởng "2 con số", phát triển kinh tế - xã hội, bảo đảm quốc phòng
+real/220169/2_0096.png
+    label: lợi thế "phên dậu" phía Bắc, Tây Bắc của Tổ quốc thành lợi thế "cửa ngõ" kết nối
+    model: lợi thế "phên dậu"phía Bắc, Tây Bắc của Tổ quốc thành lợi thế "cửa ngõ" kết nối
+
+CER 0.05% (22/42006 chữ), sai 19/652 dòng, 23 ms mỗi dòng trên CUDA:0

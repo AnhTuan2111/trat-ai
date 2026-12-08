@@ -1,0 +1,16 @@
+model/vietocr/numlines_2000lr1.pth datasets/signerlines_test/test.txt CER 1.54% (82/5334 chữ), sai 55/372 dòng, 13 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth datasets/govdocs/test_sample.txt CER 0.03% (29/109268 chữ), sai 20/2000 dòng, 25 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth datasets/govdocs/test_sample_scan.txt CER 0.11% (117/109268 chữ), sai 98/2000 dòng, 25 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth datasets/gov/gov_test.txt CER 0.02% (9/53239 chữ), sai 6/954 dòng, 24 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth datasets/gov/gov_test_scan.txt CER 0.09% (50/53239 chữ), sai 43/954 dòng, 25 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth experiments/lists/syn_test.txt CER 0.28% (15/5338 chữ), sai 13/200 dòng, 31 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth datasets/govdocs2/test_quotes.txt CER 0.05% (22/42006 chữ), sai 19/652 dòng, 23 ms mỗi dòng trên CUDA:0
+model/vietocr/numlines_2000lr1.pth datasets/govdocs2/test_quotes_scan.txt CER 0.38% (159/42006 chữ), sai 128/652 dòng, 23 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/signerlines_test/test.txt CER 0.28% (15/5334 chữ), sai 11/372 dòng, 9 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/govdocs/test_sample.txt CER 0.03% (33/109268 chữ), sai 25/2000 dòng, 19 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/govdocs/test_sample_scan.txt CER 0.12% (129/109268 chữ), sai 108/2000 dòng, 19 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/gov/gov_test.txt CER 0.01% (3/53239 chữ), sai 3/954 dòng, 19 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/gov/gov_test_scan.txt CER 0.09% (48/53239 chữ), sai 40/954 dòng, 19 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth experiments/lists/syn_test.txt CER 0.17% (9/5338 chữ), sai 8/200 dòng, 26 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/govdocs2/test_quotes.txt CER 0.07% (28/42006 chữ), sai 24/652 dòng, 18 ms mỗi dòng trên CUDA:0
+model/vietocr/signer_2000lr1.pth datasets/govdocs2/test_quotes_scan.txt CER 0.40% (166/42006 chữ), sai 128/652 dòng, 18 ms mỗi dòng trên CUDA:0

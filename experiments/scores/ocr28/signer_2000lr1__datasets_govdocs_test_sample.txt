@@ -1,0 +1,77 @@
+real/219588/3_0093.png
+    label: Cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu,Từ đủ 02 năm
+    model: Cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu, Từ đủ 02 năm
+real/220389/2_0086.png
+    label: quy định của Bộ trưởng Bộ Nông nghiệp và Môi trường về định mức kinh tế -
+    model: quy định của Bộ trưởng Bộ Nông nghiệp và Môi trường về định mức kinh tế .
+real/218320/0_0021.png
+    label: Căn cứNghị định số 171/2025/NĐ-CPquy định về đào tạo, bồi dưỡng công chức;
+    model: Căn cứ Nghị định số 171/2025/NĐ-CP quy định về đào tạo, bồi dưỡng công chức;
+real/219016/4_0069.png
+    label: CƠ SỞ GIÁO DỤC MẦM NON ĐỘC LẬP 11
+    model: CƠ SỞ GIÁO DỤC MẦM NON ĐỘC LẬP11
+real/219261/0_0023.png
+    label: Xét đề nghị của Vụ trưởng Vụ Tổ chức cán bộ và Cục trưởng Cục Lâm nghiệp1,
+    model: Xét đề nghị của Vụ trưởng Vụ Tổ chức cán bộ và Cục trưởng Cục Lâm nghiệp 1,
+real/218563/0_0000.png
+    label: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCHCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+    model: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+real/218282/1_0059.png
+    label: DUNG CHI, ĐỊNH MỨC CHI; THÙ LAO, THUÊ KHOÁN VÀ SỬ DỤNG
+    model: DUNG CHI, ĐỊNH MỨC CHI; THỦ LAO, THUÊ KHOÁN VÀ SỬ DỤNG
+real/218571/5_0186.png
+    label: 2. Giấy xác nhận khuyết tật hình chữ nhật, khổ 66 mm x 98 mm, nền màu ểẩế
+    model: 2. Giấy xác nhận khuyết tật hình chữ nhật, khổ 66 mm x 98 mm, nền màu
+real/219578/1_0049.png
+    label: 2.2(được bãi bỏ)
+    model: 2. 2 (được bãi bỏ)
+real/218443/3_0115.png
+    label: theo mẫu 1a quy định tại Phụ lục V ban hành kèm theo Thông tư này.
+    model: theo mẫu la quy định tại Phụ lục V ban hành kèm theo Thông tư này.
+real/218320/0_0004.png
+    label: Số: 61 /2026/QĐ-UBND
+    model: Số: 61/2026/QĐ-UBND
+real/218323/3_0097.png
+    label: KÈM THEO THÔNG TƯ7
+    model: KỀM THEO THÔNG TƯ7
+real/218472/2_0068.png
+    label: là 135 o, chiều dài 55 mm, chiều cao 35 mm; nền màu xanh lam đậm; ở giữa có
+    model: là 135 9, chiều dài 55 mm, chiều cao 35 mm; nền màu xanh lam đậm; ở giữa có
+real/218259/4_0169.png
+    label: PHÁT TRIỂN CƠ SỞ HẠ TẦNG VÙNG NGUYÊN LIỆU TẬP TRUNG;
+    model: PHÁT TRIỂN CƠ SỞ HẠ TẦNG VùNG NGUYÊN LIỆU TẬP TRUNG;
+real/218574/4_0155.png
+    label: và Môi trường sửa đổi, bổ sung một số điều của Thông tư số 25/2018/TT-BNNPTNT ngày 15 tháng 11 năm
+    model: và Môi trường sửa đổi, bổ sung một số điều của Thông tư số 25/2018/TT-BNNPTNT ngày 15 tháng 11 năn
+real/218323/2_0075.png
+    label: Chánh Văn phòng Bộ, 4 , Vụ trưởng các Vụ, Cục trưởng Cục Đường bộ
+    model: Chánh Văn phòng Bộ, 4, Vụ trưởng các Vụ, Cục trưởng Cục Đường bộ
+real/218443/3_0111.png
+    label: VẬN CHUYỂN RA KHỎI ĐỊA BÀN CẤP TỈNH
+    model: VẬN CHUYỂN RA KHỏI ĐỊA BÀN CẤP TỈNH
+real/218321/1_0072.png
+    label: a)Tên của dịch vụ;
+    model: a) Tên của dịch vụ;
+real/220177/1_0070.png
+    label: b) Điều 2, Điều 3, Điều 5, Điều 8 Thông tư số 15/2024/TT-BTNMT ngày 20 tháng 9 năm2024 của Bộ
+    model: b) Điều 2, Điều 3, Điều 5, Điều 8 Thông tư số 15/2024/TT-BTNMT ngày 20 tháng 9 năn2024 của Bộ
+real/215478/1_0061.png
+    label: TC_VP7_Q_161
+    model: TC_VP7/Q_161
+real/219016/4_0067.png
+    label: Điều 7. 9 (được bãi bỏ)
+    model: Điều 7.9 (được bãi bỏ)
+real/218323/0_0029.png
+    label: quản lý, bảo dưỡng thường xuyên đường bộ 1
+    model: quản lý, bảo dưỡng thường xuyên đường bộ1
+real/219836/1_0077.png
+    label: vực quản lý nhà nước của Bộ Xây dựng liên quan đến sắp xếp tổ chức bộ máy, thực hiện chính quyền địa
+    model: vực quản lý nhà nước của Bộ Xây dựng liên quan đến sắp xếp tổ chức bộ náy, thực hiện chính quyền địa
+real/219588/3_0110.png
+    label: hành chính và áp dụng biện pháp khắc phục hậu quả Từ đủ 03 năm ế
+    model: hành chính và áp dụng biện pháp khắc phục hậu quả Từ đủ 03 năm
+real/219770/5_0159.png
+    label: A. DANH MỤC CÁC TỪ VIẾT TẮT2
+    model: A. DANH MỤC CÁC Từ VIẾT TẤT
+
+CER 0.03% (33/109268 chữ), sai 25/2000 dòng, 19 ms mỗi dòng trên CUDA:0

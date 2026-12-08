@@ -67,6 +67,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `train_doc` | fine-tune BamiBERT cho phân loại (cả văn bản hay chỉ trích yếu) và trích thông tin |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
 | `number_lines` | cắt dòng số ký hiệu của bản scan trong tập train, val làm dữ liệu train trat-ocr, label là số trên cổng |
+| `signer_lines` | cắt dòng tên người ký của bản scan làm dữ liệu train trat-ocr, label là tên trên cổng: OCR trang theo thứ tự điểm khung chữ ký, con dấu của `trat/signnet.py`, giữ dòng chỉ gồm chữ cái, cùng số từ và giống tên; `--for-test` dựng bộ chấm trên tập test |
 | `bench_number_ocr` | so các bản trat-ocr trên dòng số ký hiệu của bản scan trong tập test, trang vẽ kèm lớp form; `--jobs` chia cho nhiều tiến trình |
 | `sign_labels`, `sign_negatives` | dựng nhãn vùng ký từ PDF đã ký số của `datasets/docs`; thêm trang giữa văn bản không có vùng ký |
 | `sign_review`, `sign_gold` | vẽ nhãn lên trang để soát bằng mắt; áp kết quả soát (`experiments/signzone_gold_review.json`) để dựng golden dataset |

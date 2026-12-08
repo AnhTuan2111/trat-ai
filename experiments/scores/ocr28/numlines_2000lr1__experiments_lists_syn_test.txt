@@ -1,0 +1,41 @@
+data/test/00003.png
+    label: - Như Điều 8;
+    model: - Như Điều 8.
+data/test/00012.png
+    label: - Như Điều 3;
+    model: - Như Điều 5;
+data/test/00019.png
+    label: Về việc điều chỉnh kế hoạch sử dụng ngân sách
+    model: Về việc điều chính kế hoạch sử dụng ngân sách
+data/test/00021.png
+    label: Lê Ngọc Ánh
+    model: 10 Ngọc Ánh
+data/test/00054.png
+    label: Điều 5. Thẩm định quy trình xử lý văn bản đến
+    model: Điều 5. Thẩm đình quy trình xử lý văn bản đến
+data/test/00064.png
+    label: Nguyễn Đức Thắng
+    model: Nguyễn Đức Tháng
+data/test/00066.png
+    label: Điều 6. Nghiệm thu kế hoạch sử dụng ngân sách
+    model: Điều 6. Nghiêm thu kế hoạch sử dụng ngân sách
+data/test/00077.png
+    label: Đỗ Ngọc Ánh
+    model: Đồ Ngọc Ánh
+data/test/00100.png
+    label: Võ Thanh Trường
+    model: Kõ Thanh Trường
+data/test/00106.png
+    label: Điều 2. Ban hành danh mục hồ sơ lưu trữ
+    model: Điều 2. Ban hành danh mục kồ sơ lưu trữ
+data/test/00164.png
+    label: Số: 410/TB-UBND
+    model: - Số: 410/TB-UBND
+data/test/00177.png
+    label: Nguyễn Văn Hưởng
+    model: Nguyễn Văn Hướng
+data/test/00185.png
+    label: Cao Lãnh, ngày 05 tháng 06 năm 2019
+    model: Cáo Lãnh, ngày 05 tháng 06 năm 2019
+
+CER 0.28% (15/5338 chữ), sai 13/200 dòng, 31 ms mỗi dòng trên CUDA:0

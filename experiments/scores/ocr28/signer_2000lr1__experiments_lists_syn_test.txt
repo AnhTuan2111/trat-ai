@@ -1,0 +1,26 @@
+data/test/00003.png
+    label: - Như Điều 8;
+    model: - Như Điều 8.
+data/test/00012.png
+    label: - Như Điều 3;
+    model: - Như Điều 5;
+data/test/00021.png
+    label: Lê Ngọc Ánh
+    model: 10 Ngọc Ánh
+data/test/00066.png
+    label: Điều 6. Nghiệm thu kế hoạch sử dụng ngân sách
+    model: Điều 6. Nghiêm thu kế hoạch sử dụng ngân sách
+data/test/00077.png
+    label: Đỗ Ngọc Ánh
+    model: Đồ Ngọc Ánh
+data/test/00087.png
+    label: Quảng Ngãi, ngày 26 tháng 06 năm 2026
+    model: Quảng Ngãi ngày 26 tháng 06 năm 2026
+data/test/00164.png
+    label: Số: 410/TB-UBND
+    model: Sối 410/TB-UBND
+data/test/00177.png
+    label: Nguyễn Văn Hưởng
+    model: Nguyễn Văn Hướng
+
+CER 0.17% (9/5338 chữ), sai 8/200 dòng, 26 ms mỗi dòng trên CUDA:0

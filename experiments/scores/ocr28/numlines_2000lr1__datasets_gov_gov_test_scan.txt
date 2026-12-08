@@ -1,0 +1,131 @@
+real/119-nb-kem/scan_1_0039.png
+    label: hướng dẫn thực hành để làm điều kiện cấp giấy phép hành nghề khám bệnh,
+    model: hướng dẫn thực hành để làm điều kiện cấp giấy phép hảnh nghề khám bệnh,
+real/119-nb-kem/scan_1_0052.png
+    label: 4. Chỉ đạo tuyến dưới về chuyên môn, kỹ thuật:
+    model: 4. Chí đạo tuyến dưới về chuyên môn, kỹ thuật:
+real/119-nb-kem/scan_1_0059.png
+    label: 5. Phòng bệnh:
+    model: 5. Phỏng bệnh:
+real/119-nb-kem/scan_1_0064.png
+    label: ngoài theo đúng quy định của Nhà nước.
+    model: ngoài theo đủng quy định của Nhà nước.
+real/119-nb-kem/scan_2_0093.png
+    label: d) Phòng Tổ chức - Hành chính
+    model: d) Phòng Tổ chức - Hành chính.
+real/119-nb/scan_1_0059.png
+    label: TC_VP7_Q_168
+    model: TC.VP7-Q.161
+real/2317_qdttg_25112026_2-si/scan_1_0043.png
+    label: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030,
+    model: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030;
+real/2317_qdttg_25112026_2-si/scan_2_0070.png
+    label: nguyên nước theo lưu vực sông làm kim chỉ nam. Kế thừa, phát huy tối đa hiệu
+    model: nguyên nước theo lưu vực sông làm kim chỉ nam. Kế thừa, phát huy tổi đa hiệu
+real/2317_qdttg_25112026_2-si/scan_2_0071.png
+    label: quả cơ sở hạ tầng tài nguyên nước, thủy lợi hiện có và mạng lưới sông suối tự
+    model: quả cơ sở hạ tầng tài nguyên nước, thủy lợi hiện có và mạng lưởi sông suối tự
+real/2317_qdttg_25112026_2-si/scan_2_0072.png
+    label: nhiên. Định hướng các giải pháp kỹ thuật phải tuân thủ nguyên tắc thuận theo
+    model: nhiên. Định hướng các giải pháp kỹ thuật phải tuân thù nguyên tắc thuận theo
+real/2317_qdttg_25112026_2-si/scan_2_0073.png
+    label: tự nhiên, từng bước thiết lập cơ chế tự chảy thường xuyên, liên tục. Mọi vấn đề
+    model: tự nhiên, từng bước thiết lập cơ chế tự chảy thường xuyên, liên tục. Mọi vấn để
+real/2317_qdttg_25112026_2-si/scan_2_0077.png
+    label: đồng bộ, hài hòa các mục tiêu về phát triển kinh tế - xã hội, môi trường và biến
+    model: đổng bộ, hài hòa các mục tiêu về phát triển kinh tế - xã hội, môi trường và biến
+real/2317_qdttg_25112026_2-si/scan_2_0082.png
+    label: sống của người dân.
+    model: sống của ngưởi dân.
+real/2317_qdttg_25112026_2-si/scan_2_0087.png
+    label: và cộng đồng. Nhà nước đóng vai trò kiến tạo, dẫn dắt thông qua việc hoàn
+    model: và cộng đồng. Nhà nước đóng vai trò kiển tạo, dẫn dắt thông qua việc hoàn
+real/2317_qdttg_25112026_2-si/scan_2_0104.png
+    label: lưới sông suối tự nhiên; từng bước khôi phục, tạo dòng chảy thường xuyên
+    model: lưởi sông suối tự nhiên; từng bước khôi phục, tạo dòng chảy thường xuyên
+real/2317_qdttg_25112026_2-si/scan_3_0105.png
+    label: hướng tới thiết lập cơ chế tự chảy thường xuyên, liên tục và xử lý dứt điểm ô
+    model: hướng tới thiết lập cơ chế tự chảy thường xuyên, liên tục và xử lý dứt điểm ông
+real/2317_qdttg_25112026_2-si/scan_3_0112.png
+    label: với lưu lượng đến 120 m3/s, từ sông Đuống vào Ngũ Huyện Khê với lưu lượng
+    model: với lưu lượng đến 120 m7/s, từ sông Đuống vào Ngũ Huyện Khê với lưu lượng
+real/2317_qdttg_25112026_2-si/scan_3_0113.png
+    label: đến 28 m3/s, từ sông Đà vào Nhuệ - Đáy với lưu lượng đến 200 m3/s nhằm duy
+    model: đến 28 m7/s, từ sông Đà vào Nhuệ - Đáy với lưu lượng đến 200 m2/s nhằm duy
+real/2317_qdttg_25112026_2-si/scan_3_0135.png
+    label: nguồn nước, phục hồi và duy trì hệ sinh thái thủy sinh
+    model: nguồn nước, phục hồi và duy trì hệ sinh thái thủy sinh.
+real/2317_qdttg_25112026_2-si/scan_4_0148.png
+    label: xử lý nước thải với tổng công suất xử lý khoảng 2 triệu m3/ngày đêm để đảm bảo
+    model: xử lý nước thải với tổng công suất xử lý khoảng 2 triệu m2/ngày đêm để đảm bảo
+real/2317_qdttg_25112026_2-si/scan_5_0198.png
+    label: tạo nguồn cho sông Bắc Hưng Hải đạt 32 m3/s; cải tạo, nâng cấp các tuyến
+    model: tạo nguồn cho sông Bắc Hưng Hải đạt 32 m7/s; cải tạo, nâng cấp các tuyến
+real/2317_qdttg_25112026_2-si/scan_5_0210.png
+    label: tiêu thoát nước, gồm sông Ngũ Huyện Khê (từ cống Long Tửu đến cống Đặng
+    model: tiêu thoát nước, gồm sông Ngũ Huyện Khê (từ cổng Long Tửu đến cống Đặng
+real/44-byt.signed/scan_0_0032.png
+    label: b) Chỉ gia hạn giấy đăng ký lưu hành đối với thuốc đã có tài liệu chứng minh
+    model: b) Chi gia hạn giấy đăng ký lưu hành đối với thuốc đã có tài liệu chứng minh
+real/44-byt.signed/scan_1_0067.png
+    label: - Các đ/c Thứ trưởng Bộ Y tế (để phối hợp chỉ đạo);
+    model: - Các đ/c Thử trưởng Bộ Y tế (để phối hợp chỉ đạo);
+real/44-byt.signed/scan_1_0070.png
+    label: - Các Vụ, Cục, Văn phòng Bộ - Bộ Y tế;
+    model: - Các Vụ, Cục, Văn phỏng Bộ - Bộ Y tế;
+real/84-bxd.signed/scan_0_0017.png
+    label: năng chống chịu với biến đổi khí hậu và việc tổ chức thực hiện tại các đô thị.
+    model: năng chống chịu với biến đổi khí hậu và việc tổ chức thực hiện tại các đô thị,
+real/84-bxd.signed/scan_1_0063.png
+    label: đô thị loại đặc biệt, loại I
+    model: đô thị loại đặc biệt, loại I.
+real/84-bxd.signed/scan_4_0180.png
+    label: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật(BTP);
+    model: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật (BTP);
+real/signed-2025-63-pt/scan_0_0001.png
+    label: TỈNH PHÚ THỌ
+    model: TỈNH PHỦ THỌ
+real/signed-2025-63-pt/scan_0_0011.png
+    label: Căn cứ Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài
+    model: Căn cứ Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trủ của người nước ngoài
+real/signed-2025-63-pt/scan_0_0013.png
+    label: điều của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại
+    model: điều của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trủ của người nước ngoài tại
+real/signed-2025-63-pt/scan_0_0016.png
+    label: cư trú của người nước ngoài tại Việt Nam;
+    model: cư trủ của ngưởi nước ngoài tại Việt Nam;
+real/signed-2025-63-pt/scan_0_0022.png
+    label: hợp giữa các Bộ, Cơ quan ngang Bộ, Ủy ban nhân dân tỉnh, thành phố trực thuộc
+    model: hợp giữa các Bộ, Cơ quan ngang Bộ, Ủy ban nhân dân tỉnh, thành phổ trực thuộc
+real/signed-2025-63-pt/scan_0_0023.png
+    label: Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trú của
+    model: Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trủ của
+real/signed-2025-63-pt/scan_0_0027.png
+    label: quản lý người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.
+    model: quản lý người nước ngoài cư trủ, hoạt động trên địa bàn tỉnh Phú Thọ,
+real/signed-2025-63-pt/scan_0_0029.png
+    label: nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.
+    model: nước ngoài cư trú, hoạt động trên địa bản tỉnh Phú Thọ.
+real/signed-2025-63-pt/scan_0_0033.png
+    label: quản lý Nhà nước đối với người nước ngoài cư trú, hoạt động trên địa bàn tỉnh
+    model: quản lý Nhà nước đối với người nước ngoài cư trú, hoạt động trên địa bản tỉnh
+real/signed-2025-63-pt/scan_2_0065.png
+    label: TỈNH PHÚ THỌ
+    model: TỈNH PHỦ THỌ
+real/signed-2025-63-pt/scan_2_0072.png
+    label: của Chủ tịch Ủy ban nhân dân tỉnh Phú Thọ)
+    model: của Chủ tịch Ủy ban nhân dân tỉnh Phủ Thọ)
+real/signed-2025-63-pt/scan_2_0085.png
+    label: hành.
+    model: hành./
+real/signed-2025-63-pt/scan_3_0116.png
+    label: định của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại
+    model: định của Luật Nhập cảnh, xuất cảnh, quá cành, cư trú của người nước ngoài tại
+real/signed-2025-63-pt/scan_4_0171.png
+    label: trú và gia hạn tạm trú, định danh điện tử cho người nước ngoài tạm trú, làm việc,
+    model: trú và gia hạn tạm trủ, định danh điện tử cho người nước ngoài tạm trú, làm việc,
+real/signed-2025-63-pt/scan_5_0203.png
+    label: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú
+    model: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú,
+
+CER 0.09% (50/53239 chữ), sai 43/954 dòng, 25 ms mỗi dòng trên CUDA:0

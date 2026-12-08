@@ -1,0 +1,167 @@
+img/218791_0_150_ink.png
+    label: Tạ Anh Tuấn
+    model: Tạ Ánh Tuấn
+img/218791_0_150_raw.png
+    label: Tạ Anh Tuấn
+    model: Tạ Ánh Tuấn
+img/218791_0_200_ink.png
+    label: Tạ Anh Tuấn
+    model: Tạ Ánh Tuấn
+img/218791_0_200_raw.png
+    label: Tạ Anh Tuấn
+    model: Tạ Ánh Tuấn
+img/218190_0_150_raw.png
+    label: Mai Thị Thu Vân
+    model: Mai Thi Thu Vân
+img/218190_0_200_raw.png
+    label: Mai Thị Thu Vân
+    model: Mai Thi Thu Vân
+img/218905_0_150_raw.png
+    label: Hồ Quốc Dũng
+    model: Hỗ Quốc Dũng
+img/218905_0_200_raw.png
+    label: Hồ Quốc Dũng
+    model: Hỗ Quốc Dũng
+img/218846_0_150_raw.png
+    label: Phạm Mạnh Cường
+    model: Phạm Mánh Cường
+img/218846_0_200_raw.png
+    label: Phạm Mạnh Cường
+    model: Phạm Mánh Cường
+img/218104_0_150_raw.png
+    label: Lê Tiến Châu
+    model: Tế Tiến Châu
+img/218104_0_200_raw.png
+    label: Lê Tiến Châu
+    model: Tế Tiến Châu
+img/218133_0_150_raw.png
+    label: Trần Thanh Mẫn
+    model: - Trần Thanh Mẫn
+img/218133_0_200_raw.png
+    label: Trần Thanh Mẫn
+    model: - Trần Thanh Mẫn
+img/219216_0_150_raw.png
+    label: Phạm Gia Túc
+    model: - Phạm Gia Túc
+img/219216_0_200_raw.png
+    label: Phạm Gia Túc
+    model: - Phạm Gia Túc
+img/219627_0_150_ink.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/219627_0_150_raw.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/219627_0_200_ink.png
+    label: Lê Minh Hưng
+    model: - Lệ Minh Hưng
+img/219627_0_200_raw.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/218960_0_150_raw.png
+    label: Nguyễn Ngọc Cảnh
+    model: Nguyên Ngọc Cảnh
+img/218960_0_200_raw.png
+    label: Nguyễn Ngọc Cảnh
+    model: Nguyên Ngọc Cảnh
+img/218900_0_150_raw.png
+    label: Hồ Quốc Dũng
+    model: đồ chốc Dũng
+img/218900_0_200_raw.png
+    label: Hồ Quốc Dũng
+    model: đồ chốc Dũng
+img/218252_0_150_raw.png
+    label: Lê Tiến Châu
+    model: Tế Tiến Châu
+img/218252_0_200_raw.png
+    label: Lê Tiến Châu
+    model: Tế Tiến Châu
+img/219296_0_150_ink.png
+    label: Phạm Tiến Dũng
+    model: Phạm Tiên Dũng
+img/219296_0_150_raw.png
+    label: Phạm Tiến Dũng
+    model: Phạm Tiên Dũng
+img/219296_0_200_ink.png
+    label: Phạm Tiến Dũng
+    model: Phạm Tiên Dũng
+img/219296_0_200_raw.png
+    label: Phạm Tiến Dũng
+    model: Phạm Tiên Dũng
+img/218532_0_200_ink.png
+    label: Nguyễn Văn Quảng
+    model: - Nguyễn Văn Quảng
+img/218532_0_200_raw.png
+    label: Nguyễn Văn Quảng
+    model: - Nguyễn Văn Quảng
+img/218167_0_150_raw.png
+    label: Phạm Gia Túc
+    model: Thám Gia Túc
+img/218167_0_200_raw.png
+    label: Phạm Gia Túc
+    model: Thám Gia Túc
+img/218223_0_200_raw.png
+    label: Nguyễn Văn Thắng
+    model: Nguyên Văn Thắng
+img/218144_0_150_ink.png
+    label: Tạ Anh Tuấn
+    model: Tạ Ánh Tuấn
+img/218144_0_200_ink.png
+    label: Tạ Anh Tuấn
+    model: Tạ Ánh Tuấn
+img/219370_0_150_raw.png
+    label: Nguyễn Đức Chi
+    model: Nguyên Đức Chi
+img/219370_0_200_raw.png
+    label: Nguyễn Đức Chi
+    model: Nguyên Đức Chi
+img/219595_0_150_raw.png
+    label: Lê Minh Hưng
+    model: L Lê Minh Hưng
+img/219595_0_200_raw.png
+    label: Lê Minh Hưng
+    model: L Lê Minh Hưng
+img/218231_0_150_raw.png
+    label: Lê Tiến Châu
+    model: Về Tiến Châu
+img/218231_0_200_raw.png
+    label: Lê Tiến Châu
+    model: Về Tiến Châu
+img/218129_0_150_raw.png
+    label: Trần Thanh Mẫn
+    model: Tràn Thanh Mẫn
+img/218129_0_200_raw.png
+    label: Trần Thanh Mẫn
+    model: Tràn Thanh Mẫn
+img/219070_0_200_ink.png
+    label: Lê Tiến Châu
+    model: Lễ Tiến Châu
+img/219058_0_150_raw.png
+    label: Lê Minh Hưng
+    model: - Lê Minh Hưng
+img/219058_0_200_ink.png
+    label: Lê Minh Hưng
+    model: - Lê Minh Hưng
+img/219058_0_200_raw.png
+    label: Lê Minh Hưng
+    model: - Lê Minh Hưng
+img/220032_0_200_ink.png
+    label: Phạm Thị Thanh Trà
+    model: Pham Thị Thanh Trà
+img/220032_0_200_raw.png
+    label: Phạm Thị Thanh Trà
+    model: Pham Thị Thanh Trà
+img/216756_0_150_raw.png
+    label: Trần Hồng Hà
+    model: Trần Tổng Hà
+img/216756_0_200_raw.png
+    label: Trần Hồng Hà
+    model: Trần Tổng Hà
+img/218551_0_150_raw.png
+    label: Hồ Quốc Dũng
+    model: Bồ Quốc Dũng
+img/220276_0_150_raw.png
+    label: Hồ Quốc Dũng
+    model: Lồ Quốc Dũng
+
+CER 1.54% (82/5334 chữ), sai 55/372 dòng, 13 ms mỗi dòng trên CUDA:0

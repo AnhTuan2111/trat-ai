@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Ký tự đúng, bản scan",
+  "value": 0.99867,
+  "detail": "1.805 ký tự sai trên 1.352.215, 24.034 dòng (bản trước 1.803)"
+ },
+ {
+  "name": "Ký tự đúng, lớp text",
+  "value": 0.9997,
+  "detail": "33 ký tự sai trên 109.268, 2.000 dòng (bản trước 29)"
+ },
+ {
+  "name": "Ký tự đúng, văn bản cổng Chính phủ, bản scan",
+  "value": 0.9991,
+  "detail": "48 ký tự sai trên 53.239, 954 dòng (bản trước 50)"
+ },
+ {
+  "name": "Dòng có ngoặc kép, đọc đúng ngoặc",
+  "value": 0.9954,
+  "detail": "649/652 dòng"
+ },
+ {
+  "name": "Dòng số ký hiệu bản scan thật, đúng cả số",
+  "value": 0.94286,
+  "detail": "198/210 dòng ở 150 dpi, bản trước 194/210"
+ },
+ {
+  "name": "Dòng tên người ký bản scan thật, đúng cả dòng",
+  "value": 0.97043,
+  "detail": "361/372 dòng, bản trước 317/372; 352/372 dòng là tên đã có trong dữ liệu train"
+ },
+ {
+  "name": "Người ký đúng, OCR mọi trang rồi trat-extract, 229 bản scan",
+  "value": 0.77729,
+  "detail": "178/229 khi bỏ mực phần dưới trang (#27); bản trước cùng cách 167, bản trước ảnh gốc 155"
+ }
+]

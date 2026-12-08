@@ -1,0 +1,11 @@
+real/119-nb/1_0059.png
+    label: TC_VP7_Q_168
+    model: TC_VP7/Q_168
+real/2317_qdttg_25112026_2-si/1_0043.png
+    label: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030,
+    model: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030;
+real/84-bxd.signed/4_0180.png
+    label: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật(BTP);
+    model: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật (BTP);
+
+CER 0.01% (3/53239 chữ), sai 3/954 dòng, 19 ms mỗi dòng trên CUDA:0

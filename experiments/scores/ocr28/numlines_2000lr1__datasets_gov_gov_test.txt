@@ -1,0 +1,20 @@
+real/119-nb-kem/2_0093.png
+    label: d) Phòng Tổ chức - Hành chính
+    model: d) Phòng Tổ chức - Hành chính.
+real/119-nb/1_0059.png
+    label: TC_VP7_Q_168
+    model: TC, VP7/Q 168
+real/2317_qdttg_25112026_2-si/1_0043.png
+    label: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030,
+    model: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030;
+real/84-bxd.signed/4_0180.png
+    label: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật(BTP);
+    model: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật (BTP);
+real/84-bxd.signed/4_0185.png
+    label: - Lưu: VT, PTĐT (03 bản)
+    model: - Lưu: VT, PTĐT (03 bản).
+real/signed-2025-63-pt/5_0203.png
+    label: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú
+    model: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú,
+
+CER 0.02% (9/53239 chữ), sai 6/954 dòng, 24 ms mỗi dòng trên CUDA:0
