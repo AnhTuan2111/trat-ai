@@ -21,7 +21,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 1. **Ảnh trang.** `trat/pdf_text.py` render PDF thành ảnh 150 DPI bằng pypdfium2. PDF có lớp text thì đọc thẳng chữ và
    toạ độ, không cần OCR.
-2. **Tìm dòng chữ.** PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn 10 độ (dấu đóng chéo như
+2. **Tìm dòng chữ.** Trước khi tìm dòng, `server/engine.py` bỏ mực màu (`trat/ink.py`, lấy kênh sáng nhất trong R, G, B)
+   ở phần trang từ 35% trở xuống, để dấu đỏ đè lên tên người ký không làm bước tìm dòng cắt mất chữ đầu; phần trên giữ
+   ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn 10 độ (dấu đóng chéo như
    "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc, và đứng riêng một hàng khi `trat/textlines.py`
    ghép chữ của trang.
 3. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
@@ -38,6 +40,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 |---|---|
 | `__init__.py` | `ROOT` của repo; trỏ PaddleX vào `model/paddlex` và tắt bước hỏi máy chủ model, để chạy được khi không có mạng |
 | `pdf_text.py` | mở PDF, render trang, lấy chữ và toạ độ từ lớp text; `open_pdf(forms=True)` vẽ cả ô chữ ký của văn bản ký số |
+| `ink.py` | bỏ mực màu (dấu đỏ, chữ ký mực xanh) trên ảnh trang, giữ nguyên một phần phía trên nếu cần |
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |

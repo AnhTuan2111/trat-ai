@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 
 from trat import pdf_text
+from trat.ink import drop_ink
 from trat.layout_rules import HEADER_RATIO, Piece, find_fields
 from trat.recognizer import load_recognizer
 
@@ -27,6 +28,12 @@ TASKS = [
 # Khung dòng nghiêng hơn chừng này (dấu đóng chéo) thì xoay thẳng rồi mới đọc. Dòng chữ in lệch vài độ do scan thì để
 # nguyên: thử xoay mọi khung trên một trang thì sửa được 5 chữ nhưng làm hỏng 2 chữ, chưa đo trên tập test (issue #14).
 TILT_DEGREES = 10
+
+# Phần trên trang giữ nguyên ảnh gốc khi bỏ mực màu trước lúc tìm dòng (issue #27). Bỏ mực cả trang làm số ký hiệu và
+# ngày ở phần đầu đọc kém đi; bỏ mực từ 35% trở xuống thì dấu đỏ hết cắt mất chữ đầu của tên người ký. Đo trên 229 bản
+# scan của tập test với trat-ocr v4: người ký 155 lên 167, số 216 lên 217, ngày 212 xuống 211
+# (`experiments/scores/ocr28_e2e.json`, nhãn v4none và v4below).
+INK_KEEP_TOP = 0.35
 
 
 def _angle(poly) -> float:
@@ -74,7 +81,9 @@ class Engine:
         return self._recognizers[weights]
 
     def read_lines(self, image: Image.Image, weights: str | None, bottom: int | None = None) -> list[dict]:
-        """Tìm dòng rồi đọc các dòng. bottom giới hạn vùng đọc từ đầu trang xuống, để đọc ít dòng hơn."""
+        """Tìm dòng rồi đọc các dòng. bottom giới hạn vùng đọc từ đầu trang xuống, để đọc ít dòng hơn. Ảnh được bỏ mực
+        màu (trat.ink) từ INK_KEEP_TOP trở xuống trước khi tìm dòng."""
+        image = drop_ink(image, INK_KEEP_TOP)
         region = image if bottom is None else image.crop((0, 0, image.width, bottom))
         polys = self.detector().predict(np.array(region)[:, :, ::-1].copy())[0]["dt_polys"]
         recognizer = self.recognizer(weights)
