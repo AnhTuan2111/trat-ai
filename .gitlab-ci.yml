@@ -64,6 +64,8 @@ build:
         --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
         .
     - docker push "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
+    # Trát chạy trên cụm, máy build không cần giữ image; build cache của BuildKit vẫn còn nên lần build sau vẫn nhanh
+    - docker rmi "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA" || true
 
 deploy:
   stage: deploy
