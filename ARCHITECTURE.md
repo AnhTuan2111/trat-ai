@@ -106,6 +106,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `server/provider.py` mở `/v1/models` và `/v1/chat/completions` theo chuẩn API của OpenAI. Hệ thống thêm Trát làm
   một kết nối model rồi chọn model `trat-*` cho từng tác vụ. Key là `TRAT_API_TOKEN` hay key tạo trên trang API key;
   mỗi request ghi một dòng vào bảng `api_calls` (giờ, key, model, thời gian, mã lỗi, không có nội dung).
+- Request có JSON giữa thẻ `<du_lieu>` thì Trát trả JSON theo khuôn tác vụ. Request không có thẻ đó, như client gọi
+  một model OCR thường (prompt cộng ảnh), thì `trat-ocr` trả chữ thuần trong `content`, các trang cách nhau một dòng
+  trống.
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm, cộng model
   tìm vùng ký (mục dưới);
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một

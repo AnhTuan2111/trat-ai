@@ -93,8 +93,9 @@ def list_models():
                                        for name, text in MODELS.items()]}
 
 
-def read_request(body: dict) -> tuple[dict, list[Image.Image]]:
-    """JSON giữa thẻ <du_lieu> và các ảnh của tin nhắn user cuối cùng."""
+def read_request(body: dict) -> tuple[dict | None, list[Image.Image]]:
+    """JSON giữa thẻ <du_lieu> và các ảnh của tin nhắn user cuối cùng. Không có thẻ <du_lieu> thì data là None: client
+    gọi như gọi một model OCR thường (chỉ prompt và ảnh), không theo khuôn tác vụ."""
     user = next((m for m in reversed(body.get("messages", [])) if m.get("role") == "user"), {})
     content = user.get("content") or ""
     parts = [{"type": "text", "text": content}] if isinstance(content, str) else content
@@ -107,8 +108,10 @@ def read_request(body: dict) -> tuple[dict, list[Image.Image]]:
             if url.startswith("data:"):
                 images.append(Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB"))
     match = DATA.search(text)
+    if not match:
+        return None, images
     try:
-        data = json.loads(match[1]) if match else {}
+        data = json.loads(match[1])
     except json.JSONDecodeError:
         data = {}
     return data, images
@@ -123,12 +126,16 @@ def chat_completions(body: dict, request: Request):
     started = time.time()
     key_id = getattr(request.state, "api_key", "env")
     try:
-        output = HANDLERS[model](data, images)
+        output = HANDLERS[model](data or {}, images)
     except Exception:
         store.add_call(key_id, model, round((time.time() - started) * 1000), 500)
         raise
     store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
-    content = json.dumps(output, ensure_ascii=False)
+    if data is None and model == "trat-ocr":
+        # client OCR thường chờ chữ thuần trong content; các trang cách nhau một dòng trống
+        content = "\n\n".join(page["text"] for page in output["pages"] if page["text"].strip())
+    else:
+        content = json.dumps(output, ensure_ascii=False)
     return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started), "model": model,
             "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
