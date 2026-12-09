@@ -150,10 +150,16 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 - `deploy/Dockerfile` dựng một image: stage đầu build `web/`, stage sau cài Python, torch bản CPU và `requirements.txt`.
   Model và dữ liệu không nằm trong image.
-- `deploy/compose.yaml` chạy image đó, gắn `model/`, `app_data/` và các thư mục dữ liệu ở mục dưới vào container bằng
-  bind mount, nên dựng lại container không mất gì.
-- `.gitlab-ci.yml`: merge request chỉ chạy bước kiểm tra; commit trên `main` thì build image trên máy chủ deploy, push
-  lên registry rồi deploy. Máy chủ, registry, đường dẫn đều là CI/CD variables, không ghi trong repo.
+- Trát chạy trên Kubernetes theo `deploy/k8s/trat.yaml`: một PVC Longhorn giữ `model/`, `app_data/` và các thư mục
+  dữ liệu ở mục dưới, gắn vào đúng chỗ bằng `subPath`, nên dựng lại pod không mất gì. Deployment một replica,
+  `Recreate`, vì SQLite và khoá dùng chung model chỉ cho một tiến trình. Ingress nhận tên miền. Tệp là khuôn có
+  `${TRAT_HOST}`, `${TRAT_IMAGE}`, người quản trị apply bằng tay lần đầu hay khi tệp đổi.
+- `deploy/compose.yaml` chạy cùng image trên một máy Docker, gắn các thư mục đó bằng bind mount.
+- `.gitlab-ci.yml`: merge request chỉ chạy bước kiểm tra; commit trên `main` thì build image bằng Docker của máy chủ
+  build, push lên registry, rồi job deploy dùng ServiceAccount `trat-deployer` ghi Secret `trat-env` từ biến CI và đổi
+  image của Deployment, chờ pod mới lên, hỏng thì quay về bản trước. Máy chủ, registry, namespace, kubeconfig đều là
+  CI/CD variables, không ghi trong repo.
+- `scripts/release.py --kube <namespace>` chép model và ghi `releases.json` trong pod bằng `kubectl exec`.
 
 ## Dữ liệu trên ổ (không có trong Git)
 

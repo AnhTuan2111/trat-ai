@@ -1,0 +1,192 @@
+# Trát trên Kubernetes (issue #34). Tệp này là khuôn: điền hai chỗ giữ chỗ rồi apply, chỉ làm lần đầu hay khi tệp đổi.
+#
+#   TRAT_HOST=<tên miền> TRAT_IMAGE=<registry>/<project>/trat:<tag> envsubst '$TRAT_HOST $TRAT_IMAGE' \
+#     < deploy/k8s/trat.yaml | kubectl -n trat apply -f -
+#
+# Cần có sẵn trong namespace:
+#   harbor-pull   Secret kiểu dockerconfigjson, pull được image từ registry
+#   trat-env      Secret chứa TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD, TRAT_SECRET, TRAT_API_TOKEN (server/auth.py). Job
+#                 deploy của .gitlab-ci.yml ghi lại Secret này từ biến CI mỗi lần deploy.
+# Sau lần apply đầu, job deploy chỉ đổi image của Deployment bằng tài khoản trat-deployer ở cuối tệp.
+#
+# Một PVC giữ mọi thư mục dữ liệu, gắn vào đúng các đường dẫn deploy/compose.yaml đang gắn, nên dựng lại pod không mất
+# model, API key hay lịch sử gọi. Model đang chạy ghi ở model/releases.json, do scripts/release.py --kube ghi.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: trat-data
+spec:
+  accessModes: [ReadWriteOnce]   # một node gắn được; đủ vì chỉ chạy một pod
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 8Gi               # model khoảng 3,2 GB, phần còn lại khoảng 0,6 GB; chừa chỗ cho các bản model sau
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trat
+  labels:
+    app: trat
+spec:
+  # SQLite trong app_data/ và khoá dùng chung model (server/engine.py) chỉ cho một tiến trình, nên một replica, và
+  # Recreate: pod cũ tắt hẳn rồi pod mới mới gắn PVC (ổ ReadWriteOnce cũng không cho hai pod ở hai node cùng gắn)
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: trat
+  template:
+    metadata:
+      labels:
+        app: trat
+    spec:
+      # Service tên trat làm Kubernetes thêm biến TRAT_PORT=tcp://<ip>:8000 vào pod, đè lên TRAT_PORT=8000 mà Dockerfile
+      # đặt cho uvicorn; tắt các biến tự thêm đó, Trát không cần chúng
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: harbor-pull
+      containers:
+        - name: app
+          image: ${TRAT_IMAGE}   # job deploy đổi tag này mỗi lần deploy
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: trat-env
+          env:
+            - name: TZ
+              value: Asia/Ho_Chi_Minh
+            - name: PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK   # không hỏi máy chủ model của PaddleX khi khởi động
+              value: "True"
+            # paddle và torch mở số thread bằng số lõi của cả node, không nhìn limits.cpu bên dưới; nhiều thread giành
+            # ít CPU thì một trang đọc rất lâu, nên đặt bằng limits.cpu
+            - name: OMP_NUM_THREADS
+              value: "6"
+            - name: MKL_NUM_THREADS
+              value: "6"
+            - name: OPENBLAS_NUM_THREADS
+              value: "6"
+          resources:
+            requests:            # phần node giữ chắc cho pod; lúc rảnh Trát gần như không dùng CPU
+              cpu: "1"
+              memory: 2Gi
+            limits:              # khi đọc trang dùng tới 6 CPU; nạp đủ model chiếm khoảng 1,5 GB RAM
+              cpu: "6"
+              memory: 4Gi
+          volumeMounts:
+            - { name: data, mountPath: /app/model, subPath: model }
+            - { name: data, mountPath: /app/app_data, subPath: app_data }
+            - { name: data, mountPath: /app/data, subPath: data }
+            - { name: data, mountPath: /app/datasets, subPath: datasets }
+            - { name: data, mountPath: /app/out, subPath: out }
+            - { name: data, mountPath: /app/pages, subPath: pages }
+            - { name: data, mountPath: /app/experiments/data, subPath: experiments/data }
+            - { name: data, mountPath: /app/experiments/lists, subPath: experiments/lists }
+            - { name: data, mountPath: /app/experiments/scores, subPath: experiments/scores }
+          # máy chủ nạp sẵn model lúc khởi động (provider.warmup) trước khi trả lời: cho tới 5 phút
+          startupProbe:
+            httpGet: { path: /api/health, port: http }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /api/health, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/health, port: http }
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 6  # một lượt OCR nhiều trang làm máy chủ bận; 3 phút không trả lời mới dựng lại
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: trat-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trat
+spec:
+  selector:
+    app: trat
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trat
+  annotations:
+    # hệ thống gửi ảnh trang dạng base64 trong JSON, một request vài trang có thể tới vài chục MB
+    nginx.ingress.kubernetes.io/proxy-body-size: 64m
+    # OCR nhiều trang chạy lâu; client tự đặt thời hạn của nó, ingress không cắt trước
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ${TRAT_HOST}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trat
+                port:
+                  name: http
+---
+# Tài khoản cho job deploy của CI: ghi Secret trat-env, đổi image của Deployment trat, chờ rollout, đọc log khi hỏng.
+# Không exec vào pod, không đọc PVC.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: trat-deployer
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: trat-deployer-token
+  annotations:
+    kubernetes.io/service-account.name: trat-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trat-deployer
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [trat]
+    verbs: [get, patch]
+  - apiGroups: [apps]            # rollout status cần list và watch, hai quyền này không giới hạn theo tên được
+    resources: [deployments, replicasets]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [trat-env]
+    verbs: [get, patch]
+  - apiGroups: [""]              # create không giới hạn theo tên được; chỉ cần khi Secret chưa có
+    resources: [secrets]
+    verbs: [create]
+  - apiGroups: [""]
+    resources: [pods, pods/log]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trat-deployer
+subjects:
+  - kind: ServiceAccount
+    name: trat-deployer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trat-deployer

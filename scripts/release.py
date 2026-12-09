@@ -3,15 +3,17 @@
     # phát hành bản mới, chép hai thư mục model từ máy train lên máy chủ qua SSH, rồi cho chạy ngay
     python -m scripts.release trat-extract v5 --path type=model/doc/type-v5 --path fields=model/doc/fields-v5 \\
         --notes "Train lại trên ..." --bench experiments/scores/doc_bench.json --bench-label v5 \\
-        --host <user>@<máy chủ> --root <thư mục stack trên máy chủ>
+        --kube <namespace>
 
     # quay lại bản cũ
-    python -m scripts.release trat-extract v4 --activate-only --host ... --root ...
+    python -m scripts.release trat-extract v4 --activate-only --kube <namespace>
 
 --path tên=nguồn chép tệp hay thư mục nguồn ở máy này vào model/releases/<model>/<phiên bản>/<tên>. --link tên=đường
 dẫn ghi một đường dẫn đã có sẵn trên máy chủ (tính từ model/), không chép gì, dùng khi hai model chung một thư mục
-hay khi đăng ký model đã nằm sẵn trên máy chủ. Không có --host thì làm trên chính máy này, với --root là thư mục repo
-(mặc định thư mục hiện tại).
+hay khi đăng ký model đã nằm sẵn trên máy chủ. --kube <namespace> làm trong pod của Deployment trat bằng kubectl exec
+(deploy/k8s/trat.yaml), với --root mặc định /app; kubectl dùng kubeconfig đang chọn ở máy này. --host <user>@<máy chủ>
+làm qua SSH trên một máy chạy deploy/compose.yaml, với --root là thư mục stack. Không có cả hai thì làm trên chính máy
+này, với --root là thư mục repo (mặc định thư mục hiện tại).
 
 Tên phần model mà máy chủ đọc: trat-extract cần type và fields, trat-classify cần type, trat-ocr cần recognizer (tệp
 .pth của VietOCR), trat-sign-layout cần zones (tệp .pt của trat.signnet) và initial (tệp .pkl của scripts.train_initial). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
@@ -19,7 +21,7 @@ Model có điểm không theo dạng bench_doc (trat-ocr, trat-classify) thì d�
 {name, value, detail}, value là tỉ lệ 0-1 và cao là tốt (issue #20). Chỉ có --scores mà phiên bản đã có thì chỉ gắn điểm,
 giữ nguyên đường dẫn, ngày và bản đang chạy:
 
-    python -m scripts.release trat-ocr v3 --scores experiments/scores/ocr_scores_v3.json --host ... --root ...
+    python -m scripts.release trat-ocr v3 --scores experiments/scores/ocr_scores_v3.json --kube <namespace>
 
 Phát hành thiếu cả --bench lẫn --scores thì script dừng trước khi chép gì; --activate-only cũng dừng nếu bản đó chưa
 có số đo (issue #22).
@@ -40,7 +42,14 @@ from pathlib import Path
 
 
 def remote(host: str, command: str, data: bytes | None = None) -> bytes:
-    result = subprocess.run(["ssh", host, command], input=data, capture_output=True)
+    """Chạy lệnh shell trên máy chủ: host là <user>@<máy> thì qua SSH, là kube:<namespace> thì trong pod của Deployment
+    trat bằng kubectl exec."""
+    if host.startswith("kube:"):
+        argv = ["kubectl", "-n", host.removeprefix("kube:"), "exec", "-i", "deployment/trat", "-c", "app", "--",
+                "sh", "-c", command]
+    else:
+        argv = ["ssh", host, command]
+    result = subprocess.run(argv, input=data, capture_output=True)
     if result.returncode:
         raise SystemExit(f"lỗi trên máy chủ: {command}\n{result.stderr.decode(errors='replace')}")
     return result.stdout
@@ -116,12 +125,18 @@ def main() -> None:
     parser.add_argument("--bench", type=Path, help="tệp kết quả của scripts.bench_doc")
     parser.add_argument("--bench-label", help="nhãn model trong tệp đó, ví dụ v5")
     parser.add_argument("--scores", type=Path, help="tệp json các dòng {name, value, detail}, value 0-1, cao là tốt")
-    parser.add_argument("--host", help="<user>@<máy chủ>; bỏ trống thì làm ở máy này")
-    parser.add_argument("--root", default=".", help="thư mục chứa model/ (repo, hay thư mục stack trên máy chủ)")
+    parser.add_argument("--kube", metavar="NAMESPACE", help="làm trong pod của Deployment trat ở namespace này")
+    parser.add_argument("--host", help="<user>@<máy chủ> chạy compose, qua SSH; bỏ trống cả --kube thì làm ở máy này")
+    parser.add_argument("--root", help="thư mục chứa model/: /app với --kube, thư mục stack với --host, mặc định .")
     parser.add_argument("--no-activate", action="store_true", help="thêm phiên bản nhưng chưa cho chạy")
     parser.add_argument("--activate-only", action="store_true", help="chỉ đổi phiên bản đang chạy")
     args = parser.parse_args()
-    model_dir = f"{args.root.rstrip('/')}/model"
+    if args.kube and args.host:
+        raise SystemExit("chỉ dùng một trong --kube, --host")
+    if args.kube:
+        args.host = f"kube:{args.kube}"
+    root = args.root or ("/app" if args.kube else ".")
+    model_dir = f"{root.rstrip('/')}/model"
     data = read_releases(args.host, model_dir)
     entry = data.setdefault("models", {}).setdefault(args.model, {"active": None, "versions": []})
 
