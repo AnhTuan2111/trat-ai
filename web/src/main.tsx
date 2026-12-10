@@ -6,28 +6,24 @@ import { AuthGate } from './components/AuthGate'
 import { Layout } from './components/Layout'
 import './index.css'
 import { ApiKeysPage } from './pages/ApiKeys'
-import { BenchmarkPage } from './pages/Benchmark'
+import { DocsPage } from './pages/Docs'
 import { ModelsPage } from './pages/Models'
 import { PlaygroundPage } from './pages/Playground'
-import { useTheme } from './theme'
 
-// thông báo góc dưới vẽ lại theo component Thông báo trong Figma: nền surface, viền line, nút Hoàn tác màu son
-function ThemedToaster() {
-  const [theme] = useTheme()
+// thông báo góc dưới: khối trắng nổi tầng 3, nút Hoàn tác màu đỏ
+function AppToaster() {
   return (
     <Toaster
-      theme={theme}
       position="bottom-right"
       toastOptions={{
         unstyled: true,
         classNames: {
-          toast: 'flex w-[356px] items-center gap-3 rounded-[10px] border border-line bg-surface py-3 pr-3 pl-4 text-[13px] font-medium text-ink shadow-sm',
+          toast: 'flex w-[356px] items-center gap-3 rounded-[10px] bg-background py-3 pr-3 pl-4 text-[13px] font-medium text-foreground shadow-e3',
           content: 'flex-1',
           title: 'flex-1',
-          description: 'text-xs font-normal text-muted',
-          actionButton: 'press h-7 shrink-0 rounded-md bg-son px-2.5 text-xs font-medium text-on-son',
-          success: '[&_[data-icon]]:text-ok',
-          error: '[&_[data-icon]]:text-son',
+          description: 'text-xs font-normal text-muted-foreground',
+          actionButton: 'press h-7 shrink-0 rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground',
+          error: '[&_[data-icon]]:text-primary',
         },
       }}
     />
@@ -37,19 +33,22 @@ function ThemedToaster() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthGate>
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Navigate to="/try" replace />} />
-          <Route path="try" element={<PlaygroundPage />} />
-          <Route path="models" element={<ModelsPage />} />
-          <Route path="benchmark" element={<BenchmarkPage />} />
-          <Route path="keys" element={<ApiKeysPage />} />
-          <Route path="*" element={<Navigate to="/try" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Navigate to="/try" replace />} />
+            <Route path="try" element={<PlaygroundPage />} />
+            <Route path="models" element={<ModelsPage />} />
+            <Route path="models/:model" element={<ModelsPage />} />
+            <Route path="keys" element={<ApiKeysPage />} />
+            <Route path="docs" element={<Navigate to="/docs/connect" replace />} />
+            <Route path="docs/:topic" element={<DocsPage />} />
+            <Route path="benchmark" element={<Navigate to="/models" replace />} />
+            <Route path="*" element={<Navigate to="/try" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </AuthGate>
-    <ThemedToaster />
+    <AppToaster />
   </StrictMode>,
 )

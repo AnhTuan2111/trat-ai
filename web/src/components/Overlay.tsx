@@ -67,7 +67,7 @@ export function TooltipHost() {
   return (
     <div
       role="tooltip"
-      className="tip-in pointer-events-none fixed z-(--z-toast) max-w-72 rounded-md bg-ink px-2.5 py-1.5 text-xs leading-snug text-paper shadow-sm"
+      className="tip-in pointer-events-none fixed z-(--z-toast) max-w-72 rounded-md bg-inverse px-2.5 py-1.5 text-xs leading-snug font-medium text-inverse-foreground shadow-e3"
       style={{ left: tip.x, top: tip.y, translate: `-50% ${tip.below ? '0' : '-100%'}` }}
     >
       {tip.text}
@@ -106,15 +106,15 @@ export function AskHost() {
       ref={dialog}
       onCancel={() => answer.current(false)}
       onClose={() => setQuestion(null)}
-      className="ask m-auto w-[min(24rem,calc(100vw-2rem))] rounded-card border border-line bg-surface p-0 text-ink shadow-sm"
+      className="ask m-auto w-[min(27.5rem,calc(100vw-2rem))] rounded-xl border-0 bg-background p-0 text-foreground shadow-e3"
     >
       {question && (
-        <div className="p-5">
-          <h2 className="text-base">{question.title}</h2>
-          {question.body && <p className="mt-1.5 text-ink-2">{question.body}</p>}
+        <div className="p-6">
+          <h2>{question.title}</h2>
+          {question.body && <p className="mt-3.5 leading-[22px]">{question.body}</p>}
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="outline" autoFocus onClick={() => close(false)}>Huỷ</Button>
-            <Button variant={question.danger ? 'primary' : 'outline'} onClick={() => close(true)}>{question.ok}</Button>
+            <Button variant={question.danger ? 'danger' : 'primary'} onClick={() => close(true)}>{question.ok}</Button>
           </div>
         </div>
       )}

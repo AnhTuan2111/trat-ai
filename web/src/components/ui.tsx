@@ -1,81 +1,85 @@
-// Các khối giao diện dùng chung, khớp một-một với component cùng tên trong file Figma Trat-AI (trang Components,
-// section Foundation): Button (Default, Outline, Ghost, Danger), Tab, Badge (Son, Secondary). Sửa một bên thì sửa cả
-// bên kia. Mọi màu đi qua token trong tokens.css (bg-surface, text-son...), không viết mã màu ở đây.
-import { LoaderCircle, Moon, Sun } from 'lucide-react'
-import type { ButtonHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
-import { useTheme } from '../theme'
-import { useSlidePill } from './useSlidePill'
+// Component dùng chung, cùng tên với component trong file Figma Trat-AI (trang Components): Button, Button sm, Icon
+// button, Tab, Filter chip, Search input, Text input. Màu đi qua token trong tokens.css, bóng theo ba tầng shadow-e1/2/3
+// (issue #37). Sửa một bên thì sửa cả bên kia.
+import { LoaderCircle, Search } from 'lucide-react'
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 
 export function cx(...names: (string | false | null | undefined)[]) {
   return names.filter(Boolean).join(' ')
 }
 
-// Nút vuông kiểu Outline: theme sáng mang icon mặt trăng, theme tối mang mặt trời; bấm là đổi theme và đổi icon
-export function ThemeToggle() {
-  const [theme, setTheme] = useTheme()
-  const dark = theme === 'dark'
+type Variant = 'primary' | 'outline' | 'danger' | 'ghost'
+
+// Figma "Button" và "Button sm": Primary nền đỏ, Outline viền xám, Danger viền đỏ chữ đỏ (việc không hoàn tác được)
+const LOOK: Record<Variant, string> = {
+  primary: 'border-primary bg-primary text-primary-foreground hover:bg-primary/90 font-semibold',
+  outline: 'border-input bg-background text-foreground hover:bg-muted font-medium',
+  danger: 'border-primary bg-background text-primary hover:bg-danger-soft font-medium',
+  ghost: 'border-transparent text-foreground hover:bg-muted font-medium',
+}
+
+export function buttonClass(variant: Variant = 'outline', size: 'md' | 'sm' = 'md', className?: string) {
+  return cx(
+    'press inline-flex items-center justify-center gap-1.5 rounded-lg border whitespace-nowrap no-underline',
+    size === 'md' ? 'h-9 px-3.5 text-sm' : 'h-8 px-3 text-[13px]',
+    'disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+    LOOK[variant],
+    className,
+  )
+}
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'md' | 'sm'; busy?: boolean }
+
+export function Button({ variant = 'outline', size = 'md', busy, className, children, disabled, ...props }: ButtonProps) {
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(dark ? 'light' : 'dark')}
-      aria-label={dark ? 'Chuyển sang theme sáng' : 'Chuyển sang theme tối'}
-      title={dark ? 'Theme sáng' : 'Theme tối'}
-      className={buttonClass('outline', 'w-9 shrink-0 px-0!')}
-    >
-      {dark ? <Sun key="sun" className="icon-in size-4" aria-hidden /> : <Moon key="moon" className="icon-in size-4" aria-hidden />}
+    <button type="button" {...props} disabled={disabled || busy} aria-busy={busy || undefined} className={buttonClass(variant, size, className)}>
+      {busy && <LoaderCircle className="spin size-4" aria-hidden />}
+      {children}
     </button>
   )
 }
 
-export function PageHeader({ title, description, action }: { title: string; description?: ReactNode; action?: ReactNode }) {
+// Figma "Icon button": vuông 32, icon 16; tone dark dùng trên nền đen (thanh trên)
+export function IconButton({ label, tone = 'light', className, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; tone?: 'light' | 'dark' }) {
   return (
-    <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div className="min-w-0">
-        <h1>{title}</h1>
-        {description && <p className="mt-1 max-w-[68ch] text-muted">{description}</p>}
-      </div>
-      <div className="flex items-center gap-2">
-        {action}
-        <ThemeToggle />
-      </div>
-    </header>
-  )
-}
-
-// Figma "Select": ô chọn kiểu .input. Chữ đang chọn đặt trong <selectedcontent> để trình duyệt có appearance:
-// base-select cắt chữ dài bằng dấu ba chấm, mũi tên giữ ở mép phải; trình duyệt cũ bỏ qua hai thẻ đó
-export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return (
-    <select {...props} className={cx('input', className)}>
-      <button type="button"><selectedcontent /></button>
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      {...props}
+      className={cx(
+        'press grid size-8 shrink-0 place-items-center rounded-lg disabled:cursor-not-allowed disabled:opacity-40',
+        tone === 'dark' ? 'text-inverse-muted hover:bg-inverse-raised hover:text-inverse-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+        className,
+      )}
+    >
       {children}
-    </select>
+    </button>
   )
 }
 
-// Figma "Tab": nền sunken, tab đang chọn (State=Active) nền surface viền field. Dùng chọn model, chọn loại chữ đầu vào
-export function Tabs<T extends string>({ items, value, onChange, label }: {
-  items: { id: T; name: ReactNode; title?: string }[]
+// Figma "Tab": chữ xám, tab đang chọn chữ đen có gạch đỏ 2px ở dưới
+export function Tabs<T extends string>({ items, value, onChange, label, className }: {
+  items: { id: T; name: ReactNode }[]
   value: T
   onChange: (id: T) => void
   label: string
+  className?: string
 }) {
-  const { box, pill } = useSlidePill<HTMLDivElement>('[aria-selected="true"]', value)
   return (
-    <div ref={box} role="tablist" aria-label={label} className="relative inline-flex rounded-[10px] bg-sunken p-[3px]">
-      <span {...pill} className="slide-pill rounded-lg border border-field bg-surface shadow-xs" aria-hidden />
+    <div role="tablist" aria-label={label} className={cx('flex items-end gap-5', className)}>
       {items.map((item) => (
         <button
           key={item.id}
           role="tab"
           type="button"
-          title={item.title}
           aria-selected={value === item.id}
           onClick={() => onChange(item.id)}
           className={cx(
-            'press relative h-[30px] rounded-lg px-3 font-medium whitespace-nowrap',
-            'focus-visible:outline-2 focus-visible:outline-son',
-            value === item.id ? 'text-ink' : 'text-ink-2 hover:text-ink',
+            'h-10 border-b-2 px-0.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--dur-micro)',
+            'focus-visible:outline-2 focus-visible:outline-primary',
+            value === item.id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
           )}
         >
           {item.name}
@@ -85,104 +89,56 @@ export function Tabs<T extends string>({ items, value, onChange, label }: {
   )
 }
 
-// Card: nền surface, viền line, bo 14, bóng sm
-export function Panel({ title, description, action, children, className, bodyClass }: {
-  title?: ReactNode
-  description?: ReactNode
-  action?: ReactNode
-  children?: ReactNode
-  className?: string
-  bodyClass?: string
-}) {
+// Figma "Filter chip": viên thuốc cao 28; đang chọn thì nền đen chữ trắng
+export function FilterChip({ label, count, active, onClick, mono }: { label: ReactNode; count?: ReactNode; active: boolean; onClick: () => void; mono?: boolean }) {
   return (
-    <section className={cx('min-w-0 overflow-hidden rounded-card border border-line bg-surface shadow-sm', className)}>
-      {(title || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pb-1">
-          <div className="min-w-0">
-            {title && <h2 className="text-title">{title}</h2>}
-            {description && <p className="mt-1 text-muted">{description}</p>}
-          </div>
-          {action}
-        </div>
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cx(
+        'press inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-medium whitespace-nowrap',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        active ? 'border-inverse bg-inverse text-inverse-foreground' : 'border-input bg-background text-foreground hover:bg-muted',
+        mono && 'measured',
       )}
-      {children !== undefined && <div className={bodyClass}>{children}</div>}
-    </section>
-  )
-}
-
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'outline' | 'ghost' | 'danger'
-  busy?: boolean
-}
-
-// Figma "Button": primary là Variant=Default (nền son), outline, ghost, danger là Variant=Danger (viền son, chữ son),
-// dùng cho thao tác không hoàn tác được như thu hồi key
-const BUTTON_LOOK = {
-  primary: 'border-son bg-son text-on-son hover:bg-son/90 active:bg-son/85',
-  outline: 'border-field bg-surface text-ink shadow-xs hover:bg-sunken active:bg-sunken',
-  ghost: 'border-transparent text-ink-2 hover:bg-sunken hover:text-ink active:bg-sunken',
-  danger: 'border-son bg-surface text-son shadow-xs hover:bg-son-soft active:bg-son-soft',
-}
-
-// dùng chung cho thẻ button và cho Link trông như nút (không bọc button trong thẻ a)
-export function buttonClass(variant: keyof typeof BUTTON_LOOK = 'outline', className?: string) {
-  return cx(
-    'press inline-flex h-9 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-medium whitespace-nowrap no-underline',
-    'disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-son',
-    BUTTON_LOOK[variant],
-    className,
-  )
-}
-
-export function Button({ variant = 'outline', busy, className, children, disabled, ...props }: ButtonProps) {
-  return (
-    <button {...props} disabled={disabled || busy} aria-busy={busy || undefined} className={buttonClass(variant, className)}>
-      {busy && <LoaderCircle className="spin size-4" aria-hidden />}
-      {children}
+    >
+      {label}
+      {count !== undefined && <span className={cx('measured text-xs font-normal', active ? 'text-inverse-muted' : 'text-muted-foreground')}>{count}</span>}
     </button>
   )
 }
 
-// Figma "Badge": Son (nền son, chữ trắng) cho dấu hiệu cần thấy ngay như phiên bản đang chạy; Secondary cho nhãn phụ
-export function Badge({ variant = 'secondary', children, className }: { variant?: 'son' | 'secondary'; children: ReactNode; className?: string }) {
-  const look = variant === 'son' ? 'bg-son text-on-son' : 'bg-sunken text-ink-2'
+// Figma "Search input": ô nhập cao 34 có icon kính lúp
+export function SearchInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap', look, className)}>
+    <label className={cx('relative block', className)}>
+      <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      <input type="search" {...props} className="input h-[34px] pl-8 text-[13px]" />
+    </label>
+  )
+}
+
+// khối trắng nổi tầng 1 trên nền xám, bo 16, không viền
+export function Card({ children, className }: { children: ReactNode; className?: string }) {
+  return <section className={cx('min-w-0 rounded-card bg-background shadow-e1', className)}>{children}</section>
+}
+
+// nhãn viên thuốc nền đỏ: bản đang chạy, độ tin cậy thấp
+export function Badge({ children, className, mono }: { children: ReactNode; className?: string; mono?: boolean }) {
+  return (
+    <span className={cx('inline-flex items-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground', mono && 'measured rounded-[4px] px-1.5 font-bold', className)}>
       {children}
     </span>
   )
 }
 
-export function Table({ head, children, className }: { head: ReactNode[]; children: ReactNode; className?: string }) {
-  return (
-    <div className="overflow-x-auto p-4">
-      <table className={cx('w-full border-collapse text-left', className)}>
-        <thead>
-          <tr>
-            {head.map((cell, index) => (
-              <th key={index} scope="col" className="h-10 bg-sunken px-2 align-middle text-xs font-medium text-muted first:rounded-l-lg first:pl-4 last:rounded-r-lg last:pr-4">
-                {cell}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">{children}</tbody>
-      </table>
-    </div>
-  )
-}
-
-export function Td({ children, className, colSpan }: { children?: ReactNode; className?: string; colSpan?: number }) {
-  return <td colSpan={colSpan} className={cx('px-2 py-2.5 align-middle first:pl-4 last:pr-4', className)}>{children}</td>
-}
-
-// Trống: nói chỗ này chứa gì và việc làm để có nó
+// trống: chỗ này chứa gì và việc làm để có nó
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-start gap-2 px-5 py-8">
-      <p className="font-medium text-ink">{title}</p>
-      {children && <p className="max-w-[60ch] text-muted">{children}</p>}
+      <p className="font-medium text-foreground">{title}</p>
+      {children && <p className="max-w-[60ch] text-muted-foreground">{children}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   )
@@ -191,21 +147,18 @@ export function Empty({ title, children, action }: { title: string; children?: R
 export function ErrorNote({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div role="alert" className="flex flex-wrap items-center gap-3 px-5 py-6">
-      <p className="text-son">Không tải được: {message}</p>
-      {onRetry && <Button variant="outline" onClick={onRetry}>Tải lại</Button>}
+      <p className="text-primary">Không tải được: {message}</p>
+      {onRetry && <Button onClick={onRetry}>Tải lại</Button>}
     </div>
   )
 }
 
-// Hình chờ theo dáng của bảng sắp hiện
-export function SkeletonRows({ rows = 4, columns = 4 }: { rows?: number; columns?: number }) {
+export function SkeletonRows({ rows = 4, columns = 3 }: { rows?: number; columns?: number }) {
   return (
     <div className="space-y-3 px-5 py-5" aria-label="Đang tải">
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
-          {Array.from({ length: columns }, (_, column) => (
-            <span key={column} className="skeleton h-4" />
-          ))}
+          {Array.from({ length: columns }, (_, column) => <span key={column} className="skeleton h-4" />)}
         </div>
       ))}
     </div>
@@ -216,20 +169,16 @@ export function Spinner({ className }: { className?: string }) {
   return <LoaderCircle className={cx('spin size-4', className)} aria-hidden />
 }
 
-// group: ô chứa nhiều ô tích (CheckList) thì không bọc trong thẻ label, vì label lồng label làm bấm nhầm ô đầu
-export function Field({ label, hint, children, className, group }: {
-  label: ReactNode
-  hint?: ReactNode
-  children: ReactNode
-  className?: string
-  group?: boolean
-}) {
-  const Tag = group ? 'div' : 'label'
+export function Field({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <Tag className={cx('block', className)}>
-      <span className="mb-1.5 block text-[13px] font-medium text-ink-2">{label}</span>
+    <label className={cx('block', className)}>
+      <span className="mb-1.5 block text-[13px] font-medium text-foreground">{label}</span>
       {children}
-      {hint && <span className="mt-1.5 block text-xs leading-relaxed text-muted">{hint}</span>}
-    </Tag>
+    </label>
   )
 }
+
+// số kiểu Việt Nam: dấu phẩy thập phân
+export const decimal = (n: number, digits = 1) => n.toFixed(digits).replace('.', ',')
+export const seconds = (ms: number) => `${decimal(ms / 1000)} giây`
+export const percent = (value: number) => `${Math.round(value * 100)}%`

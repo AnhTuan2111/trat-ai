@@ -5,7 +5,7 @@ import { LogIn } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { api, UNAUTHORIZED, type Me } from '../api'
 import { TratMark } from './TratMark'
-import { Button, Field, Spinner, ThemeToggle } from './ui'
+import { Button, Field, Spinner } from './ui'
 
 const AuthContext = createContext<{ me: Me; logout: () => void } | null>(null)
 
@@ -25,7 +25,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (me === null) {
     return (
-      <div className="grid min-h-screen place-items-center text-muted">
+      <div className="grid min-h-screen place-items-center text-muted-foreground">
         <Spinner className="size-5" />
       </div>
     )
@@ -55,14 +55,11 @@ function LoginPage({ onDone }: { onDone: (me: Me) => void }) {
   }
 
   return (
-    <div className="page-enter relative grid min-h-screen place-items-center bg-paper px-4">
-      <div className="absolute top-5 right-5">
-        <ThemeToggle />
-      </div>
-      <form onSubmit={submit} className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-7 shadow-sm">
+    <div className="page-enter relative grid min-h-screen place-items-center bg-muted px-4">
+      <form onSubmit={submit} className="w-full max-w-[360px] rounded-card bg-background p-7 shadow-e1">
         <div className="mb-7 flex items-center gap-3">
           <TratMark className="size-10" />
-          <h1 className="text-[22px] leading-7 font-semibold tracking-[-0.02em] text-ink">Đăng nhập Trát</h1>
+          <h1 className="text-[22px] leading-7">Đăng nhập Trát</h1>
         </div>
         <div className="space-y-4">
           <Field label="Tên đăng nhập">
@@ -87,7 +84,7 @@ function LoginPage({ onDone }: { onDone: (me: Me) => void }) {
           </Field>
         </div>
         {error && (
-          <p role="alert" className="mt-4 text-[13px] font-medium text-son">
+          <p role="alert" className="mt-4 text-[13px] font-medium text-primary">
             {error}
           </p>
         )}

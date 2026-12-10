@@ -1,14 +1,10 @@
 <!doctype html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Trát</title>
-    <script>
-      // gắn theme đã chọn trước khi trang vẽ, tránh chớp nền sáng khi đang dùng theme tối
-      try { if (localStorage.getItem('trat-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
-    </script>
   </head>
   <body>
     <div id="root"></div>
