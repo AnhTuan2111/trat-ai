@@ -212,9 +212,40 @@ class NewKey(BaseModel):
     name: str
 
 
+# ngày tính theo giờ Việt Nam (GMT+7) dù máy chủ đặt múi giờ nào
+VN = 7 * 3600
+
+
+def _days(rows: list[dict], days: int = 30) -> tuple[list[int], list[int]]:
+    """Số lần gọi và số lần lỗi mỗi ngày trong days ngày gần nhất, ngày cuối là hôm nay."""
+    today = int((time.time() + VN) // DAY)
+    calls, errors = [0] * days, [0] * days
+    for row in rows:
+        i = days - 1 - (today - int((row["ts"] + VN) // DAY))
+        if 0 <= i < days:
+            calls[i] += 1
+            errors[i] += row["status"] != 200
+    return calls, errors
+
+
 @app.get("/api/keys")
 def list_keys():
-    return {"keys": store.list_keys(), "server": {"enabled": bool(auth.env("TRAT_API_TOKEN")), **store.key_usage("env")}}
+    rows = store.key_calls(time.time() - 30 * DAY)
+    by_key: dict[str, list[dict]] = {}
+    for row in rows:
+        by_key.setdefault(row["key_id"], []).append(row)
+
+    def usage(key_id: str) -> dict:
+        calls, errors = _days(by_key.get(key_id, []))
+        return {"days": calls, "errors_days": errors}
+    return {"keys": [{**key, **usage(key["id"])} for key in store.list_keys()],
+            "server": {"enabled": bool(auth.env("TRAT_API_TOKEN")), **store.key_usage("env"), **usage("env")}}
+
+
+@app.get("/api/calls/recent")
+def recent_calls():
+    return [{"ts": row["ts"], "key": row["name"] or ("Cấu hình máy chủ" if row["key_id"] == "env" else "key đã xoá"),
+             "model": row["model"], "ms": row["ms"], "status": row["status"]} for row in store.recent_calls(10)]
 
 
 @app.post("/api/keys")

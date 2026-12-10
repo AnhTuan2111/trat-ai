@@ -1,39 +1,173 @@
-// Trang API key, theo các màn API keys trong Figma (Flow 4): tạo key có tên cho từng bên gọi /v1, key hiện đúng một
-// lần trong hộp Key created dialog (máy chủ chỉ lưu bản băm), thu hồi key sau khi hỏi lại, và cách cấu hình bên gọi.
-// Key của cấu hình máy chủ (biến TRAT_API_TOKEN) hiện ở dòng đầu, không thu hồi trên web được.
-import { useState } from 'react'
+// Trang API key theo các màn "API key" trong Figma (issue #40): bảng key kèm cột tần suất sử dụng 30 ngày của từng key,
+// các lần gọi gần nhất, khung Kết nối (base URL, tên model, lệnh gọi thử curl, Python, Spring AI). Tạo key mở hộp nhập
+// tên, key hiện đúng một lần trong khung vàng (máy chủ chỉ lưu bản băm); thu hồi thì hỏi lại. Key của cấu hình máy chủ
+// (biến TRAT_API_TOKEN) không thu hồi trên web được.
+import { Copy } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { toast } from 'sonner'
-import { api, type ApiKey } from '../api'
-import { CodeBlock, KeyCreatedDialog, KeyRow } from '../components/blocks'
+import { api, type ApiKey, type RecentCall } from '../api'
+import { CodeBlock } from '../components/blocks'
 import { ask } from '../components/Overlay'
-import { Button, ErrorNote, PageHeader, Panel, SkeletonRows } from '../components/ui'
+import { Button, Card, cx, decimal, ErrorNote, IconButton, SkeletonRows, Tabs } from '../components/ui'
+import { MODELS } from '../models'
 import { useLoad } from '../useLoad'
 
-const day = (ts: number) => new Date(ts * 1000).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
-const last = (ts: number | null) => (ts ? new Date(ts * 1000).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : 'chưa gọi')
+const two = (n: number) => String(n).padStart(2, '0')
+const day = (ts: number) => { const d = new Date(ts * 1000); return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}` }
+const moment = (ts: number | null) => {
+  if (!ts) return 'chưa gọi'
+  const d = new Date(ts * 1000)
+  return `${two(d.getHours())}:${two(d.getMinutes())} ${two(d.getDate())}/${two(d.getMonth() + 1)}`
+}
+
+function Usage({ days, errors }: { days: number[]; errors: number[] }) {
+  const top = Math.max(1, ...days)
+  const total = days.reduce((a, b) => a + b, 0)
+  return (
+    <span className="flex items-center gap-3">
+      <span className="flex h-6 items-end gap-px" aria-hidden>
+        {days.map((n, i) => (
+          <span key={i} className={cx('w-[3px] rounded-[1px]', !n ? 'bg-border' : errors[i] ? 'bg-primary' : 'bg-foreground')}
+            style={{ height: n ? 4 + Math.round((20 * n) / top) : 2 }} />
+        ))}
+      </span>
+      <span className="measured text-[13px] font-bold">{total}</span>
+      <span className="visually-hidden">lần gọi trong 30 ngày</span>
+    </span>
+  )
+}
+
+function Dialog({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (open) ref.current?.showModal()
+    else ref.current?.close()
+  }, [open])
+  return (
+    <dialog ref={ref} onClose={onClose} className="ask m-auto w-[min(30rem,calc(100vw-2rem))] rounded-xl border-0 bg-background p-0 text-foreground shadow-e3">
+      {open && <div className="space-y-3.5 p-6">{children}</div>}
+    </dialog>
+  )
+}
+
+function snippets(base: string): Record<string, string> {
+  return {
+    curl: `curl \\
+  ${base}/chat/completions \\
+  -H "Authorization: Bearer $KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model": "trat-extract",
+       "messages": [{"role": "user",
+         "content": "<du_lieu>{\\"text\\": \\"...\\"}</du_lieu>"}]}'`,
+    python: `from openai import OpenAI
+
+client = OpenAI(base_url="${base}", api_key="<key>")
+reply = client.chat.completions.create(
+    model="trat-extract",
+    messages=[{"role": "user",
+               "content": '<du_lieu>{"text": "..."}</du_lieu>'}],
+)
+print(reply.choices[0].message.content)`,
+    spring: `# application.properties
+spring.ai.openai.base-url=${base}
+spring.ai.openai.api-key=\${TRAT_API_KEY}
+spring.ai.openai.chat.model=trat-extract`,
+  }
+}
+
+function Connect() {
+  const base = `${window.location.origin}/v1`
+  const [tab, setTab] = useState<'curl' | 'python' | 'spring'>('curl')
+  const code = snippets(base)
+  return (
+    <Card className="space-y-4 p-6">
+      <h2>Kết nối</h2>
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium text-muted-foreground">Base URL</p>
+        <div className="flex h-10 items-center gap-2 rounded-lg border border-input pr-1 pl-3">
+          <span className="measured min-w-0 flex-1 truncate text-[13px]">{base}</span>
+          <IconButton label="Chép base URL" onClick={() => navigator.clipboard.writeText(base).then(() => toast.success('Đã chép'))}>
+            <Copy className="size-4" aria-hidden />
+          </IconButton>
+        </div>
+      </div>
+      <div className="space-y-1.5">
+        <p className="text-xs font-medium text-muted-foreground">Model</p>
+        <p className="flex flex-wrap gap-1.5">
+          {MODELS.map((m) => <span key={m.id} className="measured rounded-md bg-card px-2 py-[3px] text-xs font-medium" title={m.title}>{m.id}</span>)}
+        </p>
+      </div>
+      <Tabs label="Lệnh gọi thử" value={tab} onChange={setTab} className="border-b border-border"
+        items={[{ id: 'curl', name: 'curl' }, { id: 'python', name: 'Python' }, { id: 'spring', name: 'Spring AI' }]} />
+      <CodeBlock copy={code[tab]}>{code[tab]}</CodeBlock>
+    </Card>
+  )
+}
+
+function Recent() {
+  const { data, error, reload } = useLoad(api.recentCalls)
+  return (
+    <section className="space-y-3">
+      <h2>Lần gọi gần nhất</h2>
+      <Card className="overflow-hidden">
+        {error && <ErrorNote message={error} onRetry={reload} />}
+        {!error && !data && <SkeletonRows rows={3} />}
+        {data && !data.length && <p className="px-4 py-4 text-muted-foreground">Chưa có lần gọi nào.</p>}
+        {data && data.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-border bg-card text-xs text-muted-foreground">
+                  <th className="py-2 pl-4 font-medium">Lúc</th>
+                  <th className="font-medium">Key</th>
+                  <th className="font-medium">Model</th>
+                  <th className="text-right font-medium">Thời gian</th>
+                  <th className="pr-4 text-right font-medium">Kết quả</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((call: RecentCall, i) => (
+                  <tr key={i} className="border-b border-border last:border-0">
+                    <td className="measured py-2.5 pl-4 text-[13px]">{moment(call.ts)}</td>
+                    <td className="text-sm">{call.key}</td>
+                    <td className="measured text-[13px]">{call.model}</td>
+                    <td className="measured text-right text-[13px]">{decimal(call.ms / 1000)} giây</td>
+                    <td className={cx('measured pr-4 text-right text-[13px]', call.status === 200 ? 'text-muted-foreground' : 'font-bold text-primary')}>{call.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+    </section>
+  )
+}
 
 export function ApiKeysPage() {
   const { data, error, reload } = useLoad(api.keys)
+  const [creating, setCreating] = useState(false)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
   const [created, setCreated] = useState<{ name: string; key: string } | null>(null)
 
-  async function create(event: React.FormEvent) {
+  async function create(event: FormEvent) {
     event.preventDefault()
     if (!name.trim()) {
-      setProblem('Nhập tên bên sẽ gọi Trát trước, ví dụ QLVB bản dev, để sau này biết key nào của ai.')
+      setProblem('Nhập tên bên sẽ gọi Trát, để sau này biết key nào của ai.')
       return
     }
     setBusy(true)
     setProblem('')
     try {
       const key = await api.createKey(name)
-      setCreated({ name: key.name, key: key.key })
+      setCreating(false)
       setName('')
+      setCreated({ name: key.name, key: key.key })
       reload()
-    } catch (error) {
-      setProblem(`Không tạo được key: ${(error as Error).message}`)
+    } catch (reason) {
+      setProblem(`Không tạo được key: ${(reason as Error).message}`)
     } finally {
       setBusy(false)
     }
@@ -51,56 +185,90 @@ export function ApiKeysPage() {
       await api.revokeKey(key.id)
       toast.success(`Đã thu hồi key ${key.name}`)
       reload()
-    } catch (problem) {
-      toast.error((problem as Error).message)
+    } catch (reason) {
+      toast.error((reason as Error).message)
     }
   }
 
-  const base = `${window.location.origin}/v1`
-  return (
-    <>
-      <PageHeader title="API key" />
-      <div className="space-y-4">
-        <Panel
-          title="Key đang dùng"
-          action={
-            <form onSubmit={create} className="flex flex-col items-end gap-1.5">
-              <span className="flex items-center gap-2">
-                <input className="input w-72" placeholder="Tên bên gọi, ví dụ QLVB bản dev" value={name} aria-label="Tên key"
-                  aria-invalid={problem ? true : undefined} aria-describedby={problem ? 'key-problem' : undefined}
-                  onChange={(event) => { setName(event.target.value); setProblem('') }} />
-                <Button variant="primary" type="submit" busy={busy}>Tạo key</Button>
-              </span>
-              {problem && <span id="key-problem" role="alert" className="max-w-[26rem] text-right text-[13px] font-medium text-son">{problem}</span>}
-            </form>
-          }
-          bodyClass="px-4 pt-2 pb-4"
-        >
-          {error && <ErrorNote message={error} onRetry={reload} />}
-          {!error && !data && <SkeletonRows />}
-          {data && (
-            <div className="overflow-x-auto">
-              <div className="min-w-[760px]">
-                <KeyRow head name="Tên" keyText="Key" created="Tạo ngày" lastUsed="Gọi gần nhất" calls="Lần gọi" />
-                {data.server.enabled && (
-                  <KeyRow name="Cấu hình máy chủ" keyText="TRAT_API_TOKEN" created="cấu hình" lastUsed={last(data.server.last_used)} calls={data.server.calls} />
-                )}
-                {data.keys.map((key) => (
-                  <KeyRow key={key.id} name={key.name} keyText={key.prefix} created={day(key.created)} lastUsed={last(key.last_used)}
-                    calls={key.calls} onRevoke={() => revoke(key)} />
-                ))}
-                {!data.keys.length && !data.server.enabled && <p className="px-3 py-4 text-muted">Chưa có key nào. Tạo một key cho hệ thống sẽ gọi Trát.</p>}
-              </div>
-            </div>
-          )}
-        </Panel>
+  const rows = data ? [
+    ...(data.server.enabled ? [{ id: 'env', name: 'Cấu hình máy chủ', prefix: 'TRAT_API_TOKEN', created: null, last: data.server.last_used, days: data.server.days, errors: data.server.errors_days, key: null }] : []),
+    ...data.keys.map((key) => ({ id: key.id, name: key.name, prefix: key.prefix, created: key.created, last: key.last_used, days: key.days, errors: key.errors_days, key })),
+  ] : []
 
-        <Panel title="Cách gọi" bodyClass="space-y-3 px-4 pt-1 pb-4">
-          <p className="text-ink-2">Trên trang quản trị của hệ thống quản lý văn bản, thêm nhà cung cấp Tùy chỉnh với base URL và key dưới đây, rồi chọn model trat-* cho từng tác vụ.</p>
-          <CodeBlock copy={base}>{`Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)\nBase URL       ${base}\nAPI key        key tạo ở trên\nModel          trat-ocr, trat-extract, trat-classify, trat-sign-layout`}</CodeBlock>
-        </Panel>
+  return (
+    <div className="flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4">
+      <div className="mb-7 flex items-center gap-3">
+        <h1>API key</h1>
+        <span className="flex-1" />
+        <Button variant="primary" onClick={() => { setCreating(true); setProblem('') }}>Tạo key</Button>
       </div>
-      {created && <KeyCreatedDialog name={created.name} value={created.key} onClose={() => setCreated(null)} />}
-    </>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_440px]">
+        <div className="grid min-w-0 gap-8">
+          <Card className="overflow-hidden">
+            {error && <ErrorNote message={error} onRetry={reload} />}
+            {!error && !data && <SkeletonRows />}
+            {data && !rows.length && <p className="px-4 py-5 text-muted-foreground">Chưa có key nào. Tạo một key cho hệ thống sẽ gọi Trát.</p>}
+            {rows.length > 0 && (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[580px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-border bg-card text-xs text-muted-foreground">
+                      <th className="py-2.5 pl-4 font-medium">Tên</th>
+                      <th className="font-medium">Tạo ngày</th>
+                      <th className="font-medium">Gọi gần nhất</th>
+                      <th className="font-medium">Tần suất sử dụng</th>
+                      <th className="pr-4"><span className="visually-hidden">Thao tác</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr key={row.id} className="border-b border-border last:border-0">
+                        <td className="py-3 pl-4">
+                          <span className="block text-sm font-medium">{row.name}</span>
+                          <span className="measured block text-xs text-muted-foreground">{row.prefix}</span>
+                        </td>
+                        <td className="measured text-[13px]">{row.created ? day(row.created) : 'cấu hình'}</td>
+                        <td className="measured text-[13px]">{moment(row.last)}</td>
+                        <td><Usage days={row.days} errors={row.errors} /></td>
+                        <td className="pr-4 text-right">{row.key && <Button variant="danger" size="sm" onClick={() => revoke(row.key)}>Thu hồi</Button>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Card>
+          <Recent />
+        </div>
+        <Connect />
+      </div>
+
+      <Dialog open={creating} onClose={() => setCreating(false)}>
+        <form onSubmit={create} className="space-y-3.5">
+          <h2>Tạo key</h2>
+          <p className="leading-[22px]">Đặt tên theo hệ thống sẽ gọi Trát, để sau này biết key nào của ai.</p>
+          <input className="input" autoFocus aria-label="Tên key" value={name} aria-invalid={problem ? true : undefined}
+            onChange={(event) => { setName(event.target.value); setProblem('') }} />
+          {problem && <p role="alert" className="text-[13px] font-medium text-primary">{problem}</p>}
+          <div className="flex justify-end gap-2">
+            <Button onClick={() => setCreating(false)}>Huỷ</Button>
+            <Button variant="primary" type="submit" busy={busy}>Tạo key</Button>
+          </div>
+        </form>
+      </Dialog>
+      <Dialog open={!!created} onClose={() => setCreated(null)}>
+        <h2>Key mới: {created?.name}</h2>
+        <p className="leading-[22px]">Chép key này ngay. Trát chỉ lưu bản băm, đóng hộp này là không xem lại được nữa.</p>
+        <div className="flex items-center gap-2 rounded-lg bg-primary-tint py-2 pr-2 pl-3.5">
+          <span className="measured min-w-0 flex-1 text-sm font-medium break-all">{created?.key}</span>
+          <IconButton label="Chép key" className="hover:bg-background/60" onClick={() => created && navigator.clipboard.writeText(created.key).then(() => toast.success('Đã chép key'))}>
+            <Copy className="size-4" aria-hidden />
+          </IconButton>
+        </div>
+        <div className="flex justify-end">
+          <Button variant="primary" onClick={() => setCreated(null)}>Đã chép, đóng</Button>
+        </div>
+      </Dialog>
+    </div>
   )
 }

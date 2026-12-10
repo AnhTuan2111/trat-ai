@@ -127,3 +127,16 @@ def add_call(key_id: str, model: str, ms: int, status: int) -> None:
 def calls(model: str, since: float) -> list[dict]:
     rows = _all("select ts, ms, status from api_calls where model = ? and ts >= ? order by ts", (model, since))
     return [dict(row) for row in rows]
+
+
+def key_calls(since: float) -> list[dict]:
+    """Các lần gọi từ since, kèm key, cho cột tần suất sử dụng của từng key (issue #40)."""
+    rows = _all("select ts, key_id, status from api_calls where ts >= ? order by ts", (since,))
+    return [dict(row) for row in rows]
+
+
+def recent_calls(limit: int) -> list[dict]:
+    """Các lần gọi gần nhất kèm tên key; key cấu hình máy chủ (env) và key đã xoá không có tên trong bảng api_keys."""
+    rows = _all("select c.ts, c.key_id, k.name, c.model, c.ms, c.status from api_calls c "
+                "left join api_keys k on k.id = c.key_id order by c.ts desc limit ?", (limit,))
+    return [dict(row) for row in rows]
