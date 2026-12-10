@@ -6,6 +6,8 @@ số và ngày.
 
 Mười tác vụ của hệ thống, tác vụ nào đã làm và model ứng viên cho từng tác vụ: [models-for-tasks.md](models-for-tasks.md).
 Gợi ý lĩnh vực theo danh sách của cơ quan (issue #17): [field-suggestion.md](field-suggestion.md).
+Chatbot hỏi đáp trên kho văn bản, golden set và điểm của e5-small kèm Gemma 4 E2B (issue #35):
+[rag-chatbot.md](rag-chatbot.md).
 
 ## Đọc chữ trong dòng
 

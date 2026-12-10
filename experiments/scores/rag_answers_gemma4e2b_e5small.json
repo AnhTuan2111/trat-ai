@@ -1,0 +1,2524 @@
+[
+ {
+  "id": "q001",
+  "rag": {
+   "chunks": [
+    6136,
+    13110,
+    2855
+   ],
+   "answer": "Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc có ý kiến như sau [Đoạn 1, văn bản 218924].",
+   "sec": 4.27
+  },
+  "oracle": {
+   "chunks": [
+    6136
+   ],
+   "answer": "Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc có ý kiến như sau [Đoạn 1, văn bản 218924].",
+   "sec": 1.95
+  }
+ },
+ {
+  "id": "q002",
+  "rag": {
+   "chunks": [
+    6136,
+    13265,
+    1929
+   ],
+   "answer": "Bộ trưởng Bộ Xây dựng đã thừa ủy quyền của Thủ tướng Chính phủ, thay mặt Chính phủ ký Tờ trình số 400/TTr-CP ngày 13 tháng 7 năm 2026 gửi Quốc hội về chủ trương đầu tư Dự án. Bộ Xây dựng chịu trách nhiệm toàn diện về nội dung thiết bị, nhiên liệu và vật liệu để bảo đảm tiến độ cam kết; trường hợp không đáp ứng, ACV phân định rõ trách nhiệm của các bên liên quan, có biện pháp xử lý theo quy định của hợp đồng để bảo đảm tiến độ Dự án.",
+   "sec": 5.92
+  },
+  "oracle": {
+   "chunks": [
+    6137
+   ],
+   "answer": "Bộ trưởng Bộ Xây dựng được giao chỉ đạo tiếp thu đầy đủ ý kiến thẩm tra của Ủy ban Kinh tế và Tài chính của Quốc hội và kết luận của Ủy ban Thường vụ Quốc hội, hoàn thiện hồ sơ Báo cáo nghiên cứu tiền khả thi Dự án; phối hợp chặt chẽ với Bộ Tài chính đánh giá kỹ hiệu quả đầu tư Dự án trên cơ sở phương án huy động và bố trí nguồn vốn, khả năng cân đối vốn. [Đoạn 1, văn bản 218924]",
+   "sec": 3.68
+  }
+ },
+ {
+  "id": "q003",
+  "rag": {
+   "chunks": [
+    6136,
+    8249,
+    6137
+   ],
+   "answer": "Thủ tướng Chính phủ ký Tờ trình số 400/TTr-CP ngày 13 tháng 7 năm 2026 gửi Quốc hội về chủ trương đầu tư Dự án. (Đoạn 1, văn bản 218924)",
+   "sec": 4.0
+  },
+  "oracle": {
+   "chunks": [
+    6136
+   ],
+   "answer": "Bộ trưởng Bộ Xây dựng đã thừa ủy quyền của Thủ tướng Chính phủ, thay mặt Chính phủ ký Tờ trình số 400/TTr-CP ngày 13 tháng 7 năm 2026 gửi Quốc hội về chủ trương đầu tư Dự án.",
+   "sec": 2.34
+  }
+ },
+ {
+  "id": "q004",
+  "rag": {
+   "chunks": [
+    6160,
+    6159,
+    1928
+   ],
+   "answer": "Các bộ phải hoàn thành cấu hình, cung cấp trên Hệ thống thông tin giải quyết TTHC tập trung trước ngày 25 tháng 7 năm 2026 [Đoạn 1, văn bản 218935].",
+   "sec": 3.23
+  },
+  "oracle": {
+   "chunks": [
+    6160
+   ],
+   "answer": "Trước ngày 25 tháng 7 năm 2026 [Đoạn 1, văn bản 218935].",
+   "sec": 1.41
+  }
+ },
+ {
+  "id": "q005",
+  "rag": {
+   "chunks": [
+    6160,
+    6159,
+    12608
+   ],
+   "answer": "Các bộ Công Thương, Nông nghiệp và Môi trường, Nội vụ, Xây dựng, Y tế thực hiện phương án phân cấp triệt để đối với các TTHC theo Báo cáo số 521/BC-BTP [Đoạn 1, văn bản 218935].",
+   "sec": 3.93
+  },
+  "oracle": {
+   "chunks": [
+    6160
+   ],
+   "answer": "Các bộ Công Thương, Nông nghiệp và Môi trường, Nội vụ, Xây dựng, Y tế thực hiện phương án phân cấp triệt để đối với các TTHC theo Báo cáo số 521/BC-BTP [Đoạn 1, văn bản 218935].",
+   "sec": 2.29
+  }
+ },
+ {
+  "id": "q006",
+  "rag": {
+   "chunks": [
+    6160,
+    6159,
+    5449
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.13
+  },
+  "oracle": {
+   "chunks": [
+    6159
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 1.02
+  }
+ },
+ {
+  "id": "q007",
+  "rag": {
+   "chunks": [
+    13126,
+    13125,
+    11756
+   ],
+   "answer": "Chủ tịch Ủy ban nhân dân cấp tỉnh có trách nhiệm sau đây: a) Niêm yết công khai và hướng dẫn các quy định về việc cấp giấy phép; b) Xem xét tính hợp lệ, hợp pháp của hồ sơ xin cấp giấy phép cho những hoạt động quy định tại khoản 1 Điều này; c) Cấp giấy phép hoặc trả lời bằng văn bản đối với những trường hợp chưa đủ điều kiện để cấp giấy phép hoặc không cấp giấy phép trong thời hạn không quá hai mươi ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; d) Kiểm tra việc thực hiện theo giấy phép và những hoạt động không có giấy phép, đình chỉ hoạt động, thu hồi giấy phép khi người được cấp giấy phép vi phạm quy định của Luật này; đ) Giải quyết khiếu nại, tố cáo về việc cấp giấy phép theo quy định của pháp luật về khiếu nại, tố cáo. (văn bản 219885)",
+   "sec": 6.57
+  },
+  "oracle": {
+   "chunks": [
+    6160
+   ],
+   "answer": "Ủy ban nhân dân các tỉnh, thành phố tổ chức rà soát toàn diện các hồ sơ, yêu cầu giải quyết công việc đang thực hiện nhưng chưa được chuẩn hóa hoặc còn phát sinh “giấy phép con”, các quy trình, giấy tờ ngoài quy định; tổng hợp, phân loại và đề xuất cấp có thẩm quyền phương án xử lý, làm cơ sở hoàn thiện. [Đoạn 1, văn bản 218935]",
+   "sec": 3.02
+  }
+ },
+ {
+  "id": "q008",
+  "rag": {
+   "chunks": [
+    6347,
+    6346,
+    6561
+   ],
+   "answer": "Chỉ thị số 17/CT-TTg ngày 19/6/2018 của Thủ tướng Chính phủ về tăng cường đấu tranh chống buôn lậu, gian lận thương mại, sản xuất, kinh doanh hàng giả, hàng kém chất lượng thuộc nhóm hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền. [Đoạn 1, văn bản 219054; Đoạn 2, văn bản 219054]",
+   "sec": 5.0
+  },
+  "oracle": {
+   "chunks": [
+    6347
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 0.96
+  }
+ },
+ {
+  "id": "q009",
+  "rag": {
+   "chunks": [
+    6347,
+    6348,
+    6346
+   ],
+   "answer": "Kết quả thực hiện công tác chống buôn lậu, gian lận thương mại và hàng giả đối với các mặt hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền thành mục riêng trong báo cáo kết quả công tác hàng năm, báo cáo đột xuất khi cần (Đoạn 2, văn bản 219054).",
+   "sec": 3.79
+  },
+  "oracle": {
+   "chunks": [
+    6348
+   ],
+   "answer": "Kết quả thực hiện công tác chống buôn lậu, gian lận thương mại và hàng giả đối với các mặt hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền thành mục riêng trong báo cáo kết quả công tác hàng năm, báo cáo đột xuất khi cần. [Đoạn 1, văn bản 219054]",
+   "sec": 2.4
+  }
+ },
+ {
+  "id": "q010",
+  "rag": {
+   "chunks": [
+    6560,
+    6561,
+    11012
+   ],
+   "answer": "Bộ Công an, Ban Chỉ đạo chống buôn lậu, gian lận thương mại và hàng giả Thành phố Hải Phòng được chỉ đạo tiếp tục phối hợp chặt chẽ với các lực lượng chức năng điều tra, làm rõ trách nhiệm của các tổ chức, cá nhân có liên quan để xử lý theo quy định của pháp luật [Đoạn 2, văn bản 219146].",
+   "sec": 3.79
+  },
+  "oracle": {
+   "chunks": [
+    6561
+   ],
+   "answer": "Bộ Công an, Ban Chỉ đạo chống buôn lậu, gian lận thương mại và hàng giả Thành phố Hải Phòng chỉ đạo Cục Cảnh sát phòng chống tội phạm về môi trường và Công an Thành phố Hải Phòng tiếp tục phối hợp chặt chẽ với các lực lượng chức năng điều tra, làm rõ trách nhiệm của các tổ chức, cá nhân có liên quan để xử lý theo quy định của pháp luật [Đoạn 1, văn bản 219146].",
+   "sec": 2.88
+  }
+ },
+ {
+  "id": "q011",
+  "rag": {
+   "chunks": [
+    6560,
+    6561,
+    11011
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.44
+  },
+  "oracle": {
+   "chunks": [
+    6560,
+    6561,
+    11011
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.22
+  }
+ },
+ {
+  "id": "q012",
+  "rag": {
+   "chunks": [
+    6561,
+    6562,
+    6560
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.04
+  },
+  "oracle": {
+   "chunks": [
+    6347,
+    6561
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.59
+  }
+ },
+ {
+  "id": "q013",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Bộ Tài chính có trách nhiệm công bố kết quả Tổng kiểm kê tại thời điểm ngày 01 tháng 01 năm 2026 theo quy định chậm nhất tháng 10 năm 2026 [Đoạn 1, văn bản 219653].",
+   "sec": 3.34
+  },
+  "oracle": {
+   "chunks": [
+    8177
+   ],
+   "answer": "Bộ Tài chính có trách nhiệm công bố kết quả Tổng kiểm kê tại thời điểm ngày 01 tháng 01 năm 2026 theo quy định chậm nhất tháng 10 năm 2026 [Đoạn 1, văn bản 219653].",
+   "sec": 2.02
+  }
+ },
+ {
+  "id": "q014",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Tổng kiểm kê tài sản công năm 2026 lấy số liệu tại thời điểm ngày 01 tháng 01 năm 2026 [Đoạn 2, văn bản 219653; Đoạn 3, văn bản 219653].",
+   "sec": 2.41
+  },
+  "oracle": {
+   "chunks": [
+    8176
+   ],
+   "answer": "Tổng kiểm kê tài sản công năm 2026 lấy số liệu tại thời điểm 0h00 ngày 01 tháng 01 năm 2026 [Đoạn 1, văn bản 219653].",
+   "sec": 1.86
+  }
+ },
+ {
+  "id": "q015",
+  "rag": {
+   "chunks": [
+    8177,
+    8178,
+    8176
+   ],
+   "answer": "Bộ Tài chính có trách nhiệm báo cáo Thủ tướng Chính phủ trước ngày 10 tháng 10 năm 2026.",
+   "sec": 2.66
+  },
+  "oracle": {
+   "chunks": [
+    8176,
+    8178
+   ],
+   "answer": "Phó Thủ tướng Chính phủ Nguyễn Văn Thắng giao Bộ Tài chính báo cáo Thủ tướng Chính phủ trước ngày 10 tháng 10 năm 2026. [Đoạn 1, văn bản 219653]",
+   "sec": 2.54
+  }
+ },
+ {
+  "id": "q016",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 1.51
+  },
+  "oracle": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.27
+  }
+ },
+ {
+  "id": "q017",
+  "rag": {
+   "chunks": [
+    12607,
+    8226,
+    8227
+   ],
+   "answer": "Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp; Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng; Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV); Dự án Luật Quản lý, phát triển đô thị. [Đoạn 2, văn bản 219686]",
+   "sec": 3.99
+  },
+  "oracle": {
+   "chunks": [
+    8226
+   ],
+   "answer": "Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp; Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng; Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV); Dự án Luật Quản lý, phát triển đô thị. [Đoạn 1, văn bản 219686]",
+   "sec": 2.59
+  }
+ },
+ {
+  "id": "q018",
+  "rag": {
+   "chunks": [
+    8227,
+    12607,
+    8225
+   ],
+   "answer": "Bộ Tư pháp phải trình Thủ tướng Chính phủ trước ngày 20 tháng 10 năm 2026 [Đoạn 1, văn bản 219686].",
+   "sec": 2.73
+  },
+  "oracle": {
+   "chunks": [
+    8227
+   ],
+   "answer": "Bộ Tư pháp phải trình Thủ tướng Chính phủ trước ngày 20 tháng 10 năm 2026 [Đoạn 1, văn bản 219686].",
+   "sec": 1.71
+  }
+ },
+ {
+  "id": "q019",
+  "rag": {
+   "chunks": [
+    8225,
+    8227,
+    12607
+   ],
+   "answer": "Các đề xuất xây dựng luật, pháp lệnh, nghị quyết phải rõ vấn đề cần giải quyết, phạm vi điều chỉnh, các chính sách chủ yếu, nguồn lực và khả năng tổ chức thực hiện [Đoạn 1, văn bản 219686].",
+   "sec": 3.08
+  },
+  "oracle": {
+   "chunks": [
+    8225
+   ],
+   "answer": "Các đề xuất xây dựng luật, pháp lệnh, nghị quyết phải rõ vấn đề cần giải quyết, phạm vi điều chỉnh, các chính sách chủ yếu, nguồn lực và khả năng tổ chức thực hiện [Đoạn 1, văn bản 219686].",
+   "sec": 1.83
+  }
+ },
+ {
+  "id": "q020",
+  "rag": {
+   "chunks": [
+    13259,
+    13252,
+    13261
+   ],
+   "answer": "Tổng Công ty Cảng hàng không Việt Nam đề xuất thành lập Hội đồng kiểm định chất lượng vật tư, vật liệu, trang thiết bị cho Dự án thành phần 3 thuộc Dự án Cảng hàng không quốc tế Long Thành giai đoạn 1 [Đoạn 2, văn bản 220201].",
+   "sec": 3.55
+  },
+  "oracle": {
+   "chunks": [
+    13252
+   ],
+   "answer": "Tổng Công ty Cảng hàng không Việt Nam đề xuất thành lập Hội đồng kiểm định chất lượng vật tư, vật liệu, trang thiết bị do điều chỉnh thông số so với hợp đồng tại Dự án thành phần 3 thuộc Dự án Cảng hàng không quốc tế Long Thành giai đoạn 1 [Đoạn 1, văn bản 220201].",
+   "sec": 2.29
+  }
+ },
+ {
+  "id": "q021",
+  "rag": {
+   "chunks": [
+    13253,
+    13261,
+    13260
+   ],
+   "answer": "Cảng hàng không quốc tế Long Thành giai đoạn 1 phải đưa vào vận hành, khai thác trước ngày 31 tháng 12 năm 2026 [Đoạn 2, văn bản 220210].",
+   "sec": 3.28
+  },
+  "oracle": {
+   "chunks": [
+    13261
+   ],
+   "answer": "Cảng hàng không quốc tế Long Thành giai đoạn 1 phải đưa vào vận hành, khai thác trước ngày 31 tháng 12 năm 2026 [Đoạn 1, văn bản 220210].",
+   "sec": 1.95
+  }
+ },
+ {
+  "id": "q022",
+  "rag": {
+   "chunks": [
+    13261,
+    13253,
+    13263
+   ],
+   "answer": "Rà soát kỹ khối lượng còn lại của các gói thầu, đặc biệt tại các gói thầu có nguy cơ không hoàn thành đúng tiến độ [Đoạn 3, văn bản 220210]",
+   "sec": 3.3
+  },
+  "oracle": {
+   "chunks": [
+    13266
+   ],
+   "answer": "Gói 4.8. Giao thông nội cảng và hạ tầng kỹ thuật; gói 5.10. Nhà ga hành khách; gói 7.8. Nhà ga hàng hóa số 1 và các công trình phụ trợ; gói 11.5. Nhà để xe. [Đoạn 1, văn bản 220210]",
+   "sec": 2.32
+  }
+ },
+ {
+  "id": "q023",
+  "rag": {
+   "chunks": [
+    13260,
+    13253,
+    13261
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.49
+  },
+  "oracle": {
+   "chunks": [
+    13267
+   ],
+   "answer": "Tổng Công ty hàng không Việt Nam khẩn trương hoàn thành các thủ tục chuẩn bị đầu tư xây dựng các công trình đã được giao, bao gồm: Hangar số 2, ga hàng hoá số 2, ga hàng hoá chuyển phát nhanh và 04 kho hàng (từ số 5 đến số 8) [Đoạn 1, văn bản 220210].",
+   "sec": 2.51
+  }
+ },
+ {
+  "id": "q024",
+  "rag": {
+   "chunks": [
+    13260,
+    13253,
+    13261
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.46
+  },
+  "oracle": {
+   "chunks": [
+    13253,
+    13260
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.8
+  }
+ },
+ {
+  "id": "q025",
+  "rag": {
+   "chunks": [
+    13253,
+    1886,
+    13252
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.66
+  },
+  "oracle": {
+   "chunks": [
+    13252,
+    13259
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.72
+  }
+ },
+ {
+  "id": "q026",
+  "rag": {
+   "chunks": [
+    13260,
+    13253,
+    13259
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.4
+  },
+  "oracle": {
+   "chunks": [
+    13260,
+    13253,
+    13259
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.22
+  }
+ },
+ {
+  "id": "q027",
+  "rag": {
+   "chunks": [
+    13479,
+    13478,
+    13483
+   ],
+   "answer": "Hệ thống giám định ADN công nghệ mới trước mắt tập trung hoàn thành tại Viện Pháp y Quân đội trước ngày 15 tháng 12 năm 2026 [Đoạn 1, văn bản 220361; Đoạn 2, văn bản 220361].",
+   "sec": 3.37
+  },
+  "oracle": {
+   "chunks": [
+    13478
+   ],
+   "answer": "Hệ thống giám định ADN công nghệ mới trước mắt tập trung hoàn thành tại Viện Pháp y Quân đội trước ngày 15 tháng 12 năm 2026 [Đoạn 1, văn bản 220361].",
+   "sec": 1.95
+  }
+ },
+ {
+  "id": "q028",
+  "rag": {
+   "chunks": [
+    13475,
+    13481,
+    13477
+   ],
+   "answer": "Tập đoàn Vingroup tài trợ, cải tạo hạ tầng phòng sạch và cung ứng trang thiết bị giám định ADN công nghệ mới [Đoạn 1, văn bản 220361].",
+   "sec": 2.92
+  },
+  "oracle": {
+   "chunks": [
+    13475
+   ],
+   "answer": "Tập đoàn Vingroup tài trợ, cải tạo hạ tầng phòng sạch và cung ứng trang thiết bị giám định ADN công nghệ mới [Đoạn 1, văn bản 220361].",
+   "sec": 2.0
+  }
+ },
+ {
+  "id": "q029",
+  "rag": {
+   "chunks": [
+    13475,
+    13481,
+    13482
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.06
+  },
+  "oracle": {
+   "chunks": [
+    13482
+   ],
+   "answer": "Pháp y Quân đội (Bộ Quốc phòng), Khoa học hình sự (Bộ Công an), Pháp y Quốc gia (Bộ Y tế) và Sinh học (Viện Hàn lâm Khoa học và Công nghệ Việt Nam) [Đoạn 1, văn bản 220361].",
+   "sec": 2.14
+  }
+ },
+ {
+  "id": "q030",
+  "rag": {
+   "chunks": [
+    13481,
+    13475,
+    13482
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.04
+  },
+  "oracle": {
+   "chunks": [
+    13480,
+    13481
+   ],
+   "answer": "Bộ Quốc phòng chủ trì, phối hợp với các Bộ, cơ quan: Y tế, Công an, Tài chính, Nội vụ và Viện Hàn lâm Khoa học và Công nghệ Việt Nam khẩn trương hoàn thiện, ban hành Thông tư thay thế Thông tư số 119/2023/TT-BQP, trong đó quy định rõ quy trình giám định ADN công nghệ mới, quy trình xử lý mẫu thân nhân và định mức kinh tế - kỹ thuật làm cơ sở để các đơn vị giám định tổ chức mua sắm hóa chất, sinh phẩm, vật tư tiêu hao… cho công tác giám định (văn bản 220361).",
+   "sec": 4.29
+  }
+ },
+ {
+  "id": "q031",
+  "rag": {
+   "chunks": [
+    13481,
+    13475,
+    13477
+   ],
+   "answer": "Bộ Công an chỉ đạo Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06) phối hợp với Bộ Nội vụ, Viện Hàn lâm Khoa học và Công nghệ Việt Nam và các cơ sở giám định khẩn trương thiết lập cơ chế kết nối, chia sẻ, đồng bộ dữ liệu ADN; cung cấp đầy đủ dữ liệu ADN gốc và thông tin thân nhân liệt sĩ kèm 3 thông báo kết quả đối khớp cho các cơ sở giám định để trực tiếp đối chiếu, thẩm định chuyên môn và ban hành kết luận giám định cuối cùng; hoàn thành trong tháng 12 năm 2026 [Đoạn 1, văn bản 220361].",
+   "sec": 4.46
+  },
+  "oracle": {
+   "chunks": [
+    13481
+   ],
+   "answer": "Bộ Công an chỉ đạo Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06) phối hợp với Bộ Nội vụ, Viện Hàn lâm Khoa học và Công nghệ Việt Nam và các cơ sở giám định khẩn trương thiết lập cơ chế kết nối, chia sẻ, đồng bộ dữ liệu ADN; cung cấp đầy đủ dữ liệu ADN gốc và thông tin thân nhân liệt sĩ kèm 3 thông báo kết quả đối khớp cho các cơ sở giám định để trực tiếp đối chiếu, thẩm định chuyên môn và ban hành kết luận giám định cuối cùng; hoàn thành trong tháng 12 năm 2026. [Đoạn 1, văn bản 220361]",
+   "sec": 3.79
+  }
+ },
+ {
+  "id": "q032",
+  "rag": {
+   "chunks": [
+    13477,
+    13475,
+    13481
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.12
+  },
+  "oracle": {
+   "chunks": [
+    13477,
+    13475,
+    13481
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.22
+  }
+ },
+ {
+  "id": "q033",
+  "rag": {
+   "chunks": [
+    12607,
+    8232,
+    8227
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.29
+  },
+  "oracle": {
+   "chunks": [
+    8231
+   ],
+   "answer": "Chương trình lập pháp năm 2027 trình Quốc hội xem xét, thông qua tại Kỳ họp thứ 3, Quốc hội khóa XVI đối với 09 dự án luật. [Đoạn 1, văn bản 219690]",
+   "sec": 2.19
+  }
+ },
+ {
+  "id": "q034",
+  "rag": {
+   "chunks": [
+    8866,
+    11789,
+    8245
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.99
+  },
+  "oracle": {
+   "chunks": [
+    8243
+   ],
+   "answer": "Chính phủ Ủy ban Khoa học, Công nghệ và Môi trường của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội Tháng 7/2027 [Đoạn 1, văn bản 219690]",
+   "sec": 1.98
+  }
+ },
+ {
+  "id": "q035",
+  "rag": {
+   "chunks": [
+    8231,
+    8242,
+    3138
+   ],
+   "answer": "Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Viện kiểm sát nhân dân do Viện kiểm sát nhân dân tối cao trình. [Đoạn 2, văn bản 219690]",
+   "sec": 3.47
+  },
+  "oracle": {
+   "chunks": [
+    8242
+   ],
+   "answer": "Viện kiểm sát nhân dân tối cao trình [Đoạn 1, văn bản 219690]",
+   "sec": 1.44
+  }
+ },
+ {
+  "id": "q036",
+  "rag": {
+   "chunks": [
+    8242,
+    8245,
+    8232
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.27
+  },
+  "oracle": {
+   "chunks": [
+    8232,
+    8243
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.61
+  }
+ },
+ {
+  "id": "q037",
+  "rag": {
+   "chunks": [
+    8227,
+    12607,
+    8225
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.3
+  },
+  "oracle": {
+   "chunks": [
+    8231,
+    8232,
+    8226
+   ],
+   "answer": "Chương trình lập pháp năm 2027 trình Quốc hội xem xét, thông qua 09 dự án luật (Đoạn 1, văn bản 219690).\n\nCác dự án luật chưa được đưa vào Chương trình lập pháp năm 2027 bao gồm 04 dự án Luật sau:\n1. Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp.\n2. Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng.\n3. Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV).\n4. Dự án Luật Quản lý, phát triển đô thị (Đoạn 3, văn bản 219686).",
+   "sec": 5.89
+  }
+ },
+ {
+  "id": "q038",
+  "rag": {
+   "chunks": [
+    6086,
+    6096,
+    6090
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn",
+   "sec": 2.09
+  },
+  "oracle": {
+   "chunks": [
+    6088
+   ],
+   "answer": "GRDP 6 tháng đầu năm của Thành phố chỉ đạt 8,33% (thấp hơn 1,3 điểm % so với kịch bản là 9,62%) [Đoạn 1, văn bản 218914].",
+   "sec": 2.15
+  }
+ },
+ {
+  "id": "q039",
+  "rag": {
+   "chunks": [
+    6096,
+    6090,
+    6094
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.2
+  },
+  "oracle": {
+   "chunks": [
+    6087
+   ],
+   "answer": "Trong 6 tháng Thành phố đã đón 4,3 triệu lượt khách, doanh thu du lịch đạt 10.300 tỷ đồng [Đoạn 1, văn bản 218914].",
+   "sec": 2.13
+  }
+ },
+ {
+  "id": "q040",
+  "rag": {
+   "chunks": [
+    6086,
+    6089,
+    6088
+   ],
+   "answer": "Bốn điểm nghẽn cần tập trung xử lý là: (i) giải ngân vốn đầu tư công mới đạt 30,3% kế hoạch; (ii) các dự án công nghiệp động lực chậm tiến độ; sản xuất điện giảm 21,1%; tỷ lệ lấp đầy Khu kinh tế, Khu Công nghiệp còn thấp; (iii) hạ tầng phục vụ du lịch chưa được đầu tư đồng bộ; (iv) hoạt động sản xuất kinh doanh của người dân, doanh nghiệp tiềm ẩn nhiều rủi ro về giá nguyên vật liệu, nhân công, giải phóng mặt bằng, tiếp cận tín dụng. [Đoạn 2, văn bản 218914]",
+   "sec": 5.1
+  },
+  "oracle": {
+   "chunks": [
+    6089
+   ],
+   "answer": "Bốn điểm nghẽn cần tập trung xử lý là: (i) giải ngân vốn đầu tư công mới đạt 30,3% kế hoạch; (ii) các dự án công nghiệp động lực chậm tiến độ; sản xuất điện giảm 21,1%; tỷ lệ lấp đầy Khu kinh tế, Khu Công nghiệp còn thấp; (iii) hạ tầng phục vụ du lịch chưa được đầu tư đồng bộ; (iv) hoạt động sản xuất kinh doanh của người dân, doanh nghiệp tiềm ẩn nhiều rủi ro về giá nguyên vật liệu, nhân công, giải phóng mặt bằng, tiếp cận tín dụng. [Đoạn 1, văn bản 218914]",
+   "sec": 3.92
+  }
+ },
+ {
+  "id": "q041",
+  "rag": {
+   "chunks": [
+    6090,
+    12658,
+    6106
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.02
+  },
+  "oracle": {
+   "chunks": [
+    6098
+   ],
+   "answer": "Khởi công Khu công nghiệp VSIP trong tháng 9 năm 2026 [Đoạn 1, văn bản 218914].",
+   "sec": 1.57
+  }
+ },
+ {
+  "id": "q042",
+  "rag": {
+   "chunks": [
+    6085,
+    6100,
+    6090
+   ],
+   "answer": "Thành phố Huế phải hoàn thành xây dựng 2 Trường Phổ thông nội trú trên địa bàn trước ngày 30 tháng 8 năm 2026 [Đoạn 2, văn bản 218914].",
+   "sec": 3.23
+  },
+  "oracle": {
+   "chunks": [
+    6100
+   ],
+   "answer": "Trước ngày 30 tháng 8 năm 2026 [Đoạn 1, văn bản 218914].",
+   "sec": 1.44
+  }
+ },
+ {
+  "id": "q043",
+  "rag": {
+   "chunks": [
+    6107,
+    6108,
+    6109
+   ],
+   "answer": "Bộ Nông nghiệp và Môi trường nghiên cứu, xử lý kiến nghị của Thành phố theo chỉ đạo của Lãnh đạo Chính phủ tại Công văn số 6921/VPCP-NN ngày 16 tháng 7 năm 2026, thống nhất với Ủy ban nhân dân thành phố Huế và thành phố Đà Nẵng, các cơ quan liên quan phương án xử lý, báo cáo cấp có thẩm quyền xem xét, quyết định trước ngày 15 tháng 8 năm 2026 [Đoạn 1, văn bản 218914; Đoạn 2, văn bản 218914].",
+   "sec": 5.3
+  },
+  "oracle": {
+   "chunks": [
+    6107,
+    6108
+   ],
+   "answer": "Bộ Nông nghiệp và Môi trường nghiên cứu, xử lý kiến nghị của Thành phố theo chỉ đạo của Lãnh đạo Chính phủ tại Công văn số 6921/VPCP-NN ngày 16 tháng 7 năm 2026, thống nhất với Ủy ban nhân dân thành phố Huế và thành phố Đà Nẵng, các cơ quan liên quan phương án xử lý, báo cáo cấp có thẩm quyền. Việc xem xét, quyết định được thực hiện trước ngày 15 tháng 8 năm 2026.",
+   "sec": 2.79
+  }
+ },
+ {
+  "id": "q044",
+  "rag": {
+   "chunks": [
+    6090,
+    6086,
+    6097
+   ],
+   "answer": "Huế phấn đấu cả năm 2026 đón 7,3 đến 7,5 triệu lượt khách [Đoạn 3, văn bản 218914].",
+   "sec": 2.98
+  },
+  "oracle": {
+   "chunks": [
+    6085,
+    6096
+   ],
+   "answer": "Theo kết luận của Phó Thủ tướng Chính phủ Lê Tiến Châu, phấn đấu cả năm đón 7,3 đến 7,5 triệu lượt khách trong mùa cao điểm hè và chuỗi sự kiện Festival Huế 2026. (Đoạn 2, văn bản 218914)",
+   "sec": 3.11
+  }
+ },
+ {
+  "id": "q045",
+  "rag": {
+   "chunks": [
+    6094,
+    6089,
+    6090
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.07
+  },
+  "oracle": {
+   "chunks": [
+    6100
+   ],
+   "answer": "542 cơ sở nhà, đất dôi dư [Đoạn 1, văn bản 218914]",
+   "sec": 1.38
+  }
+ },
+ {
+  "id": "q046",
+  "rag": {
+   "chunks": [
+    6100,
+    6085,
+    6102
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.03
+  },
+  "oracle": {
+   "chunks": [
+    6100,
+    6085,
+    6102
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.22
+  }
+ },
+ {
+  "id": "q047",
+  "rag": {
+   "chunks": [
+    6341,
+    55,
+    57
+   ],
+   "answer": "Người trực tiếp tham gia giải quyết vụ việc tranh chấp đầu tư quốc tế được hỗ trợ tối đa 300% mức lương theo hệ số lương hiện hưởng (không bao gồm phụ cấp) [Đoạn 1, văn bản 219053].",
+   "sec": 3.77
+  },
+  "oracle": {
+   "chunks": [
+    6341
+   ],
+   "answer": "Người trực tiếp tham gia giải quyết vụ việc tranh chấp đầu tư quốc tế được hỗ trợ tối đa 300% mức lương theo hệ số lương hiện hưởng (không bao gồm phụ cấp) [Đoạn 1, văn bản 219053].",
+   "sec": 2.17
+  }
+ },
+ {
+  "id": "q048",
+  "rag": {
+   "chunks": [
+    6340,
+    8224,
+    8227
+   ],
+   "answer": "Bộ Tư pháp phải trình Thủ tướng Chính phủ trước ngày 20 tháng 10 năm 2026 [Đoạn 3, văn bản 219686].",
+   "sec": 3.08
+  },
+  "oracle": {
+   "chunks": [
+    6344
+   ],
+   "answer": "Bộ Tư pháp phải trình Thủ tướng Chính phủ trước ngày 03 tháng 8 năm 2026 để ký ban hành. [Đoạn 1, văn bản 219053]",
+   "sec": 2.37
+  }
+ },
+ {
+  "id": "q049",
+  "rag": {
+   "chunks": [
+    6340,
+    6343,
+    6341
+   ],
+   "answer": "Bộ Tài chính đã được tiếp thu ý kiến sau: (i) Bỏ điểm c và điểm d khoản 2 Điều 24 dự thảo Nghị định về việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí ngân sách nhà nước cho công tác phòng ngừa, giải quyết tranh chấp đầu tư quốc tế [Đoạn 2, văn bản 219053].",
+   "sec": 4.42
+  },
+  "oracle": {
+   "chunks": [
+    6343
+   ],
+   "answer": "Bộ Tài chính đã tiếp thu ý kiến sau: (i) Bỏ điểm c và điểm d khoản 2 Điều 24 dự thảo Nghị định về việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí ngân sách nhà nước cho công tác phòng ngừa, giải quyết tranh chấp đầu tư quốc tế.",
+   "sec": 2.29
+  }
+ },
+ {
+  "id": "q050",
+  "rag": {
+   "chunks": [
+    8224,
+    8223,
+    8230
+   ],
+   "answer": "Nghị quyết số 20/2026/UBTVQH16 là Nghị quyết Chương trình lập pháp năm 2027 [Đoạn 2, văn bản 219686; Đoạn 3, văn bản 219690].",
+   "sec": 4.23
+  },
+  "oracle": {
+   "chunks": [
+    6339,
+    8230
+   ],
+   "answer": "Nghị quyết số 20/2026/QH16 về cơ chế phối hợp, chính sách đặc thù nâng cao hiệu quả phòng ngừa và giải quyết tranh chấp đầu tư quốc tế [Đoạn 1, văn bản 219053]; Nghị quyết số: 20/2026/UBTVQH16 [Đoạn 2, văn bản 219690].",
+   "sec": 3.81
+  }
+ },
+ {
+  "id": "q051",
+  "rag": {
+   "chunks": [
+    6565,
+    6564,
+    6566
+   ],
+   "answer": "Đến năm 2030 đưa vào sử dụng trên 5.000km đường bộ cao tốc [Đoạn 1, văn bản 219167], [Đoạn 2, văn bản 219167], [Đoạn 3, văn bản 219167].",
+   "sec": 3.55
+  },
+  "oracle": {
+   "chunks": [
+    6564
+   ],
+   "answer": "Đến năm 2030 đưa vào sử dụng trên 5.000km đường bộ cao tốc [Đoạn 1, văn bản 219167].",
+   "sec": 2.13
+  }
+ },
+ {
+  "id": "q052",
+  "rag": {
+   "chunks": [
+    6568,
+    6567,
+    6565
+   ],
+   "answer": "Hội nghị xúc tiến đầu tư được tổ chức vào đầu tháng 10 năm 2026 [Đoạn 1, văn bản 219167].",
+   "sec": 3.11
+  },
+  "oracle": {
+   "chunks": [
+    6568
+   ],
+   "answer": "Hội nghị xúc tiến đầu tư các dự án đường bộ cao tốc được tổ chức vào đầu tháng 10 năm 2026 [Đoạn 1, văn bản 219167].",
+   "sec": 1.65
+  }
+ },
+ {
+  "id": "q053",
+  "rag": {
+   "chunks": [
+    6567,
+    6566,
+    6565
+   ],
+   "answer": "Đối với các tuyến cao tốc có quy mô 4 làn xe: không bố trí toàn bộ vốn đầu tư công cho các dự án có khả năng huy động được nguồn vốn tư nhân. (Đoạn 1, văn bản 219167)",
+   "sec": 3.67
+  },
+  "oracle": {
+   "chunks": [
+    6567
+   ],
+   "answer": "Bộ Xây dựng, các địa phương là cơ quan chủ quản dự án chủ trì, phối hợp với các bộ, cơ quan liên quan căn cứ nhu cầu vận tải, nghiên cứu phương án đầu tư mở rộng, nâng cấp một số đoạn tuyến bảo đảm quy chuẩn, quy hoạch để quyết định theo thẩm quyền hoặc báo cáo cấp có thẩm quyền quyết định đầu tư nếu huy động được nguồn vốn tư nhân; không bố trí toàn bộ vốn đầu tư công cho các dự án có khả năng huy động được nguồn vốn tư nhân.",
+   "sec": 4.05
+  }
+ },
+ {
+  "id": "q054",
+  "rag": {
+   "chunks": [
+    6569,
+    6468,
+    6568
+   ],
+   "answer": "Bộ Tài chính được giao đàm phán với các cơ quan có thẩm quyền của Trung Quốc thúc đẩy việc thu xếp nguồn vốn vay với lãi suất ưu đãi để triển khai Dự án tuyến đường sắt Lào Cai [Đoạn 3, văn bản 219167].",
+   "sec": 5.08
+  },
+  "oracle": {
+   "chunks": [
+    6569
+   ],
+   "answer": "Bộ Tài chính được giao đàm phán với Trung Quốc để thu xếp nguồn vốn vay với lãi suất ưu đãi để triển khai Dự án tuyến đường sắt Lào Cai - Hà Nội - Hải Phòng [Đoạn 1, văn bản 219167].",
+   "sec": 2.99
+  }
+ },
+ {
+  "id": "q055",
+  "rag": {
+   "chunks": [
+    6100,
+    13135,
+    6565
+   ],
+   "answer": "Kết luận số 18-KL/TW được ban hành ngày 04 tháng 4 năm 2026 [Đoạn 3, văn bản 219167].",
+   "sec": 3.44
+  },
+  "oracle": {
+   "chunks": [
+    6092,
+    6564
+   ],
+   "answer": "Kết luận số 18-KL/TW được ban hành ngày 04 tháng 4 năm 2026 [Đoạn 2, văn bản 219167].",
+   "sec": 3.18
+  }
+ },
+ {
+  "id": "q056",
+  "rag": {
+   "chunks": [
+    6578,
+    6577,
+    8115
+   ],
+   "answer": "Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo được giải thể theo Quyết định số 177/QĐ-TTg ngày 14 tháng 02 năm 2024 của Thủ tướng Chính phủ [Đoạn 1, văn bản 219282]. Quyết định này có hiệu lực thi hành kể từ ngày ký ban hành [Đoạn 1, văn bản 219282].",
+   "sec": 6.09
+  },
+  "oracle": {
+   "chunks": [
+    6578
+   ],
+   "answer": "Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo được giải thể theo Quyết định số 177/QĐ-TTg ngày 14 tháng 02 năm 2024 của Thủ tướng Chính phủ. Quyết định này có hiệu lực thi hành kể từ ngày ký ban hành. [Đoạn 1, văn bản 219282]",
+   "sec": 3.82
+  }
+ },
+ {
+  "id": "q057",
+  "rag": {
+   "chunks": [
+    6578,
+    6577,
+    8467
+   ],
+   "answer": "Bộ trưởng Bộ Khoa học và Công nghệ ký quyết định giải thể Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo ngày 26 tháng 8 năm 2026 [Đoạn 2, văn bản 219282].",
+   "sec": 4.46
+  },
+  "oracle": {
+   "chunks": [
+    6577,
+    6579
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.72
+  }
+ },
+ {
+  "id": "q058",
+  "rag": {
+   "chunks": [
+    13107,
+    13106,
+    13105
+   ],
+   "answer": "Vườn quốc gia Cát Tiên được chuyển giao từ Cục Lâm nghiệp và Kiểm lâm, Bộ Nông nghiệp và Môi trường về Ủy ban nhân dân thành phố Đồng Nai quản lý [Đoạn 2, văn bản 220117].",
+   "sec": 3.76
+  },
+  "oracle": {
+   "chunks": [
+    13106
+   ],
+   "answer": "Vườn quốc gia Cát Tiên được chuyển giao từ Bộ Nông nghiệp và Môi trường về Ủy ban nhân dân thành phố Đồng Nai quản lý [Đoạn 1, văn bản 220117].",
+   "sec": 2.03
+  }
+ },
+ {
+  "id": "q059",
+  "rag": {
+   "chunks": [
+    13107,
+    13105,
+    13106
+   ],
+   "answer": "Chủ trì, phối hợp với Ủy ban nhân dân tỉnh Lâm Đồng quản lý thống nhất toàn bộ diện tích, ranh giới Vườn quốc gia Cát Tiên, bao gồm phần diện tích thuộc địa giới hành chính tỉnh Lâm Đồng, bảo đảm tuân thủ quy định của pháp luật về lâm nghiệp, đất đai, tài nguyên, tài sản công, đầu tư, ngân sách nhà nước và pháp luật khác có liên quan trong thời gian chưa có quyết định của cấp có thẩm quyền về điều chỉnh địa giới hành chính giữa thành phố Đồng Nai và tỉnh Lâm Đồng [Đoạn 1, văn bản 220117].",
+   "sec": 7.71
+  },
+  "oracle": {
+   "chunks": [
+    13107
+   ],
+   "answer": "Chủ trì, phối hợp với Ủy ban nhân dân tỉnh Lâm Đồng quản lý thống nhất toàn bộ diện tích, ranh giới Vườn quốc gia Cát Tiên, bao gồm phần diện tích thuộc địa giới hành chính tỉnh Lâm Đồng. [Đoạn 1, văn bản 220117]",
+   "sec": 2.45
+  }
+ },
+ {
+  "id": "q060",
+  "rag": {
+   "chunks": [
+    13107,
+    13105,
+    13106
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.46
+  },
+  "oracle": {
+   "chunks": [
+    13107,
+    13105,
+    13106
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.25
+  }
+ },
+ {
+  "id": "q061",
+  "rag": {
+   "chunks": [
+    13107,
+    13106,
+    13105
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.81
+  },
+  "oracle": {
+   "chunks": [
+    13106,
+    6107
+   ],
+   "answer": "Vườn quốc gia Cát Tiên đã có quyết định chuyển giao về Ủy ban nhân dân thành phố Đồng Nai quản lý [Đoạn 1, văn bản 220117].\n\nKhông tìm thấy thông tin về quyết định chuyển giao Vườn Quốc gia Bạch Mã trong các đoạn trích được cung cấp.",
+   "sec": 3.56
+  }
+ },
+ {
+  "id": "q062",
+  "rag": {
+   "chunks": [
+    216,
+    217,
+    582
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 2.85
+  },
+  "oracle": {
+   "chunks": [
+    220
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.2
+  }
+ },
+ {
+  "id": "q063",
+  "rag": {
+   "chunks": [
+    216,
+    582,
+    12725
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn",
+   "sec": 3.29
+  },
+  "oracle": {
+   "chunks": [
+    217,
+    219
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.93
+  }
+ },
+ {
+  "id": "q064",
+  "rag": {
+   "chunks": [
+    217,
+    216,
+    582
+   ],
+   "answer": "Quyết định bãi bỏ tháng 4/2026 của UBND tỉnh Ninh Bình bãi bỏ Quyết định số 01/2025/QĐ-UBND ngày 01 tháng 7 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Sở Tài chính tỉnh Ninh (văn bản 217871).",
+   "sec": 5.0
+  },
+  "oracle": {
+   "chunks": [
+    218
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.02
+  }
+ },
+ {
+  "id": "q065",
+  "rag": {
+   "chunks": [
+    6351,
+    6352,
+    6356
+   ],
+   "answer": "Hồ sơ thành lập các phường thuộc tỉnh Bắc Ninh được trình theo đề nghị của Bộ Nội vụ tại Tờ trình số 8182/TTr-BNV ngày 30 tháng 7 năm 2026 để thông qua theo QUYẾT NGHỊ (Đoạn 1, văn bản 219066).\n\nHồ sơ thành lập thành phố Bắc Ninh trực thuộc Trung ương được trình theo ý kiến của Quốc hội, Ủy ban Thường vụ Quốc hội, các cơ quan của Quốc hội và Đại biểu Quốc hội để trình, chỉnh lý hồ sơ (Đoạn 3, văn bản 219069).",
+   "sec": 6.56
+  },
+  "oracle": {
+   "chunks": [
+    6351,
+    6355
+   ],
+   "answer": "Hồ sơ thành lập các phường thuộc tỉnh Bắc Ninh và hồ sơ thành lập thành phố Bắc Ninh trực thuộc Trung ương được trình để Ủy ban Thường vụ Quốc hội và Quốc hội ra nghị quyết [Đoạn 1, văn bản 219066; Đoạn 2, văn bản 219069].",
+   "sec": 4.91
+  }
+ },
+ {
+  "id": "q066",
+  "rag": {
+   "chunks": [
+    6355,
+    6356,
+    6354
+   ],
+   "answer": "Tờ trình của Bộ Nội vụ về việc thành lập thành phố Bắc Ninh trực thuộc Trung ương có số hiệu là 8159/TTr-BNV và ngày 30 tháng 7 năm 2026 [Đoạn 1, văn bản 219069; Đoạn 3, văn bản 219069].",
+   "sec": 4.11
+  },
+  "oracle": {
+   "chunks": [
+    6354
+   ],
+   "answer": "Tờ trình của Bộ trưởng Bộ Nội vụ về việc thành lập thành phố Bắc Ninh trực thuộc Trung ương có số hiệu là 8159/TTr-BNV và ngày 30 tháng 7 năm 2026 [Đoạn 1, văn bản 219069].",
+   "sec": 2.38
+  }
+ },
+ {
+  "id": "q067",
+  "rag": {
+   "chunks": [
+    6350,
+    6352,
+    6351
+   ],
+   "answer": "Chính phủ ký Nghị quyết 207/NQ-CP về hồ sơ Đề án thành lập các phường thuộc tỉnh Bắc Ninh [Đoạn 1, văn bản 219066].",
+   "sec": 3.36
+  },
+  "oracle": {
+   "chunks": [
+    6353
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 0.65
+  }
+ },
+ {
+  "id": "q068",
+  "rag": {
+   "chunks": [
+    13312,
+    13313,
+    13315
+   ],
+   "answer": "Vụ tai nạn giao thông đặc biệt nghiêm trọng làm chết 03 người và 02 phương tiện hư hỏng nặng [Đoạn 1, văn bản 220271]. Nguyên nhân ban đầu là do lái xe mô tô biển kiểm soát 70K1-530.11 đi không đúng phần đường, không làm chủ tốc độ theo quy định [Đoạn 1, văn bản 220271].",
+   "sec": 6.59
+  },
+  "oracle": {
+   "chunks": [
+    13312,
+    13313
+   ],
+   "answer": "Vụ tai nạn giao thông đặc biệt nghiêm trọng ở Tây Ninh đêm 12/11/2026 làm chết 03 người, 02 phương tiện hư hỏng nặng. Nguyên nhân ban đầu là do lái xe mô tô biển kiểm soát 70K1-530.11 đi không đúng phần đường, không làm chủ tốc độ theo quy định. [Đoạn 1, văn bản 220271]",
+   "sec": 2.9
+  }
+ },
+ {
+  "id": "q069",
+  "rag": {
+   "chunks": [
+    13315,
+    8246,
+    7471
+   ],
+   "answer": "Bộ Công an phải trình dự thảo Công điện của Thủ tướng Chính phủ về bảo đảm trật tự, an toàn giao thông trong dịp nghỉ Tết Dương lịch 2027, Tết Nguyên đán Đinh Mùi và Lễ hội Xuân trước ngày 30 tháng 11 năm 2026 [Đoạn 1, văn bản 220271].",
+   "sec": 5.47
+  },
+  "oracle": {
+   "chunks": [
+    13315
+   ],
+   "answer": "Trình Thủ tướng Chính phủ trước ngày 30 tháng 11 năm 2026 [Đoạn 1, văn bản 220271].",
+   "sec": 1.96
+  }
+ },
+ {
+  "id": "q070",
+  "rag": {
+   "chunks": [
+    13312,
+    13313,
+    13315
+   ],
+   "answer": "Vụ tai nạn giao thông đặc biệt nghiêm trọng xảy ra tại Km39+800 ĐT.785, thuộc địa bàn ấp Hội Thạnh, xã Tân Hội, tỉnh Tây Ninh [Đoạn 1, văn bản 220271].",
+   "sec": 2.8
+  },
+  "oracle": {
+   "chunks": [
+    13312
+   ],
+   "answer": "Vụ tai nạn giao thông đặc biệt nghiêm trọng xảy ra tại Km39+800 ĐT.785, thuộc địa bàn ấp Hội Thạnh, xã Tân Hội, tỉnh Tây Ninh. (Đoạn 1, văn bản 220271)",
+   "sec": 2.53
+  }
+ },
+ {
+  "id": "q071",
+  "rag": {
+   "chunks": [
+    13312,
+    13313,
+    13315
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 1.31
+  },
+  "oracle": {
+   "chunks": [
+    13312,
+    13313,
+    13315
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 0.38
+  }
+ },
+ {
+  "id": "q072",
+  "rag": {
+   "chunks": [
+    6141,
+    6144,
+    6156
+   ],
+   "answer": "GRDP 6 tháng đầu năm 2026 của Cà Mau tăng 6,6% [Đoạn 1, văn bản 218932]. Không có thông tin về thứ hạng cả nước.",
+   "sec": 3.82
+  },
+  "oracle": {
+   "chunks": [
+    6141,
+    6142
+   ],
+   "answer": "GRDP 6 tháng đầu năm 2026 của Cà Mau tăng 6,6% và xếp thứ 32/34 tỉnh, thành phố. [Đoạn 1, văn bản 218932]",
+   "sec": 2.81
+  }
+ },
+ {
+  "id": "q073",
+  "rag": {
+   "chunks": [
+    6141,
+    6147,
+    6140
+   ],
+   "answer": "Kim ngạch xuất khẩu thủy sản đạt hơn 1,1 tỷ USD trong 6 tháng đầu năm 2026 [Đoạn 1, văn bản 218932].",
+   "sec": 2.98
+  },
+  "oracle": {
+   "chunks": [
+    6141
+   ],
+   "answer": "Kim ngạch xuất khẩu thủy sản đạt hơn 1,1 tỷ USD trong thời gian qua [Đoạn 1, văn bản 218932].",
+   "sec": 1.59
+  }
+ },
+ {
+  "id": "q074",
+  "rag": {
+   "chunks": [
+    6152,
+    6151,
+    10825
+   ],
+   "answer": "Bộ Quốc phòng được giao nghiên cứu, đề xuất phương án đầu tư đồng bộ cụm đảo Hòn Khoai và các công trình kết nối, hạ tầng thiết yếu có liên quan theo hướng lưỡng dụng, tạo điều kiện để Cà Mau phát triển, báo cáo cấp có thẩm quyền trong Quý III năm 2026 (Đoạn 2, văn bản 218932).",
+   "sec": 4.76
+  },
+  "oracle": {
+   "chunks": [
+    6151,
+    6152
+   ],
+   "answer": "Bộ Quốc phòng được giao chủ trì, phối hợp với Bộ Tài chính, Ủy ban nhân dân tỉnh Cà Mau và các cơ quan liên quan nghiên cứu, đề xuất phương án đầu tư đồng bộ cụm đảo Hòn Khoai và các công trình kết nối, hạ tầng thiết yếu có liên quan theo hướng lưỡng dụng, tạo điều kiện để Cà Mau và các cơ quan liên quan nghiên cứu, đề xuất phương án đầu tư đồng bộ cụm đảo Hòn Khoai và các công trình kết nối, hạ tầng thiết yếu có liên quan theo hướng lưỡng dụng, tạo điều kiện để Cà Mau phát triển (văn bản 218932). Báo cáo cấp có thẩm quyền trong Quý III năm 2026 (văn bản 218932).",
+   "sec": 5.86
+  }
+ },
+ {
+  "id": "q075",
+  "rag": {
+   "chunks": [
+    6154,
+    6156,
+    6489
+   ],
+   "answer": "Các Bộ: Ngoại giao, Văn hóa, Thể thao và Du lịch, Khoa học và Công nghệ, Giáo dục và Đào tạo, Y tế, Thanh tra Chính phủ phải khẩn trương ban hành Khung Kiến trúc dữ liệu, Khung quản trị, quản lý dữ liệu của ngành trước ngày 31 tháng 7 năm 2026. [Đoạn 1, văn bản 218932]",
+   "sec": 4.71
+  },
+  "oracle": {
+   "chunks": [
+    6154
+   ],
+   "answer": "Các Bộ: Ngoại giao, Văn hóa, Thể thao và Du lịch, Khoa học và Công nghệ, Giáo dục và Đào tạo, Y tế, Thanh tra Chính phủ phải khẩn trương ban hành Khung Kiến trúc dữ liệu, Khung quản trị, quản lý dữ liệu của ngành trước ngày 31 tháng 7 năm 2026. [Đoạn 1, văn bản 218932]",
+   "sec": 3.33
+  }
+ },
+ {
+  "id": "q076",
+  "rag": {
+   "chunks": [
+    6151,
+    1138,
+    1130
+   ],
+   "answer": "Trường hợp khẩn cấp, cấp bách phải thực hiện ngay và vượt 4 khả năng của địa phương, giao Ủy ban nhân dân tỉnh Cà Mau rà soát, lập danh mục theo thứ tự ưu tiên và đề xuất cụ thể nguồn vốn, gửi Bộ Tài chính để tổng hợp, báo cáo cấp có thẩm quyền theo quy định. [Đoạn 1, văn bản 218932]",
+   "sec": 4.71
+  },
+  "oracle": {
+   "chunks": [
+    6151
+   ],
+   "answer": "Trường hợp khẩn cấp, cấp bách phải thực hiện ngay và vượt 4 khả năng của địa phương.",
+   "sec": 2.2
+  }
+ },
+ {
+  "id": "q077",
+  "rag": {
+   "chunks": [
+    6140,
+    6085,
+    6153
+   ],
+   "answer": "Phó Thủ tướng Chính phủ Lê Tiến Châu kiểm tra tình hình thi công Dự án Trường Phổ thông liên cấp Tiểu học và Trung học cơ sở A Lưới 3, A Lưới 4 tại xã A Lưới, thành phố Huế ngày 15 tháng 7 năm 2026 [Đoạn 2, văn bản 218914].",
+   "sec": 5.23
+  },
+  "oracle": {
+   "chunks": [
+    6139,
+    6140
+   ],
+   "answer": "Phó Thủ tướng Chính phủ Hồ Quốc Dũng đã khảo sát Dự án Kè chống sạt lở bờ sông Gành Hào và kiểm tra tình hình sạt lở tại cửa biển Gành Hào [Đoạn 2, văn bản 218932].",
+   "sec": 3.38
+  }
+ },
+ {
+  "id": "q078",
+  "rag": {
+   "chunks": [
+    6147,
+    6153,
+    6155
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.23
+  },
+  "oracle": {
+   "chunks": [
+    6147,
+    6153,
+    6155
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.25
+  }
+ },
+ {
+  "id": "q079",
+  "rag": {
+   "chunks": [
+    6086,
+    6141,
+    6096
+   ],
+   "answer": "Cà Mau: GRDP 6 tháng đầu năm 2026 tăng 6,6% [văn bản 218932]. Thành phố Huế: GRDP tăng 8,33% so với cùng kỳ [văn bản 218914]. Không có thông tin về nơi nào tăng cao hơn được đề cập trong các đoạn trích.",
+   "sec": 5.7
+  },
+  "oracle": {
+   "chunks": [
+    6088,
+    6141
+   ],
+   "answer": "GRDP 6 tháng đầu năm 2026 của Cà Mau tăng 6,6%; thành phố Huế có GRDP Quý I tăng 9,40% và GRDP Quý II tăng 7,46%, dẫn đến GRDP 6 tháng đầu năm của Thành phố chỉ đạt 8,33% (vẫn thấp hơn 1,3 điểm % so với kịch bản là 9,62%). Không có thông tin so sánh trực tiếp về mức tăng trưởng giữa hai địa phương trong 6 tháng đầu năm 2026.",
+   "sec": 6.54
+  }
+ },
+ {
+  "id": "q080",
+  "rag": {
+   "chunks": [
+    12627,
+    12621,
+    319
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.76
+  },
+  "oracle": {
+   "chunks": [
+    12624
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 0.97
+  }
+ },
+ {
+  "id": "q081",
+  "rag": {
+   "chunks": [
+    12627,
+    452,
+    570
+   ],
+   "answer": "Khả năng cân đối nguồn vốn đối ứng, huy động nguồn lực xã hội, tín dụng chính sách, tín dụng thương mại của một số địa phương còn khó khăn [Đoạn 1, văn bản 220022].",
+   "sec": 3.22
+  },
+  "oracle": {
+   "chunks": [
+    12625,
+    12626,
+    12627
+   ],
+   "answer": "Năm nhóm vấn đề cần được các bộ, ngành, địa phương bám sát, xử lý, hướng dẫn kịp thời trong quá trình thực hiện là: (1) Đây là Chương trình tích hợp có phạm vi rộng, nội dung liên quan đến nhiều ngành, lĩnh vực, có nhiều điểm mới về cơ chế quản lý, lồng ghép nguồn lực, phân cấp theo hướng tăng quyền chủ động của địa phương. (2) Ban Chỉ đạo, cơ quan tham mưu, bộ phận giúp việc ở địa phương chưa được kiện toàn, có nơi chưa thống nhất có thể ảnh hưởng đến công tác điều phối, phối hợp và tổ chức thực hiện Chương trình. (3) Năng lực tổ chức thực hiện ở cấp cơ sở chưa đồng đều; một bộ phận công chức cấp cơ sở mới tiếp cận nhiệm vụ, phải kiêm nhiệm nhiều việc trong khi yêu cầu điều phối, lồng ghép nguồn lực của Chương trình cao hơn. (4) Ứng dụng công nghệ thông tin, chuyển đổi số trong theo dõi, tổng hợp, báo cáo, giám sát Chương trình có mặt còn hạn chế, nhất là ở vùng sâu, vùng xa, vùng núi có thể sẽ gặp khó khăn trong cập nhật cơ sở dữ liệu, theo dõi, giám sát, đánh giá việc thực hiện Chương trình. (5) Khả năng cân đối nguồn vốn đối ứng, huy động nguồn lực xã hội, tín dụng chính sách, tín dụng thương mại của một số địa phương còn khó khăn.",
+   "sec": 10.38
+  }
+ },
+ {
+  "id": "q082",
+  "rag": {
+   "chunks": [
+    12636,
+    12635,
+    12634
+   ],
+   "answer": "UBND các tỉnh phải khẩn trương kiện toàn Ban Chỉ đạo cấp tỉnh theo Quyết định số 1966/QĐ-TTg ngày 12 tháng 10 năm 2026 của Thủ tướng Chính phủ, hoàn thành trước ngày 25 tháng 10 năm 2026.",
+   "sec": 3.77
+  },
+  "oracle": {
+   "chunks": [
+    12636
+   ],
+   "answer": "UBND các tỉnh phải khẩn trương kiện toàn Ban Chỉ đạo cấp tỉnh theo Quyết định số 1966/QĐ-TTg ngày 12 tháng 10 năm 2026 của Thủ tướng Chính phủ, hoàn thành trước ngày 25 tháng 10 năm 2026.",
+   "sec": 2.38
+  }
+ },
+ {
+  "id": "q083",
+  "rag": {
+   "chunks": [
+    12622,
+    12627,
+    12634
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.07
+  },
+  "oracle": {
+   "chunks": [
+    12631,
+    12632
+   ],
+   "answer": "Bộ Nông nghiệp và Môi trường là cơ quan thường trực của Ban chỉ đạo, đồng thời chịu trách nhiệm bộ quản lý ngành đối với các mục tiêu, nhiệm vụ được giao [Đoạn 1, văn bản 220022]. Bộ Nông nghiệp và Môi trường chủ trì, phối hợp với các bộ, cơ quan khẩn trương hoàn thiện, trình Trưởng Ban Chỉ đạo Trung ương ban hành Quy chế hoạt động, phân công nhiệm vụ các thành viên Ban Chỉ đạo, Chương trình công tác năm 2026, hoàn thành trước ngày 20 tháng 10 năm 2026 [Đoạn 1, văn bản 220022].",
+   "sec": 5.38
+  }
+ },
+ {
+  "id": "q084",
+  "rag": {
+   "chunks": [
+    12637,
+    11101,
+    12633
+   ],
+   "answer": "Chỉ đạo Sở Tài chính phân bổ, giao vốn đầu tư công từ ngân sách trung ương của Chương trình trực tiếp cho các sở, ngành có liên quan và cấp xã, bảo đảm kịp thời, cắt giảm trung gian, tránh kéo dài, phân tán nguồn lực, tham nhũng, tiêu cực, lãng phí; kiểm tra, giám sát chặt chẽ việc phân bổ, quản lý, sử dụng vốn đầu tư công thực hiện Chương trình theo quy định [Đoạn 1, văn bản 220022].",
+   "sec": 4.91
+  },
+  "oracle": {
+   "chunks": [
+    12637
+   ],
+   "answer": "Chỉ đạo Sở Tài chính phân bổ, giao vốn đầu tư công từ ngân sách trung ương của Chương trình trực tiếp cho các sở, ngành có liên quan và cấp xã, bảo đảm kịp thời, cắt giảm trung gian, tránh kéo dài, phân tán nguồn lực, tham nhũng, tiêu cực, lãng phí [Đoạn 1, văn bản 220022].",
+   "sec": 2.97
+  }
+ },
+ {
+  "id": "q085",
+  "rag": {
+   "chunks": [
+    12621,
+    12622,
+    12627
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.23
+  },
+  "oracle": {
+   "chunks": [
+    12621,
+    12623
+   ],
+   "answer": "Phó Thủ tướng Chính phủ Hồ Quốc Dũng đã kết luận như sau: Đánh giá cao, biểu dương tinh thần làm việc nghiêm túc, khẩn trương, trách nhiệm của Bộ Tài chính, Bộ Nông nghiệp và Môi trường, Văn phòng Chính phủ và các bộ, ngành có liên quan đã kịp thời chuẩn bị chu đáo tài liệu để kịp triển khai Hội nghị. Đây là nỗ lực đáng ghi nhận, thể hiện tinh thần trách nhiệm cao, đổi mới cách nghĩ, cách làm, tập trung vào công tác tổ chức thực hiện.",
+   "sec": 4.43
+  }
+ },
+ {
+  "id": "q086",
+  "rag": {
+   "chunks": [
+    12621,
+    12627,
+    319
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.3
+  },
+  "oracle": {
+   "chunks": [
+    12621,
+    12627,
+    319
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.24
+  }
+ },
+ {
+  "id": "q087",
+  "rag": {
+   "chunks": [
+    3,
+    2,
+    17
+   ],
+   "answer": "Quyết định về chức năng, nhiệm vụ của Trung tâm Y tế Nam Trực có hiệu lực thi hành kể từ ngày 26 tháng 9 năm 2025 và bãi bỏ Quyết định số 546/QĐ-UBND ngày 22 tháng 3 năm 2024 của Chủ tịch Ủy ban nhân dân tỉnh Nam Định về việc ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm. (Đoạn 2, văn bản 215478)",
+   "sec": 5.5
+  },
+  "oracle": {
+   "chunks": [
+    2
+   ],
+   "answer": "Quyết định này có hiệu lực thi hành kể từ ngày 26 tháng 9 năm 2025 và bãi bỏ Quyết định số 546/QĐ-UBND ngày 22 tháng 3 năm 2024 của Chủ tịch Ủy ban nhân dân tỉnh Nam Định về việc ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm. [Đoạn 1, văn bản 215478]",
+   "sec": 3.77
+  }
+ },
+ {
+  "id": "q088",
+  "rag": {
+   "chunks": [
+    3,
+    12,
+    22
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 2.76
+  },
+  "oracle": {
+   "chunks": [
+    0,
+    3
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 2.05
+  }
+ },
+ {
+  "id": "q089",
+  "rag": {
+   "chunks": [
+    13302,
+    13298,
+    13303
+   ],
+   "answer": "Thời gian phản ứng trong trường hợp nhiễu có hại đối với đài sử dụng tần số cấp cứu, an toàn, tìm kiếm, cứu nạn hoặc phục vụ mục đích quốc phòng, an ninh; hệ thống thông tin liên lạc đặc biệt phục vụ cơ quan Đảng, Nhà nước; hệ thống phát thanh, truyền hình quốc gia là không quá 24 giờ. Các trường hợp khác là không quá 72 giờ [Đoạn 1, văn bản 220236].",
+   "sec": 5.15
+  },
+  "oracle": {
+   "chunks": [
+    13302
+   ],
+   "answer": "Thời gian phản ứng trong trường hợp nhiễu có hại đối với đài sử dụng tần số cấp cứu, an toàn, tìm kiếm, cứu nạn hoặc phục vụ mục đích quốc phòng, an ninh; hệ thống thông tin liên lạc đặc biệt phục vụ cơ quan Đảng, Nhà nước; hệ thống phát thanh, truyền hình quốc gia là không quá 24 giờ. Các trường hợp khác là không quá 72 giờ [Đoạn 1, văn bản 220236].",
+   "sec": 3.26
+  }
+ },
+ {
+  "id": "q090",
+  "rag": {
+   "chunks": [
+    8542,
+    13310,
+    7575
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.63
+  },
+  "oracle": {
+   "chunks": [
+    13309,
+    13310
+   ],
+   "answer": "Quyết định này có hiệu lực kể từ ngày 01 tháng 01 năm 2027 [Đoạn 1, văn bản 220236]. Thông tư liên tịch số 10/2013/TTLT-BTTTT-BQP-BCA ngày 09 tháng 5 năm 2013 của Bộ trưởng Bộ Thông tin và Truyền thông, Bộ trưởng Bộ Quốc phòng và Bộ trưởng Bộ Công an hướng dẫn cơ chế phối hợp xử lý nhiễu có hại giữa các đài vô tuyến điện phục vụ mục đích quốc phòng, an ninh và mục đích kinh tế - xã hội hết hiệu lực kể từ ngày Quyết định này có hiệu lực thi hành [Đoạn 1, văn bản 220236].",
+   "sec": 5.47
+  }
+ },
+ {
+  "id": "q091",
+  "rag": {
+   "chunks": [
+    13295,
+    13294,
+    13299
+   ],
+   "answer": "* Cơ quan đầu mối của Bộ Khoa học và Công nghệ thực hiện đối với đài dân sự và đài vô tuyến điện sử dụng tần số để phát triển kinh tế kết hợp với nhiệm vụ quốc phòng, an ninh được cấp phép theo điểm d khoản 4 Điều 18 Luật Tần số vô tuyến điện. (văn bản 220236)\n* Cơ quan đầu mối của Bộ Quốc phòng thực hiện đối với đài quân sự. (văn bản 220236)\n* Cơ quan đầu mối của Bộ Công an thực hiện đối với đài an ninh. (văn bản 220236)",
+   "sec": 5.48
+  },
+  "oracle": {
+   "chunks": [
+    13294
+   ],
+   "answer": "- Cơ quan đầu mối của Bộ Khoa học và Công nghệ thực hiện đối với đài dân sự và đài vô tuyến điện sử dụng tần số để phát triển kinh tế kết hợp với nhiệm vụ quốc phòng, an ninh được cấp phép theo điểm d khoản 4 Điều 18 Luật Tần số vô tuyến điện [Đoạn 1, văn bản 220236]; - Cơ quan đầu mối của Bộ Quốc phòng thực hiện đối với đài quân sự [Đoạn 1, văn bản 220236]; - Cơ quan đầu mối của Bộ Công an thực hiện đối với đài an ninh [Đoạn 1, văn bản 220236].",
+   "sec": 4.48
+  }
+ },
+ {
+  "id": "q092",
+  "rag": {
+   "chunks": [
+    13299,
+    13301,
+    13297
+   ],
+   "answer": "a) Cơ quan đầu mối của Bộ Quốc phòng, Bộ Công an gửi đề nghị phối hợp xử lý nhiễu có hại đến cơ quan đầu mối của Bộ Khoa học và Công nghệ, kèm theo thông tin, tài liệu, dữ liệu kỹ thuật cần thiết về đài vô tuyến điện bị nhiễu, đặc điểm của nhiễu và thông tin về nguồn gây nhiễu (nếu có).\nb) Trường hợp chưa đủ căn cứ xác định nguồn gây nhiễu, cơ quan đầu mối của Bộ Khoa học và Công nghệ có trách nhiệm chủ trì, phối hợp với cơ quan đầu mối của Bộ Quốc phòng, Bộ Công an có liên quan kiểm tra, xác minh nguyên nhân, nguồn gây nhiễu và mức độ ảnh hưởng.\nc) Trường hợp có đủ căn cứ xác định đài vô tuyến điện của quốc gia khác gây nhiễu có hại, Bộ Khoa học và Công nghệ đối chiếu với Thể lệ vô tuyến điện của Liên minh Viễn thông quốc tế và các điều ước quốc tế có liên quan và thực hiện thủ tục trao đổi, đề nghị phối hợp.",
+   "sec": 7.34
+  },
+  "oracle": {
+   "chunks": [
+    13299
+   ],
+   "answer": "a) Cơ quan đầu mối của Bộ Quốc phòng, Bộ Công an gửi đề nghị phối hợp xử lý nhiễu có hại đến cơ quan đầu mối của Bộ Khoa học và Công nghệ, kèm theo thông tin, tài liệu, dữ liệu kỹ thuật cần thiết về đài vô tuyến điện bị nhiễu, đặc điểm của nhiễu và thông tin về nguồn gây nhiễu (nếu có). b) Trường hợp chưa đủ căn cứ xác định nguồn gây nhiễu, cơ quan đầu mối của Bộ Khoa học và Công nghệ có trách nhiệm chủ trì, phối hợp với cơ quan đầu mối của Bộ Quốc phòng, Bộ Công an có liên quan kiểm tra, xác minh nguyên nhân, nguồn gây nhiễu và mức độ ảnh hưởng. c) Trường hợp có đủ căn cứ xác định đài vô tuyến điện của quốc gia khác gây nhiễu có hại, Bộ Khoa học và Công nghệ đối chiếu với Thể lệ vô tuyến điện của Liên minh Viễn thông quốc tế và các điều ước quốc tế có liên quan và thực hiện thủ tục trao đổi, đề nghị phối hợp [Đoạn 1, văn bản 220236]",
+   "sec": 5.97
+  }
+ },
+ {
+  "id": "q093",
+  "rag": {
+   "chunks": [
+    13296,
+    13303,
+    13297
+   ],
+   "answer": "Trường hợp quá 40 ngày kể từ ngày cơ quan có thẩm quyền yêu cầu đơn vị, tổ chức, cá nhân sử dụng đài vô tuyến điện gây nhiễu có hại thực hiện các biện pháp khắc phục nhiễu theo quy định của pháp luật nhưng nhiễu có hại chưa được xử lý, khắc phục, cơ quan đầu mối chủ trì xử lý nhiễu có hại tập hợp 9 hồ sơ báo cáo Ủy ban Tần số vô tuyến điện xem xét, chỉ đạo phối hợp xử lý nhiễu có hại [Đoạn 2, văn bản 220236].\n\nTrường hợp quá 20 ngày làm việc kể từ ngày nhận được đề nghị phối hợp xử lý nhiễu có hại mà chưa hoàn thành việc xử lý, cơ quan chủ trì xử lý phải thông báo bằng văn bản cho cơ quan đầu mối đề nghị phối hợp và cơ quan, tổ chức có liên quan; trong văn bản thông báo phải nêu rõ nguyên nhân, biện pháp đang thực hiện và thời gian dự kiến hoàn thành [Đoạn 2, văn bản 220236].",
+   "sec": 8.02
+  },
+  "oracle": {
+   "chunks": [
+    13303
+   ],
+   "answer": "Trường hợp quá 40 ngày kể từ ngày cơ quan có thẩm quyền yêu cầu đơn vị, tổ chức, cá nhân sử dụng đài vô tuyến điện gây nhiễu có hại thực hiện các biện pháp khắc phục nhiễu theo quy định của pháp luật nhưng nhiễu có hại chưa được xử lý, khắc phục, cơ quan đầu mối chủ trì xử lý nhiễu có hại tập hợp 9 hồ sơ báo cáo Ủy ban Tần số vô tuyến điện xem xét, chỉ đạo phối hợp xử lý nhiễu có hại [Đoạn 1, văn bản 220236]. Trường hợp quá 20 ngày làm việc kể từ ngày nhận được đề nghị phối hợp xử lý nhiễu có hại mà chưa hoàn thành việc xử lý, cơ quan chủ trì xử lý phải thông báo bằng văn bản cho cơ quan đầu mối đề nghị phối hợp và cơ quan, tổ chức có liên quan [Đoạn 1, văn bản 220236].",
+   "sec": 5.49
+  }
+ },
+ {
+  "id": "q094",
+  "rag": {
+   "chunks": [
+    13281,
+    259,
+    3033
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.32
+  },
+  "oracle": {
+   "chunks": [
+    13281
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 0.96
+  }
+ },
+ {
+  "id": "q095",
+  "rag": {
+   "chunks": [
+    13111,
+    13299,
+    13306
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.27
+  },
+  "oracle": {
+   "chunks": [
+    13278,
+    13311
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.83
+  }
+ },
+ {
+  "id": "q096",
+  "rag": {
+   "chunks": [
+    13281,
+    13297,
+    13293
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.11
+  },
+  "oracle": {
+   "chunks": [
+    13281,
+    13297,
+    13293
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.24
+  }
+ },
+ {
+  "id": "q097",
+  "rag": {
+   "chunks": [
+    13443,
+    13444,
+    13449
+   ],
+   "answer": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 10 tháng 2026 ước đạt 6.618,9 nghìn tỷ đồng [Đoạn 1, văn bản 220332].",
+   "sec": 3.09
+  },
+  "oracle": {
+   "chunks": [
+    13443
+   ],
+   "answer": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 10 tháng 2026 ước đạt 6.618,9 nghìn tỷ đồng [Đoạn 1, văn bản 220332].",
+   "sec": 2.04
+  }
+ },
+ {
+  "id": "q098",
+  "rag": {
+   "chunks": [
+    13443,
+    13444,
+    13442
+   ],
+   "answer": "GDP 9 tháng đầu năm đã tăng 9,01% so với cùng kỳ năm 2025 [Đoạn 1, văn bản 220332]. CPI bình quân 10 tháng đầu năm đã tăng 4,57% so với cùng kỳ năm 2025 [Đoạn 2, văn bản 220332].",
+   "sec": 4.15
+  },
+  "oracle": {
+   "chunks": [
+    13443,
+    13444
+   ],
+   "answer": "GDP 9 tháng đầu năm đã tăng 9,01% so với cùng kỳ năm 2025 [Đoạn 1, văn bản 220332]. CPI bình quân 10 tháng đầu năm đã tăng 4,57% so với cùng kỳ năm 2025 [Đoạn 2, văn bản 220332].",
+   "sec": 2.13
+  }
+ },
+ {
+  "id": "q099",
+  "rag": {
+   "chunks": [
+    13448,
+    13447,
+    7277
+   ],
+   "answer": "Quyết định số 2069/QĐ-TTg ngày 29 tháng 10 năm 2026 của Thủ tướng Chính phủ phê duyệt Chương trình “Hàng Việt vì người Việt” giai đoạn 2026-2030 [Đoạn 2, văn bản 220332].",
+   "sec": 3.94
+  },
+  "oracle": {
+   "chunks": [
+    13447
+   ],
+   "answer": "Quyết định số 2069/QĐ-TTg ngày 29 tháng 10 năm 2026 của Thủ tướng Chính phủ phê duyệt Chương trình “Hàng Việt vì người Việt” giai đoạn 2026-2030 [Đoạn 1, văn bản 220332]",
+   "sec": 2.39
+  }
+ },
+ {
+  "id": "q100",
+  "rag": {
+   "chunks": [
+    13447,
+    414,
+    391
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.0
+  },
+  "oracle": {
+   "chunks": [
+    13448
+   ],
+   "answer": "Bộ Công Thương được giao xây dựng cơ chế để mở rộng không gian, đối tượng tiêu thụ hàng hóa từ những loại hình, lĩnh vực kinh doanh mới như phát triển hệ thống outlet, phát triển thị trường giao dịch hàng hóa phái sinh, khai thác sức mua từ kinh tế bạc, kinh tế ban đêm [Đoạn 1, văn bản 220332].",
+   "sec": 2.5
+  }
+ },
+ {
+  "id": "q101",
+  "rag": {
+   "chunks": [
+    13457,
+    13445,
+    13453
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.17
+  },
+  "oracle": {
+   "chunks": [
+    13453
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.11
+  }
+ },
+ {
+  "id": "q102",
+  "rag": {
+   "chunks": [
+    13443,
+    13444,
+    13442
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.64
+  },
+  "oracle": {
+   "chunks": [
+    13443,
+    13444,
+    13442
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.24
+  }
+ },
+ {
+  "id": "q103",
+  "rag": {
+   "chunks": [
+    6154,
+    6151,
+    6144
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.34
+  },
+  "oracle": {
+   "chunks": [
+    13445,
+    6147
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.69
+  }
+ },
+ {
+  "id": "q104",
+  "rag": {
+   "chunks": [
+    1896,
+    7447,
+    1892
+   ],
+   "answer": "Thông tư quy định danh mục các lĩnh vực và thời hạn người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp tư nhân, công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ bao gồm:\n\n*   Bưu chính\n*   Viễn thông\n*   Tần số vô tuyến điện\n*   Công nghiệp công nghệ số\n*   Ứng dụng công nghệ thông tin, chuyển đổi số\n*   Trí tuệ nhân tạo\n\n(Đoạn 3, văn bản 218437)",
+   "sec": 5.7
+  },
+  "oracle": {
+   "chunks": [
+    1892,
+    7452
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.78
+  }
+ },
+ {
+  "id": "q105",
+  "rag": {
+   "chunks": [
+    6621,
+    1892,
+    6613
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.4
+  },
+  "oracle": {
+   "chunks": [
+    7454,
+    7455,
+    1894
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.93
+  }
+ },
+ {
+  "id": "q106",
+  "rag": {
+   "chunks": [
+    1893,
+    1894,
+    7453
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 3.8
+  },
+  "oracle": {
+   "chunks": [
+    1891,
+    1893,
+    7453
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.97
+  }
+ },
+ {
+  "id": "q107",
+  "rag": {
+   "chunks": [
+    7447,
+    1893,
+    7453
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.84
+  },
+  "oracle": {
+   "chunks": [
+    1895,
+    7455
+   ],
+   "answer": "Thông tư của Bộ Khoa học và Công nghệ về thời hạn không được lập doanh nghiệp sau khi thôi chức vụ bãi bỏ Thông tư số 09/2024/TT-BTTTT ngày 30 tháng 8 năm 2024 của Bộ trưởng Bộ Thông tin và Truyền thông [Đoạn 1, văn bản 218437; Đoạn 2, văn bản 219433].",
+   "sec": 5.05
+  }
+ },
+ {
+  "id": "q108",
+  "rag": {
+   "chunks": [
+    7448,
+    1893,
+    1889
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.51
+  },
+  "oracle": {
+   "chunks": [
+    1890,
+    7448
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.65
+  }
+ },
+ {
+  "id": "q109",
+  "rag": {
+   "chunks": [
+    1893,
+    7453,
+    7450
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.18
+  },
+  "oracle": {
+   "chunks": [
+    1893,
+    7453,
+    7450
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 0.23
+  }
+ },
+ {
+  "id": "q110",
+  "rag": {
+   "chunks": [
+    13113,
+    13114,
+    13116
+   ],
+   "answer": "Khi người dân gọi 113 đề nghị hỗ trợ y tế, mọi thông tin đề nghị hỗ trợ về y tế phải được phân nhánh đến nhân viên y tế trực Tổng đài 113 tại Trung tâm Thông tin chỉ huy Công an tỉnh, thành phố [Đoạn 1, văn bản 220146].",
+   "sec": 3.84
+  },
+  "oracle": {
+   "chunks": [
+    13113
+   ],
+   "answer": "Khi tiếp nhận thông tin, nhân viên y tế trực Tổng đài 113 trao đổi về nội dung cần hỗ trợ với người đề nghị được hỗ trợ cấp cứu: a) Trường hợp cần hỗ trợ cấp cứu thì thực hiện việc phân loại tình trạng người bệnh, người bị nạn, yêu cầu cấp cứu; b) Trường hợp cần điều động cấp cứu thì thực hiện việc ra lệnh điều động cơ sở cấp cứu ngoại viện, ưu tiên cơ sở cấp cứu ngoại viện phù hợp, có khả năng tiếp cận nhanh và theo dõi để phối hợp với kíp cấp cứu trong việc lựa chọn cơ sở tiếp nhận phù hợp với tình trạng người bệnh, yêu cầu chuyên môn, khả năng tiếp nhận, điều kiện vận chuyển. [Đoạn 1, văn bản 220146]",
+   "sec": 4.55
+  }
+ },
+ {
+  "id": "q111",
+  "rag": {
+   "chunks": [
+    13115,
+    13114,
+    13117
+   ],
+   "answer": "Lệnh điều động cấp cứu ngoại viện có thể được thực hiện bằng lời nói, chữ viết hoặc các dạng thông tin khác theo quy định của pháp luật [Đoạn 1, văn bản 220146].",
+   "sec": 2.94
+  },
+  "oracle": {
+   "chunks": [
+    13115
+   ],
+   "answer": "Lệnh điều động cấp cứu ngoại viện có thể được thực hiện bằng lời nói, chữ viết hoặc các dạng thông tin khác theo quy định của pháp luật [Đoạn 1, văn bản 220146].",
+   "sec": 1.9
+  }
+ },
+ {
+  "id": "q112",
+  "rag": {
+   "chunks": [
+    13118,
+    13121,
+    7869
+   ],
+   "answer": "UBND cấp tỉnh có thẩm quyền và trách nhiệm phân công cơ quan, đơn vị thuộc chính quyền địa phương cấp xã nơi cư trú của cá nhân hoặc nơi đặt trụ sở giao dịch của tổ chức, doanh nghiệp đang có công việc, hồ sơ thủ tục hành chính cần giải quyết để tiếp tục giải quyết bảo đảm không làm gián đoạn công việc, không ảnh hưởng đến hoạt động bình thường của xã hội, người dân, doanh nghiệp nếu các công việc, hồ sơ thủ tục hành chính của các cơ quan, đơn vị thuộc chính quyền địa phương cấp huyện đang giải quyết cho cá nhân, tổ chức, doanh nghiệp đến thời điểm ngày 01 tháng 7 năm 2025 mà vẫn chưa hoàn thành hoặc đã hoàn thành trước ngày 01 tháng 7 năm 2025 nhưng sau đó phát sinh vấn đề liên quan cần giải quyết, trường hợp nội dung công việc, hồ sơ thủ tục hành chính đó liên quan đến từ 02 đơn vị hành chính cấp xã mới hình thành sau sắp xếp trở lên. (Đoạn 3, văn bản 219562)",
+   "sec": 8.09
+  },
+  "oracle": {
+   "chunks": [
+    13121
+   ],
+   "answer": "UBND cấp tỉnh phải thực hiện các việc sau:\n* Xác định số lượng, cơ cấu và phương án bố trí nhân lực trực căn cứ quy mô dân số, nhu cầu tiếp nhận, xử lý thông tin, điều phối cấp cứu ngoại viện và tình hình thực tế của mạng lưới cấp cứu ngoại viện trên địa bàn.\n* Nhân lực được bố trí phải đáp ứng yêu cầu về chuyên môn, nghiệp vụ và điều kiện về tiêu chuẩn chính trị của cơ quan có thẩm quyền.\n* Rà soát, lập danh sách các cơ sở cấp cứu ngoại viện và phương tiện đủ điều kiện tham gia hệ thống cấp cứu ngoại viện trên địa bàn, hoàn thành trước ngày 01 tháng 01 năm 2027; đồng thời định kỳ, thường xuyên cập nhật danh sách.\n* Rà soát, lập danh sách nhân viên y tế trực Tổng đài 113 và phối hợp với công an tỉnh, thành phố thực hiện việc thẩm tra, xác minh, kết luận tiêu chuẩn chính trị đối với nhân lực theo quy định, hoàn thành trước ngày 01 tháng 7 năm 2027.\n* Công bố công khai danh sách các cơ sở cấp cứu ngoại viện tại địa bàn.\n\n[Đoạn 1, văn bản 220146]",
+   "sec": 7.29
+  }
+ },
+ {
+  "id": "q113",
+  "rag": {
+   "chunks": [
+    13118,
+    13114,
+    1187
+   ],
+   "answer": "Xe cứu thương của cơ sở cấp cứu ngoại viện phải lắp thiết bị định vị và kết nối dữ liệu với Trung tâm Thông tin chỉ huy Công an tỉnh, thành phố [Đoạn 1, văn bản 220146].",
+   "sec": 2.96
+  },
+  "oracle": {
+   "chunks": [
+    13118
+   ],
+   "answer": "Xe cứu thương của cơ sở cấp cứu ngoại viện phải lắp thiết bị định vị. [Đoạn 1, văn bản 220146]",
+   "sec": 1.43
+  }
+ },
+ {
+  "id": "q114",
+  "rag": {
+   "chunks": [
+    13118,
+    13115,
+    13117
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 1.95
+  },
+  "oracle": {
+   "chunks": [
+    13118,
+    13115,
+    13117
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.23
+  }
+ },
+ {
+  "id": "q115",
+  "rag": {
+   "chunks": [
+    13485,
+    13486,
+    6572
+   ],
+   "answer": "Thông tư bãi bỏ toàn bộ 27 văn bản quy phạm pháp luật trong lĩnh vực y tế [Đoạn 2, văn bản 220367]. Không tìm thấy thông tin về việc bãi bỏ một phần bao nhiêu văn bản trong văn bản.",
+   "sec": 3.97
+  },
+  "oracle": {
+   "chunks": [
+    13486,
+    13495,
+    13500
+   ],
+   "answer": "Thông tư bãi bỏ một số văn bản quy phạm pháp luật trong lĩnh vực y tế bãi bỏ toàn bộ 27 văn bản quy phạm pháp luật trong lĩnh vực y tế (Đoạn 1, văn bản 220367) và bãi bỏ một phần 07 văn bản quy phạm pháp luật trong lĩnh vực y tế (Đoạn 2, văn bản 220367).",
+   "sec": 4.7
+  }
+ },
+ {
+  "id": "q116",
+  "rag": {
+   "chunks": [
+    13495,
+    7085,
+    13486
+   ],
+   "answer": "Các quy trình kỹ thuật y học cổ truyền bị bãi bỏ trong Quyết định số 26/2008/QĐ-BYT là: Quy trình số 1 - Quy trình khám bệnh y học cổ truyền; Quy trình số 63 - Điều trị tăng huyết áp; Quy trình số 66 - Điều trị hội chứng ruột kích thích; Quy trình số 79 - Điều trị cảm cúm; Quy trình số 87 - Quy trình chườm ngải cứu; Quy trình số 94 - Điều trị liệt thần kinh VII ngoại b (văn bản 1)",
+   "sec": 5.48
+  },
+  "oracle": {
+   "chunks": [
+    13495,
+    13496
+   ],
+   "answer": "Các quy trình kỹ thuật y học cổ truyền bị bãi bỏ trong Quyết định số 26/2008/QĐ-BYT là: Quy trình số 1 - Quy trình khám bệnh y học cổ truyền; Quy trình số 63 - Điều trị tăng huyết áp; Quy trình số 66 - Điều trị hội chứng ruột kích thích; Quy trình số 79 - Điều trị cảm cúm; Quy trình số 87 - Quy trình chườm ngải cứu; Quy trình số 94 - Điều trị liệt thần kinh VII ngoại biên [Đoạn 1, văn bản 220367; Đoạn 2, văn bản 220367]",
+   "sec": 5.48
+  }
+ },
+ {
+  "id": "q117",
+  "rag": {
+   "chunks": [
+    13499,
+    13500,
+    13494
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.29
+  },
+  "oracle": {
+   "chunks": [
+    13500
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 0.95
+  }
+ },
+ {
+  "id": "q118",
+  "rag": {
+   "chunks": [
+    13498,
+    7116,
+    13485
+   ],
+   "answer": "Không tìm thấy trong văn bản nguồn.",
+   "sec": 2.53
+  },
+  "oracle": {
+   "chunks": [
+    13498
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.07
+  }
+ },
+ {
+  "id": "q119",
+  "rag": {
+   "chunks": [
+    13485,
+    20,
+    1
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.84
+  },
+  "oracle": {
+   "chunks": [
+    13112,
+    13485,
+    13124
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.13
+  }
+ },
+ {
+  "id": "q120",
+  "rag": {
+   "chunks": [
+    4603,
+    4602,
+    7069
+   ],
+   "answer": "Từ ngày 01 tháng 01 năm 2030 điều dưỡng có chức danh chuyên môn là điều dưỡng chỉ được thực hiện các kỹ thuật khi có văn bằng chuyên khoa đó hoặc điều dưỡng trình độ đại học trở lên được đào tạo bổ sung kỹ thuật chuyên môn đó [Đoạn 1, văn bản 218704].",
+   "sec": 4.27
+  },
+  "oracle": {
+   "chunks": [
+    4603
+   ],
+   "answer": "Từ ngày 01 tháng 01 năm 2030. [Đoạn 1, văn bản 218704]",
+   "sec": 1.49
+  }
+ },
+ {
+  "id": "q121",
+  "rag": {
+   "chunks": [
+    4608,
+    4601,
+    4600
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.45
+  },
+  "oracle": {
+   "chunks": [
+    4604
+   ],
+   "answer": "Hồ sơ khám sức khỏe và khám sức khỏe định kỳ cho trẻ em dưới 06 tuổi thực hiện theo quy định tại Mẫu số 01 Phụ lục số XXIV ban hành kèm theo Thông tư này. Hồ sơ khám sức khỏe và khám sức khỏe định kỳ cho người từ đủ 06 tuổi đến dưới 18 tuổi thực hiện theo quy định tại Mẫu số 02 Phụ lục số XXIV ban hành kèm theo Thông tư này. Hồ sơ khám sức khỏe và khám sức khỏe định kỳ cho người từ đủ 18 tuổi trở lên thực hiện theo quy định tại Mẫu số 03 Phụ lục số XXIV ban hành kèm theo Thông tư này. Hồ sơ khám sức khỏe tâm thần thực hiện theo quy định tại Mẫu số 04 Phụ lục số XXIV ban hành",
+   "sec": 4.82
+  }
+ },
+ {
+  "id": "q122",
+  "rag": {
+   "chunks": [
+    4609,
+    4603,
+    4613
+   ],
+   "answer": "Cơ sở khám bệnh, chữa bệnh đã được cơ quan nhà nước có thẩm quyền cấp giấy phép hoạt động trước ngày Thông tư này có hiệu lực được tiếp tục thực hiện các kỹ thuật đã được phê duyệt trong phạm vi hoạt động chuyên môn đến ngày 31 tháng 12 năm 2027 mà không phải thực hiện thủ tục điều chỉnh giấy phép hoạt động. [Đoạn 1, văn bản 218704]",
+   "sec": 4.81
+  },
+  "oracle": {
+   "chunks": [
+    4609
+   ],
+   "answer": "Cơ sở khám bệnh, chữa bệnh đã được cơ quan nhà nước có thẩm quyền cấp giấy phép hoạt động trước ngày Thông tư này có hiệu lực được tiếp tục thực hiện các kỹ thuật đã được phê duyệt trong phạm vi hoạt động chuyên môn đến ngày 31 tháng 12 năm 2027 mà không phải thực hiện thủ tục điều chỉnh giấy phép hoạt động. [Đoạn 1, văn bản 218704]",
+   "sec": 3.59
+  }
+ },
+ {
+  "id": "q123",
+  "rag": {
+   "chunks": [
+    4607,
+    4606,
+    4608
+   ],
+   "answer": "Khám sức khỏe theo yêu cầu chỉ khám, kết luận đối với từng chuyên khoa theo yêu cầu và không phân loại sức khỏe. [Đoạn 3, văn bản 218704]",
+   "sec": 3.69
+  },
+  "oracle": {
+   "chunks": [
+    4608
+   ],
+   "answer": "Khám sức khỏe theo yêu cầu chỉ khám, kết luận đối với từng chuyên khoa theo yêu cầu và không phân loại sức khỏe. [Đoạn 1, văn bản 218704]",
+   "sec": 2.18
+  }
+ },
+ {
+  "id": "q124",
+  "rag": {
+   "chunks": [
+    7445,
+    7444,
+    1889
+   ],
+   "answer": "Thông tư 32/2026/TT-BKHCN có hiệu lực kể từ ngày 01 tháng 8 năm 2026 [Đoạn 2, văn bản 219433]. Thông tư này được sửa đổi, bổ sung bởi Thông tư số 53/2026/TT-BKHCN ngày 28 tháng 8 năm 2026 của Bộ trưởng Bộ Khoa học và Công nghệ [Đoạn 1, văn bản 219433].",
+   "sec": 5.35
+  },
+  "oracle": {
+   "chunks": [
+    7445
+   ],
+   "answer": "Thông tư 32/2026/TT-BKHCN có hiệu lực kể từ ngày 11 tháng 6 năm 2026 và được sửa đổi, bổ sung bởi Thông tư số 53/2026/TT-BKHCN.",
+   "sec": 2.38
+  }
+ },
+ {
+  "id": "q125",
+  "rag": {
+   "chunks": [
+    1893,
+    7445,
+    1892
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 2.62
+  },
+  "oracle": {
+   "chunks": [
+    7454
+   ],
+   "answer": "Không tìm thấy trong văn bản.",
+   "sec": 1.01
+  }
+ },
+ {
+  "id": "q126",
+  "rag": {
+   "chunks": [
+    4446,
+    4448,
+    4424
+   ],
+   "answer": "Tổng hạn mức giao dịch qua các ví điện tử cá nhân của 01 khách hàng tại 01 tổ chức cung ứng dịch vụ ví điện tử tối đa là 100 (một trăm) triệu đồng Việt Nam trong một tháng. [Đoạn 1, văn bản 218681]",
+   "sec": 3.62
+  },
+  "oracle": {
+   "chunks": [
+    4446,
+    4448
+   ],
+   "answer": "Tổng hạn mức giao dịch qua các ví điện tử cá nhân của 01 khách hàng tại 01 tổ chức cung ứng dịch vụ ví điện tử tối đa là 100 (một trăm) triệu đồng Việt Nam trong một tháng [Đoạn 1, văn bản 218681].",
+   "sec": 1.8
+  }
+ },
+ {
+  "id": "q127",
+  "rag": {
+   "chunks": [
+    4460,
+    4492,
+    4501
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.08
+  },
+  "oracle": {
+   "chunks": [
+    4442
+   ],
+   "answer": "Tổ chức cung ứng dịch vụ ví điện tử không được nhận tiền mặt từ khách hàng để nạp tiền vào ví điện tử; không cho phép khách hàng rút tiền mặt từ ví điện tử tại tổ chức cung ứng dịch vụ ví điện tử; không được phép cấp tín dụng cho khách hàng sử dụng ví điện tử, trả lãi trên số dư ví điện tử [Đoạn 1, văn bản 218681].",
+   "sec": 3.13
+  }
+ },
+ {
+  "id": "q128",
+  "rag": {
+   "chunks": [
+    4354,
+    4531,
+    4541
+   ],
+   "answer": "Thông tư số 22/2026/TT-NHNN sửa đổi, bổ sung một số điều của Thông tư số 40/2024/TT-NHNN quy định về hoạt động cung ứng dịch vụ trung gian thanh toán [Đoạn 1, văn bản 218681].",
+   "sec": 4.24
+  },
+  "oracle": {
+   "chunks": [
+    4350
+   ],
+   "answer": "Thông tư 40/2024/TT-NHNN đã được sửa đổi, bổ sung bởi: Thông tư số 41/2025/TT-NHNN và Thông tư số 22/2026/TT-NHNN. [Đoạn 1, văn bản 218681]",
+   "sec": 2.93
+  }
+ },
+ {
+  "id": "q129",
+  "rag": {
+   "chunks": [
+    4463,
+    4400,
+    4437
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 2.22
+  },
+  "oracle": {
+   "chunks": [
+    4463,
+    4400,
+    4437
+   ],
+   "answer": "Không tìm thấy trong văn bản",
+   "sec": 0.28
+  }
+ }
+]
