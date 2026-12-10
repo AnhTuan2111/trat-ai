@@ -3,6 +3,7 @@
     python -m scripts.bench_rag check                       # mọi câu trích của golden set có nguyên văn trong văn bản
     python -m scripts.bench_rag index                       # chia văn bản test thành đoạn, tính vector, ghi vào --work
     python -m scripts.bench_rag retrieve                    # recall@3, recall@5 theo loại câu hỏi
+    python -m scripts.bench_rag retrieve --bm25 --tag _bm25 # ghép thêm tìm theo từ khoá, ghi retrieve_bm25.json
     python -m scripts.bench_rag answer --llama <llama-server.exe> -- <option của llama-server>
     python -m scripts.bench_rag score --grades <tệp điểm>   # tổng điểm của một tệp chấm tay
 
@@ -10,7 +11,7 @@ Kho tìm kiếm là mọi văn bản test của datasets/docs/split-v5.json có 
 đưa về NFC và gộp khoảng trắng, vì vài PDF trộn dấu dựng sẵn với dấu tổ hợp và xuống dòng giữa câu. Đoạn dài 900 ký tự,
 bước 700.
 
-Lệnh answer cho model trả lời mỗi câu hai lượt: "rag" với 3 đoạn tìm được, "oracle" với đoạn chứa câu trích (tối đa 3),
+Lệnh answer cho model trả lời mỗi câu hai lượt: "rag" với --k đoạn tìm được (mặc định 3), "oracle" với đoạn chứa câu trích (tối đa 3),
 để tách lỗi tìm đoạn với lỗi đọc. Script không tự chấm: người đọc từng câu trả lời rồi ghi điểm vào tệp, mỗi dòng
 "<id> <điểm rag> <điểm oracle>", thang CRAG: 1 đúng, 0.5 đúng một phần, 0 "không tìm thấy", -1 sai hoặc bịa.
 """
@@ -123,21 +124,74 @@ def cmd_index(args):
     print(len(ids), "văn bản,", len(rows), "đoạn, tính vector", round(time.time() - t), "giây")
 
 
+def tokens(text: str) -> list[str]:
+    # Tiếng Việt viết rời từng âm tiết, nên thêm cặp âm tiết liền nhau để "quyết định" khác "định quyết".
+    # Số hiệu như "52/2026/NĐ-CP" giữ thêm thành một token nguyên khối để câu hỏi nêu số hiệu khớp chặt.
+    t = text.lower()
+    words = re.findall(r"\w+", t)
+    return words + [a + " " + b for a, b in zip(words, words[1:])] + re.findall(r"\w+(?:/[\w.-]+)+", t)
+
+
+class BM25:
+    def __init__(self, docs: list[str], k1: float = 1.2, b: float = 0.75):
+        self.post, self.k1, self.b = defaultdict(list), k1, b
+        self.len = np.array([0] * len(docs), dtype=float)
+        for i, d in enumerate(docs):
+            tf = defaultdict(int)
+            for w in tokens(d):
+                tf[w] += 1
+            self.len[i] = sum(tf.values())
+            for w, c in tf.items():
+                self.post[w].append((i, c))
+        self.avg = self.len.mean()
+
+    def scores(self, query: str) -> np.ndarray:
+        out, n = np.zeros(len(self.len)), len(self.len)
+        for w in set(tokens(query)):
+            p = self.post.get(w)
+            if not p:
+                continue
+            idf = np.log(1 + (n - len(p) + 0.5) / (len(p) + 0.5))
+            ids = np.array([i for i, _ in p]); tf = np.array([c for _, c in p], dtype=float)
+            out[ids] += idf * tf * (self.k1 + 1) / (tf + self.k1 * (1 - self.b + self.b * self.len[ids] / self.avg))
+        return out
+
+
+def rank(dense: np.ndarray, sparse: np.ndarray | None, rows: list[dict], per_doc: int, k: int = 10) -> list[int]:
+    # Ghép hai bảng xếp hạng bằng reciprocal rank fusion: mỗi đoạn được 1/(60 + hạng) ở từng bảng.
+    order = np.argsort(-dense)
+    if sparse is not None:
+        fused = np.zeros(len(dense))
+        fused[order[:200]] += 1 / (60 + np.arange(1, 201))
+        fused[np.argsort(-sparse)[:200]] += 1 / (60 + np.arange(1, 201))
+        order = np.argsort(-fused)
+    picked, count = [], defaultdict(int)
+    for i in order:
+        d = rows[i]["docid"]
+        if per_doc and count[d] >= per_doc:
+            continue
+        picked.append(int(i)); count[d] += 1
+        if len(picked) == k:
+            break
+    return picked
+
+
 def cmd_retrieve(args):
     rows = json.loads((args.work / "chunks.json").read_text(encoding="utf-8"))
     vec = np.load(args.work / "index.npz")["vec"]
     qs = questions(args.gold)
     qv = load_embed(args.embed)([q["question"] for q in qs], "query: ")
+    bm = BM25([r["text"] for r in rows]) if args.bm25 else None
     out, by_type = [], defaultdict(lambda: [0, 0, 0])
     for q, v in zip(qs, qv):
-        top = [int(i) for i in np.argsort(-(vec @ v))[:5]]
+        top = rank(vec @ v, bm.scores(q["question"]) if bm else None, rows, args.per_doc)
         r = {"id": q["id"], "top": top}
         if q["answerable"]:
-            r["hit3"], r["hit5"] = hit(q, [rows[i] for i in top[:3]]), hit(q, [rows[i] for i in top])
+            r["hit3"], r["hit5"] = hit(q, [rows[i] for i in top[:3]]), hit(q, [rows[i] for i in top[:5]])
             s = by_type[q["type"]]
             s[0] += 1; s[1] += r["hit3"]; s[2] += r["hit5"]
         out.append(r)
-    (args.work / "retrieve.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (args.work / f"retrieve{args.tag}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     n, h3, h5 = (sum(s[k] for s in by_type.values()) for k in range(3))
     print(f"{n} câu có đáp án: recall@3 {h3 / n:.0%}, recall@5 {h5 / n:.0%}")
     for t, (c, a, b) in sorted(by_type.items()):
@@ -169,7 +223,7 @@ def ask(messages: list[dict]) -> tuple[str, float]:
 
 def cmd_answer(args):
     rows = json.loads((args.work / "chunks.json").read_text(encoding="utf-8"))
-    ret = {r["id"]: r for r in json.loads((args.work / "retrieve.json").read_text(encoding="utf-8"))}
+    ret = {r["id"]: r for r in json.loads((args.work / f"retrieve{args.tag}.json").read_text(encoding="utf-8"))}
     proc = subprocess.Popen([str(args.llama), "--port", "8099", "--reasoning", "off", *args.server],
                             stdout=subprocess.DEVNULL, stderr=open(args.work / "llama-server.log", "w"))
     try:
@@ -184,15 +238,15 @@ def cmd_answer(args):
         out = []
         for q in questions(args.gold):
             res = {"id": q["id"]}
-            for mode in ("rag", "oracle"):
-                top = ret[q["id"]]["top"][:3] if mode == "rag" else oracle_rows(q, rows, ret[q["id"]]["top"])
+            for mode in args.modes.split(","):
+                top = ret[q["id"]]["top"][:args.k] if mode == "rag" else oracle_rows(q, rows, ret[q["id"]]["top"])
                 ctx = "\n\n".join(f"[Đoạn {k + 1}, văn bản {rows[i]['docid']}]\n{rows[i]['text']}"
                                   for k, i in enumerate(top))
                 text, sec = ask([{"role": "system", "content": SYSTEM},
                                  {"role": "user", "content": f"Các đoạn trích:\n\n{ctx}\n\nCâu hỏi: {q['question']}"}])
                 res[mode] = {"chunks": top, "answer": text, "sec": sec}
             out.append(res)
-            print(q["id"], res["rag"]["sec"], res["oracle"]["sec"], flush=True)
+            print(q["id"], *(res[m]["sec"] for m in args.modes.split(",")), flush=True)
         args.out.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     finally:
         proc.terminate()
@@ -234,6 +288,11 @@ def main():
     p.add_argument("--llama", type=Path, help="đường dẫn llama-server")
     p.add_argument("--out", type=Path, help="answer: tệp câu trả lời; score: tệp tổng điểm")
     p.add_argument("--grades", type=Path, help="tệp điểm chấm tay")
+    p.add_argument("--bm25", action="store_true", help="retrieve: ghép thêm tìm theo từ khoá (BM25)")
+    p.add_argument("--per-doc", type=int, default=0, help="retrieve: mỗi văn bản lấy tối đa bấy nhiêu đoạn, 0 là không giới hạn")
+    p.add_argument("--tag", default="", help="hậu tố tên tệp retrieve<tag>.json, để giữ nhiều cách tìm trong cùng --work")
+    p.add_argument("--k", type=int, default=3, help="answer: số đoạn đưa cho model ở lượt rag")
+    p.add_argument("--modes", default="rag,oracle", help="answer: các lượt cần chạy")
     argv = sys.argv[1:]
     server = argv[argv.index("--") + 1:] if "--" in argv else []
     args = p.parse_args(argv[:argv.index("--")] if "--" in argv else argv)

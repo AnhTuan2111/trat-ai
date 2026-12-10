@@ -91,6 +91,46 @@ nhất bị điểm âm ở lượt rag, vì ở nhiều câu Gemma nhận chi t
 Lượt oracle cho thấy khi bước tìm đoạn luôn trúng thì điểm tăng từ +0,46 lên +0,69 mà chưa phải đổi Gemma. Vì thế việc
 nên làm trước là sửa bước tìm đoạn: đưa nhiều đoạn hơn, ghép tìm theo từ khoá, train e5.
 
+## Ghép thêm tìm theo từ khoá
+
+10/12/2026, issue #36. Lệnh `retrieve --bm25` chấm thêm mỗi đoạn bằng BM25, tức là đếm chữ của câu hỏi xuất hiện trong
+đoạn và cho chữ hiếm nặng hơn chữ phổ biến. Chữ đếm gồm từng âm tiết, từng cặp âm tiết liền nhau và nguyên cả số hiệu
+văn bản như "52/2026/QĐ-TTg". Hai bảng xếp hạng của e5 và BM25 được ghép bằng reciprocal rank fusion: mỗi đoạn được
+cộng 1/(60 + hạng) ở từng bảng.
+
+| Cách tìm | recall@3 | recall@5 |
+|---|---|---|
+| e5-small | 71% | 83% |
+| e5-small ghép BM25 | 83% | 92% |
+| chỉ BM25 | 83% | 90% |
+| e5-small, mỗi văn bản tối đa 2 đoạn (`--per-doc 2`) | 68% | 71% |
+| `related-e5-small-v5` | 56% | 66% |
+| `related-e5-small-v5` ghép BM25 | 76% | 86% |
+
+Bản `related-e5-small-v5` được train để so trích yếu của hai văn bản, và trên golden set nó tìm đoạn kém bản gốc.
+
+Gemma trả lời lại với đoạn tìm bằng e5-small ghép BM25, cột oracle giữ như lượt đầu:
+
+| Số đoạn đưa cho Gemma | Điểm trung bình | 1 điểm | 0,5 điểm | 0 điểm | -1 điểm |
+|---|---|---|---|---|---|
+| 3 đoạn, chỉ e5-small (lượt đầu) | +0,46 | 63 | 13 | 43 | 10 |
+| 3 đoạn | +0,56 | 74 | 11 | 37 | 7 |
+| 5 đoạn | +0,54 | 74 | 14 | 29 | 12 |
+
+Đưa 5 đoạn thì Gemma ít trả "không tìm thấy" hơn nhưng lấy nhầm chi tiết của đoạn khác nhiều hơn, và có một câu không
+có đáp án mà Gemma không từ chối. Vì thế cấu hình được giữ là e5-small ghép BM25, đưa 3 đoạn. Lệnh chạy:
+
+```
+python -m scripts.bench_rag retrieve --bm25 --tag _bm25
+python -m scripts.bench_rag answer --tag _bm25 --k 3 --modes rag --llama <llama-server.exe> --out <tệp câu trả lời> -- <option như trên>
+```
+
+Điểm từng câu nằm ở `experiments/scores/rag_grades_gemma4e2b_e5small_bm25_k3.txt` và `..._bm25_k5.txt`. Câu trả lời nào
+giống hệt lượt trước thì dùng lại điểm cũ; câu khác thì Claude đọc và chấm lại.
+
+Câu hỏi của golden set được viết khi đang nhìn văn bản, nên dùng lại nhiều chữ của văn bản. Phần tăng nhờ BM25 vì thế
+có thể cao hơn khi người dùng thật đặt câu hỏi bằng chữ của mình.
+
 ## Bẫy dữ liệu
 
 - Vài PDF trộn chữ có dấu dựng sẵn với chữ dùng dấu tổ hợp (văn bản 218681). Hai kiểu chữ ấy nhìn giống hệt nhau nhưng
