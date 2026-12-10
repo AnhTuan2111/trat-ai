@@ -50,6 +50,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `signzone.py` | nhãn vùng ký của trat-sign-layout v2 (sign, seal, number, date, initial, ref) dựng từ ô form của PDF đã ký số, và luật đặt vùng ký của hệ thống quản lý văn bản để làm mốc so |
 | `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng; provider chưa dùng |
 | `signlayout.py` | vùng ký của `trat-sign-layout` theo phần trăm trang: chạy `signnet.py` trên ảnh từng trang, bộ chấm dòng của `initial.py` trên dòng chữ hệ thống gửi |
+| `checkpoint.py` | lưu và nạp checkpoint train (optimizer, scheduler, bước, trạng thái random), đẩy lên và tải về từ repo private trên Hugging Face để chạy tiếp ở nền tảng khác |
 | `initial.py` | đoán ký nháy theo dòng chữ của lớp text: đặc trưng mỗi dòng, ghép ký nháy với dòng mang nó, đặt khung ngay cuối dòng |
 
 ## Lệnh trong scripts/
@@ -84,6 +85,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
 | `bench_rag` | chấm chatbot hỏi đáp trên golden set `experiments/rag_gold_v1.jsonl`: kiểm tra câu trích, lập chỉ mục e5, recall@3 và recall@5 (có thể ghép BM25), lấy câu trả lời qua llama-server, cộng điểm chấm tay |
+| `rag_pairs` | chọn đoạn văn ngoài tập test và val (bỏ bản trùng văn bản test, chữ hỏng phông, biểu mẫu), gửi từng đoạn tới llama-server để sinh câu hỏi, in đoạn kèm câu hỏi để chấm tay |
+| `kaggle_rag_gen` | chạy trên Kaggle: tải llama.cpp và model GGUF, bật llama-server trên 2 GPU T4 rồi gọi `rag_pairs generate`; không chạy ở máy |
+| `kaggle_rag_train` | chạy trên Kaggle: train e5 bằng `train_rag_embed` trên một GPU T4, có Hugging Face token thì cất checkpoint lên đó; không chạy ở máy |
+| `train_rag_embed` | fine-tune multilingual-e5-small trên cặp câu hỏi, đoạn văn: lọc cặp và lấy đoạn khó bằng e5 gốc, loss InfoNCE, lưu checkpoint định kỳ và chạy tiếp được |
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
 
 ## Web

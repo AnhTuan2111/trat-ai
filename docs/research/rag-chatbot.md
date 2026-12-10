@@ -131,6 +131,37 @@ giống hệt lượt trước thì dùng lại điểm cũ; câu khác thì Cla
 Câu hỏi của golden set được viết khi đang nhìn văn bản, nên dùng lại nhiều chữ của văn bản. Phần tăng nhờ BM25 vì thế
 có thể cao hơn khi người dùng thật đặt câu hỏi bằng chữ của mình.
 
+## Train e5 trên câu hỏi sinh tự động
+
+11/12/2026, issue #36. e5-small chưa từng thấy câu hỏi về văn bản hành chính, nên bước này dạy nó bằng cặp câu hỏi và
+đoạn văn. Đoạn văn lấy từ văn bản ngoài tập test và val của split-v5, đã bỏ những văn bản trùng nội dung với văn bản
+test (`scripts/rag_pairs.py passages`), được 4.035 đoạn. Gemma 4 31B (GGUF Q4_0, llama-server trên 2 GPU T4 của Kaggle,
+`scripts/kaggle_rag_gen.py`) đọc từng đoạn và viết một câu hỏi mà đoạn đó trả lời được.
+
+Trước khi train, `scripts/train_rag_embed.py` bỏ những cặp mà e5 gốc không xếp đoạn nguồn vào 20 đoạn đầu, vì câu hỏi
+như thế thường sai hoặc quá chung. Còn lại 3.494 cặp để train và 202 cặp để val. Mỗi câu hỏi kèm một đoạn khó, tức đoạn
+của văn bản khác mà e5 gốc xếp hạng 5 tới 30. Lượt train chạy trên một GPU T4 của Kaggle (`scripts/kaggle_rag_train.py`):
+2 epoch, 220 bước, batch 32, learning rate 2e-5. Trên tập val, recall@1 tăng từ 60% lên 67%, recall@5 từ 87% lên 91%
+(`experiments/scores/rag_train_e5kaggle_report.json`).
+
+Trên golden set, 115 câu có đáp án:
+
+| Cách tìm | recall@3 | recall@5 |
+|---|---|---|
+| e5-small | 71% | 83% |
+| e5 sau train | 79% | 87% |
+| e5-small ghép BM25 | 83% | 92% |
+| e5 sau train ghép BM25 | 84% | 93% |
+
+Ghép BM25 thì e5 sau train chỉ hơn bản gốc một câu. Lượt Gemma trả lời với 3 đoạn tìm được cũng không khá hơn, điểm
+trung bình +0,56 ở cả hai lượt; bản mới có 75 câu 1 điểm, 10 câu 0,5, 36 câu 0 và 8 câu -1. Có 79 câu Gemma trả lời giống hệt
+lượt trước nên giữ điểm cũ; 50 câu còn lại Claude chấm tay, 9 câu đổi điểm, 5 câu lên và 4 câu xuống. Ở 5 trong 9 câu
+đó, 3 đoạn đưa cho Gemma vẫn là 3 đoạn cũ, chỉ đổi thứ tự. Gemma trả lời khác đi chỉ vì đoạn nào đứng trước, nên chỗ
+cần sửa tiếp nằm ở bước Gemma đọc. Chatbot giữ e5-small gốc.
+
+Điểm từng câu ở `experiments/scores/rag_grades_gemma4e2b_e5kaggle_bm25_k3.txt`, đoạn tìm được ở
+`experiments/scores/rag_retrieve_e5kaggle*.json`.
+
 ## Bẫy dữ liệu
 
 - Vài PDF trộn chữ có dấu dựng sẵn với chữ dùng dấu tổ hợp (văn bản 218681). Hai kiểu chữ ấy nhìn giống hệt nhau nhưng

@@ -1,0 +1,45 @@
+{
+ "base": "intfloat/multilingual-e5-small",
+ "train_pairs": 3494,
+ "val_pairs": 202,
+ "history": [
+  {
+   "step": 0,
+   "r1": 0.6039603960396039,
+   "r5": 0.8663366336633663
+  },
+  {
+   "step": 110,
+   "r1": 0.6336633663366337,
+   "r5": 0.9108910891089109
+  },
+  {
+   "step": 220,
+   "r1": 0.6683168316831684,
+   "r5": 0.905940594059406
+  }
+ ],
+ "platform": "kaggle",
+ "gpu": "Tesla T4",
+ "args": {
+  "passages": "/kaggle/input/datasets/anhtuan2111/trat-rag-train-code/passages.jsonl",
+  "questions": "/kaggle/input/notebooks/anhtuan2111/trat-rag-gen/q_gemma4-31b.jsonl",
+  "out": "/kaggle/working/rag-e5-small",
+  "base": "intfloat/multilingual-e5-small",
+  "ckpt": "/kaggle/working/ckpt",
+  "hub_repo": "",
+  "epochs": "2",
+  "batch": "32",
+  "lr": "2e-05",
+  "temp": "0.02",
+  "q_len": "64",
+  "p_len": "320",
+  "keep_top": "20",
+  "neg_from": "5",
+  "neg_to": "30",
+  "save_every": "300",
+  "max_minutes": "600.0",
+  "seed": "36",
+  "device": "cuda"
+ }
+}

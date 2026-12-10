@@ -1,0 +1,148 @@
+{
+ "all": {
+  "rag": {
+   "n": 129,
+   "mean": 0.558,
+   "right": 75,
+   "partial": 10,
+   "none": 36,
+   "wrong": 8
+  },
+  "oracle": {
+   "n": 129,
+   "mean": 0.686,
+   "right": 89,
+   "partial": 9,
+   "none": 26,
+   "wrong": 5
+  }
+ },
+ "by_type": {
+  "compare": {
+   "rag": {
+    "n": 12,
+    "mean": 0.083,
+    "right": 2,
+    "partial": 2,
+    "none": 6,
+    "wrong": 2
+   },
+   "oracle": {
+    "n": 12,
+    "mean": 0.125,
+    "right": 0,
+    "partial": 5,
+    "none": 6,
+    "wrong": 1
+   }
+  },
+  "computation": {
+   "rag": {
+    "n": 3,
+    "mean": 0.333,
+    "right": 1,
+    "partial": 0,
+    "none": 2,
+    "wrong": 0
+   },
+   "oracle": {
+    "n": 3,
+    "mean": 0.333,
+    "right": 1,
+    "partial": 0,
+    "none": 2,
+    "wrong": 0
+   }
+  },
+  "fact": {
+   "rag": {
+    "n": 55,
+    "mean": 0.736,
+    "right": 42,
+    "partial": 1,
+    "none": 10,
+    "wrong": 2
+   },
+   "oracle": {
+    "n": 55,
+    "mean": 0.809,
+    "right": 46,
+    "partial": 1,
+    "none": 6,
+    "wrong": 2
+   }
+  },
+  "false_premise": {
+   "rag": {
+    "n": 13,
+    "mean": -0.038,
+    "right": 1,
+    "partial": 1,
+    "none": 9,
+    "wrong": 2
+   },
+   "oracle": {
+    "n": 13,
+    "mean": 0.308,
+    "right": 5,
+    "partial": 0,
+    "none": 7,
+    "wrong": 1
+   }
+  },
+  "list": {
+   "rag": {
+    "n": 18,
+    "mean": 0.583,
+    "right": 11,
+    "partial": 1,
+    "none": 5,
+    "wrong": 1
+   },
+   "oracle": {
+    "n": 18,
+    "mean": 0.833,
+    "right": 14,
+    "partial": 2,
+    "none": 2,
+    "wrong": 0
+   }
+  },
+  "procedure": {
+   "rag": {
+    "n": 14,
+    "mean": 0.536,
+    "right": 5,
+    "partial": 5,
+    "none": 4,
+    "wrong": 0
+   },
+   "oracle": {
+    "n": 14,
+    "mean": 0.607,
+    "right": 9,
+    "partial": 1,
+    "none": 3,
+    "wrong": 1
+   }
+  },
+  "unanswerable": {
+   "rag": {
+    "n": 14,
+    "mean": 0.857,
+    "right": 13,
+    "partial": 0,
+    "none": 0,
+    "wrong": 1
+   },
+   "oracle": {
+    "n": 14,
+    "mean": 1.0,
+    "right": 14,
+    "partial": 0,
+    "none": 0,
+    "wrong": 0
+   }
+  }
+ }
+}
