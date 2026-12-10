@@ -27,18 +27,25 @@ export type Release = {
   scores?: Score[]
 }
 
+// một lần gọi thật: [giờ (giây unix), thời gian (ms), mã trạng thái]
+export type Call = [number, number, number]
+
+// trang Model (issue #39): số liệu 30 ngày tính từ bảng api_calls
 export type ModelInfo = {
   id: ModelId
   title: string
   pipeline: string[]
   active: string | null
   versions: Release[]
-  median_ms: number | null
-  calls_7d: number
+  mean_ms: number | null
+  calls: number
+  errors: number
+  // 30 lần gọi gần nhất, cho đường thời gian trên thẻ
+  recent: Call[]
 }
+export type ModelDetail = ModelInfo & { history: Call[] }
 
-// mỗi lần gọi thật: [giờ (giây unix), thời gian (ms), mã trạng thái]
-export type BenchmarkData = { active: string | null; versions: Release[]; calls: [number, number, number][] }
+export type Region = { key: string; label: string; page: number; box: [number, number, number, number]; score: number | null }
 
 export type TryBox = { box: [number, number, number, number]; label: string; score?: number }
 
@@ -52,14 +59,18 @@ export type TryResult = {
   input?: string
   image: { width: number; height: number; url: string }
   boxes: TryBox[]
+  // vùng tô lên trang (issue #38): key trùng với dòng kết quả, box theo phần trăm trang, page đếm từ 0
+  regions: Region[]
   // trat-sign-layout: chữ của từng dòng theo id, để hiện dòng model chọn
   line_text?: Record<string, string>
   // trat-sign-layout: các trang (đếm từ 0) đã gửi kèm request
   pages?: number[]
 }
 
-export type ApiKey = { id: string; name: string; prefix: string; created: number; calls: number; last_used: number | null }
-export type KeyList = { keys: ApiKey[]; server: { enabled: boolean; calls: number; last_used: number | null } }
+// days: số lần gọi mỗi ngày trong 30 ngày (ngày cuối là hôm nay), errors_days: số lần lỗi mỗi ngày (issue #40)
+export type ApiKey = { id: string; name: string; prefix: string; created: number; calls: number; last_used: number | null; days: number[]; errors_days: number[] }
+export type KeyList = { keys: ApiKey[]; server: { enabled: boolean; calls: number; last_used: number | null; days: number[]; errors_days: number[] } }
+export type RecentCall = { ts: number; key: string; model: string; ms: number; status: number }
 
 // máy chủ trả 401 khi phiên đăng nhập hết hạn hay bị xoá; AuthGate nghe sự kiện này để quay về trang đăng nhập
 export const UNAUTHORIZED = 'trat:unauthorized'
@@ -95,7 +106,8 @@ export const api = {
   deleteFile: (id: string) => request(`/api/files/${id}`, { method: 'DELETE' }),
   tryModel: (fileId: string, model: ModelId, page: number) => request<TryResult>('/api/try', json({ file_id: fileId, model, page })),
   models: () => request<ModelInfo[]>('/api/models'),
-  benchmark: (model: ModelId) => request<BenchmarkData>(`/api/benchmark/${model}`),
+  model: (model: ModelId) => request<ModelDetail>(`/api/models/${model}`),
+  recentCalls: () => request<RecentCall[]>('/api/calls/recent'),
   keys: () => request<KeyList>('/api/keys'),
   createKey: (name: string) => request<ApiKey & { key: string }>('/api/keys', json({ name })),
   revokeKey: (id: string) => request(`/api/keys/${id}`, { method: 'DELETE' }),
