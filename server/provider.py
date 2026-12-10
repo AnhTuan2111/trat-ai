@@ -14,7 +14,7 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
                       của cơ quan (trat/fieldmodel.py)
 
 Model nào chạy phiên bản nào đọc từ model/releases.json (server/releases.py). Mỗi request ghi một dòng vào bảng
-api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) để trang Benchmark hiện số liệu thật.
+api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) để trang Model hiện số liệu thật.
 """
 import base64
 import io
@@ -45,33 +45,42 @@ MODELS = {
     "trat-classify": "Gợi ý phân loại văn bản đi",
     "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
 }
-# các bước bên trong mỗi model, hiện ở trang Model của web
+# các bước bên trong mỗi model, hiện ở trang Model và trang Docs của web: giữ thuật ngữ kỹ thuật, nhưng mỗi bước nói rõ
+# nó làm gì để người đọc lần đầu cũng hiểu (issue #39)
 PIPELINES = {
-    "trat-ocr": ["PP-OCRv6_small_det tìm khung từng dòng chữ trên ảnh trang.",
-                 "Khung nghiêng hơn 10 độ (dấu đóng chéo như HỎA TỐC) được xoay thẳng rồi mới đọc.",
-                 "VietOCR vgg_seq2seq đọc các dòng của trang theo lô.",
-                 "Gom các dòng cùng hàng; hai cột cùng hàng nối bằng “ | ”."],
-    "trat-extract": ["BamiBERT bản trích thông tin đọc 896 token đầu và đoạn quanh khối ký, gắn nhãn số ký hiệu, ngày, "
+    "trat-ocr": ["Tìm khung từng dòng chữ trên ảnh trang bằng PP-OCRv6_small_det, model tìm dòng chữ của PaddleOCR.",
+                 "Dòng nghiêng hơn 10 độ, như dấu HỎA TỐC đóng chéo, được xoay thẳng trước khi đọc.",
+                 "Đọc chữ của từng dòng bằng VietOCR (kiểu vgg_seq2seq) đã train thêm trên chữ văn bản hành chính; các "
+                 "dòng của một trang đọc chung một lượt cho nhanh.",
+                 "Ghép các dòng cùng hàng thành văn bản theo thứ tự trên trang; hai cột nằm cùng một hàng, như tên cơ "
+                 "quan và quốc hiệu, nối bằng dấu “ | ”."],
+    "trat-extract": ["BamiBERT bản đã train để trích thông tin đọc khoảng 896 token đầu văn bản (token là mẩu chữ model "
+                     "đọc, một từ thường là một hai token) và đoạn quanh chữ ký, rồi đánh dấu số ký hiệu, ngày ban hành, "
                      "trích yếu, người ký.",
-                     "Cơ quan ban hành, cơ quan chủ quản: dòng in hoa ở cột trái phần đầu; chức vụ người ký: dòng in hoa "
-                     "ngay trên họ tên.",
-                     "Loại văn bản: dòng tên loại có trong danh mục, rồi dòng “V/v” là Công văn, không có thì BamiBERT "
-                     "bản phân loại chọn.",
-                     "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu.",
-                     "Đoạn có độ tin cậy dưới 0,5 trả null."],
-    "trat-classify": ["Loại văn bản: trích yếu mở đầu bằng tên một loại trong danh mục thì lấy loại đó.",
-                      "Chưa có dự thảo: “V/v” là Công văn, không thì BamiBERT bản chỉ đọc trích yếu chọn, dưới ngưỡng "
-                      "tin cậy thì trả null.",
-                      "Có dự thảo: dòng tên loại trong dự thảo, không có thì BamiBERT bản đọc cả văn bản.",
-                      "Lĩnh vực: trích yếu chứa nguyên một tên trong danh sách của cơ quan thì lấy tên đó, không thì "
-                      "e5-small chọn tên gần nghĩa nhất, cosine dưới ngưỡng thì trả null.",
-                      "Độ khẩn, độ mật: dấu in hoa trong 20 dòng đầu."],
-    "trat-sign-layout": ["Luật bố cục theo Nghị định 30/2020/NĐ-CP: dòng số và dòng ngày trong 35% phía trên trang đầu.",
-                         "Dấu “./.”, dòng “Nơi nhận”, khối chữ ký ở cột phải; họ tên khớp danh sách người ký thì trỏ "
-                         "tới người đó.",
-                         "ConvNeXt-Tiny cộng đầu DETR nhìn ảnh từng trang, tìm vùng chữ ký, con dấu, ô số, ô ngày, dòng "
-                         "Kèm theo; trang scan dùng các vùng này cho trường scanned.",
-                         "Ký nháy: bộ chấm dòng chọn dòng có điểm cao nhất trên trang có lớp text, đặt ô ngay cuối dòng."],
+                     "Cơ quan ban hành và cơ quan chủ quản lấy theo luật: các dòng in hoa ở cột trái phần đầu văn bản. "
+                     "Chức vụ người ký là dòng in hoa ngay trên họ tên người ký.",
+                     "Loại văn bản: có dòng tên loại nằm trong danh mục thì lấy dòng đó; có dòng “V/v” thì là Công văn; "
+                     "không có cả hai thì BamiBERT bản đã train để phân loại tự chọn.",
+                     "Độ khẩn, độ mật lấy từ dấu in hoa, như KHẨN hay MẬT, trong 20 dòng đầu.",
+                     "Phần nào có độ tin cậy dưới 0,5 thì trả null, vì gợi ý sai tốn công người sửa hơn là để trống."],
+    "trat-classify": ["Loại văn bản: trích yếu mở đầu bằng tên một loại trong danh mục, như “Quyết định ban hành quy "
+                      "chế”, thì lấy loại đó.",
+                      "Văn bản chưa có dự thảo: trích yếu bắt đầu bằng “V/v” là Công văn; còn lại BamiBERT bản chỉ đọc "
+                      "trích yếu chọn loại, độ tin cậy dưới ngưỡng thì trả null.",
+                      "Văn bản đã có dự thảo: lấy dòng tên loại trong dự thảo, không có thì BamiBERT đọc cả dự thảo để "
+                      "chọn.",
+                      "Lĩnh vực: trích yếu chứa nguyên một tên trong danh sách lĩnh vực của cơ quan thì lấy tên đó; không "
+                      "thì e5-small so nghĩa trích yếu với từng tên và chọn tên gần nghĩa nhất, độ giống (cosine) dưới "
+                      "ngưỡng thì trả null.",
+                      "Độ khẩn, độ mật lấy từ dấu in hoa trong 20 dòng đầu."],
+    "trat-sign-layout": ["Dòng số và dòng ngày tìm theo luật thể thức của Nghị định 30/2020/NĐ-CP, trong 35% phía trên "
+                         "trang đầu.",
+                         "Dấu “./.”, dòng “Nơi nhận” và khối chữ ký ở cột phải cũng tìm theo luật; họ tên khớp danh sách "
+                         "người ký hệ thống gửi thì trỏ tới người đó.",
+                         "ConvNeXt-Tiny cộng đầu DETR, một kiểu model tìm vật trên ảnh, nhìn ảnh từng trang và khoanh vùng "
+                         "đặt chữ ký, con dấu, ô số, ô ngày, dòng Kèm theo; bản scan dùng các vùng này cho trường scanned.",
+                         "Ký nháy: chấm điểm từng dòng trên trang có lớp text, chọn dòng điểm cao nhất và đặt ô ngay cuối "
+                         "dòng đó."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()

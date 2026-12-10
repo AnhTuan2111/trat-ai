@@ -4,8 +4,9 @@ Chạy từ thư mục gốc của repo:
     python -m uvicorn server.main:app --port 8000
 rồi mở http://localhost:8000
 
-Trang web cho người dùng (issue #9) gồm bốn trang: Chạy thử (/api/files, /api/try), Model (/api/models), Benchmark
-(/api/benchmark) và API key (/api/keys). Provider cho hệ thống khác gọi nằm ở /v1 (server/provider.py).
+Trang web cho người dùng gồm bốn trang: Chạy thử (/api/files, /api/try), Model (/api/models, đã gộp Benchmark, issue
+#39), API key (/api/keys, /api/calls/recent) và Docs (chữ viết sẵn trong web). Provider cho hệ thống khác gọi nằm ở /v1
+(server/provider.py).
 """
 import hashlib
 import secrets
@@ -179,27 +180,30 @@ async def try_model(body: TryRequest):
     return result
 
 
-# ---- model, benchmark: phiên bản đọc từ model/releases.json, số liệu thật từ bảng api_calls
+# ---- model: phiên bản đọc từ model/releases.json, số liệu 30 ngày từ bảng api_calls (issue #39)
 
-def _median_ms(model: str, since: float) -> float | None:
-    times = [row["ms"] for row in store.calls(model, since) if row["status"] == 200]
-    return statistics.median(times) if times else None
+def _model(name: str, title: str, since: float) -> dict:
+    rows = store.calls(name, since)
+    ok = [row["ms"] for row in rows if row["status"] == 200]
+    return {"id": name, "title": title, "pipeline": provider.PIPELINES[name], **releases.entry(name),
+            "mean_ms": statistics.fmean(ok) if ok else None, "calls": len(rows), "errors": len(rows) - len(ok),
+            "recent": [[row["ts"], row["ms"], row["status"]] for row in rows[-30:]]}
 
 
 @app.get("/api/models")
 def list_models():
-    week = time.time() - 7 * DAY
-    return [{"id": name, "title": title, "pipeline": provider.PIPELINES[name], **releases.entry(name),
-             "median_ms": _median_ms(name, week), "calls_7d": len(store.calls(name, week))}
-            for name, title in provider.MODELS.items()]
+    since = time.time() - 30 * DAY
+    return [_model(name, title, since) for name, title in provider.MODELS.items()]
 
 
-@app.get("/api/benchmark/{model}")
-def benchmark(model: str):
+@app.get("/api/models/{model}")
+def model_detail(model: str):
     if model not in provider.MODELS:
         raise HTTPException(404, f"không có model {model}")
-    rows = store.calls(model, time.time() - 14 * DAY)
-    return {**releases.entry(model), "calls": [[row["ts"], row["ms"], row["status"]] for row in rows[-5000:]]}
+    since = time.time() - 30 * DAY
+    rows = store.calls(model, since)
+    return {**_model(model, provider.MODELS[model], since),
+            "history": [[row["ts"], row["ms"], row["status"]] for row in rows[-5000:]]}
 
 
 # ---- API key cho bên gọi /v1

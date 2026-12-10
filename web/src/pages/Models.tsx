@@ -1,111 +1,416 @@
-// Trang Model, theo màn Models trong Figma (Flow 2): bên trái bốn thẻ model trat-*, bên phải model đang chọn: mô tả,
-// số đo, các bước bên trong và lịch sử phát hành. Phiên bản đọc từ model/releases.json trên máy chủ
-// (server/releases.py), thời gian trả lời tính từ request thật trong 7 ngày (bảng api_calls).
-import { useState } from 'react'
-import { api, type ModelId, type ModelInfo, type Release } from '../api'
-import { ModelCard, ReleaseRow, Stat } from '../components/blocks'
-import { Badge, ErrorNote, PageHeader, Panel, SkeletonRows } from '../components/ui'
+// Trang Model, gộp trang Benchmark cũ, theo các màn "Model" trong Figma (issue #39).
+// /models: bốn thẻ, mỗi thẻ có thời gian trả lời trung bình 30 ngày, điểm chính trên tập test, đường thời gian 30 lần gọi
+// gần nhất. /models/<model>: dải đen có các số lớn và cột tần suất 30 ngày (rê chuột lên cột thì hiện số của ngày đó),
+// biểu đồ tốc độ, bảng điểm của các bản đặt cạnh nhau, danh sách phiên bản gập lại được, các bước bên trong.
+// Không có hạn chờ: thời gian chờ do bên gọi tự đặt. Số liệu từ bảng api_calls, phiên bản từ model/releases.json.
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { api, type Call, type ModelDetail, type ModelId, type ModelInfo, type Release } from '../api'
+import { Badge, Card, cx, decimal, ErrorNote, FilterChip, SkeletonRows, Tabs } from '../components/ui'
+import { MODELS } from '../models'
 import { useLoad } from '../useLoad'
 
-export const percent = (pair?: [number, number]) => (pair && pair[1] ? `${Math.round((100 * pair[0]) / pair[1])}%` : '')
-export const dateText = (iso: string) => iso.split('-').reverse().join('/')
-export const msText = (ms: number | null) =>
-  ms == null ? 'chưa có request' : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1).replace('.', ',')} giây`
+const DAY = 86400
+const pct = (pair?: [number, number]) => (pair && pair[1] ? `${Math.round((100 * pair[0]) / pair[1])}%` : '')
+const share = (value: number) => `${(value * 100).toFixed(value >= 0.99 && value < 1 ? 2 : value >= 0.99 ? 0 : 1).replace('.', ',')}%`
+const dateText = (iso: string) => iso.split('-').reverse().join('/')
+const two = (n: number) => String(n).padStart(2, '0')
+const dayMonth = (ts: number) => { const d = new Date(ts * 1000); return `${two(d.getDate())}/${two(d.getMonth() + 1)}` }
+const meanSeconds = (calls: Call[]) => {
+  const ok = calls.filter((c) => c[2] === 200).map((c) => c[1])
+  return ok.length ? decimal(ok.reduce((a, b) => a + b, 0) / ok.length / 1000) : null
+}
 
-// so hai số hiệu phiên bản "v3", "v4.1" theo từng phần số; các bản phát hành cùng ngày nên không xếp theo ngày được
-export function versionOrder(a: string, b: string) {
+// so hai số hiệu phiên bản "v3", "v4.1" theo từng phần số
+function versionOrder(a: string, b: string) {
   const parts = (v: string) => v.replace(/^v/, '').split('.').map(Number)
   const [x, y] = [parts(a), parts(b)]
-  for (let i = 0; i < Math.max(x.length, y.length); i++) {
-    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0)
-  }
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0)
   return 0
 }
 
-export const share = (value: number) => `${(value * 100).toFixed(value >= 0.99 && value < 1 ? 2 : value >= 0.99 ? 0 : 1).replace('.', ',')}%`
+const activeRelease = (m: ModelInfo) => m.versions.find((v) => v.version === m.active)
 
-// điểm tóm tắt của một phiên bản, hiện trên thẻ số đo và cột Điểm của lịch sử phát hành: hai dòng đầu của scores
-// (trat-ocr, trat-classify, trat-sign-layout), hay hai trường chọn sẵn của bench (trat-extract)
-export function headline(model: ModelId, release?: Release): { label: string; value: string; note: string }[] {
-  if (release?.scores?.length) return release.scores.slice(0, 2).map((s) => ({ label: s.name, value: share(s.value), note: s.detail }))
+// điểm chính của bản đang chạy: dòng đầu của scores, hay trường chọn sẵn của bench
+function headline(model: ModelId, release?: Release): { label: string; value: string } | null {
+  if (release?.scores?.length) return { label: release.scores[0].name, value: share(release.scores[0].value) }
   const bench = release?.bench
-  if (!bench) return []
-  if (model === 'trat-extract') {
-    return [
-      { label: 'Số ký hiệu đúng, bản scan', value: percent(bench['after.ocr']?.number), note: `${bench['after.ocr']?.number?.join('/')} bản OCR trong tập test` },
-      { label: 'Trích yếu đúng, lớp text', value: percent(bench.qlvb?.summary), note: `${bench.qlvb?.summary?.join('/')} văn bản trong tập test` },
-    ]
-  }
-  if (model === 'trat-classify') {
-    return [
-      { label: 'Loại văn bản đúng, lớp text', value: percent(bench.qlvb?.type), note: `${bench.qlvb?.type?.join('/')} văn bản trong tập test` },
-      { label: 'Loại văn bản đúng, bản scan', value: percent(bench['after.ocr']?.type), note: `${bench['after.ocr']?.type?.join('/')} bản OCR trong tập test` },
-    ]
-  }
-  return []
+  if (!bench) return null
+  if (model === 'trat-extract') return { label: 'Số ký hiệu đúng, bản scan', value: pct(bench['after.ocr']?.number) }
+  return { label: 'Loại văn bản đúng, lớp text', value: pct(bench.qlvb?.type) }
 }
 
-// cột Điểm của lịch sử phát hành: điểm đầu tiên của headline, viết gọn ("số ký hiệu đúng 83%")
-function shortScore(model: ModelId, release: Release) {
-  const first = headline(model, release)[0]
-  return first ? `${first.label.split(',')[0].toLowerCase()} ${first.value}` : ''
+// đo bề rộng một khung để vẽ SVG đúng cỡ (chữ trên trục không bị kéo giãn)
+function useWidth<T extends HTMLElement>(initial: number) {
+  const ref = useRef<T>(null)
+  const [width, setWidth] = useState(initial)
+  useLayoutEffect(() => {
+    if (!ref.current) return
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+  return { ref, width }
 }
 
-function Detail({ model }: { model: ModelInfo }) {
-  const active = model.versions.find((v) => v.version === model.active)
-  const stats = headline(model.id, active)
+// ---------- tổng quan ----------
+
+function Spark({ calls, id }: { calls: Call[]; id: string }) {
+  const { ref, width } = useWidth<HTMLDivElement>(600)
+  const H = 64
+  if (calls.length < 2) return <div ref={ref} className="h-16 rounded-lg bg-card" />
+  const top = Math.max(...calls.map((c) => c[1])) * 1.15 || 1
+  const x = (i: number) => 4 + (i * (width - 8)) / (calls.length - 1)
+  const y = (ms: number) => 4 + (H - 8) * (1 - ms / top)
+  const points = calls.map((c, i) => [x(i), y(c[2] === 200 ? c[1] : 0)] as const)
+  const line = points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join(' ')
+  const last = points[points.length - 1]
   return (
-    <Panel bodyClass="space-y-4 p-5">
-      <div className="flex items-center gap-2.5">
-        <h2 className="measured text-xl">{model.id}</h2>
-        {model.active && <Badge variant="son">{model.active} đang chạy</Badge>}
+    <div ref={ref}>
+      <svg width={width} height={H} aria-hidden className="overflow-visible">
+        <defs>
+          <linearGradient id={`fade-${id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--primary-tint)" stopOpacity="0.9" />
+            <stop offset="1" stopColor="var(--primary-tint)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={`${line} L${last[0]} ${H} L${points[0][0]} ${H} Z`} fill={`url(#fade-${id})`} />
+        <path d={line} fill="none" stroke="var(--foreground)" strokeWidth={1.5} strokeLinejoin="round" />
+        {calls.map((c, i) => c[2] !== 200 && <circle key={i} cx={points[i][0]} cy={points[i][1]} r={3} fill="var(--primary)" />)}
+        <circle cx={last[0]} cy={last[1]} r={3.5} fill="var(--foreground)" />
+      </svg>
+    </div>
+  )
+}
+
+function Overview({ models }: { models: ModelInfo[] }) {
+  return (
+    <div className="flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4">
+      <h1 className="mb-8">Model</h1>
+      <div className="grid gap-6 md:grid-cols-2">
+        {models.map((m) => {
+          const release = activeRelease(m)
+          const head = headline(m.id, release)
+          return (
+            <Link key={m.id} to={`/models/${m.id}`}
+              className="press block rounded-card bg-background p-6 no-underline shadow-e1 hover:shadow-e2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span className="flex items-center gap-2.5">
+                <span className="measured text-xl font-bold" title={m.title}>{m.id}</span>
+                {m.active && <Badge mono>{m.active}</Badge>}
+                <span className="flex-1" />
+                {release && <span className="measured text-[13px] text-muted-foreground">{dateText(release.date)}</span>}
+              </span>
+              <span className="mt-4 flex items-end">
+                <span className="flex items-baseline gap-1.5">
+                  <span className="text-[44px] leading-12 font-semibold">{m.mean_ms == null ? 'chưa có' : decimal(m.mean_ms / 1000)}</span>
+                  {m.mean_ms != null && <span className="text-base text-muted-foreground">giây</span>}
+                </span>
+                <span className="flex-1" />
+                {head && <span className="text-[28px] leading-[34px] font-semibold" title={head.label}>{head.value}</span>}
+              </span>
+              <span className="mt-4 block"><Spark calls={m.recent} id={m.id} /></span>
+            </Link>
+          )
+        })}
       </div>
-      <p className="text-ink-2">{model.title}.</p>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Stat label="Thời gian trả lời trên máy chủ" value={msText(model.median_ms)}
-          note={model.calls_7d ? `trung vị ${model.calls_7d} lần gọi trong 7 ngày` : 'chưa có request thật trong 7 ngày'} />
-        {stats.map((stat) => <Stat key={stat.label} {...stat} />)}
+    </div>
+  )
+}
+
+// ---------- chi tiết ----------
+
+function Figure({ label, value, unit }: { label: string; value: string; unit?: string }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-[13px] text-inverse-muted">{label}</p>
+      <p className="mt-1.5 flex items-baseline gap-2">
+        <span className="text-[56px] leading-16 font-semibold whitespace-nowrap text-inverse-foreground">{value}</span>
+        {unit && <span className="text-lg text-inverse-muted">{unit}</span>}
+      </p>
+    </div>
+  )
+}
+
+function DayStrip({ calls }: { calls: Call[] }) {
+  const [hover, setHover] = useState<number | null>(null)
+  const now = new Date()
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 1000 - 29 * DAY
+  const days = Array.from({ length: 30 }, (_, i) => {
+    const lo = start + i * DAY
+    const list = calls.filter((c) => c[0] >= lo && c[0] < lo + DAY)
+    return { lo, list, bad: list.some((c) => c[2] !== 200) }
+  })
+  const top = Math.max(1, ...days.map((d) => d.list.length))
+  return (
+    <div>
+      <p className="text-[13px] font-medium text-inverse-muted">Tần suất hoạt động 30 ngày qua</p>
+      <div className="relative mt-3 flex h-16 items-end gap-1.5" onPointerLeave={() => setHover(null)}>
+        {days.map((d, i) => {
+          const h = d.list.length ? 8 + Math.round((56 * d.list.length) / top) : 3
+          const tone = !d.list.length ? 'bg-inverse-border' : d.bad ? 'bg-primary' : hover !== null && hover !== i ? 'bg-inverse-muted' : 'bg-primary-tint'
+          return (
+            <span key={i} className="relative flex h-full flex-1 items-end" onPointerEnter={() => setHover(i)}>
+              <span className={cx('w-full rounded-[3px] transition-colors duration-(--dur-micro)', tone)} style={{ height: h }} />
+              {hover === i && (
+                <span className={cx('tip-in absolute bottom-full z-10 mb-2 rounded-md bg-background px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground shadow-e3', i > 22 ? 'right-0' : 'left-0')}>
+                  {dayMonth(d.lo)}: {d.list.length} lần gọi{d.list.length ? `, trung bình ${meanSeconds(d.list) ?? '0'} giây` : ''}
+                </span>
+              )}
+            </span>
+          )
+        })}
       </div>
-      <h3>Bên trong</h3>
-      <ol className="list-decimal space-y-1 pl-5 leading-6 text-ink-2">
-        {model.pipeline.map((step) => <li key={step}>{step}</li>)}
-      </ol>
-      <h3>Lịch sử phát hành</h3>
-      {model.versions.length ? (
+      <p className="mt-3 flex justify-between text-xs text-inverse-muted">
+        <span className="measured">{dayMonth(days[0].lo)}</span>
+        <span>hôm nay</span>
+      </p>
+    </div>
+  )
+}
+
+function Hero({ model }: { model: ModelDetail }) {
+  const head = headline(model.id, activeRelease(model))
+  const figures = [
+    { label: 'Trung bình', value: model.mean_ms == null ? 'chưa có' : decimal(model.mean_ms / 1000), unit: model.mean_ms == null ? undefined : 'giây' },
+    { label: 'Lần gọi', value: String(model.calls), unit: 'lần' },
+    { label: 'Lỗi', value: String(model.errors), unit: 'lần' },
+    ...(head ? [{ label: head.label, value: head.value }] : []),
+  ]
+  return (
+    <section className="bg-linear-to-br from-inverse to-inverse-raised px-10 pt-10 pb-8 max-md:px-4">
+      <div className="flex flex-wrap items-center gap-x-10 gap-y-8">
         <div>
-          <ReleaseRow head version="Bản" date="Ngày" notes="Thay đổi" score="Điểm" />
-          {[...model.versions].sort((a, b) => versionOrder(b.version, a.version)).map((v) => (
-            <ReleaseRow key={v.version} version={v.version} date={dateText(v.date)} notes={v.notes}
-              score={shortScore(model.id, v)}
-              running={v.version === model.active} />
+          <h1 className="measured text-[44px] leading-[52px] font-bold text-inverse-foreground" title={model.title}>{model.id}</h1>
+          {model.active && <Badge className="mt-3">{model.active} đang chạy</Badge>}
+        </div>
+        <span className="flex-1" />
+        <div className="flex flex-wrap items-center gap-8">
+          {figures.map((f, i) => (
+            <div key={f.label} className="flex items-center gap-8">
+              {i > 0 && <span className="h-[88px] w-px bg-inverse-border max-md:hidden" aria-hidden />}
+              <Figure {...f} />
+            </div>
           ))}
         </div>
-      ) : (
-        <p className="text-muted">Model này chưa phát hành qua scripts/release.py.</p>
+      </div>
+      <div className="mt-11"><DayStrip calls={model.history} /></div>
+    </section>
+  )
+}
+
+function Latency({ calls }: { calls: Call[] }) {
+  const { ref, width } = useWidth<HTMLDivElement>(860)
+  const last = calls.slice(-30)
+  if (!last.length) return <p className="py-6 text-muted-foreground">Chưa có lần gọi nào trong 30 ngày.</p>
+  const H = 240, L = 46, R = 16, T = 16, B = 30
+  const slowest = Math.max(...last.map((c) => c[1])) * 1.1 || 1000
+  const step = [1000, 2000, 5000, 10000, 15000, 20000, 30000, 60000].find((s) => slowest / s <= 5) ?? 120000
+  const top = step * Math.ceil(slowest / step)
+  const x = (i: number) => L + (last.length === 1 ? (width - L - R) / 2 : (i * (width - L - R)) / (last.length - 1))
+  const y = (ms: number) => T + (H - T - B) * (1 - Math.min(ms, top) / top)
+  const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, k) => k * step)
+  const points = last.map((c, i) => [x(i), c[2] === 200 ? y(c[1]) : y(0)] as const)
+  const line = points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join(' ')
+  return (
+    <div ref={ref}>
+      <svg width={width} height={H} role="img" aria-label={`Thời gian ${last.length} lần gọi gần nhất`} className="overflow-visible">
+        <defs>
+          <linearGradient id="latency-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--primary-tint)" stopOpacity="0.9" />
+            <stop offset="1" stopColor="var(--primary-tint)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {ticks.map((v) => (
+          <g key={v}>
+            <line x1={L} x2={width - R} y1={y(v)} y2={y(v)} stroke="var(--border)" />
+            <text x={L - 10} y={y(v) + 4} textAnchor="end" className="measured fill-muted-foreground text-[11px]">{v / 1000} s</text>
+          </g>
+        ))}
+        {points.length > 1 && <path d={`${line} L${points[points.length - 1][0]} ${y(0)} L${points[0][0]} ${y(0)} Z`} fill="url(#latency-fade)" />}
+        <path d={line} fill="none" stroke="var(--foreground)" strokeWidth={2} strokeLinejoin="round" />
+        {last.map(([ts], i) => (i === 0 || dayMonth(ts) !== dayMonth(last[i - 1][0])) && (
+          <text key={ts} x={x(i)} y={H - 8} textAnchor="middle" className="measured fill-muted-foreground text-[11px]">{dayMonth(ts)}</text>
+        ))}
+        {last.map(([ts, ms, status], i) => (
+          <circle key={ts} cx={points[i][0]} cy={points[i][1]} r={4} strokeWidth={2} fill="var(--background)"
+            stroke={status === 200 ? 'var(--foreground)' : 'var(--primary)'}>
+            <title>{`${dayMonth(ts)} ${new Date(ts * 1000).toTimeString().slice(0, 5)}: ${status === 200 ? `${decimal(ms / 1000)} giây` : `lỗi ${status}`}`}</title>
+          </circle>
+        ))}
+      </svg>
+    </div>
+  )
+}
+
+const INPUTS = [{ id: 'qlvb', name: 'Lớp text' }, { id: 'after.text', name: 'Lớp text và ô chữ ký' }, { id: 'after.ocr', name: 'OCR cả trang' }]
+const FIELDS: [string, string][] = [['number', 'Số ký hiệu'], ['date', 'Ngày ban hành'], ['summary', 'Trích yếu'], ['signer', 'Người ký'], ['issuer', 'Cơ quan ban hành'], ['type', 'Loại văn bản']]
+
+function Matrix({ model }: { model: ModelDetail }) {
+  const [input, setInput] = useState('after.ocr')
+  const run = model.active
+  const release = activeRelease(model)
+  let versions: Release[]
+  let rows: { name: string; detail?: string; cells: (string | null)[] }[]
+  let tabs = false
+  if (release?.scores?.length) {
+    versions = model.versions.filter((v) => v.scores?.length).sort((a, b) => versionOrder(a.version, b.version))
+    rows = release.scores.map((s) => ({
+      name: s.name,
+      detail: s.detail,
+      cells: versions.map((v) => {
+        const hit = v.scores!.find((x) => x.name === s.name)
+        return hit ? share(hit.value) : null
+      }),
+    }))
+  } else if (release?.bench) {
+    tabs = true
+    versions = model.versions.filter((v) => v.bench).sort((a, b) => versionOrder(a.version, b.version))
+    const now = release.bench[input] ?? {}
+    rows = FIELDS.filter(([key]) => key in now).map(([key, name]) => ({
+      name,
+      detail: now[key] ? `${now[key][0]}/${now[key][1]} đúng ở bản đang chạy` : undefined,
+      cells: versions.map((v) => (v.bench?.[input]?.[key] ? pct(v.bench[input][key]) : null)),
+    }))
+  } else {
+    return <p className="text-muted-foreground">Bản đang chạy chưa có số đo trên tập test.</p>
+  }
+  // nhiều bản thì chỉ hiện 4 bản mới nhất, cột bản đang chạy luôn ở đó
+  const keep = versions.map((_, i) => i >= versions.length - 4)
+  return (
+    <>
+      {tabs && <Tabs label="Chữ đầu vào" items={INPUTS} value={input} onChange={setInput} className="-mt-2 mb-2" />}
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-border text-xs text-muted-foreground">
+              <th className="py-2.5 pl-3 text-left font-medium">{tabs ? 'Trường' : 'Phép đo'}</th>
+              {versions.map((v, i) => keep[i] && (
+                <th key={v.version} className={cx('w-26 py-2.5 text-center font-medium', v.version === run && 'text-foreground')}>
+                  {v.version}{v.version === run ? ' đang chạy' : ''}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.name} className="border-b border-border">
+                <td className="py-3 pl-3 font-medium" title={row.detail}>{row.name}</td>
+                {row.cells.map((cell, i) => keep[i] && (
+                  <td key={i} className={cx('measured text-center', versions[i].version === run ? 'bg-primary-tint/60 font-bold' : '', cell === null && 'font-sans text-xs text-muted-foreground')}>
+                    {cell ?? 'chưa đo'}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
+const SHOWN = 3
+
+function Versions({ model }: { model: ModelDetail }) {
+  const sorted = [...model.versions].sort((a, b) => versionOrder(b.version, a.version))
+  const [open, setOpen] = useState<Set<string>>(() => new Set(model.active ? [model.active] : []))
+  const [all, setAll] = useState(false)
+  const shown = all ? sorted : sorted.slice(0, SHOWN)
+  const toggle = (v: string) => setOpen((set) => { const next = new Set(set); if (next.has(v)) next.delete(v); else next.add(v); return next })
+  return (
+    <div>
+      {shown.map((v, i) => {
+        const running = v.version === model.active
+        const expanded = open.has(v.version)
+        return (
+          <div key={v.version} className="flex gap-3.5">
+            <span className="flex w-3 shrink-0 flex-col items-center gap-1 pt-1.5" aria-hidden>
+              <span className={cx('size-3 rounded-full', running ? 'bg-primary' : 'border-2 border-input bg-background')} />
+              {i < shown.length - 1 && <span className="w-0.5 flex-1 bg-border" />}
+            </span>
+            <div className="min-w-0 flex-1 pb-3">
+              <button type="button" onClick={() => toggle(v.version)} aria-expanded={expanded}
+                className="flex h-6 w-full items-center gap-2.5 rounded text-left focus-visible:outline-2 focus-visible:outline-primary">
+                <span className="measured text-sm font-bold">{v.version}</span>
+                <span className="measured text-xs text-muted-foreground">{dateText(v.date)}</span>
+                <span className="flex-1" />
+                {running && <Badge>đang chạy</Badge>}
+                {expanded ? <ChevronDown className="size-4 text-muted-foreground" aria-hidden /> : <ChevronRight className="size-4 text-muted-foreground" aria-hidden />}
+              </button>
+              {expanded && <p className="mt-1 text-[13px] leading-5">{v.notes}</p>}
+            </div>
+          </div>
+        )
+      })}
+      {sorted.length > SHOWN && (
+        <button type="button" onClick={() => setAll(!all)} className="ml-6.5 flex items-center gap-1.5 rounded text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-primary">
+          {all ? 'Thu gọn' : `Hiện ${sorted.length - SHOWN} bản cũ hơn`}
+          <ChevronDown className={cx('size-4 transition-transform motion-reduce:transition-none', all && 'rotate-180')} aria-hidden />
+        </button>
       )}
-    </Panel>
+    </div>
+  )
+}
+
+function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
+  const navigate = useNavigate()
+  const { data, error, reload } = useLoad(() => api.model(id), [id])
+  return (
+    <>
+      <div className="flex h-14 shrink-0 items-center gap-2 overflow-x-auto border-b border-border px-10 max-md:px-4">
+        <Link to="/models" className="text-sm font-medium text-muted-foreground no-underline hover:text-foreground">Model</Link>
+        <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        {MODELS.map((m) => (
+          <FilterChip key={m.id} mono label={m.id} count={models.find((x) => x.id === m.id)?.active ?? undefined} active={m.id === id} onClick={() => navigate(`/models/${m.id}`)} />
+        ))}
+      </div>
+      {error && <ErrorNote message={error} onRetry={reload} />}
+      {!error && !data && <SkeletonRows rows={6} />}
+      {data && (
+        <>
+          <Hero model={data} />
+          <div className="grid flex-1 items-start gap-6 bg-muted px-10 pt-8 pb-12 max-md:px-4 lg:grid-cols-[minmax(0,1fr)_400px]">
+            <div className="grid min-w-0 gap-6">
+              <Card className="p-6">
+                <h2 className="mb-3">Tốc độ 30 lần gọi gần nhất</h2>
+                <Latency calls={data.history} />
+              </Card>
+              <Card className="p-6">
+                <h2 className="mb-4">Độ chính xác qua các bản</h2>
+                <Matrix model={data} />
+              </Card>
+            </div>
+            <div className="grid min-w-0 gap-6">
+              <Card className="p-6">
+                <h2 className="mb-4">Phiên bản</h2>
+                <Versions key={data.id} model={data} />
+              </Card>
+              <Card className="p-6">
+                <h2 className="mb-4">Cách hoạt động</h2>
+                <ol className="space-y-3">
+                  {data.pipeline.map((step, i) => (
+                    <li key={i} className="flex gap-3 text-sm leading-[22px]">
+                      <span className="measured grid size-6 shrink-0 place-items-center rounded-full bg-primary-tint text-xs font-medium">{i + 1}</span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            </div>
+          </div>
+        </>
+      )}
+    </>
   )
 }
 
 export function ModelsPage() {
+  const { model } = useParams()
   const { data, error, reload } = useLoad(api.models)
-  const [selected, setSelected] = useState<ModelId>('trat-extract')
-  if (error) return <><PageHeader title="Model" /><Panel><ErrorNote message={error} onRetry={reload} /></Panel></>
-  if (!data) return <><PageHeader title="Model" /><Panel><SkeletonRows /></Panel></>
-  const current = data.find((m) => m.id === selected) ?? data[0]
-  return (
-    <>
-      <PageHeader title="Model" />
-      <div className="grid items-start gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <div className="space-y-2.5">
-          {data.map((m) => (
-            <ModelCard key={m.id} name={m.id} version={m.active} description={m.title}
-              meta={m.median_ms == null ? 'chưa có request thật' : `trung vị ${msText(m.median_ms)}`}
-              selected={m.id === current.id} onClick={() => setSelected(m.id)} />
-          ))}
-        </div>
-        <Detail model={current} />
-      </div>
-    </>
-  )
+  useEffect(() => window.scrollTo(0, 0), [model])
+  if (error) return <ErrorNote message={error} onRetry={reload} />
+  if (!data) return <SkeletonRows rows={6} />
+  const id = MODELS.find((m) => m.id === model)?.id
+  return id ? <Detail id={id} models={data} /> : <Overview models={data} />
 }
