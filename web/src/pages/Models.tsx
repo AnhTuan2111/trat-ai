@@ -408,7 +408,11 @@ function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
 export function ModelsPage() {
   const { model } = useParams()
   const { data, error, reload } = useLoad(api.models)
-  useEffect(() => window.scrollTo(0, 0), [model])
+  // để trong ngoặc nhọn: Chrome mới cho scrollTo trả về Promise, trả Promise ra khỏi effect thì React coi là hàm dọn
+  // dẹp và văng lỗi khi rời trang
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [model])
   if (error) return <ErrorNote message={error} onRetry={reload} />
   if (!data) return <SkeletonRows rows={6} />
   const id = MODELS.find((m) => m.id === model)?.id
