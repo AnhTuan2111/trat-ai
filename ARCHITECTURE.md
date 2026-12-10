@@ -90,12 +90,18 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 - `server/` dùng FastAPI, `web/` dựng bằng React; lệnh `npm run build` của web build ra `web/dist/`, và FastAPI phục vụ
   luôn trang này. `start.ps1` nạp `.env` rồi bật server.
-- Bốn trang: Chạy thử (`/api/files`, `/api/try`, `server/playground.py`), Model (`/api/models`), Benchmark
-  (`/api/benchmark/<model>`), API key (`/api/keys`). Chạy thử dựng đầu vào như hệ thống quản lý văn bản dựng rồi gọi
-  chính các hàm của provider. Với `trat-sign-layout`, trang Chạy thử gửi trang 1, trang đang xem và hai trang cuối, rồi
-  vẽ mỗi vùng thành một ô đỏ mờ trên các trang đó (`web/src/pages/SignLayoutView.tsx`).
-- Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là các biến `color/*`,
-  `web/src/components/ui.tsx` và `blocks.tsx` là các component cùng tên. Sửa một bên thì sửa cả bên kia.
+- Bốn trang: Chạy thử (`/api/files`, `/api/try`, `server/playground.py`), Model (`/api/models`,
+  `/api/models/<model>`; trang Benchmark cũ gộp vào đây), API key (`/api/keys`, `/api/calls/recent`) và Docs (chữ viết
+  sẵn trong `web/src/pages/Docs.tsx`, khuôn request, response theo `server/provider.py`). Số liệu của trang Model và API
+  key tính trong 30 ngày từ bảng `api_calls`, thời gian là trung bình các lần gọi thành công.
+- Chạy thử dựng đầu vào như hệ thống quản lý văn bản dựng rồi gọi chính các hàm của provider. Với `trat-sign-layout`,
+  trang gửi trang 1, trang đang xem và hai trang cuối. Kết quả có `regions`: các vùng tô lên trang theo phần trăm trang,
+  mỗi vùng mang key trùng với dòng kết quả bên phải. `trat-extract`, `trat-classify` không trả vị trí theo trường, nên
+  `playground.locate` dò dòng chữ chứa giá trị của từng trường trên dòng OCR (bản scan) hay dòng lớp text (PDF có chữ)
+  của trang đầu và trang cuối; provider `/v1` không trả thêm gì.
+- Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là bộ biến "Trát" (chỉ có
+  bản sáng) và ba effect style Elevation/1, /2, /3, `web/src/components/ui.tsx` là các component cùng tên ở trang
+  Components. Sửa một bên thì sửa cả bên kia.
 - Tệp tải lên, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`).
 - Đặt `TRAT_ADMIN_PASSWORD` thì mọi đường `/api` cần đăng nhập (`server/auth.py`): một tài khoản lấy từ biến môi trường,
   cookie phiên ký bằng HMAC, không lưu ở server. Để trống thì không cần đăng nhập.
@@ -136,7 +142,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
   thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small` và model VietOCR trong cài đặt
   `default_model`.
-- Mỗi phiên bản mang điểm cho trang Benchmark: `bench` theo dạng của `scripts/bench_doc.py` (trat-extract), hay
+- Mỗi phiên bản mang điểm cho bảng điểm của trang Model: `bench` theo dạng của `scripts/bench_doc.py` (trat-extract), hay
   `scores` là các dòng `{name, value, detail}`, value 0-1, cao là tốt (trat-ocr, trat-classify, trat-sign-layout), ghi bằng
   `scripts/release.py --scores`.
 - `trat-sign-layout` giữ các trường id dòng của luật và thêm `zones`: danh sách `{page, kind, box, confidence}`, `box`

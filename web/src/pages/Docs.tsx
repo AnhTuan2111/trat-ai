@@ -1,0 +1,327 @@
+// Trang Docs (issue #41): cách gọi Trát và từng model trat-*, gửi gì, nhận gì, các bước bên trong, model gốc để tải về.
+// Chữ viết sẵn ở đây vì khuôn request, response đi theo code của server/provider.py: sửa khuôn bên đó thì sửa cả tệp này.
+// Ví dụ trả về lấy từ lần chạy thật trên công văn 686 (tools/figma/model_runs/run4.json, run5.json).
+import { Download } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { NavLink, useParams } from 'react-router-dom'
+import { api, type ModelId } from '../api'
+import { CodeBlock } from '../components/blocks'
+import { Badge, Card, cx } from '../components/ui'
+import { MODELS } from '../models'
+import { useLoad } from '../useLoad'
+
+type Base = { name: string; by: string; license: string; url: string; models: ModelId[]; note: string }
+
+// model nền Trát train tiếp từ đó; nút tải mở trang gốc, Trát không phát tệp model đã train
+const BASES: Base[] = [
+  { name: 'PP-OCRv6_small_det', by: 'PaddleOCR', license: 'Apache-2.0', url: 'https://github.com/PaddlePaddle/PaddleOCR', models: ['trat-ocr'], note: 'Tìm khung dòng chữ trên ảnh trang, dùng nguyên bản.' },
+  { name: 'VietOCR vgg_seq2seq', by: 'pbcquoc/vietocr', license: 'Apache-2.0', url: 'https://github.com/pbcquoc/vietocr', models: ['trat-ocr'], note: 'Đọc chữ tiếng Việt từng dòng; Trát train thêm trên dòng chữ văn bản hành chính.' },
+  { name: 'BamiBERT', by: 'Qualcomm AI Research', license: 'BSD 3-Clause Clear và Qualcomm RAIL', url: 'https://huggingface.co/Qualcomm-AI-Research/BamiBERT', models: ['trat-extract', 'trat-classify'], note: 'Model ngôn ngữ tiếng Việt cỡ base; Trát train hai bản, một bản trích thông tin, một bản phân loại.' },
+  { name: 'multilingual-e5-small', by: 'intfloat', license: 'MIT', url: 'https://huggingface.co/intfloat/multilingual-e5-small', models: ['trat-classify'], note: 'So nghĩa trích yếu với tên lĩnh vực; Trát train thêm trên cặp trích yếu, lĩnh vực.' },
+  { name: 'ConvNeXt-Tiny (ImageNet)', by: 'torchvision', license: 'BSD-3-Clause', url: 'https://download.pytorch.org/models/convnext_tiny-983f1562.pth', models: ['trat-sign-layout'], note: 'Phần nhìn ảnh của model tìm vùng ký; Trát gắn thêm đầu DETR rồi train trên trang văn bản đã ký.' },
+]
+
+type ModelDoc = { lead: string; send: ReactNode; request: string; receive: ReactNode; fields: [string, string][]; example: string }
+
+const DOCS: Record<ModelId, ModelDoc> = {
+  'trat-ocr': {
+    lead: 'Đọc chữ trên ảnh các trang quét, trả chữ của từng trang theo thứ tự đọc.',
+    send: <>Gửi ảnh từng trang (PNG hay JPEG, dạng <Mark>data:image/...;base64</Mark>), mỗi ảnh một trang. Không có thẻ <Mark>{'<du_lieu>'}</Mark> thì Trát trả chữ thuần, các trang cách nhau một dòng trống.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-ocr",
+  "messages": [{
+    "role": "user",
+    "content": [
+      {"type": "text", "text": "<du_lieu>{\\"pageFrom\\": 1, \\"language\\": \\"vi\\"}</du_lieu>"},
+      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,..."}}
+    ]
+  }]
+}`,
+    receive: <>Nội dung trả về là một JSON có danh sách <Mark>pages</Mark>, mỗi ảnh một phần tử.</>,
+    fields: [['pages[].no', 'Số thứ tự trang, đếm từ 1'], ['pages[].text', 'Chữ của trang, mỗi hàng một dòng; hai cột nằm cùng một hàng nối bằng " | "'], ['pages[].quality', 'GOOD khi đọc được chữ, BLANK khi trang trắng']],
+    example: `{
+  "pages": [{
+    "no": 1,
+    "text": "UÝ BAN NHÂN DÂN | CÔNG HOÀ XÃ HÔI CHỦ NGHĨA VIÊT NAM\\nXÃ THANH THUÝ | Độc lập - Tư do - Hanh phúc\\nSố: 686/UBND-VHXH | ...",
+    "quality": "GOOD"
+  }]
+}`,
+  },
+  'trat-extract': {
+    lead: 'Đọc chữ của một văn bản đến rồi trả về những thông tin cần để vào sổ: số ký hiệu, ngày ban hành, trích yếu, người ký và vài trường khác.',
+    send: <>Gửi chữ của văn bản (lớp text hay chữ đã OCR) trong thẻ <Mark>{'<du_lieu>'}</Mark>. Có thể gửi kèm <Mark>catalogs.docTypes</Mark> là danh mục loại văn bản của cơ quan.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-extract",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"text\\": \\"Số: 686/UBND-VHXH ...\\"}</du_lieu>"
+  }]
+}`,
+    receive: <>Nội dung trả về là một JSON. Mỗi trường gồm <Mark>value</Mark> là giá trị, <Mark>confidence</Mark> là độ tin cậy từ 0 tới 1, <Mark>reason</Mark> là lý do Trát chọn giá trị đó; không tìm thấy thì trường là null.</>,
+    fields: [['symbolNumber', 'Số ký hiệu'], ['documentDate', 'Ngày ban hành, dạng năm-tháng-ngày'], ['docType', 'Loại văn bản'], ['abstractText', 'Trích yếu'], ['signerName', 'Người ký'], ['signerTitle', 'Chức vụ người ký'], ['issuingOrgName', 'Cơ quan ban hành'], ['parentOrgName', 'Cơ quan chủ quản'], ['urgency', 'Độ khẩn'], ['secrecy', 'Độ mật']],
+    example: `{
+  "symbolNumber": {
+    "value": "686/UBND-VHXH",
+    "confidence": 0.993,
+    "reason": "Dòng số ký hiệu ở phần đầu văn bản"
+  },
+  "documentDate": {
+    "value": "2025-09-25",
+    "confidence": 0.991,
+    "reason": "Dòng ngày: ngày 25 tháng 9 năm 2025"
+  },
+  "urgency": {
+    "value": "Thường",
+    "confidence": 0.6,
+    "reason": "Không thấy dấu mức khẩn, mức mật"
+  },
+  ...
+}`,
+  },
+  'trat-classify': {
+    lead: 'Gợi ý loại văn bản, lĩnh vực, độ khẩn, độ mật cho văn bản đi khi người soạn vừa nhập trích yếu hay đã có dự thảo.',
+    send: <>Gửi trích yếu ở <Mark>abstract</Mark>, chữ dự thảo nếu có ở <Mark>text</Mark>, cùng danh mục của cơ quan ở <Mark>catalogs</Mark>: <Mark>docTypes</Mark> là các loại văn bản, <Mark>fields</Mark> là các lĩnh vực. Danh sách lĩnh vực trống thì Trát không gợi ý lĩnh vực.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-classify",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"abstract\\": \\"V/v đôn đốc thực hiện ...\\", \\"text\\": \\"\\", \\"catalogs\\": {\\"docTypes\\": [...], \\"fields\\": [...]}}</du_lieu>"
+  }]
+}`,
+    receive: <>Mỗi trường gồm <Mark>value</Mark>, <Mark>confidence</Mark>, <Mark>reason</Mark> như trat-extract; không đủ chắc thì trường là null.</>,
+    fields: [['docType', 'Loại văn bản, chọn trong docTypes nếu có gửi'], ['field', 'Lĩnh vực, chỉ chọn trong fields'], ['urgency', 'Độ khẩn'], ['secrecy', 'Độ mật'], ['abstractText', 'Luôn null: trích yếu do người soạn nhập']],
+    example: `{
+  "docType": {
+    "value": "Công văn",
+    "confidence": 0.9,
+    "reason": "Có dòng V/v, không ghi tên loại văn bản"
+  },
+  "field": null,
+  "urgency": {"value": "Thường", "confidence": 0.6, "reason": "Không thấy dấu mức khẩn, mức mật"},
+  "secrecy": {"value": "Thường", "confidence": 0.6, "reason": "Không thấy dấu mức khẩn, mức mật"},
+  "abstractText": null
+}`,
+  },
+  'trat-sign-layout': {
+    lead: 'Gợi ý chỗ đặt chữ ký số, con dấu, ô số, ô ngày, ký nháy trên văn bản chưa ký, và chỉ ra các dòng thể thức như dòng số, dòng ngày, nơi nhận.',
+    send: <>Gửi các trang ứng viên (trang 1, trang ký, hai trang cuối, tối đa 6 trang) trong <Mark>pages</Mark>, mỗi trang kèm các dòng chữ của lớp text với <Mark>id</Mark> và khung theo phần trăm trang; bản scan gửi <Mark>lines</Mark> rỗng. Ảnh trang gửi kèm theo đúng thứ tự trong <Mark>pages</Mark>.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-sign-layout",
+  "messages": [{
+    "role": "user",
+    "content": [
+      {"type": "text", "text": "<du_lieu>{\\"fileRole\\": \\"MAIN\\", \\"pageCount\\": 6, \\"signers\\": [], \\"pages\\": [{\\"page\\": 1, \\"hasText\\": true, \\"lines\\": [{\\"id\\": \\"p1.l5\\", \\"text\\": \\"Số:\\", \\"box\\": [16.4, 13.4, 18.9, 14.9]}, ...]}, ...]}</du_lieu>"},
+      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,..."}}
+    ]
+  }]
+}`,
+    receive: <>Các trường dòng trả <Mark>id</Mark> của dòng đã gửi; <Mark>zones</Mark> là các vùng nên đặt chữ ký, con dấu..., khung theo phần trăm trang.</>,
+    fields: [['numberLine', 'Dòng số ký hiệu'], ['dateLine', 'Dòng ngày ban hành'], ['endMark', 'Dòng có dấu kết thúc "./."'], ['recipientsLine', 'Dòng "Nơi nhận"'], ['signBlocks[]', 'Khối chữ ký: titleLines là các dòng chức vụ, nameLine là dòng họ tên, signerIndex trỏ vào signers'], ['zones[]', 'Vùng đặt: page, kind (SIGN, STAMP, NUMBER, DATE, INITIAL, ATTACH_REF), box, confidence'], ['initialLine', 'Dòng nên ký nháy'], ['scanned', 'Vùng số, ngày, chữ ký, con dấu trên trang không có lớp text'], ['confidence', 'Độ tin cậy chung']],
+    example: `{
+  "numberLine": "p1.l5",
+  "dateLine": "p1.l7",
+  "signBlocks": [{"titleLines": ["p6.l29", "p6.l31"], "nameLine": "p6.l43", "signerIndex": null, "role": "MAIN"}],
+  "endMark": "p6.l27",
+  "recipientsLine": "p6.l28",
+  "zones": [
+    {"page": 6, "kind": "SIGN", "box": [57.8, 59.64, 82.09, 67.85], "confidence": 0.99},
+    {"page": 6, "kind": "STAMP", "box": [50.82, 56.42, 69.18, 69.67], "confidence": 0.983},
+    ...
+  ],
+  "initialLine": "p6.l27",
+  "confidence": 0.85
+}`,
+  },
+}
+
+function Mark({ children }: { children: ReactNode }) {
+  return <code className="measured rounded-[4px] bg-primary-tint px-1.5 py-px text-[13px] font-medium">{children}</code>
+}
+
+const TOPICS = [
+  { group: 'Bắt đầu', items: [{ id: 'connect', name: 'Kết nối' }, { id: 'request', name: 'Gửi request' }] },
+  { group: 'Model', items: MODELS.map((m) => ({ id: m.id, name: m.id })) },
+  { group: 'Tải về', items: [{ id: 'base-models', name: 'Model gốc' }] },
+]
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="space-y-3.5"><h2>{title}</h2>{children}</section>
+}
+
+function FieldTable({ rows }: { rows: [string, string][] }) {
+  return (
+    <Card className="overflow-hidden">
+      <table className="w-full border-collapse text-left">
+        <thead>
+          <tr className="border-b border-border bg-card text-xs text-muted-foreground">
+            <th className="w-52 py-2 pl-3.5 font-medium">Trường</th>
+            <th className="py-2 pr-3.5 font-medium">Ý nghĩa</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([key, meaning]) => (
+            <tr key={key} className="border-b border-border last:border-0">
+              <td className="measured py-2.5 pl-3.5 align-top text-[13px]">{key}</td>
+              <td className="py-2.5 pr-3.5 text-sm">{meaning}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  )
+}
+
+function BaseList({ only }: { only?: ModelId }) {
+  const list = BASES.filter((b) => !only || b.models.includes(only))
+  return (
+    <div className="space-y-2.5">
+      {list.map((b) => (
+        <Card key={b.name} className="flex items-start gap-3 px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <p className="measured text-[13px] font-medium">{b.name}</p>
+            <p className="text-xs text-muted-foreground">{b.by}, giấy phép {b.license}</p>
+            {!only && <p className="mt-1.5 text-sm">{b.note}</p>}
+          </div>
+          <a href={b.url} target="_blank" rel="noreferrer" aria-label={`Tải ${b.name} từ trang gốc`} title="Mở trang gốc để tải"
+            className="press grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
+            <Download className="size-4" aria-hidden />
+          </a>
+        </Card>
+      ))}
+    </div>
+  )
+}
+
+function ModelPage({ id }: { id: ModelId }) {
+  const doc = DOCS[id]
+  const { data } = useLoad(api.models)
+  const info = data?.find((m) => m.id === id)
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        <h1 className="measured text-4xl font-bold">{id}</h1>
+        {info?.active && <Badge mono>{info.active}</Badge>}
+      </div>
+      <p className="text-base leading-[26px]">{doc.lead}</p>
+      <Section title="Gửi gì">
+        <p className="text-[15px] leading-6">{doc.send}</p>
+        <CodeBlock copy={doc.request}>{doc.request}</CodeBlock>
+      </Section>
+      <Section title="Nhận gì">
+        <p className="text-[15px] leading-6">{doc.receive}</p>
+        <FieldTable rows={doc.fields} />
+        <p className="text-[15px] leading-6">Ví dụ với công văn 686:</p>
+        <CodeBlock copy={doc.example}>{doc.example}</CodeBlock>
+      </Section>
+      {info && (
+        <Section title="Cách hoạt động">
+          <ol className="space-y-3">
+            {info.pipeline.map((step, i) => (
+              <li key={i} className="flex gap-3 text-[15px] leading-6">
+                <span className="measured grid size-6 shrink-0 place-items-center rounded-full bg-primary-tint text-xs font-medium">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+    </>
+  )
+}
+
+function Connect() {
+  const base = `${window.location.origin}/v1`
+  const config = `Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)
+Base URL       ${base}
+API key        key tạo ở trang API key
+Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout`
+  return (
+    <>
+      <h1>Kết nối</h1>
+      <p className="text-base leading-[26px]">Trát nói chuẩn API của OpenAI, nên hệ thống nào gọi được OpenAI thì gọi được Trát: đổi base URL sang Trát, dùng key tạo ở trang API key, rồi chọn model trat-* cho từng tác vụ.</p>
+      <Section title="Trên hệ thống quản lý văn bản">
+        <p className="text-[15px] leading-6">Ở trang quản trị, thêm nhà cung cấp Tùy chỉnh với các giá trị sau:</p>
+        <CodeBlock copy={base}>{config}</CodeBlock>
+      </Section>
+      <Section title="Key">
+        <p className="text-[15px] leading-6">Gửi key trong header <Mark>Authorization: Bearer &lt;key&gt;</Mark>. Mỗi hệ thống nên có một key riêng để xem được tần suất sử dụng và thu hồi riêng.</p>
+      </Section>
+      <Section title="Chạy không cần mạng">
+        <p className="text-[15px] leading-6">Mọi model chạy trên máy chủ của Trát, không gọi ra ngoài; văn bản gửi lên không rời máy chủ.</p>
+      </Section>
+    </>
+  )
+}
+
+function Request() {
+  const shape = `POST /v1/chat/completions
+Authorization: Bearer <key>
+{
+  "model": "trat-extract",
+  "messages": [{"role": "user", "content": "<du_lieu>{...}</du_lieu>"}]
+}
+
+200
+{
+  "choices": [{"message": {"role": "assistant", "content": "{...}"}}]
+}`
+  return (
+    <>
+      <h1>Gửi request</h1>
+      <p className="text-base leading-[26px]">Request nào cũng là một tin nhắn user gửi tới <Mark>/v1/chat/completions</Mark>. Dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>; ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>.</p>
+      <CodeBlock>{shape}</CodeBlock>
+      <Section title="Đọc kết quả">
+        <p className="text-[15px] leading-6">Kết quả nằm trong <Mark>choices[0].message.content</Mark>, là chuỗi JSON theo khuôn của từng model (xem mục Model ở cột trái). Tin nhắn system, nếu có, Trát bỏ qua.</p>
+      </Section>
+      <Section title="Lỗi">
+        <p className="text-[15px] leading-6">Sai hay thiếu key trả 401; sai tên model trả 400 kèm <Mark>error.message</Mark> nói rõ chỗ sai. Dữ liệu thiếu trường nào thì trường kết quả tương ứng là null.</p>
+      </Section>
+    </>
+  )
+}
+
+export function DocsPage() {
+  const { topic = 'connect' } = useParams()
+  const model = MODELS.find((m) => m.id === topic)?.id
+  return (
+    <div className="grid flex-1 lg:grid-cols-[264px_minmax(0,1fr)]">
+      <nav aria-label="Mục lục Docs" className="space-y-6 border-r border-border px-4 py-6 max-lg:border-r-0 max-lg:border-b">
+        {TOPICS.map((g) => (
+          <div key={g.group} className="space-y-0.5">
+            <p className="px-2.5 pb-1 text-xs font-medium text-muted-foreground">{g.group}</p>
+            {g.items.map((item) => (
+              <NavLink key={item.id} to={`/docs/${item.id}`}
+                className={({ isActive }) => cx('flex h-[34px] items-center rounded-md px-2.5 text-sm no-underline focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'bg-primary-tint font-medium' : 'hover:bg-muted', g.group === 'Model' && 'measured text-[13px]')}>
+                {item.name}
+              </NavLink>
+            ))}
+          </div>
+        ))}
+      </nav>
+      <div className="flex min-w-0 gap-14 px-12 max-md:px-4">
+        <article className="w-full max-w-[744px] min-w-0 space-y-8 pt-10 pb-14">
+          {topic === 'connect' && <Connect />}
+          {topic === 'request' && <Request />}
+          {model && <ModelPage key={model} id={model} />}
+          {topic === 'base-models' && (
+            <>
+              <h1>Model gốc</h1>
+              <p className="text-base leading-[26px]">Các model nền Trát dựa vào để train. Nút tải mở trang chính thức của từng model; giấy phép của model nào áp cho model đó.</p>
+              <BaseList />
+            </>
+          )}
+        </article>
+        {model && (
+          <aside className="w-[280px] shrink-0 space-y-3 pt-10 max-xl:hidden">
+            <h2 className="text-[15px]">Model gốc</h2>
+            <BaseList only={model} />
+          </aside>
+        )}
+      </div>
+    </div>
+  )
+}
