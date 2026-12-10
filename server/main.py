@@ -271,6 +271,10 @@ if DIST.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
-        # trang con như /try, /models do React tự dựng, máy chủ luôn trả index.html
+        # trang con như /try, /models do React tự dựng, máy chủ luôn trả index.html. index.html gửi kèm no-cache để
+        # trình duyệt hỏi lại mỗi lần mở, không giữ bản cũ trỏ tới bản dựng trước sau khi deploy; tệp trong /assets có
+        # mã băm trong tên nên vẫn lưu đệm được
         target = DIST / path
-        return FileResponse(target if path and target.is_file() else DIST / "index.html")
+        if path and target.is_file():
+            return FileResponse(target)
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
