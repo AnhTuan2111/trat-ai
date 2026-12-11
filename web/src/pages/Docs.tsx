@@ -4,10 +4,12 @@
 import { Download } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink, useParams } from 'react-router-dom'
-import { api, type ModelId } from '../api'
+import type { ModelId } from '../api'
 import { CodeBlock } from '../components/blocks'
 import { Badge, Card, cx } from '../components/ui'
+import { useSlidePill } from '../components/useSlidePill'
 import { MODELS } from '../models'
+import { loaders } from '../cache'
 import { useLoad } from '../useLoad'
 
 type Base = { name: string; by: string; license: string; url: string; models: ModelId[]; note: string }
@@ -198,7 +200,7 @@ function BaseList({ only }: { only?: ModelId }) {
 
 function ModelPage({ id }: { id: ModelId }) {
   const doc = DOCS[id]
-  const { data } = useLoad(api.models)
+  const { data } = useLoad('models', loaders.models)
   const info = data?.find((m) => m.id === id)
   return (
     <>
@@ -287,15 +289,18 @@ Authorization: Bearer <key>
 export function DocsPage() {
   const { topic = 'connect' } = useParams()
   const model = MODELS.find((m) => m.id === topic)?.id
+  // nền vàng của mục đang mở trượt sang mục mới
+  const { box, pill } = useSlidePill<HTMLElement>('a[aria-current="page"]', topic, { radius: 6 })
   return (
     <div className="grid flex-1 lg:grid-cols-[264px_minmax(0,1fr)]">
-      <nav aria-label="Mục lục Docs" className="space-y-6 border-r border-border px-4 py-6 max-lg:border-r-0 max-lg:border-b">
+      <nav ref={box} aria-label="Mục lục Docs" className="relative space-y-6 border-r border-border px-4 py-6 max-lg:border-r-0 max-lg:border-b">
+        <span {...pill} className="slide-pill bg-primary-tint" />
         {TOPICS.map((g) => (
           <div key={g.group} className="space-y-0.5">
             <p className="px-2.5 pb-1 text-xs font-medium text-muted-foreground">{g.group}</p>
             {g.items.map((item) => (
               <NavLink key={item.id} to={`/docs/${item.id}`}
-                className={({ isActive }) => cx('flex h-[34px] items-center rounded-md px-2.5 text-sm no-underline focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'bg-primary-tint font-medium' : 'hover:bg-muted', g.group === 'Model' && 'measured text-[13px]')}>
+                className={({ isActive }) => cx('relative flex h-[34px] items-center rounded-md px-2.5 text-sm no-underline focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'font-medium' : 'hover:bg-muted', g.group === 'Model' && 'measured text-[13px]')}>
                 {item.name}
               </NavLink>
             ))}
@@ -303,7 +308,7 @@ export function DocsPage() {
         ))}
       </nav>
       <div className="flex min-w-0 gap-14 px-12 max-md:px-4">
-        <article className="w-full max-w-[744px] min-w-0 space-y-8 pt-10 pb-14">
+        <article key={topic} className="page-enter w-full max-w-[744px] min-w-0 space-y-8 pt-10 pb-14">
           {topic === 'connect' && <Connect />}
           {topic === 'request' && <Request />}
           {model && <ModelPage key={model} id={model} />}

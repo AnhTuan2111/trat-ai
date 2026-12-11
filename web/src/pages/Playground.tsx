@@ -10,8 +10,10 @@ import { api, pageUrl, type FileItem, type ModelId, type ModelInfo, type Region,
 import { CodeBlock } from '../components/blocks'
 import { DropZone } from '../components/DropZone'
 import { ask } from '../components/Overlay'
-import { Button, cx, decimal, Empty, FilterChip, IconButton, SearchInput, SkeletonRows, Spinner, Tabs } from '../components/ui'
+import { Button, ChipGroup, cx, decimal, Empty, FilterChip, IconButton, SearchInput, SkeletonRows, Spinner, Tabs } from '../components/ui'
+import { useSlidePill } from '../components/useSlidePill'
 import { MODELS } from '../models'
+import { keep, loaders, peek } from '../cache'
 
 type View = 'fields' | 'json' | 'api'
 type Filter = 'all' | 'review' | 'empty'
@@ -82,6 +84,8 @@ function FilesPanel({ files, selected, onSelect, onAdded, onDeleted }: {
 }) {
   const [query, setQuery] = useState('')
   const shown = files.filter((file) => file.name.toLowerCase().includes(query.trim().toLowerCase()))
+  // nền xám của tệp đang chọn trượt sang tệp mới; danh sách đổi (tìm, tải lên, xoá) thì đo lại
+  const { box, pill } = useSlidePill<HTMLUListElement>('[aria-current="true"]', `${selected}|${shown.map((file) => file.id).join()}`, { radius: 8 })
 
   async function remove(file: FileItem) {
     const yes = await ask({ title: `Xoá tệp “${file.name}”?`, body: 'Tệp và ảnh các trang bị xoá khỏi máy chủ, không lấy lại được.', ok: 'Xoá tệp', danger: true })
@@ -101,12 +105,13 @@ function FilesPanel({ files, selected, onSelect, onAdded, onDeleted }: {
         <span className="measured text-xs text-muted-foreground">{files.length}</span>
       </div>
       <SearchInput placeholder="Tìm văn bản đã tải lên" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Tìm tệp" />
-      <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+      <ul ref={box} className="relative min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+        <span {...pill} className="slide-pill bg-card" />
         {shown.map((file) => {
           const Icon = file.kind === 'pdf' ? FileText : FileImage
           const current = file.id === selected
           return (
-            <li key={file.id} className={cx('group relative flex h-[52px] items-center rounded-lg', current ? 'bg-card' : 'hover:bg-card focus-within:bg-card')}>
+            <li key={file.id} className={cx('group relative flex h-[52px] items-center rounded-lg', !current && 'hover:bg-card focus-within:bg-card')}>
               <button
                 type="button"
                 onClick={() => onSelect(file.id)}
@@ -365,11 +370,11 @@ function Results({ result, running, model, active, onActive }: {
         items={[{ id: 'fields', name: first }, { id: 'json', name: 'JSON' }, { id: 'api', name: 'Gọi API' }]} />
       {view === 'fields' && (
         <>
-          <div className="flex flex-wrap gap-1.5 px-4 py-3">
+          <ChipGroup value={filter} className="flex flex-wrap gap-1.5 px-4 py-3">
             <FilterChip label="Tất cả" count={counts.all} active={filter === 'all'} onClick={() => setFilter('all')} />
             {counts.review > 0 && <FilterChip label="Cần xem lại" count={counts.review} active={filter === 'review'} onClick={() => setFilter('review')} />}
             {counts.empty > 0 && <FilterChip label="Không tìm thấy" count={counts.empty} active={filter === 'empty'} onClick={() => setFilter('empty')} />}
-          </div>
+          </ChipGroup>
           <div className="flex gap-4 border-y border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground">
             <span className="w-32 shrink-0">{first}</span>
             <span className="flex-1">{result.model === 'trat-ocr' ? 'Chữ đọc được' : result.model === 'trat-sign-layout' ? 'Vị trí' : 'Giá trị'}</span>
@@ -404,25 +409,44 @@ function Results({ result, running, model, active, onActive }: {
 
 // ---------- trang ----------
 
+// tệp, model, trang đang xem và kết quả lần chạy cuối, giữ lại khi rời trang Chạy thử để quay lại thấy y như lúc đi
+const kept: { fileId: string; model: ModelId; page: number; result: TryResult | null } = {
+  fileId: '', model: 'trat-extract', page: 0, result: null,
+}
+
 export function PlaygroundPage() {
-  const [files, setFiles] = useState<FileItem[] | null>(null)
-  const [fileId, setFileId] = useState('')
-  const [model, setModel] = useState<ModelId>('trat-extract')
-  const [page, setPage] = useState(0)
-  const [result, setResult] = useState<TryResult | null>(null)
+  const [files, setFiles] = useState<FileItem[] | null>(() => peek<FileItem[]>('files') ?? null)
+  const [fileId, setFileId] = useState(() => kept.fileId || peek<FileItem[]>('files')?.[0]?.id || '')
+  const [model, setModel] = useState<ModelId>(kept.model)
+  const [page, setPage] = useState(kept.page)
+  const [result, setResult] = useState<TryResult | null>(kept.result)
   const [running, setRunning] = useState(false)
   const [active, setActive] = useState<string | null>(null)
-  const [info, setInfo] = useState<ModelInfo[]>([])
+  const [info, setInfo] = useState<ModelInfo[]>(() => peek<ModelInfo[]>('models') ?? [])
 
   useEffect(() => {
-    api.files().then((list) => {
+    loaders.files().then((list) => {
+      keep('files', list)
       setFiles(list)
-      if (list[0]) setFileId(list[0].id)
+      // tệp đang chọn đã bị xoá ở nơi khác thì chọn tệp đầu
+      setFileId((id) => (list.some((file) => file.id === id) ? id : list[0]?.id ?? ''))
     }).catch((error) => toast.error(error.message))
-    api.models().then(setInfo).catch(() => undefined)
+    loaders.models().then((list) => setInfo(keep('models', list))).catch(() => undefined)
   }, [])
-  // kết quả gắn với tệp và model; đổi trang thì giữ, vùng của trang nào hiện ở trang đó
-  useEffect(() => setResult(null), [fileId, model])
+  useEffect(() => {
+    Object.assign(kept, { fileId, model, page, result })
+  }, [fileId, model, page, result])
+  useEffect(() => {
+    if (files) keep('files', files)
+  }, [files])
+  // kết quả gắn với tệp và model, nên đổi một trong hai thì bỏ kết quả; lần đầu dựng trang thì giữ kết quả đã nhớ.
+  // Đổi trang thì giữ, vùng của trang nào hiện ở trang đó
+  const pair = useRef(`${fileId}|${model}`)
+  useEffect(() => {
+    if (pair.current === `${fileId}|${model}`) return
+    pair.current = `${fileId}|${model}`
+    setResult(null)
+  }, [fileId, model])
 
   const file = files?.find((item) => item.id === fileId)
 
@@ -447,7 +471,10 @@ export function PlaygroundPage() {
     if (!file) return
     setRunning(true)
     try {
-      setResult(await api.tryModel(file.id, model, page))
+      const done = await api.tryModel(file.id, model, page)
+      // đã rời trang Chạy thử lúc model đang chạy thì vẫn nhớ kết quả, quay lại là thấy
+      if (kept.fileId === file.id && kept.model === model) kept.result = done
+      setResult(done)
     } catch (error) {
       toast.error((error as Error).message)
     } finally {

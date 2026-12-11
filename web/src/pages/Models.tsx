@@ -6,9 +6,10 @@
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { api, type Call, type ModelDetail, type ModelId, type ModelInfo, type Release } from '../api'
-import { Badge, Card, cx, decimal, ErrorNote, FilterChip, SkeletonRows, Tabs } from '../components/ui'
+import type { Call, ModelDetail, ModelId, ModelInfo, Release } from '../api'
+import { Badge, Card, ChipGroup, cx, decimal, ErrorNote, FilterChip, SkeletonRows, Tabs } from '../components/ui'
 import { MODELS } from '../models'
+import { loaders } from '../cache'
 import { useLoad } from '../useLoad'
 
 const DAY = 86400
@@ -86,7 +87,7 @@ function Spark({ calls, id }: { calls: Call[]; id: string }) {
 
 function Overview({ models }: { models: ModelInfo[] }) {
   return (
-    <div className="flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4">
+    <div className="page-enter flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4">
       <h1 className="mb-8">Model</h1>
       <div className="grid gap-6 md:grid-cols-2">
         {models.map((m) => {
@@ -355,20 +356,21 @@ function Versions({ model }: { model: ModelDetail }) {
 
 function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
   const navigate = useNavigate()
-  const { data, error, reload } = useLoad(() => api.model(id), [id])
+  const { data, error, reload } = useLoad(`model:${id}`, () => loaders.model(id))
   return (
     <>
-      <div className="flex h-14 shrink-0 items-center gap-2 overflow-x-auto border-b border-border px-10 max-md:px-4">
+      <ChipGroup value={id} className="page-enter flex h-14 shrink-0 items-center gap-2 overflow-x-auto border-b border-border px-10 max-md:px-4">
         <Link to="/models" className="text-sm font-medium text-muted-foreground no-underline hover:text-foreground">Model</Link>
         <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         {MODELS.map((m) => (
           <FilterChip key={m.id} mono label={m.id} count={models.find((x) => x.id === m.id)?.active ?? undefined} active={m.id === id} onClick={() => navigate(`/models/${m.id}`)} />
         ))}
-      </div>
+      </ChipGroup>
       {error && <ErrorNote message={error} onRetry={reload} />}
       {!error && !data && <SkeletonRows rows={6} />}
       {data && (
-        <>
+        // khoá theo model của dữ liệu đã về, nên đổi model thì phần dưới hiện lên lại khi số liệu mới tới
+        <div key={data.id} className="page-enter flex flex-1 flex-col">
           <Hero model={data} />
           <div className="grid flex-1 items-start gap-6 bg-muted px-10 pt-8 pb-12 max-md:px-4 lg:grid-cols-[minmax(0,1fr)_400px]">
             <div className="grid min-w-0 gap-6">
@@ -399,7 +401,7 @@ function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
               </Card>
             </div>
           </div>
-        </>
+        </div>
       )}
     </>
   )
@@ -407,14 +409,16 @@ function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
 
 export function ModelsPage() {
   const { model } = useParams()
-  const { data, error, reload } = useLoad(api.models)
+  const { data, error, reload } = useLoad('models', loaders.models)
   // để trong ngoặc nhọn: Chrome mới cho scrollTo trả về Promise, trả Promise ra khỏi effect thì React coi là hàm dọn
   // dẹp và văng lỗi khi rời trang
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [model])
+  const id = MODELS.find((m) => m.id === model)?.id
+  // trang chi tiết tự tải số liệu của nó, danh sách model chỉ để ghi phiên bản trên chip, nên không chờ danh sách về
+  if (id) return <Detail id={id} models={data ?? []} />
   if (error) return <ErrorNote message={error} onRetry={reload} />
   if (!data) return <SkeletonRows rows={6} />
-  const id = MODELS.find((m) => m.id === model)?.id
-  return id ? <Detail id={id} models={data} /> : <Overview models={data} />
+  return <Overview models={data} />
 }

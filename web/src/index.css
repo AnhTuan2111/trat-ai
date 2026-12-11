@@ -51,6 +51,18 @@
 }
 .press:active:not(:disabled):not([aria-disabled="true"]) { transform: scale(0.97); transition-duration: var(--dur-press); }
 
+/* nền của mục đang chọn trượt sang mục mới; cỡ và clip-path do useSlidePill đo rồi gắn vào style. Mục nằm trên nền phải
+   có position (relative) thì mới vẽ đè lên lớp nền này. */
+.slide-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: clip-path var(--dur-slide) var(--ease-ios), opacity var(--dur-short) var(--ease-ios);
+}
+.slide-pill[data-ready="false"] { transition: none; }
+
+/* đổi trang: nội dung hiện lên từ thấp 6px */
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
 .page-enter { animation: page-in 260ms var(--ease-ios) both; }
 @keyframes tip-in { from { opacity: 0; } }
@@ -103,6 +115,7 @@ dialog.ask[open]::backdrop { background: rgb(10 10 10 / 0.45); }
 @media (prefers-reduced-motion: reduce) {
   .press:active:not(:disabled) { transform: none; }
   @keyframes page-in { from { opacity: 0; } }
+  .slide-pill { transition: opacity var(--dur-short) linear; }
   dialog.ask, dialog.ask[open] { transform: none; }
   .spin { animation-duration: 2.4s; }
 }

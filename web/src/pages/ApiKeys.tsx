@@ -10,6 +10,7 @@ import { CodeBlock } from '../components/blocks'
 import { ask } from '../components/Overlay'
 import { Button, Card, cx, decimal, ErrorNote, IconButton, SkeletonRows, Tabs } from '../components/ui'
 import { MODELS } from '../models'
+import { loaders } from '../cache'
 import { useLoad } from '../useLoad'
 
 const two = (n: number) => String(n).padStart(2, '0')
@@ -105,7 +106,7 @@ function Connect() {
 }
 
 function Recent() {
-  const { data, error, reload } = useLoad(api.recentCalls)
+  const { data, error, reload } = useLoad('recentCalls', loaders.recentCalls)
   return (
     <section className="space-y-3">
       <h2>Lần gọi gần nhất</h2>
@@ -145,7 +146,7 @@ function Recent() {
 }
 
 export function ApiKeysPage() {
-  const { data, error, reload } = useLoad(api.keys)
+  const { data, error, reload } = useLoad('keys', loaders.keys)
   const [creating, setCreating] = useState(false)
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)

@@ -3,6 +3,7 @@
 // (issue #37). Sửa một bên thì sửa cả bên kia.
 import { LoaderCircle, Search } from 'lucide-react'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
+import { useSlidePill } from './useSlidePill'
 
 export function cx(...names: (string | false | null | undefined)[]) {
   return names.filter(Boolean).join(' ')
@@ -67,8 +68,11 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
   label: string
   className?: string
 }) {
+  // gạch đỏ dưới tab đang chọn trượt sang tab mới
+  const { box, pill } = useSlidePill<HTMLDivElement>('[aria-selected="true"]', value, { underline: true })
   return (
-    <div role="tablist" aria-label={label} className={cx('flex items-end gap-5', className)}>
+    <div ref={box} role="tablist" aria-label={label} className={cx('relative flex items-end gap-5', className)}>
+      <span {...pill} className="slide-pill bg-primary" />
       {items.map((item) => (
         <button
           key={item.id}
@@ -77,9 +81,9 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
           aria-selected={value === item.id}
           onClick={() => onChange(item.id)}
           className={cx(
-            'h-10 border-b-2 px-0.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--dur-micro)',
+            'relative h-10 px-0.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--dur-short)',
             'focus-visible:outline-2 focus-visible:outline-primary',
-            value === item.id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+            value === item.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
           )}
         >
           {item.name}
@@ -89,7 +93,8 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
   )
 }
 
-// Figma "Filter chip": viên thuốc cao 28; đang chọn thì nền đen chữ trắng
+// Figma "Filter chip": viên thuốc cao 28; đang chọn thì nền đen chữ trắng. Nền đen không nằm trên chip mà là lớp nền trượt
+// của ChipGroup bên dưới, nên chip chỉ dùng trong ChipGroup.
 export function FilterChip({ label, count, active, onClick, mono }: { label: ReactNode; count?: ReactNode; active: boolean; onClick: () => void; mono?: boolean }) {
   return (
     <button
@@ -97,15 +102,26 @@ export function FilterChip({ label, count, active, onClick, mono }: { label: Rea
       aria-pressed={active}
       onClick={onClick}
       className={cx(
-        'press inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-medium whitespace-nowrap',
+        'press relative inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-medium whitespace-nowrap',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-        active ? 'border-inverse bg-inverse text-inverse-foreground' : 'border-input bg-background text-foreground hover:bg-muted',
+        active ? 'border-transparent text-inverse-foreground' : 'border-input text-foreground hover:bg-foreground/5',
         mono && 'measured',
       )}
     >
       {label}
-      {count !== undefined && <span className={cx('measured text-xs font-normal', active ? 'text-inverse-muted' : 'text-muted-foreground')}>{count}</span>}
+      {count !== undefined && <span className={cx('measured text-xs font-normal transition-colors duration-(--dur-short)', active ? 'text-inverse-muted' : 'text-muted-foreground')}>{count}</span>}
     </button>
+  )
+}
+
+// Hàng chip có nền đen trượt từ chip cũ sang chip mới; value đổi thì đo lại vị trí
+export function ChipGroup({ value, className, children }: { value: string; className?: string; children: ReactNode }) {
+  const { box, pill } = useSlidePill<HTMLDivElement>('[aria-pressed="true"]', value, { radius: 14 })
+  return (
+    <div ref={box} className={cx('relative', className)}>
+      <span {...pill} className="slide-pill bg-inverse" />
+      {children}
+    </div>
   )
 }
 

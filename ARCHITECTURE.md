@@ -107,6 +107,12 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là bộ biến "Trát" (chỉ có
   bản sáng) và ba effect style Elevation/1, /2, /3, `web/src/components/ui.tsx` là các component cùng tên ở trang
   Components. Sửa một bên thì sửa cả bên kia.
+- Chuyển động theo kiểu iOS: mục đang chọn ở menu trên, Tabs, hàng chip, mục lục Docs và danh sách tệp có lớp nền trượt
+  sang mục mới (`web/src/components/useSlidePill.ts`, chạy bằng `clip-path`), nội dung mới hiện lên từ thấp 6px
+  (`.page-enter`); bật giảm chuyển động thì chỉ còn mờ dần.
+- Dữ liệu của các trang (danh sách model, chi tiết từng model, key, lần gọi gần đây, tệp) được tải sẵn ngay khi vào app
+  và giữ trong bộ nhớ của tab (`web/src/cache.ts`); mở một trang thì `useLoad` vẽ bản đã có rồi hỏi lại máy chủ ngầm.
+  Trang Chạy thử nhớ tệp, model, trang đang xem và kết quả khi rời đi.
 - Tệp tải lên, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`).
 - Đặt `TRAT_ADMIN_PASSWORD` thì mọi đường `/api` cần đăng nhập (`server/auth.py`): một tài khoản lấy từ biến môi trường,
   cookie phiên ký bằng HMAC, không lưu ở server. Để trống thì không cần đăng nhập.
