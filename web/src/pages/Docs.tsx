@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { NavLink, useParams } from 'react-router-dom'
 import type { ModelId } from '../api'
 import { CodeBlock } from '../components/blocks'
-import { Badge, Card, cx } from '../components/ui'
+import { Badge, BrandName, Card, cx } from '../components/ui'
 import { useSlidePill } from '../components/useSlidePill'
 import { MODELS } from '../models'
 import { loaders } from '../cache'
@@ -141,7 +141,7 @@ const DOCS: Record<ModelId, ModelDoc> = {
 }
 
 function Mark({ children }: { children: ReactNode }) {
-  return <code className="measured rounded-[4px] bg-primary-tint px-1.5 py-px text-[13px] font-medium">{children}</code>
+  return <code className="ink-glow measured rounded-[4px] px-1.5 py-px text-[13px] font-medium">{children}</code>
 }
 
 const TOPICS = [
@@ -204,8 +204,8 @@ function ModelPage({ id }: { id: ModelId }) {
   const info = data?.find((m) => m.id === id)
   return (
     <>
-      <div className="flex items-center gap-3">
-        <h1 className="measured text-4xl font-bold">{id}</h1>
+      <div className="flex items-baseline gap-2.5">
+        <BrandName as="h1" className="text-5xl leading-14">{id}</BrandName>
         {info?.active && <Badge mono>{info.active}</Badge>}
       </div>
       <p className="text-base leading-[26px]">{doc.lead}</p>
@@ -224,7 +224,7 @@ function ModelPage({ id }: { id: ModelId }) {
           <ol className="space-y-3">
             {info.pipeline.map((step, i) => (
               <li key={i} className="flex gap-3 text-[15px] leading-6">
-                <span className="measured grid size-6 shrink-0 place-items-center rounded-full bg-primary-tint text-xs font-medium">{i + 1}</span>
+                <span className="measured grid size-6 shrink-0 place-items-center rounded-full step-ring text-xs font-medium">{i + 1}</span>
                 <span>{step}</span>
               </li>
             ))}
@@ -245,7 +245,7 @@ Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout`
     <>
       <h1>Kết nối</h1>
       <p className="text-base leading-[26px]">Trát nói chuẩn API của OpenAI, nên hệ thống nào gọi được OpenAI thì gọi được Trát: đổi base URL sang Trát, dùng key tạo ở trang API key, rồi chọn model trat-* cho từng tác vụ.</p>
-      <Section title="Trên hệ thống quản lý văn bản">
+      <Section title="Khai báo nhà cung cấp">
         <p className="text-[15px] leading-6">Ở trang quản trị, thêm nhà cung cấp Tùy chỉnh với các giá trị sau:</p>
         <CodeBlock copy={base}>{config}</CodeBlock>
       </Section>
@@ -289,18 +289,18 @@ Authorization: Bearer <key>
 export function DocsPage() {
   const { topic = 'connect' } = useParams()
   const model = MODELS.find((m) => m.id === topic)?.id
-  // nền vàng của mục đang mở trượt sang mục mới
+  // vệt đỏ của mục đang mở trượt sang mục mới
   const { box, pill } = useSlidePill<HTMLElement>('a[aria-current="page"]', topic, { radius: 6 })
   return (
     <div className="grid flex-1 lg:grid-cols-[264px_minmax(0,1fr)]">
       <nav ref={box} aria-label="Mục lục Docs" className="relative space-y-6 border-r border-border px-4 py-6 max-lg:border-r-0 max-lg:border-b">
-        <span {...pill} className="slide-pill bg-primary-tint" />
+        <span {...pill} className="slide-pill side-glow" />
         {TOPICS.map((g) => (
           <div key={g.group} className="space-y-0.5">
             <p className="px-2.5 pb-1 text-xs font-medium text-muted-foreground">{g.group}</p>
             {g.items.map((item) => (
               <NavLink key={item.id} to={`/docs/${item.id}`}
-                className={({ isActive }) => cx('relative flex h-[34px] items-center rounded-md px-2.5 text-sm no-underline focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'font-medium' : 'hover:bg-muted', g.group === 'Model' && 'measured text-[13px]')}>
+                className={({ isActive }) => cx('relative flex h-[34px] items-center rounded-md px-2.5 text-sm no-underline focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'font-medium text-foreground' : 'hover:bg-muted', g.group === 'Model' && 'measured text-[13px]')}>
                 {item.name}
               </NavLink>
             ))}
@@ -308,7 +308,7 @@ export function DocsPage() {
         ))}
       </nav>
       <div className="flex min-w-0 gap-14 px-12 max-md:px-4">
-        <article key={topic} className="page-enter w-full max-w-[744px] min-w-0 space-y-8 pt-10 pb-14">
+        <article key={topic} className="page-enter w-full max-w-[744px] min-w-0 space-y-8 pt-10 pb-14 short:pt-7">
           {topic === 'connect' && <Connect />}
           {topic === 'request' && <Request />}
           {model && <ModelPage key={model} id={model} />}
@@ -321,7 +321,7 @@ export function DocsPage() {
           )}
         </article>
         {model && (
-          <aside className="w-[280px] shrink-0 space-y-3 pt-10 max-xl:hidden">
+          <aside className="w-[280px] shrink-0 space-y-3 pt-10 max-xl:hidden short:pt-7">
             <h2 className="text-[15px]">Model gốc</h2>
             <BaseList only={model} />
           </aside>

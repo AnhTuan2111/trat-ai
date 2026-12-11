@@ -53,20 +53,21 @@ function Dialog({ open, onClose, children }: { open: boolean; onClose: () => voi
 
 function snippets(base: string): Record<string, string> {
   return {
-    curl: `curl \\
-  ${base}/chat/completions \\
+    curl: `curl ${base}/chat/completions \\
   -H "Authorization: Bearer $KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"model": "trat-extract",
-       "messages": [{"role": "user",
-         "content": "<du_lieu>{\\"text\\": \\"...\\"}</du_lieu>"}]}'`,
+  -d '{"model": "trat-extract", "messages": [{"role": "user",
+    "content": "<du_lieu>{\\"text\\": \\"...\\"}</du_lieu>"}]}'`,
     python: `from openai import OpenAI
 
-client = OpenAI(base_url="${base}", api_key="<key>")
+client = OpenAI(
+    base_url="${base}",
+    api_key="<key>",
+)
+text = '<du_lieu>{"text": "..."}</du_lieu>'
 reply = client.chat.completions.create(
     model="trat-extract",
-    messages=[{"role": "user",
-               "content": '<du_lieu>{"text": "..."}</du_lieu>'}],
+    messages=[{"role": "user", "content": text}],
 )
 print(reply.choices[0].message.content)`,
     spring: `# application.properties
@@ -100,7 +101,7 @@ function Connect() {
       </div>
       <Tabs label="Lệnh gọi thử" value={tab} onChange={setTab} className="border-b border-border"
         items={[{ id: 'curl', name: 'curl' }, { id: 'python', name: 'Python' }, { id: 'spring', name: 'Spring AI' }]} />
-      <CodeBlock copy={code[tab]}>{code[tab]}</CodeBlock>
+      <CodeBlock small copy={code[tab]}>{code[tab]}</CodeBlock>
     </Card>
   )
 }
@@ -197,13 +198,13 @@ export function ApiKeysPage() {
   ] : []
 
   return (
-    <div className="flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4">
-      <div className="mb-7 flex items-center gap-3">
+    <div className="flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4 short:pt-6">
+      <div className="mb-7 flex items-center gap-3 short:mb-5">
         <h1>API key</h1>
         <span className="flex-1" />
         <Button variant="primary" onClick={() => { setCreating(true); setProblem('') }}>Tạo key</Button>
       </div>
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_440px]">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_520px]">
         <div className="grid min-w-0 gap-8">
           <Card className="overflow-hidden">
             {error && <ErrorNote message={error} onRetry={reload} />}
@@ -260,7 +261,7 @@ export function ApiKeysPage() {
       <Dialog open={!!created} onClose={() => setCreated(null)}>
         <h2>Key mới: {created?.name}</h2>
         <p className="leading-[22px]">Chép key này ngay. Trát chỉ lưu bản băm, đóng hộp này là không xem lại được nữa.</p>
-        <div className="flex items-center gap-2 rounded-lg bg-primary-tint py-2 pr-2 pl-3.5">
+        <div className="flex items-center gap-2 rounded-lg bg-primary/6 py-2 pr-2 pl-3.5 ring-1 ring-primary/20">
           <span className="measured min-w-0 flex-1 text-sm font-medium break-all">{created?.key}</span>
           <IconButton label="Chép key" className="hover:bg-background/60" onClick={() => created && navigator.clipboard.writeText(created.key).then(() => toast.success('Đã chép key'))}>
             <Copy className="size-4" aria-hidden />

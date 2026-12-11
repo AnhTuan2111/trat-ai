@@ -7,7 +7,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { Call, ModelDetail, ModelId, ModelInfo, Release } from '../api'
-import { Badge, Card, ChipGroup, cx, decimal, ErrorNote, FilterChip, SkeletonRows, Tabs } from '../components/ui'
+import { Badge, BrandName, Card, ChipGroup, cx, decimal, ErrorNote, FilterChip, SkeletonRows, Tabs } from '../components/ui'
 import { MODELS } from '../models'
 import { loaders } from '../cache'
 import { useLoad } from '../useLoad'
@@ -72,14 +72,14 @@ function Spark({ calls, id }: { calls: Call[]; id: string }) {
       <svg width={width} height={H} aria-hidden className="overflow-visible">
         <defs>
           <linearGradient id={`fade-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--primary-tint)" stopOpacity="0.9" />
-            <stop offset="1" stopColor="var(--primary-tint)" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--primary)" stopOpacity="0.32" />
+            <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={`${line} L${last[0]} ${H} L${points[0][0]} ${H} Z`} fill={`url(#fade-${id})`} />
-        <path d={line} fill="none" stroke="var(--foreground)" strokeWidth={1.5} strokeLinejoin="round" />
+        <path d={line} fill="none" stroke="var(--primary)" strokeWidth={1.5} strokeLinejoin="round" />
         {calls.map((c, i) => c[2] !== 200 && <circle key={i} cx={points[i][0]} cy={points[i][1]} r={3} fill="var(--primary)" />)}
-        <circle cx={last[0]} cy={last[1]} r={3.5} fill="var(--foreground)" />
+        <circle cx={last[0]} cy={last[1]} r={3.5} fill="var(--primary)" />
       </svg>
     </div>
   )
@@ -87,8 +87,8 @@ function Spark({ calls, id }: { calls: Call[]; id: string }) {
 
 function Overview({ models }: { models: ModelInfo[] }) {
   return (
-    <div className="page-enter flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4">
-      <h1 className="mb-8">Model</h1>
+    <div className="page-enter flex-1 bg-muted px-12 pt-9 pb-12 max-md:px-4 short:pt-6">
+      <h1 className="mb-8 short:mb-5">Model</h1>
       <div className="grid gap-6 md:grid-cols-2">
         {models.map((m) => {
           const release = activeRelease(m)
@@ -96,8 +96,8 @@ function Overview({ models }: { models: ModelInfo[] }) {
           return (
             <Link key={m.id} to={`/models/${m.id}`}
               className="press block rounded-card bg-background p-6 no-underline shadow-e1 hover:shadow-e2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              <span className="flex items-center gap-2.5">
-                <span className="measured text-xl font-bold" title={m.title}>{m.id}</span>
+              <span className="flex items-baseline gap-2.5">
+                <BrandName className="text-[30px] leading-9" title={m.title}>{m.id}</BrandName>
                 {m.active && <Badge mono>{m.active}</Badge>}
                 <span className="flex-1" />
                 {release && <span className="measured text-[13px] text-muted-foreground">{dateText(release.date)}</span>}
@@ -124,10 +124,10 @@ function Overview({ models }: { models: ModelInfo[] }) {
 function Figure({ label, value, unit }: { label: string; value: string; unit?: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[13px] text-inverse-muted">{label}</p>
+      <p className="text-[13px] text-hero-muted">{label}</p>
       <p className="mt-1.5 flex items-baseline gap-2">
-        <span className="text-[56px] leading-16 font-semibold whitespace-nowrap text-inverse-foreground">{value}</span>
-        {unit && <span className="text-lg text-inverse-muted">{unit}</span>}
+        <span className="text-[56px] leading-16 font-semibold whitespace-nowrap text-hero-foreground short:text-[40px] short:leading-12">{value}</span>
+        {unit && <span className="text-lg text-hero-muted">{unit}</span>}
       </p>
     </div>
   )
@@ -145,24 +145,26 @@ function DayStrip({ calls }: { calls: Call[] }) {
   const top = Math.max(1, ...days.map((d) => d.list.length))
   return (
     <div>
-      <p className="text-[13px] font-medium text-inverse-muted">Tần suất hoạt động 30 ngày qua</p>
-      <div className="relative mt-3 flex h-16 items-end gap-1.5" onPointerLeave={() => setHover(null)}>
+      <p className="text-[13px] font-medium text-hero-muted">Tần suất hoạt động 30 ngày qua</p>
+      <div className="relative mt-3 flex h-16 items-end gap-1.5 short:mt-2 short:h-10" onPointerLeave={() => setHover(null)}>
         {days.map((d, i) => {
-          const h = d.list.length ? 8 + Math.round((56 * d.list.length) / top) : 3
-          const tone = !d.list.length ? 'bg-inverse-border' : d.bad ? 'bg-primary' : hover !== null && hover !== i ? 'bg-inverse-muted' : 'bg-primary-tint'
+          // cao theo phần trăm của dải (dải thấp lại ở màn thấp), ngày không gọi là vạch 3px
+          const h = d.list.length ? `${Math.round(12 + (88 * d.list.length) / top)}%` : 3
+          // ngày có gọi là vệt đỏ mờ dần xuống đáy, ngày có lỗi đỏ đặc; rê chuột vào một ngày thì các ngày khác nhạt đi
+          const tone = !d.list.length ? 'bg-hero-border' : d.bad ? 'bg-primary' : hover !== null && hover !== i ? 'bg-primary/15' : 'bg-linear-to-b from-primary/80 to-primary/20'
           return (
             <span key={i} className="relative flex h-full flex-1 items-end" onPointerEnter={() => setHover(i)}>
               <span className={cx('w-full rounded-[3px] transition-colors duration-(--dur-micro)', tone)} style={{ height: h }} />
               {hover === i && (
                 <span className={cx('tip-in absolute bottom-full z-10 mb-2 rounded-md bg-background px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground shadow-e3', i > 22 ? 'right-0' : 'left-0')}>
-                  {dayMonth(d.lo)}: {d.list.length} lần gọi{d.list.length ? `, trung bình ${meanSeconds(d.list) ?? '0'} giây` : ''}
+                  {dayMonth(d.lo)}: {d.list.length} lần gọi{d.list.length ? `, trung bình ${meanSeconds(d.list) ?? '0'} giây` : ''}{d.bad ? `, ${d.list.filter((c) => c[2] !== 200).length} lần lỗi` : ''}
                 </span>
               )}
             </span>
           )
         })}
       </div>
-      <p className="mt-3 flex justify-between text-xs text-inverse-muted">
+      <p className="mt-3 flex justify-between text-xs text-hero-muted">
         <span className="measured">{dayMonth(days[0].lo)}</span>
         <span>hôm nay</span>
       </p>
@@ -179,23 +181,23 @@ function Hero({ model }: { model: ModelDetail }) {
     ...(head ? [{ label: head.label, value: head.value }] : []),
   ]
   return (
-    <section className="bg-linear-to-br from-inverse to-inverse-raised px-10 pt-10 pb-8 max-md:px-4">
+    <section className="bg-linear-to-br from-hero to-hero-raised px-10 pt-10 pb-8 max-md:px-4 short:pt-6 short:pb-5">
       <div className="flex flex-wrap items-center gap-x-10 gap-y-8">
-        <div>
-          <h1 className="measured text-[44px] leading-[52px] font-bold text-inverse-foreground" title={model.title}>{model.id}</h1>
-          {model.active && <Badge className="mt-3">{model.active} đang chạy</Badge>}
+        <div className="flex items-baseline gap-2.5">
+          <BrandName as="h1" className="text-[56px] leading-16 text-hero-foreground short:text-[44px] short:leading-[52px]" title={model.title}>{model.id}</BrandName>
+          {model.active && <Badge mono>{model.active}</Badge>}
         </div>
         <span className="flex-1" />
         <div className="flex flex-wrap items-center gap-8">
           {figures.map((f, i) => (
             <div key={f.label} className="flex items-center gap-8">
-              {i > 0 && <span className="h-[88px] w-px bg-inverse-border max-md:hidden" aria-hidden />}
+              {i > 0 && <span className="h-[88px] w-px bg-hero-border max-md:hidden short:h-16" aria-hidden />}
               <Figure {...f} />
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-11"><DayStrip calls={model.history} /></div>
+      <div className="mt-11 short:mt-5"><DayStrip calls={model.history} /></div>
     </section>
   )
 }
@@ -218,8 +220,8 @@ function Latency({ calls }: { calls: Call[] }) {
       <svg width={width} height={H} role="img" aria-label={`Thời gian ${last.length} lần gọi gần nhất`} className="overflow-visible">
         <defs>
           <linearGradient id="latency-fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--primary-tint)" stopOpacity="0.9" />
-            <stop offset="1" stopColor="var(--primary-tint)" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--primary)" stopOpacity="0.32" />
+            <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
           </linearGradient>
         </defs>
         {ticks.map((v) => (
@@ -229,13 +231,13 @@ function Latency({ calls }: { calls: Call[] }) {
           </g>
         ))}
         {points.length > 1 && <path d={`${line} L${points[points.length - 1][0]} ${y(0)} L${points[0][0]} ${y(0)} Z`} fill="url(#latency-fade)" />}
-        <path d={line} fill="none" stroke="var(--foreground)" strokeWidth={2} strokeLinejoin="round" />
+        <path d={line} fill="none" stroke="var(--primary)" strokeWidth={2} strokeLinejoin="round" />
         {last.map(([ts], i) => (i === 0 || dayMonth(ts) !== dayMonth(last[i - 1][0])) && (
           <text key={ts} x={x(i)} y={H - 8} textAnchor="middle" className="measured fill-muted-foreground text-[11px]">{dayMonth(ts)}</text>
         ))}
         {last.map(([ts, ms, status], i) => (
-          <circle key={ts} cx={points[i][0]} cy={points[i][1]} r={4} strokeWidth={2} fill="var(--background)"
-            stroke={status === 200 ? 'var(--foreground)' : 'var(--primary)'}>
+          <circle key={ts} cx={points[i][0]} cy={points[i][1]} r={4} strokeWidth={2} fill={status === 200 ? 'var(--background)' : 'var(--primary)'}
+            stroke="var(--primary)">
             <title>{`${dayMonth(ts)} ${new Date(ts * 1000).toTimeString().slice(0, 5)}: ${status === 200 ? `${decimal(ms / 1000)} giây` : `lỗi ${status}`}`}</title>
           </circle>
         ))}
@@ -282,23 +284,29 @@ function Matrix({ model }: { model: ModelDetail }) {
     <>
       {tabs && <Tabs label="Chữ đầu vào" items={INPUTS} value={input} onChange={setInput} className="-mt-2 mb-2" />}
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
+        {/* cột bản đang chạy khoanh viền đỏ cả cột, không tô nền (Figma: bảng Độ chính xác). Bảng tách viền
+            (border-separate) để góc viền bo được, nên đường kẻ hàng đặt trên từng ô chứ không trên tr. */}
+        <table className="w-full border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="border-b border-border text-xs text-muted-foreground">
-              <th className="py-2.5 pl-3 text-left font-medium">{tabs ? 'Trường' : 'Phép đo'}</th>
+            <tr className="text-xs text-muted-foreground">
+              <th className="border-b border-border py-2.5 pl-3 text-left font-medium">{tabs ? 'Trường' : 'Phép đo'}</th>
               {versions.map((v, i) => keep[i] && (
-                <th key={v.version} className={cx('w-26 py-2.5 text-center font-medium', v.version === run && 'text-foreground')}>
+                <th key={v.version} className={cx('w-26 border-b border-border py-2.5 text-center font-medium',
+                  v.version === run && 'rounded-t-lg border-x-[1.5px] border-t-[1.5px] border-x-primary border-t-primary text-primary')}>
                   {v.version}{v.version === run ? ' đang chạy' : ''}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.name} className="border-b border-border">
-                <td className="py-3 pl-3 font-medium" title={row.detail}>{row.name}</td>
+            {rows.map((row, r) => (
+              <tr key={row.name}>
+                <td className="border-b border-border py-3 pl-3 font-medium" title={row.detail}>{row.name}</td>
                 {row.cells.map((cell, i) => keep[i] && (
-                  <td key={i} className={cx('measured text-center', versions[i].version === run ? 'bg-primary-tint/60 font-bold' : '', cell === null && 'font-sans text-xs text-muted-foreground')}>
+                  <td key={i} className={cx('measured border-b border-border text-center',
+                    versions[i].version === run && 'border-x-[1.5px] border-x-primary font-bold text-primary',
+                    versions[i].version === run && r === rows.length - 1 && 'rounded-b-lg border-b-[1.5px] border-b-primary',
+                    cell === null && 'font-sans text-xs text-muted-foreground')}>
                     {cell ?? 'chưa đo'}
                   </td>
                 ))}
@@ -311,13 +319,11 @@ function Matrix({ model }: { model: ModelDetail }) {
   )
 }
 
-const SHOWN = 3
-
 function Versions({ model }: { model: ModelDetail }) {
+  // mọi phiên bản, mới nhất ở trên; bản mới nhất mở sẵn ghi chú, các bản còn lại thu gọn
   const sorted = [...model.versions].sort((a, b) => versionOrder(b.version, a.version))
-  const [open, setOpen] = useState<Set<string>>(() => new Set(model.active ? [model.active] : []))
-  const [all, setAll] = useState(false)
-  const shown = all ? sorted : sorted.slice(0, SHOWN)
+  const [open, setOpen] = useState<Set<string>>(() => new Set(sorted.length ? [sorted[0].version] : []))
+  const shown = sorted
   const toggle = (v: string) => setOpen((set) => { const next = new Set(set); if (next.has(v)) next.delete(v); else next.add(v); return next })
   return (
     <div>
@@ -344,12 +350,6 @@ function Versions({ model }: { model: ModelDetail }) {
           </div>
         )
       })}
-      {sorted.length > SHOWN && (
-        <button type="button" onClick={() => setAll(!all)} className="ml-6.5 flex items-center gap-1.5 rounded text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-primary">
-          {all ? 'Thu gọn' : `Hiện ${sorted.length - SHOWN} bản cũ hơn`}
-          <ChevronDown className={cx('size-4 transition-transform motion-reduce:transition-none', all && 'rotate-180')} aria-hidden />
-        </button>
-      )}
     </div>
   )
 }
@@ -372,7 +372,7 @@ function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
         // khoá theo model của dữ liệu đã về, nên đổi model thì phần dưới hiện lên lại khi số liệu mới tới
         <div key={data.id} className="page-enter flex flex-1 flex-col">
           <Hero model={data} />
-          <div className="grid flex-1 items-start gap-6 bg-muted px-10 pt-8 pb-12 max-md:px-4 lg:grid-cols-[minmax(0,1fr)_400px]">
+          <div className="grid flex-1 items-start gap-6 bg-muted px-10 pt-8 pb-12 max-md:px-4 short:pt-5 lg:grid-cols-[minmax(0,1fr)_400px]">
             <div className="grid min-w-0 gap-6">
               <Card className="p-6">
                 <h2 className="mb-3">Tốc độ 30 lần gọi gần nhất</h2>
@@ -387,17 +387,6 @@ function Detail({ id, models }: { id: ModelId; models: ModelInfo[] }) {
               <Card className="p-6">
                 <h2 className="mb-4">Phiên bản</h2>
                 <Versions key={data.id} model={data} />
-              </Card>
-              <Card className="p-6">
-                <h2 className="mb-4">Cách hoạt động</h2>
-                <ol className="space-y-3">
-                  {data.pipeline.map((step, i) => (
-                    <li key={i} className="flex gap-3 text-sm leading-[22px]">
-                      <span className="measured grid size-6 shrink-0 place-items-center rounded-full bg-primary-tint text-xs font-medium">{i + 1}</span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
               </Card>
             </div>
           </div>

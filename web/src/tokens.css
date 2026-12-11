@@ -1,31 +1,53 @@
-/* Bảng màu khớp một-một với bộ biến "Trát" trong file Figma Trat-AI: mỗi token ở đây là biến color/<tên> bên đó, cùng
-   giá trị. Sửa màu thì sửa cả hai nơi (issue #37).
-   Đen dựng khung (thanh trên, dải đen, khối code), nền trắng và nền xám dưới các khối, đỏ cho nút chính và trạng thái,
-   vàng primary-tint là bút dạ đánh dấu vùng model tìm được và cột bản đang chạy. Chỉ có bản sáng. */
+/* Bảng màu "Giấy ấm" (issue #45), khớp một-một với bộ biến "Trát" trong file Figma Trat-AI: mỗi token ở đây là biến
+   color/<tên> bên đó, cùng giá trị. Sửa màu thì sửa cả hai nơi.
+   Trắng ngà và đen than pha chút sắc ấm thay cho trắng tinh, đen tuyền, để mắt không phải co giãn mỗi lần đảo qua giữa
+   mảng sáng và mảng tối. Không còn mảng tối lớn: thanh trên và dải số liệu nền sáng; chỉ khối code, chip đang chọn,
+   tooltip dùng than ấm. Đỏ cho nút chính, trạng thái và mục đang chọn (vệt đỏ mờ dần thay cho khối đặc). Vàng chỉ dùng
+   cho lớp tô chữ model tìm được trên trang văn bản (mark). Chỉ có bản sáng. */
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted-foreground: #737373;
-  --border: #e5e5e5;
-  --input: #d4d4d4;
-  --card: #f5f5f5;
-  --muted: #f5f5f5;
+  --background: #fffdfa;
+  --foreground: #2a2522;
+  --muted-foreground: #6f6761;
+  --border: #ebe5dd;
+  --input: #d8d0c6;
+  --card: #f5f1eb;
+  --muted: #f4f0ea;
   --primary: #ab1509;
   --primary-foreground: #ffffff;
-  --primary-tint: #ffe9a6;
-  --danger-soft: #fcebea;
-  --inverse: #0a0a0a;
-  --inverse-raised: #1c1c1c;
-  --inverse-border: #2e2e2e;
-  --inverse-foreground: #ffffff;
-  --inverse-muted: #a3a3a3;
-  --inverse-danger: #f87171;
-  --inverse-danger-soft: #3a1414;
+  /* đỏ nhạt: nền chọn chữ, nền rất nhẹ của ô hay cột đang được nhấn */
+  --primary-tint: #f9e4e0;
+  --danger-soft: #f9e5e1;
+  --inverse: #2d2926;
+  --inverse-raised: #3a3532;
+  --inverse-border: #4b4540;
+  --inverse-foreground: #f2ede7;
+  --inverse-muted: #b4aba2;
+  --inverse-danger: #f39a8f;
+  --inverse-danger-soft: #4a2420;
+  /* thanh trên: nền, chữ mục đang mở, chữ mục khác, nền nút khi rê chuột, đường kẻ dưới thanh */
+  --bar: #fffdfa;
+  --bar-foreground: #2a2522;
+  --bar-muted: #6f6761;
+  --bar-hover: #f4f0ea;
+  --bar-border: #ebe5dd;
+  /* dải số liệu đầu trang chi tiết model: nền chuyển từ hero sang hero-raised */
+  --hero: #fffdfa;
+  --hero-raised: #f7f2eb;
+  --hero-foreground: #2a2522;
+  --hero-muted: #6f6761;
+  --hero-border: #e7e0d7;
+  /* nhãn phiên bản */
+  --badge: #f8e2de;
+  --badge-foreground: #991b10;
+  /* ô điểm tin cậy thấp ở trang Chạy thử, và lớp tô lên vùng model tìm được trên trang văn bản */
+  --flag: #f8e2de;
+  --flag-foreground: #991b10;
+  --mark: #fdefc2;
   /* ba tầng bóng, khớp effect style Elevation/1, /2, /3: khối nội dung, khối đang rê chuột hay đang chọn, lớp nổi */
-  --elevation-1: 0 1px 2px rgb(10 10 10 / 0.05), 0 6px 16px rgb(10 10 10 / 0.06);
-  --elevation-2: 0 2px 4px rgb(10 10 10 / 0.06), 0 12px 28px rgb(10 10 10 / 0.1);
-  --elevation-3: 0 4px 8px rgb(10 10 10 / 0.08), 0 24px 48px rgb(10 10 10 / 0.16);
+  --elevation-1: 0 1px 2px rgb(60 40 25 / 0.05), 0 6px 16px rgb(60 40 25 / 0.06);
+  --elevation-2: 0 2px 4px rgb(60 40 25 / 0.06), 0 12px 28px rgb(60 40 25 / 0.09);
+  --elevation-3: 0 4px 8px rgb(60 40 25 / 0.08), 0 24px 48px rgb(60 40 25 / 0.14);
 }
 
 @theme inline {
@@ -47,6 +69,21 @@
   --color-inverse-muted: var(--inverse-muted);
   --color-inverse-danger: var(--inverse-danger);
   --color-inverse-danger-soft: var(--inverse-danger-soft);
+  --color-bar: var(--bar);
+  --color-bar-foreground: var(--bar-foreground);
+  --color-bar-muted: var(--bar-muted);
+  --color-bar-hover: var(--bar-hover);
+  --color-bar-border: var(--bar-border);
+  --color-hero: var(--hero);
+  --color-hero-raised: var(--hero-raised);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-border: var(--hero-border);
+  --color-badge: var(--badge);
+  --color-badge-foreground: var(--badge-foreground);
+  --color-flag: var(--flag);
+  --color-flag-foreground: var(--flag-foreground);
+  --color-mark: var(--mark);
   /* con dấu giữ một màu */
   --color-seal: #d8321c;
 
@@ -58,6 +95,7 @@
 @theme static {
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --font-brand: "Comforter Brush", "Be Vietnam Pro", cursive;
   --radius-card: 16px;
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

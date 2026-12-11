@@ -107,6 +107,11 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là bộ biến "Trát" (chỉ có
   bản sáng) và ba effect style Elevation/1, /2, /3, `web/src/components/ui.tsx` là các component cùng tên ở trang
   Components. Sửa một bên thì sửa cả bên kia.
+- Phông: chữ thường Be Vietnam Pro, số và mã JetBrains Mono, tên `trat-*` ở tiêu đề Comforter Brush (nét bút lông, làm
+  đậm bằng viền 0,025em cùng màu chữ, lớp `.font-brand`). Cả ba đóng gói qua `@fontsource` nên chạy không cần mạng. Chữ
+  Trát cạnh con dấu là hình SVG (`web/src/components/TratWordmark.tsx`, dựng bằng `python tools/make_logo.py wordmark`):
+  gõ chữ này bằng Comforter Brush thì nét ngang của chữ T đè mất dấu sắc, nên hình vẽ nâng dấu sắc lên trên nét ngang.
+- Trang chi tiết model hiện mọi phiên bản trong `model/releases.json`, mới nhất lên đầu và mở sẵn, các bản cũ thu gọn.
 - Chuyển động theo kiểu iOS: mục đang chọn ở menu trên, Tabs, hàng chip, mục lục Docs và danh sách tệp có lớp nền trượt
   sang mục mới (`web/src/components/useSlidePill.ts`, chạy bằng `clip-path`), nội dung mới hiện lên từ thấp 6px
   (`.page-enter`); bật giảm chuyển động thì chỉ còn mờ dần.

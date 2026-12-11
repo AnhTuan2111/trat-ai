@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/comforter-brush": "^5.3.1",
     "lucide-react": "^1.81.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

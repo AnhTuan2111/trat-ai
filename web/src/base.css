@@ -1,8 +1,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scrollbar-color: var(--color-input) transparent; }
+/* Thanh cuộn của cả trang ẩn đi (vẫn lăn chuột, kéo touchpad được): trang dài (Docs) và trang vừa màn (Chạy thử) đổi
+   qua lại thì thanh này bật tắt, làm bề rộng nội dung nhảy theo (issue #45). Vùng cuộn bên trong giữ thanh mảnh. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+* { scrollbar-width: thin; scrollbar-color: var(--color-input) transparent; }
 body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; caret-color: var(--color-primary); }
-::selection { background: var(--color-primary-tint); color: var(--color-foreground); }
+::selection { background: color-mix(in oklab, var(--color-primary) 18%, transparent); color: var(--color-foreground); }
 :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }

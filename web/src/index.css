@@ -1,11 +1,15 @@
-/* Giao diện theo bộ thiết kế mới trong file Figma Trat-AI (issue #37): token ở tokens.css, phông Be Vietnam Pro và
-   JetBrains Mono đóng gói theo web để chạy không cần mạng. */
+/* Giao diện theo bộ thiết kế mới trong file Figma Trat-AI (issue #37): token ở tokens.css, phông Be Vietnam Pro,
+   JetBrains Mono và Comforter Brush đóng gói theo web để chạy không cần mạng. */
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/500.css";
 @import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/be-vietnam-pro/700.css";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/comforter-brush/400.css";
 @import "tailwindcss";
+
+/* màn thấp (laptop, cửa sổ trình duyệt còn dưới 800px chiều cao): các trang thu khoảng đệm và cỡ số lớn (issue #45) */
+@custom-variant short (@media (max-height: 800px));
 @import "./tokens.css";
 @import "./base.css" layer(base);
 
@@ -31,6 +35,19 @@
 .input:hover { border-color: var(--color-muted-foreground); }
 .input:focus-visible { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent); }
 .input[aria-invalid="true"] { border-color: var(--color-primary); }
+
+/* tên trat-* ở tiêu đề: nét bút lông như chữ câu đối. Phông chỉ có một độ đậm nên làm đậm
+   bằng viền cùng màu chữ; paint-order vẽ viền dưới nét chữ nên lòng chữ không bị lấp, phần lộ ra là nửa độ dày viền.
+   Figma vẽ cùng độ đậm bằng viền OUTSIDE dày bằng nửa số này (tools/figma/v6.py, BRAND_STROKE). */
+.font-brand {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  letter-spacing: 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.025em currentColor;
+  /* nét đầu của chữ bút lông thò ra trái khỏi hộp chữ; đệm lại để mép chữ thẳng hàng với chữ thường bên dưới */
+  padding-left: 0.1em;
+}
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -61,6 +78,27 @@
   transition: clip-path var(--dur-slide) var(--ease-ios), opacity var(--dur-short) var(--ease-ios);
 }
 .slide-pill[data-ready="false"] { transition: none; }
+/* Đỏ mờ dần thay cho khối màu đặc (issue #45), cùng một kiểu ở mọi chỗ cần nhấn:
+   tab-glow: mục đang chọn của menu trên và Tabs, gạch đỏ 2px ở đáy, vệt đỏ nhạt mờ dần lên trên;
+   side-glow: mục đang chọn của mục lục Docs, vệt đỏ nhạt mờ dần sang phải;
+   ink-glow: chữ code chen trong câu, vệt đỏ nhạt từ đáy dâng lên như nét bút dạ;
+   step-ring: số thứ tự của các bước, vòng viền đỏ chữ đỏ, không nền. */
+.tab-glow {
+  background: linear-gradient(to top, var(--color-primary) 0 2px,
+    color-mix(in oklab, var(--color-primary) 16%, transparent) 2px, transparent);
+}
+.side-glow {
+  background: linear-gradient(to right, color-mix(in oklab, var(--color-primary) 13%, transparent),
+    color-mix(in oklab, var(--color-primary) 2%, transparent));
+}
+.ink-glow {
+  background: linear-gradient(to top, color-mix(in oklab, var(--color-primary) 15%, transparent),
+    color-mix(in oklab, var(--color-primary) 5%, transparent) 70%, transparent);
+}
+.step-ring {
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  color: var(--color-primary);
+}
 
 /* đổi trang: nội dung hiện lên từ thấp 6px */
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
@@ -78,19 +116,19 @@ dialog.ask {
 dialog.ask[open] { opacity: 1; transform: none; }
 @starting-style { dialog.ask[open] { opacity: 0; transform: scale(1.04); } }
 dialog.ask::backdrop {
-  background: rgb(10 10 10 / 0);
+  background: rgb(42 37 34 / 0);
   transition: background-color var(--dur-slide) var(--ease-ios), display var(--dur-slide) allow-discrete,
     overlay var(--dur-slide) allow-discrete;
 }
-dialog.ask[open]::backdrop { background: rgb(10 10 10 / 0.45); }
-@starting-style { dialog.ask[open]::backdrop { background: rgb(10 10 10 / 0); } }
+dialog.ask[open]::backdrop { background: rgb(42 37 34 / 0.4); }
+@starting-style { dialog.ask[open]::backdrop { background: rgb(42 37 34 / 0); } }
 
 /* ---------- vùng model tìm được trên trang văn bản (issue #38) ----------
    Mặc định chỉ tô vàng đúng vùng, không viền, không nhãn; chữ dưới vẫn đen vì tô kiểu multiply như bút dạ.
    Rê chuột lên vùng hay lên dòng kết quả tương ứng thì vùng có viền đỏ và nhãn đỏ. */
 .mark {
   position: absolute;
-  background: var(--color-primary-tint);
+  background: var(--color-mark);
   mix-blend-mode: multiply;
   border-radius: 3px;
   outline: 2px solid transparent;

@@ -45,7 +45,7 @@ export function DropZone({ onUploaded, large }: { onUploaded: (files: FileItem[]
         'flex w-full flex-col items-center justify-center gap-1 rounded-[10px] border border-dashed text-center',
         'transition-colors duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-primary',
         large ? 'px-6 py-12' : 'px-3.5 py-3.5',
-        over ? 'border-primary bg-primary-tint/40' : 'border-input hover:border-muted-foreground',
+        over ? 'border-primary bg-primary/5' : 'border-input hover:border-muted-foreground',
       )}
     >
       <input ref={input} type="file" multiple accept={ACCEPT} hidden onChange={(event) => send(event.target.files)} />

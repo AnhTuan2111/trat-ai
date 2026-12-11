@@ -4,7 +4,7 @@
 // kết quả cùng key thì vùng có viền đỏ và nhãn đỏ. Máy chủ dựng đầu vào như hệ thống quản lý văn bản dựng
 // (server/playground.py), nên kết quả giống khi chạy thật.
 import { Box, Check, ChevronLeft, ChevronRight, ChevronsUpDown, FileImage, FileText, Maximize2, Minus, Play, Plus, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { api, pageUrl, type FileItem, type ModelId, type ModelInfo, type Region, type TryResult } from '../api'
 import { CodeBlock } from '../components/blocks'
@@ -20,7 +20,7 @@ type Filter = 'all' | 'review' | 'empty'
 type Row = { key: string; label: string; value: string | null; score?: number | null; group?: string }
 type Suggested = { value: string; confidence: number } | null
 
-// dưới mức này thì dòng kết quả mang ô phần trăm đỏ, nằm trong nhóm Cần xem lại
+// dưới mức này thì dòng kết quả mang ô phần trăm viền đỏ, nằm trong nhóm Cần kiểm tra lại
 const REVIEW = 0.7
 const EXTRACT: [string, string][] = [
   ['symbolNumber', 'Số ký hiệu'], ['documentDate', 'Ngày ban hành'], ['docType', 'Loại văn bản'], ['abstractText', 'Trích yếu'],
@@ -218,11 +218,14 @@ function DocCanvas({ url, regions, active, onActive, alt }: {
   const [fit, setFit] = useState(600)
   const [zoom, setZoom] = useState(1)
 
-  // bề rộng trang ở 100%: vừa khung xem, tối đa 820
-  useEffect(() => {
+  // bề rộng trang ở 100%: vừa khung xem, tối đa 820. Đo ngay trước khung hình đầu (layout effect), không thì khung
+  // hình đầu dùng bề rộng mặc định, tràn ngang rồi mới co lại, thanh cuộn ngang nháy một lần
+  useLayoutEffect(() => {
     const el = canvas.current
     if (!el) return
-    const observer = new ResizeObserver(() => setFit(Math.min(el.clientWidth - 48, 820)))
+    const measure = () => setFit(Math.min(el.clientWidth - 48, 820))
+    measure()
+    const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
@@ -310,18 +313,21 @@ function Timing({ result }: { result: TryResult }) {
   )
 }
 
-function ResultRow({ row, active, onActive }: { row: Row; active: boolean; onActive: (key: string | null) => void }) {
+// cột đầu: tên trường rộng 8rem; kết quả OCR chỉ có "Dòng 1" tới "Dòng 100" nên 4.5rem là đủ (Figma: Result row, Kind=Line)
+const firstColumn = (model: string) => (model === 'trat-ocr' ? 'w-18' : 'w-32')
+
+function ResultRow({ row, active, onActive, first }: { row: Row; active: boolean; onActive: (key: string | null) => void; first: string }) {
   return (
     <div
       onPointerEnter={() => onActive(row.key)}
       onPointerLeave={() => onActive(null)}
       className={cx('flex items-start gap-4 border-b border-border py-2.5 pr-4 pl-4 transition-colors duration-(--dur-micro)', active && 'bg-card')}
     >
-      <span className="w-32 shrink-0 text-[13px] leading-5 text-muted-foreground">{row.label}</span>
+      <span className={cx(first, 'shrink-0 text-[13px] leading-5 text-muted-foreground')}>{row.label}</span>
       <span className={cx('min-w-0 flex-1 text-sm leading-5 break-words', row.value === null ? 'text-muted-foreground' : 'font-medium')}>{row.value ?? 'không tìm thấy'}</span>
       <span className="flex w-14 shrink-0 justify-end">
         {typeof row.score === 'number' && (review(row)
-          ? <span className="measured rounded-[4px] bg-primary px-1.5 text-xs leading-5 font-medium text-primary-foreground">{pct(row.score)}</span>
+          ? <span className="measured rounded-[4px] border border-primary px-[5px] text-xs leading-[18px] font-medium text-primary">{pct(row.score)}</span>
           : <span className="measured text-xs leading-5 text-muted-foreground">{pct(row.score)}</span>)}
       </span>
     </div>
@@ -372,11 +378,11 @@ function Results({ result, running, model, active, onActive }: {
         <>
           <ChipGroup value={filter} className="flex flex-wrap gap-1.5 px-4 py-3">
             <FilterChip label="Tất cả" count={counts.all} active={filter === 'all'} onClick={() => setFilter('all')} />
-            {counts.review > 0 && <FilterChip label="Cần xem lại" count={counts.review} active={filter === 'review'} onClick={() => setFilter('review')} />}
+            {counts.review > 0 && <FilterChip label="Cần kiểm tra lại" count={counts.review} active={filter === 'review'} onClick={() => setFilter('review')} />}
             {counts.empty > 0 && <FilterChip label="Không tìm thấy" count={counts.empty} active={filter === 'empty'} onClick={() => setFilter('empty')} />}
           </ChipGroup>
           <div className="flex gap-4 border-y border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground">
-            <span className="w-32 shrink-0">{first}</span>
+            <span className={cx(firstColumn(result.model), 'shrink-0')}>{first}</span>
             <span className="flex-1">{result.model === 'trat-ocr' ? 'Chữ đọc được' : result.model === 'trat-sign-layout' ? 'Vị trí' : 'Giá trị'}</span>
             <span className="w-14 text-right">Tin cậy</span>
           </div>
@@ -386,7 +392,7 @@ function Results({ result, running, model, active, onActive }: {
             return (
               <div key={row.key}>
                 {head && <p className="flex items-center gap-2 px-4 pt-3.5 pb-1.5 text-[13px] font-semibold">{head}<span className="measured text-xs font-normal text-muted-foreground">{rows.filter((r) => r.group === head).length}</span></p>}
-                <ResultRow row={row} active={active === row.key} onActive={onActive} />
+                <ResultRow row={row} active={active === row.key} onActive={onActive} first={firstColumn(result.model)} />
               </div>
             )
           })}
@@ -499,7 +505,7 @@ export function PlaygroundPage() {
   const regions = (result?.regions ?? []).filter((region) => region.page === page)
   const unsigned = model === 'trat-sign-layout'
   return (
-    <div className="grid min-h-0 flex-1 lg:h-[calc(100svh-var(--topbar))] lg:grid-cols-[240px_minmax(0,1fr)_400px] xl:grid-cols-[264px_minmax(0,1fr)_460px] 2xl:grid-cols-[264px_minmax(0,1fr)_520px]">
+    <div className="grid min-h-0 flex-1 lg:h-[calc(100svh-var(--topbar))] lg:flex-none lg:grid-cols-[240px_minmax(0,1fr)_400px] xl:grid-cols-[264px_minmax(0,1fr)_460px] 2xl:grid-cols-[264px_minmax(0,1fr)_520px]">
       <FilesPanel files={files} selected={fileId} onSelect={(id) => { setFileId(id); setPage(0) }} onAdded={added} onDeleted={deleted} />
 
       <section className="flex min-h-[70svh] min-w-0 flex-col bg-background lg:min-h-0" aria-label="Trang văn bản">

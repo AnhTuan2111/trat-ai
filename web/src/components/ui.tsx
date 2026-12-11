@@ -11,11 +11,12 @@ export function cx(...names: (string | false | null | undefined)[]) {
 
 type Variant = 'primary' | 'outline' | 'danger' | 'ghost'
 
-// Figma "Button" và "Button sm": Primary nền đỏ, Outline viền xám, Danger viền đỏ chữ đỏ (việc không hoàn tác được)
+// Figma "Button" và "Button sm": Primary nền đỏ, Outline viền xám, Danger viền đỏ chữ đỏ (việc không hoàn tác được).
+// Không dùng nền đỏ nhạt kèm chữ đỏ ở nút hay nhãn, kể cả lúc rê chuột.
 const LOOK: Record<Variant, string> = {
   primary: 'border-primary bg-primary text-primary-foreground hover:bg-primary/90 font-semibold',
   outline: 'border-input bg-background text-foreground hover:bg-muted font-medium',
-  danger: 'border-primary bg-background text-primary hover:bg-danger-soft font-medium',
+  danger: 'border-primary bg-background text-primary hover:bg-muted font-medium',
   ghost: 'border-transparent text-foreground hover:bg-muted font-medium',
 }
 
@@ -41,7 +42,7 @@ export function Button({ variant = 'outline', size = 'md', busy, className, chil
   )
 }
 
-// Figma "Icon button": vuông 32, icon 16; tone dark dùng trên nền đen (thanh trên)
+// Figma "Icon button": vuông 32, icon 16; tone dark dùng trên thanh trên
 export function IconButton({ label, tone = 'light', className, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; tone?: 'light' | 'dark' }) {
   return (
     <button
@@ -51,7 +52,7 @@ export function IconButton({ label, tone = 'light', className, children, ...prop
       {...props}
       className={cx(
         'press grid size-8 shrink-0 place-items-center rounded-lg disabled:cursor-not-allowed disabled:opacity-40',
-        tone === 'dark' ? 'text-inverse-muted hover:bg-inverse-raised hover:text-inverse-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+        tone === 'dark' ? 'text-bar-muted hover:bg-bar-hover hover:text-bar-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
         className,
       )}
     >
@@ -68,27 +69,30 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
   label: string
   className?: string
 }) {
-  // gạch đỏ dưới tab đang chọn trượt sang tab mới
-  const { box, pill } = useSlidePill<HTMLDivElement>('[aria-selected="true"]', value, { underline: true })
+  // gạch đỏ dưới tab đang chọn, kèm vệt đỏ mờ dần lên trên, trượt sang tab mới.
+  // Lưới co theo nội dung có các cột 1fr nên mọi tab rộng bằng tab có chữ dài nhất (issue #45)
+  const { box, pill } = useSlidePill<HTMLDivElement>('[aria-selected="true"]', value)
   return (
-    <div ref={box} role="tablist" aria-label={label} className={cx('relative flex items-end gap-5', className)}>
-      <span {...pill} className="slide-pill bg-primary" />
-      {items.map((item) => (
-        <button
-          key={item.id}
-          role="tab"
-          type="button"
-          aria-selected={value === item.id}
-          onClick={() => onChange(item.id)}
-          className={cx(
-            'relative h-10 px-0.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--dur-short)',
-            'focus-visible:outline-2 focus-visible:outline-primary',
-            value === item.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
-          )}
-        >
-          {item.name}
-        </button>
-      ))}
+    <div className={className}>
+      <div ref={box} role="tablist" aria-label={label} className="relative inline-grid auto-cols-fr grid-flow-col items-end">
+        <span {...pill} className="slide-pill tab-glow" />
+        {items.map((item) => (
+          <button
+            key={item.id}
+            role="tab"
+            type="button"
+            aria-selected={value === item.id}
+            onClick={() => onChange(item.id)}
+            className={cx(
+              'relative h-10 px-4 text-center text-sm font-medium whitespace-nowrap transition-colors duration-(--dur-short)',
+              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+              value === item.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
@@ -140,13 +144,24 @@ export function Card({ children, className }: { children: ReactNode; className?:
   return <section className={cx('min-w-0 rounded-card bg-background shadow-e1', className)}>{children}</section>
 }
 
-// nhãn viên thuốc nền đỏ: bản đang chạy, độ tin cậy thấp
+// Figma "Badge": Pill là viên thuốc viền đỏ chữ đỏ, không nền (bản đang chạy); Mono là số phiên bản nhỏ màu xám đứng
+// cạnh tên model, không khung
 export function Badge({ children, className, mono }: { children: ReactNode; className?: string; mono?: boolean }) {
   return (
-    <span className={cx('inline-flex items-center rounded-full bg-primary px-2 py-0.5 text-xs font-medium whitespace-nowrap text-primary-foreground', mono && 'measured rounded-[4px] px-1.5 font-bold', className)}>
+    <span className={cx('inline-flex items-center whitespace-nowrap', mono
+      ? 'measured text-[13px] font-medium text-muted-foreground'
+      : 'rounded-full border border-primary px-2 text-xs leading-[18px] font-medium text-primary', className)}>
       {children}
     </span>
   )
+}
+
+// tên trat-* ở tiêu đề: phông bút lông như chữ câu đối (Figma: phông Comforter Brush). Chữ Trát cạnh con dấu không
+// dùng component này mà là TratWordmark, vì gõ bằng phông thì dấu sắc chìm vào nét ngang của chữ T.
+export function BrandName({ children, className, as: Tag = 'span', title }: {
+  children: ReactNode; className?: string; as?: 'span' | 'h1'; title?: string
+}) {
+  return <Tag title={title} className={cx('font-brand', className)}>{children}</Tag>
 }
 
 // trống: chỗ này chứa gì và việc làm để có nó
