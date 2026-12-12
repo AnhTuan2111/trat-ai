@@ -7,8 +7,8 @@ Train trên split train, chọn epoch tốt nhất theo tỉ lệ khung trúng t
 scripts.bench_signzone). Trang có lớp text được làm thêm bản giả lập scan (trat.scan) với xác suất 0,5; mọi trang được
 co giãn, dịch nhẹ; --variants P đổi trang thành ảnh thu nhỏ, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng
 (trat.scan.user_variant) với xác suất P. Nhiều thư mục nhãn thì gộp lại; "<thư mục>*N" lặp trang train của thư mục đó N
-lần. --init chạy tiếp từ một model đã train (giữ cỡ ảnh, số tầng của nó). --freeze giữ nguyên ConvNeXt-Tiny, chỉ train
-đầu DETR. Trọng số ConvNeXt-Tiny (ảnh ImageNet của torchvision) nằm ở model/torch/; chưa có thì tải một lần. Bên cạnh
+lần; cùng docid, trang, variant ở nhiều thư mục thì dòng của thư mục sau thay dòng trước. --init chạy tiếp từ một model
+đã train (giữ cỡ ảnh, số tầng của nó). --freeze giữ nguyên ConvNeXt-Tiny, chỉ train đầu DETR. Trọng số ConvNeXt-Tiny (ảnh ImageNet của torchvision) nằm ở model/torch/; chưa có thì tải một lần. Bên cạnh
 tệp model có <tên>.pt.json ghi tham số, dữ liệu, điểm.
 """
 import argparse
@@ -125,12 +125,20 @@ def main() -> None:
         BACKBONE.parent.mkdir(parents=True, exist_ok=True)
         torch.hub.download_url_to_file(BACKBONE_URL, str(BACKBONE))
     # trang có khung không tin được (skip) thì bỏ hẳn, vì query của loại đó sẽ học sai là trang không có khung
-    train, val = [], []
+    # cùng docid, trang, variant ở nhiều thư mục thì lấy dòng của thư mục sau: nhãn trang đã ký (scripts.sign_signed) thay
+    # dòng scan cũ chỉ có ô số, ô ngày dù trên ảnh vẫn còn chữ ký tay
+    parts = []
     for spec in args.data:
         folder, _, times = spec.partition("*")
         rows = [{**r, "root": folder} for r in read_rows(Path(folder), "labels.jsonl")
                 + read_rows(Path(folder), "negatives.jsonl") if not r.get("skip")]
-        train += [r for r in rows if r["split"] == "train"] * int(times or 1)
+        parts.append((rows, int(times or 1)))
+    key = lambda r: (r.get("docid"), r.get("page"), r.get("variant", ""))
+    train, val = [], []
+    for i, (rows, times) in enumerate(parts):
+        later = {key(r) for rows_, _ in parts[i + 1:] for r in rows_ if r.get("docid")}
+        rows = [r for r in rows if not r.get("docid") or key(r) not in later]
+        train += [r for r in rows if r["split"] == "train"] * times
         val += [r for r in rows if r["split"] == "val"]
     size = tuple(int(v) for v in args.size.split("x"))
     start = torch.load(args.init, map_location="cpu", weights_only=False) if args.init else None

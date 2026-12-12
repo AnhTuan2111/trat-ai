@@ -1,0 +1,87 @@
+[
+ {
+  "name": "Đặt đúng chữ ký",
+  "value": 0.72656,
+  "detail": "93/128 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, PDF có lớp text",
+  "value": 0.64,
+  "detail": "16/25 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, PDF mẫu biểu",
+  "value": 0.54167,
+  "detail": "13/24 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, PDF scan đã ký",
+  "value": 0.96,
+  "detail": "24/25 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, ảnh văn bản đã ký",
+  "value": 0.95,
+  "detail": "19/20 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, ảnh mẫu biểu",
+  "value": 0.5,
+  "detail": "10/20 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, ảnh chụp",
+  "value": 0.7,
+  "detail": "7/10 tệp"
+ },
+ {
+  "name": "Đặt đúng chữ ký, tệp đã thử",
+  "value": 1.0,
+  "detail": "4/4 tệp"
+ },
+ {
+  "name": "Chữ ký",
+  "value": 0.74126,
+  "detail": "106/143 khung, báo nhầm 5"
+ },
+ {
+  "name": "Con dấu",
+  "value": 0.85124,
+  "detail": "103/121 khung, báo nhầm 7"
+ },
+ {
+  "name": "Ô số",
+  "value": 0.87302,
+  "detail": "55/63 khung, báo nhầm 1"
+ },
+ {
+  "name": "Ô ngày",
+  "value": 0.32258,
+  "detail": "30/93 khung, báo nhầm 29"
+ },
+ {
+  "name": "Ký nháy",
+  "value": 0.45455,
+  "detail": "10/22 khung, báo nhầm 1"
+ },
+ {
+  "name": "Dòng số",
+  "value": 0.84211,
+  "detail": "16/19 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng ngày",
+  "value": 1.0,
+  "detail": "22/22 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng họ tên người ký",
+  "value": 0.95455,
+  "detail": "21/22 văn bản có lớp text"
+ },
+ {
+  "name": "Trỏ đúng người ký",
+  "value": 0.95455,
+  "detail": "21/22 văn bản có lớp text"
+ }
+]

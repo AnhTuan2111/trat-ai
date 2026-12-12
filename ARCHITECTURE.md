@@ -76,9 +76,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `sign_labels`, `sign_negatives` | dựng nhãn vùng ký từ PDF đã ký số của `datasets/docs`; thêm trang giữa văn bản không có vùng ký |
 | `sign_review`, `sign_gold` | vẽ nhãn lên trang để soát bằng mắt; áp kết quả soát (`experiments/signzone_gold_review.json`) để dựng golden dataset |
 | `sign_forms` | label vùng ký cho trang mẫu biểu chưa ký: chọn trang, dựng khung đề xuất bằng luật, áp kết quả soát bằng mắt thành thư mục train |
+| `sign_signed` | nhãn trang đã ký: trang có lớp text vẽ kèm ô ký số và ảnh chữ ký, trang scan có con dấu dò theo vết mực đỏ và chữ ký đè nửa phải con dấu |
 | `sign_real` | bộ test trang chưa ký (mẫu biểu, dự thảo) và bốn dạng ảnh của chúng: scan, ảnh chụp, ảnh xem trước, JPEG nén |
-| `train_signzone`, `predict_signzone` | train `trat/signnet.py` trên một hay nhiều thư mục nhãn, train tiếp từ model cũ (`--init`), chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
-| `kaggle_signzone` | chạy trên Kaggle: `train_signzone` trên một GPU T4 rồi chạy model gốc và model mới trên các bộ test; không chạy ở máy |
+| `train_signzone`, `predict_signzone` | train `trat/signnet.py` trên một hay nhiều thư mục nhãn (cùng trang ở nhiều thư mục thì lấy dòng của thư mục sau), train tiếp từ model cũ (`--init`), chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
+| `kaggle_signzone` | chạy trên Kaggle: `train_signzone` trên một GPU T4 rồi chạy model gốc và model mới trên các bộ test; code, cấu hình, model khởi đầu lấy từ dataset có `config.json` mới nhất; không chạy ở máy |
 | `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
 | `train_initial`, `predict_initial` | train bộ chấm dòng cho ký nháy (HistGradientBoosting của scikit-learn, ngưỡng chọn bằng chấm chéo 5 phần theo văn bản); đoán ký nháy ở trang có lớp text, `--base` ghép với dự đoán của model nhìn ảnh |
 | `predict_sign_layout` | chạy `trat/signlayout.py` trên một tệp nhãn (golden dataset, bộ trang chưa ký) theo đường đi của request (dòng theo phần trăm trang, ảnh JPEG 100 dpi) cho `bench_signzone` |
