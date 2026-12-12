@@ -44,11 +44,11 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
-| `scan.py` | giả lập bản scan từ ảnh sạch |
+| `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 | `signzone.py` | nhãn vùng ký của trat-sign-layout v2 (sign, seal, number, date, initial, ref) dựng từ ô form của PDF đã ký số, và luật đặt vùng ký của hệ thống quản lý văn bản để làm mốc so |
-| `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng; provider chưa dùng |
+| `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng |
 | `signlayout.py` | vùng ký của `trat-sign-layout` theo phần trăm trang: chạy `signnet.py` trên ảnh từng trang, bộ chấm dòng của `initial.py` trên dòng chữ hệ thống gửi |
 | `checkpoint.py` | lưu và nạp checkpoint train (optimizer, scheduler, bước, trạng thái random), đẩy lên và tải về từ repo private trên Hugging Face để chạy tiếp ở nền tảng khác |
 | `initial.py` | đoán ký nháy theo dòng chữ của lớp text: đặc trưng mỗi dòng, ghép ký nháy với dòng mang nó, đặt khung ngay cuối dòng |
@@ -75,10 +75,13 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_number_ocr` | so các bản trat-ocr trên dòng số ký hiệu của bản scan trong tập test, trang vẽ kèm lớp form; `--jobs` chia cho nhiều tiến trình |
 | `sign_labels`, `sign_negatives` | dựng nhãn vùng ký từ PDF đã ký số của `datasets/docs`; thêm trang giữa văn bản không có vùng ký |
 | `sign_review`, `sign_gold` | vẽ nhãn lên trang để soát bằng mắt; áp kết quả soát (`experiments/signzone_gold_review.json`) để dựng golden dataset |
-| `train_signzone`, `predict_signzone` | train `trat/signnet.py`, chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
+| `sign_forms` | label vùng ký cho trang mẫu biểu chưa ký: chọn trang, dựng khung đề xuất bằng luật, áp kết quả soát bằng mắt thành thư mục train |
+| `sign_real` | bộ test trang chưa ký (mẫu biểu, dự thảo) và bốn dạng ảnh của chúng: scan, ảnh chụp, ảnh xem trước, JPEG nén |
+| `train_signzone`, `predict_signzone` | train `trat/signnet.py` trên một hay nhiều thư mục nhãn, train tiếp từ model cũ (`--init`), chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
+| `kaggle_signzone` | chạy trên Kaggle: `train_signzone` trên một GPU T4 rồi chạy model gốc và model mới trên các bộ test; không chạy ở máy |
 | `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
 | `train_initial`, `predict_initial` | train bộ chấm dòng cho ký nháy (HistGradientBoosting của scikit-learn, ngưỡng chọn bằng chấm chéo 5 phần theo văn bản); đoán ký nháy ở trang có lớp text, `--base` ghép với dự đoán của model nhìn ảnh |
-| `predict_sign_layout` | chạy `trat/signlayout.py` trên golden dataset theo đường đi của request (dòng theo phần trăm trang, ảnh JPEG 100 dpi) cho `bench_signzone` |
+| `predict_sign_layout` | chạy `trat/signlayout.py` trên một tệp nhãn (golden dataset, bộ trang chưa ký) theo đường đi của request (dòng theo phần trăm trang, ảnh JPEG 100 dpi) cho `bench_signzone` |
 | `bench_signzone` | chấm luật (`--rule`) hay một tệp dự đoán (`--pred`) trên golden dataset vùng ký, theo từng loại khung |
 | `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |

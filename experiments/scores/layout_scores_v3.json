@@ -1,0 +1,97 @@
+[
+ {
+  "name": "Dòng số",
+  "value": 0.88889,
+  "detail": "64/72 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng ngày",
+  "value": 1.0,
+  "detail": "75/75 văn bản có lớp text"
+ },
+ {
+  "name": "Dòng họ tên người ký",
+  "value": 0.98551,
+  "detail": "68/69 văn bản có lớp text"
+ },
+ {
+  "name": "Trỏ đúng người ký trong danh sách",
+  "value": 0.98551,
+  "detail": "68/69 văn bản có lớp text"
+ },
+ {
+  "name": "Vùng chữ ký",
+  "value": 1.0,
+  "detail": "145/145 khung trên trang có lớp text, báo nhầm 1"
+ },
+ {
+  "name": "Vùng con dấu",
+  "value": 0.9434,
+  "detail": "150/159 khung trên trang có lớp text, báo nhầm 3"
+ },
+ {
+  "name": "Ô số",
+  "value": 0.95413,
+  "detail": "104/109 khung trên trang có lớp text, báo nhầm 7"
+ },
+ {
+  "name": "Ô ngày",
+  "value": 0.76296,
+  "detail": "103/135 khung trên trang có lớp text, báo nhầm 48"
+ },
+ {
+  "name": "Dòng Kèm theo",
+  "value": 0.70588,
+  "detail": "12/17 khung trên trang có lớp text, báo nhầm 5"
+ },
+ {
+  "name": "Ô số, ô ngày bản scan",
+  "value": 0.66667,
+  "detail": "10/15 khung trên trang scan, báo nhầm 6"
+ },
+ {
+  "name": "Ký nháy",
+  "value": 0.69792,
+  "detail": "67/96 khung trên 87 trang có ký nháy, báo nhầm 21"
+ },
+ {
+  "name": "Chữ ký mẫu biểu chưa ký",
+  "value": 0.84,
+  "detail": "21/25 khung trên 25 trang mẫu biểu chưa ký, báo nhầm 0"
+ },
+ {
+  "name": "Chữ ký mẫu biểu chưa ký, bản ảnh",
+  "value": 0.91,
+  "detail": "91/100 khung trên 100 ảnh của 25 trang đó (scan, ảnh chụp, ảnh xem trước, JPEG nén), báo nhầm 4"
+ },
+ {
+  "name": "Con dấu mẫu biểu chưa ký",
+  "value": 0.78261,
+  "detail": "18/23 khung trên 25 trang mẫu biểu chưa ký, báo nhầm 1"
+ },
+ {
+  "name": "Con dấu mẫu biểu chưa ký, bản ảnh",
+  "value": 0.90217,
+  "detail": "83/92 khung trên 100 ảnh của 25 trang đó (scan, ảnh chụp, ảnh xem trước, JPEG nén), báo nhầm 5"
+ },
+ {
+  "name": "Ô số mẫu biểu chưa ký",
+  "value": 0.69231,
+  "detail": "9/13 khung trên 25 trang mẫu biểu chưa ký, báo nhầm 2"
+ },
+ {
+  "name": "Ô số mẫu biểu chưa ký, bản ảnh",
+  "value": 0.38462,
+  "detail": "20/52 khung trên 100 ảnh của 25 trang đó (scan, ảnh chụp, ảnh xem trước, JPEG nén), báo nhầm 8"
+ },
+ {
+  "name": "Ô ngày mẫu biểu chưa ký",
+  "value": 0.35294,
+  "detail": "6/17 khung trên 25 trang mẫu biểu chưa ký, báo nhầm 6"
+ },
+ {
+  "name": "Ô ngày mẫu biểu chưa ký, bản ảnh",
+  "value": 0.29412,
+  "detail": "20/68 khung trên 100 ảnh của 25 trang đó (scan, ảnh chụp, ảnh xem trước, JPEG nén), báo nhầm 17"
+ }
+]
