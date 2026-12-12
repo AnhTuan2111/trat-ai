@@ -1,0 +1,14134 @@
+{
+ "gold": "C:\\tmp\\sz\\gold\\v1",
+ "zones": "model\\signzone\\forms-v1.pt",
+ "initial": "model\\signzone\\initial.pkl",
+ "items": 128,
+ "median_seconds": 0.44,
+ "groups": {
+  "pdf-text": {
+   "docs": 25,
+   "sign_ok": 16,
+   "stats": {
+    "sign": [
+     17,
+     25,
+     1
+    ],
+    "seal": [
+     21,
+     25,
+     1
+    ],
+    "number": [
+     22,
+     25,
+     0
+    ],
+    "date": [
+     17,
+     28,
+     10
+    ],
+    "initial": [
+     10,
+     12,
+     1
+    ],
+    "ref": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "all": {
+   "docs": 128,
+   "sign_ok": 43,
+   "stats": {
+    "sign": [
+     55,
+     143,
+     5
+    ],
+    "seal": [
+     57,
+     121,
+     13
+    ],
+    "number": [
+     49,
+     63,
+     2
+    ],
+    "date": [
+     22,
+     93,
+     38
+    ],
+    "initial": [
+     10,
+     22,
+     1
+    ],
+    "ref": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "image-signed": {
+   "docs": 20,
+   "sign_ok": 0,
+   "stats": {
+    "sign": [
+     0,
+     19,
+     0
+    ],
+    "seal": [
+     6,
+     20,
+     1
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     8,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "photo": {
+   "docs": 10,
+   "sign_ok": 2,
+   "stats": {
+    "sign": [
+     3,
+     11,
+     1
+    ],
+    "seal": [
+     4,
+     9,
+     1
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     4,
+     0
+    ],
+    "initial": [
+     0,
+     2,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "pdf-form": {
+   "docs": 24,
+   "sign_ok": 12,
+   "stats": {
+    "sign": [
+     17,
+     32,
+     2
+    ],
+    "seal": [
+     13,
+     19,
+     6
+    ],
+    "number": [
+     2,
+     4,
+     1
+    ],
+    "date": [
+     2,
+     17,
+     2
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "image-form": {
+   "docs": 20,
+   "sign_ok": 11,
+   "stats": {
+    "sign": [
+     16,
+     27,
+     1
+    ],
+    "seal": [
+     11,
+     19,
+     3
+    ],
+    "number": [
+     1,
+     3,
+     0
+    ],
+    "date": [
+     1,
+     14,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "pdf-scan": {
+   "docs": 25,
+   "sign_ok": 0,
+   "stats": {
+    "sign": [
+     0,
+     25,
+     0
+    ],
+    "seal": [
+     0,
+     25,
+     1
+    ],
+    "number": [
+     21,
+     25,
+     0
+    ],
+    "date": [
+     1,
+     25,
+     22
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "tried": {
+   "docs": 4,
+   "sign_ok": 2,
+   "stats": {
+    "sign": [
+     2,
+     4,
+     0
+    ],
+    "seal": [
+     2,
+     4,
+     0
+    ],
+    "number": [
+     2,
+     4,
+     1
+    ],
+    "date": [
+     0,
+     4,
+     3
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "lines": {
+  "date": [
+   22,
+   22
+  ],
+  "name": [
+   21,
+   22
+  ],
+  "signer": [
+   21,
+   22
+  ],
+  "number": [
+   16,
+   19
+  ]
+ },
+ "per_item": [
+  {
+   "id": "pdf-text-220175",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     2,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      15.63,
+      13.97,
+      18.53,
+      15.11
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      15.99,
+      13.95,
+      18.3,
+      15.2
+     ],
+     "kind": "pred",
+     "score": 0.99
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.95,
+      14.31,
+      76.31,
+      15.45
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.33,
+      14.34,
+      76.51,
+      15.61
+     ],
+     "kind": "pred",
+     "score": 0.959
+    },
+    {
+     "page": 18,
+     "label": "sign",
+     "box": [
+      55.28,
+      58.61,
+      83.0,
+      66.31
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 18,
+     "label": "sign",
+     "box": [
+      59.81,
+      58.3,
+      83.04,
+      67.13
+     ],
+     "kind": "pred",
+     "score": 0.996
+    },
+    {
+     "page": 18,
+     "label": "seal",
+     "box": [
+      48.67,
+      54.73,
+      68.33,
+      68.81
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 18,
+     "label": "seal",
+     "box": [
+      52.76,
+      56.22,
+      70.07,
+      69.39
+     ],
+     "kind": "pred",
+     "score": 0.982
+    },
+    {
+     "page": 18,
+     "label": "date",
+     "box": [
+      66.8,
+      51.03,
+      77.44,
+      52.28
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 18,
+     "label": "date",
+     "box": [
+      62.84,
+      50.86,
+      74.43,
+      56.04
+     ],
+     "kind": "false",
+     "score": 0.78
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số: /2026/VBHN -TT -BNNMT",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Đặng Ngọc Điệp"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-219665",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     2,
+     2,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     1
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.42,
+      12.08,
+      22.56,
+      13.28
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.74,
+      12.13,
+      20.87,
+      13.27
+     ],
+     "kind": "pred",
+     "score": 0.98
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.64,
+      11.97,
+      76.71,
+      13.39
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.09,
+      12.33,
+      76.75,
+      13.51
+     ],
+     "kind": "pred",
+     "score": 0.967
+    },
+    {
+     "page": 13,
+     "label": "sign",
+     "box": [
+      65.91,
+      34.87,
+      81.95,
+      42.45
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 13,
+     "label": "sign",
+     "box": [
+      63.83,
+      34.25,
+      87.35,
+      43.03
+     ],
+     "kind": "pred",
+     "score": 0.998
+    },
+    {
+     "page": 13,
+     "label": "seal",
+     "box": [
+      57.7,
+      33.5,
+      77.28,
+      47.52
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 13,
+     "label": "seal",
+     "box": [
+      56.06,
+      33.24,
+      73.81,
+      46.0
+     ],
+     "kind": "pred",
+     "score": 0.984
+    },
+    {
+     "page": 13,
+     "label": "date",
+     "box": [
+      69.3,
+      27.29,
+      80.98,
+      28.49
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 13,
+     "label": "date",
+     "box": [
+      69.38,
+      27.01,
+      80.85,
+      29.04
+     ],
+     "kind": "pred",
+     "score": 0.843
+    },
+    {
+     "page": 13,
+     "label": "initial",
+     "box": [
+      88.56,
+      30.31,
+      99.84,
+      32.31
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 13,
+     "label": "initial",
+     "box": [
+      83.62,
+      30.13,
+      88.13,
+      31.89
+     ],
+     "kind": "false",
+     "score": 0.258
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số: /2026/VBHN -TT -NHNN",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Đoàn Thái Sơn"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-219433",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     2,
+     2,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      16.78,
+      12.6,
+      18.51,
+      13.75
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      17.47,
+      12.35,
+      19.76,
+      13.51
+     ],
+     "kind": "pred",
+     "score": 0.966
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.71,
+      12.6,
+      75.92,
+      13.81
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.36,
+      12.64,
+      75.92,
+      13.82
+     ],
+     "kind": "pred",
+     "score": 0.949
+    },
+    {
+     "page": 5,
+     "label": "sign",
+     "box": [
+      59.45,
+      38.16,
+      83.37,
+      44.34
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "sign",
+     "box": [
+      59.16,
+      37.17,
+      84.19,
+      45.5
+     ],
+     "kind": "pred",
+     "score": 0.995
+    },
+    {
+     "page": 5,
+     "label": "seal",
+     "box": [
+      55.84,
+      35.49,
+      69.88,
+      46.34
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "seal",
+     "box": [
+      52.09,
+      34.98,
+      69.81,
+      47.67
+     ],
+     "kind": "pred",
+     "score": 0.978
+    },
+    {
+     "page": 5,
+     "label": "date",
+     "box": [
+      67.69,
+      30.16,
+      79.22,
+      31.44
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "date",
+     "box": [
+      66.86,
+      29.59,
+      77.81,
+      31.27
+     ],
+     "kind": "pred",
+     "score": 0.891
+    },
+    {
+     "page": 5,
+     "label": "initial",
+     "box": [
+      71.69,
+      21.87,
+      76.78,
+      23.74
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "initial",
+     "box": [
+      72.51,
+      21.77,
+      77.03,
+      23.54
+     ],
+     "kind": "pred",
+     "score": 0.266
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số: /2026/VBHN -TT -BKHCN",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Vũ Hải Quân"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218472",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     1
+    ],
+    "seal": [
+     1,
+     1,
+     1
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     1
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.82,
+      12.42,
+      21.68,
+      13.56
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.83,
+      12.38,
+      22.99,
+      13.5
+     ],
+     "kind": "pred",
+     "score": 0.984
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.51,
+      12.31,
+      77.44,
+      13.45
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.5,
+      12.35,
+      76.05,
+      13.61
+     ],
+     "kind": "pred",
+     "score": 0.974
+    },
+    {
+     "page": 12,
+     "label": "sign",
+     "box": [
+      62.29,
+      20.91,
+      86.87,
+      26.78
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 12,
+     "label": "sign",
+     "box": [
+      61.21,
+      19.17,
+      87.12,
+      28.38
+     ],
+     "kind": "pred",
+     "score": 0.997
+    },
+    {
+     "page": 12,
+     "label": "seal",
+     "box": [
+      58.9,
+      18.46,
+      73.57,
+      28.77
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 12,
+     "label": "seal",
+     "box": [
+      54.78,
+      17.79,
+      72.35,
+      30.05
+     ],
+     "kind": "pred",
+     "score": 0.992
+    },
+    {
+     "page": 12,
+     "label": "initial",
+     "box": [
+      70.27,
+      11.79,
+      79.61,
+      13.56
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 12,
+     "label": "initial",
+     "box": [
+      69.72,
+      12.28,
+      74.23,
+      14.04
+     ],
+     "kind": "pred",
+     "score": 0.37
+    },
+    {
+     "page": 22,
+     "label": "sign",
+     "box": [
+      58.37,
+      24.23,
+      84.07,
+      38.15
+     ],
+     "kind": "false",
+     "score": 0.649
+    },
+    {
+     "page": 22,
+     "label": "seal",
+     "box": [
+      55.74,
+      24.62,
+      69.73,
+      36.15
+     ],
+     "kind": "false",
+     "score": 0.795
+    },
+    {
+     "page": 23,
+     "label": "ref",
+     "box": [
+      44.64,
+      11.1,
+      76.71,
+      12.78
+     ],
+     "kind": "false",
+     "score": 0.509
+    }
+   ],
+   "lines": {
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số:",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Vũ Hải Quân"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-219167",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.56,
+      12.69,
+      26.49,
+      14.21
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.16,
+      12.78,
+      24.86,
+      14.52
+     ],
+     "kind": "pred",
+     "score": 0.887
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.49,
+      12.97,
+      67.39,
+      14.38
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.85,
+      12.99,
+      75.59,
+      14.35
+     ],
+     "kind": "false",
+     "score": 0.924
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      61.48,
+      78.28,
+      83.64,
+      85.75
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      56.24,
+      76.05,
+      74.38,
+      89.34
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      54.04,
+      77.3,
+      72.53,
+      90.43
+     ],
+     "kind": "pred",
+     "score": 0.522
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: 422/TB -VPCP",
+    "date": "Hà Nội , ngày 12 tháng 8 năm 2026",
+    "names": [
+     "Phạm Mạnh Cường"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218259",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     2,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.34,
+      13.11,
+      21.27,
+      14.25
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.93,
+      13.06,
+      22.18,
+      14.25
+     ],
+     "kind": "pred",
+     "score": 0.987
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.06,
+      13.22,
+      79.61,
+      14.36
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.02,
+      13.27,
+      80.1,
+      14.53
+     ],
+     "kind": "pred",
+     "score": 0.966
+    },
+    {
+     "page": 74,
+     "label": "sign",
+     "box": [
+      70.99,
+      66.5,
+      90.73,
+      76.3
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 74,
+     "label": "sign",
+     "box": [
+      63.86,
+      68.36,
+      92.67,
+      77.36
+     ],
+     "kind": "pred",
+     "score": 0.986
+    },
+    {
+     "page": 74,
+     "label": "seal",
+     "box": [
+      59.39,
+      64.39,
+      78.49,
+      78.12
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 74,
+     "label": "seal",
+     "box": [
+      56.94,
+      66.22,
+      76.18,
+      79.56
+     ],
+     "kind": "pred",
+     "score": 0.969
+    },
+    {
+     "page": 74,
+     "label": "initial",
+     "box": [
+      92.99,
+      59.83,
+      96.37,
+      61.08
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 74,
+     "label": "initial",
+     "box": [
+      32.15,
+      90.88,
+      36.66,
+      92.42
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 74,
+     "label": "initial",
+     "box": [
+      91.12,
+      59.63,
+      95.63,
+      61.39
+     ],
+     "kind": "pred",
+     "score": 0.445
+    }
+   ],
+   "lines": {
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số:",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Nguyễn Hoàng Hiệp"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218707",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.31,
+      12.02,
+      22.32,
+      13.16
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.46,
+      11.98,
+      23.11,
+      13.25
+     ],
+     "kind": "pred",
+     "score": 0.934
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.48,
+      12.14,
+      72.12,
+      13.28
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.46,
+      12.02,
+      73.75,
+      13.27
+     ],
+     "kind": "pred",
+     "score": 0.952
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      62.29,
+      56.87,
+      81.95,
+      66.04
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      63.01,
+      57.07,
+      88.56,
+      66.87
+     ],
+     "kind": "pred",
+     "score": 0.995
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      53.59,
+      56.01,
+      71.31,
+      68.66
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      55.7,
+      55.16,
+      73.95,
+      68.53
+     ],
+     "kind": "pred",
+     "score": 0.983
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BYT",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Nguyễn Tri Thức"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-220169",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.13,
+      12.03,
+      26.19,
+      13.17
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.39,
+      11.98,
+      25.21,
+      13.28
+     ],
+     "kind": "pred",
+     "score": 0.966
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.78,
+      11.8,
+      89.2,
+      12.94
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      68.32,
+      11.86,
+      78.97,
+      13.04
+     ],
+     "kind": "pred",
+     "score": 0.967
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      57.7,
+      72.41,
+      86.87,
+      77.88
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      57.0,
+      70.96,
+      84.79,
+      79.06
+     ],
+     "kind": "pred",
+     "score": 0.981
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      51.25,
+      68.64,
+      69.86,
+      82.27
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      51.09,
+      68.14,
+      69.78,
+      81.1
+     ],
+     "kind": "pred",
+     "score": 0.939
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số : /TB -VPCP",
+    "date": "Hà Nội , ngày tháng năm",
+    "names": [
+     "Đỗ Ngọc Huỳnh"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218814",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.31,
+      12.76,
+      22.32,
+      13.9
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.21,
+      12.79,
+      22.54,
+      13.99
+     ],
+     "kind": "pred",
+     "score": 0.962
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.3,
+      12.76,
+      74.94,
+      14.07
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.13,
+      12.77,
+      75.96,
+      14.09
+     ],
+     "kind": "pred",
+     "score": 0.956
+    },
+    {
+     "page": 8,
+     "label": "sign",
+     "box": [
+      63.26,
+      46.38,
+      98.63,
+      58.63
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 8,
+     "label": "sign",
+     "box": [
+      64.74,
+      47.29,
+      92.96,
+      57.49
+     ],
+     "kind": "pred",
+     "score": 0.99
+    },
+    {
+     "page": 8,
+     "label": "seal",
+     "box": [
+      57.61,
+      46.04,
+      75.34,
+      58.69
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 8,
+     "label": "seal",
+     "box": [
+      57.34,
+      44.95,
+      76.84,
+      58.74
+     ],
+     "kind": "pred",
+     "score": 0.984
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BYT",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Nguyễn Thị Liên Hương"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-219624",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.99,
+      12.28,
+      24.76,
+      14.04
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.09,
+      12.23,
+      24.32,
+      13.82
+     ],
+     "kind": "pred",
+     "score": 0.908
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      59.59,
+      12.61,
+      62.62,
+      14.07
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      60.99,
+      12.54,
+      71.15,
+      13.95
+     ],
+     "kind": "false",
+     "score": 0.948
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      61.56,
+      22.86,
+      84.45,
+      32.55
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      53.83,
+      21.44,
+      73.49,
+      35.18
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      52.24,
+      19.31,
+      69.67,
+      31.71
+     ],
+     "kind": "pred",
+     "score": 0.635
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: 283/NQ -CP",
+    "date": "Hà Nội , ngày 24 tháng 9 năm 2026",
+    "names": [
+     "Lê Tiến Châu"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218924",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      60.03,
+      72.81,
+      82.19,
+      80.27
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.23,
+      70.58,
+      72.36,
+      83.87
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.6,
+      12.11,
+      27.31,
+      13.52
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.81,
+      11.55,
+      25.01,
+      14.23
+     ],
+     "kind": "pred",
+     "score": 0.726
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.44,
+      12.15,
+      68.34,
+      13.56
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.22,
+      11.92,
+      75.42,
+      13.87
+     ],
+     "kind": "false",
+     "score": 0.809
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: 6987/VPCP -CN",
+    "date": "Hà Nội , ngày 17 tháng 7 năm 2026",
+    "names": [
+     "Phạm Mạnh Cường"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-220042",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.78,
+      78.06,
+      89.2,
+      85.01
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.56,
+      76.26,
+      83.92,
+      84.3
+     ],
+     "kind": "pred",
+     "score": 0.94
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.05,
+      75.56,
+      69.7,
+      87.98
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.82,
+      73.61,
+      68.74,
+      86.7
+     ],
+     "kind": "pred",
+     "score": 0.853
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.78,
+      12.42,
+      21.68,
+      13.56
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.4,
+      12.48,
+      21.74,
+      13.7
+     ],
+     "kind": "pred",
+     "score": 0.942
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.37,
+      12.31,
+      69.62,
+      13.45
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.41,
+      12.48,
+      76.22,
+      13.94
+     ],
+     "kind": "pred",
+     "score": 0.888
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      91.22,
+      68.6,
+      94.92,
+      71.28
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      93.01,
+      68.92,
+      97.53,
+      70.69
+     ],
+     "kind": "pred",
+     "score": 0.369
+    }
+   ],
+   "lines": {
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số:",
+    "date": "Ninh Bình , ngày tháng 10 năm 2026",
+    "names": [
+     "Nguyễn Thanh Bình"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-219146",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      60.11,
+      77.02,
+      85.25,
+      86.26
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.75,
+      75.2,
+      71.88,
+      88.48
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.7,
+      12.11,
+      27.41,
+      13.52
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.47,
+      12.15,
+      68.37,
+      13.56
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: 7874/VPCP -V .I",
+    "date": "Hà Nội , ngày 07 tháng 8 năm 2026",
+    "names": [
+     "Nguyễn Văn Thắng"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-220201",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62.53,
+      74.12,
+      87.51,
+      85.69
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.23,
+      73.2,
+      72.36,
+      86.49
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.02,
+      11.12,
+      30.3,
+      12.65
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.84,
+      11.46,
+      69.0,
+      12.98
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.73,
+      11.02,
+      77.04,
+      13.42
+     ],
+     "kind": "false",
+     "score": 0.754
+    }
+   ],
+   "lines": {
+    "number": false,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": null,
+    "date": "Hà Nội , ngày 04 tháng 11 năm 2026",
+    "names": [
+     "Nguyễn Danh Huy"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-219069",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.97,
+      9.46,
+      25.95,
+      10.6
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.04,
+      9.88,
+      24.79,
+      11.22
+     ],
+     "kind": "pred",
+     "score": 0.974
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.59,
+      11.4,
+      86.54,
+      12.54
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.98,
+      11.07,
+      75.55,
+      12.34
+     ],
+     "kind": "pred",
+     "score": 0.976
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      64.54,
+      24.39,
+      82.68,
+      31.68
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      61.06,
+      22.83,
+      87.84,
+      31.85
+     ],
+     "kind": "pred",
+     "score": 0.985
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      51.81,
+      20.4,
+      71.96,
+      34.47
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      54.3,
+      21.33,
+      72.47,
+      33.98
+     ],
+     "kind": "pred",
+     "score": 0.953
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /NQ -CP",
+    "date": "Hà Nội , ngày tháng năm",
+    "names": [
+     "Phạm Thị Thanh Trà"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-220205",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.66,
+      77.89,
+      83.72,
+      89.46
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.04,
+      77.21,
+      68.17,
+      90.54
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.17,
+      11.8,
+      27.45,
+      13.32
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.76,
+      12.35,
+      65.92,
+      13.87
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.17,
+      11.52,
+      74.41,
+      13.79
+     ],
+     "kind": "false",
+     "score": 0.701
+    }
+   ],
+   "lines": {
+    "number": false,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": null,
+    "date": "Hà Nội , ngày 05 tháng 11 năm 2026",
+    "names": [
+     "Nguyễn Danh Huy"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-215534",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      17.81,
+      12.42,
+      20.63,
+      13.56
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.79,
+      12.38,
+      21.0,
+      13.54
+     ],
+     "kind": "pred",
+     "score": 0.967
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.45,
+      12.08,
+      69.78,
+      13.22
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.16,
+      12.41,
+      76.02,
+      13.73
+     ],
+     "kind": "pred",
+     "score": 0.957
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      59.95,
+      34.42,
+      94.84,
+      41.37
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      58.71,
+      33.57,
+      86.28,
+      42.15
+     ],
+     "kind": "pred",
+     "score": 0.993
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      52.7,
+      31.4,
+      70.19,
+      43.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      52.2,
+      31.74,
+      70.87,
+      44.28
+     ],
+     "kind": "pred",
+     "score": 0.977
+    },
+    {
+     "page": 2,
+     "label": "initial",
+     "box": [
+      60.19,
+      24.9,
+      63.34,
+      27.24
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "initial",
+     "box": [
+      60.72,
+      25.42,
+      65.23,
+      27.19
+     ],
+     "kind": "pred",
+     "score": 0.526
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2025/QĐ -UBND",
+    "date": "Ninh Bình , ngày tháng 9 năm 2025",
+    "names": [
+     "Phạm Quang Ngọc"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-220067",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.31,
+      11.23,
+      22.24,
+      12.37
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.83,
+      11.0,
+      22.1,
+      12.16
+     ],
+     "kind": "pred",
+     "score": 0.98
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.91,
+      13.0,
+      77.2,
+      14.14
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.6,
+      12.46,
+      77.4,
+      13.72
+     ],
+     "kind": "pred",
+     "score": 0.964
+    },
+    {
+     "page": 6,
+     "label": "sign",
+     "box": [
+      65.43,
+      62.09,
+      90.09,
+      69.21
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "sign",
+     "box": [
+      64.3,
+      61.84,
+      91.96,
+      71.03
+     ],
+     "kind": "pred",
+     "score": 0.988
+    },
+    {
+     "page": 6,
+     "label": "seal",
+     "box": [
+      57.13,
+      59.06,
+      74.7,
+      71.44
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "seal",
+     "box": [
+      56.72,
+      59.41,
+      76.08,
+      72.75
+     ],
+     "kind": "pred",
+     "score": 0.967
+    },
+    {
+     "page": 6,
+     "label": "initial",
+     "box": [
+      74.05,
+      54.16,
+      82.27,
+      56.44
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "initial",
+     "box": [
+      73.62,
+      54.72,
+      78.14,
+      56.49
+     ],
+     "kind": "pred",
+     "score": 0.581
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BKHCN",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Vũ Hải Quân"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218564",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.56,
+      11.68,
+      24.42,
+      12.82
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.35,
+      11.62,
+      22.64,
+      12.79
+     ],
+     "kind": "pred",
+     "score": 0.984
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      70.91,
+      12.42,
+      80.34,
+      13.56
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      70.0,
+      12.26,
+      81.05,
+      13.5
+     ],
+     "kind": "pred",
+     "score": 0.963
+    },
+    {
+     "page": 5,
+     "label": "sign",
+     "box": [
+      63.34,
+      21.42,
+      93.39,
+      31.34
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "sign",
+     "box": [
+      64.07,
+      19.08,
+      92.61,
+      29.41
+     ],
+     "kind": "pred",
+     "score": 0.991
+    },
+    {
+     "page": 5,
+     "label": "seal",
+     "box": [
+      56.33,
+      18.4,
+      74.38,
+      31.05
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "seal",
+     "box": [
+      57.94,
+      17.97,
+      77.03,
+      31.4
+     ],
+     "kind": "pred",
+     "score": 0.979
+    },
+    {
+     "page": 5,
+     "label": "initial",
+     "box": [
+      50.04,
+      10.88,
+      57.86,
+      13.22
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "initial",
+     "box": [
+      49.82,
+      11.97,
+      54.33,
+      13.74
+     ],
+     "kind": "pred",
+     "score": 0.32
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BVHTTDL",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Lâm Thị Phương Thanh"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218965",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.47,
+      12.42,
+      22.48,
+      13.56
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.65,
+      12.54,
+      22.83,
+      13.67
+     ],
+     "kind": "pred",
+     "score": 0.978
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.12,
+      12.54,
+      77.76,
+      13.68
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.24,
+      12.42,
+      77.04,
+      13.66
+     ],
+     "kind": "pred",
+     "score": 0.968
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      68.98,
+      29.0,
+      94.44,
+      38.23
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      65.45,
+      29.9,
+      93.2,
+      39.3
+     ],
+     "kind": "pred",
+     "score": 0.995
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      56.65,
+      29.23,
+      74.7,
+      41.77
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      56.46,
+      28.9,
+      74.72,
+      41.71
+     ],
+     "kind": "pred",
+     "score": 0.989
+    },
+    {
+     "page": 4,
+     "label": "initial",
+     "box": [
+      28.12,
+      21.82,
+      30.94,
+      23.42
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 4,
+     "label": "initial",
+     "box": [
+      28.71,
+      22.08,
+      33.23,
+      23.84
+     ],
+     "kind": "pred",
+     "score": 0.674
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BXD",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": [
+     "Nguyễn Xuân Sang"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218932",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.18,
+      12.11,
+      25.81,
+      13.52
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.92,
+      11.97,
+      26.19,
+      14.01
+     ],
+     "kind": "pred",
+     "score": 0.856
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.86,
+      12.15,
+      69.76,
+      13.56
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.34,
+      12.17,
+      77.21,
+      13.63
+     ],
+     "kind": "false",
+     "score": 0.912
+    },
+    {
+     "page": 5,
+     "label": "sign",
+     "box": [
+      57.21,
+      51.31,
+      85.74,
+      62.14
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 5,
+     "label": "seal",
+     "box": [
+      54.55,
+      50.11,
+      72.68,
+      63.45
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 5,
+     "label": "seal",
+     "box": [
+      52.88,
+      51.63,
+      69.98,
+      63.53
+     ],
+     "kind": "pred",
+     "score": 0.685
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: 386/TB -VPCP",
+    "date": "Hà Nội , ngày 20 tháng 7 năm 2026",
+    "names": [
+     "Đôn Tuấn Phong"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218356",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.35,
+      12.65,
+      23.21,
+      13.73
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.94,
+      12.6,
+      23.22,
+      13.76
+     ],
+     "kind": "pred",
+     "score": 0.987
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      68.73,
+      12.76,
+      79.13,
+      13.9
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      68.86,
+      12.77,
+      79.71,
+      13.98
+     ],
+     "kind": "pred",
+     "score": 0.968
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      59.15,
+      20.85,
+      89.12,
+      30.77
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      60.7,
+      18.74,
+      87.16,
+      28.3
+     ],
+     "kind": "pred",
+     "score": 0.99
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      53.34,
+      18.12,
+      71.31,
+      30.77
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      55.19,
+      17.5,
+      72.67,
+      30.31
+     ],
+     "kind": "pred",
+     "score": 0.977
+    },
+    {
+     "page": 2,
+     "label": "initial",
+     "box": [
+      45.45,
+      12.54,
+      53.18,
+      13.96
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 2,
+     "label": "initial",
+     "box": [
+      47.41,
+      12.57,
+      51.93,
+      14.34
+     ],
+     "kind": "pred",
+     "score": 0.34
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": false,
+    "signer": false
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BVHTTDL",
+    "date": "Hà Nội , ngày tháng năm 2026",
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-text-220210",
+   "group": "pdf-text",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.02,
+      11.97,
+      30.3,
+      13.5
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.07,
+      11.48,
+      27.53,
+      14.11
+     ],
+     "kind": "pred",
+     "score": 0.695
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.84,
+      12.32,
+      69.0,
+      13.83
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.18,
+      11.93,
+      77.55,
+      14.17
+     ],
+     "kind": "false",
+     "score": 0.762
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      62.53,
+      51.14,
+      87.51,
+      62.71
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      55.68,
+      50.11,
+      73.81,
+      63.45
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      53.59,
+      53.1,
+      71.28,
+      65.63
+     ],
+     "kind": "pred",
+     "score": 0.619
+    }
+   ],
+   "lines": {
+    "number": false,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": null,
+    "date": "Hà Nội , ngày 05 tháng 11 năm 2026",
+    "names": [
+     "Nguyễn Danh Huy"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218140",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.69,
+      11.79,
+      20.47,
+      12.88
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.86,
+      12.16,
+      21.2,
+      13.36
+     ],
+     "kind": "pred",
+     "score": 0.961
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.42,
+      11.57,
+      65.43,
+      12.71
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.26,
+      12.09,
+      74.03,
+      13.35
+     ],
+     "kind": "false",
+     "score": 0.952
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      66.08,
+      44.16,
+      91.46,
+      50.14
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      64.53,
+      42.38,
+      92.1,
+      51.91
+     ],
+     "kind": "pred",
+     "score": 0.997
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      57.61,
+      40.68,
+      75.34,
+      53.33
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      56.88,
+      40.81,
+      75.34,
+      53.74
+     ],
+     "kind": "pred",
+     "score": 0.992
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BYT",
+    "date": "Hà Nội , ngày tháng 5 năm 2026",
+    "names": [
+     "Đỗ Xuân Tuyên"
+    ]
+   }
+  },
+  {
+   "id": "pdf-text-218282",
+   "group": "pdf-text",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     1,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.68,
+      13.56,
+      23.61,
+      14.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.61,
+      13.35,
+      24.12,
+      14.61
+     ],
+     "kind": "pred",
+     "score": 0.977
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.22,
+      13.56,
+      66.48,
+      14.7
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.25,
+      12.89,
+      73.85,
+      14.21
+     ],
+     "kind": "false",
+     "score": 0.969
+    },
+    {
+     "page": 6,
+     "label": "sign",
+     "box": [
+      67.2,
+      30.37,
+      88.24,
+      39.94
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "sign",
+     "box": [
+      65.21,
+      28.72,
+      93.51,
+      38.33
+     ],
+     "kind": "pred",
+     "score": 0.997
+    },
+    {
+     "page": 6,
+     "label": "seal",
+     "box": [
+      56.0,
+      28.03,
+      74.05,
+      40.63
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "seal",
+     "box": [
+      56.72,
+      27.74,
+      75.32,
+      40.49
+     ],
+     "kind": "pred",
+     "score": 0.991
+    },
+    {
+     "page": 6,
+     "label": "initial",
+     "box": [
+      26.51,
+      21.14,
+      30.46,
+      23.53
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "initial",
+     "box": [
+      26.92,
+      20.22,
+      31.43,
+      21.99
+     ],
+     "kind": "pred",
+     "score": 0.301
+    }
+   ],
+   "lines": {
+    "number": true,
+    "date": true,
+    "name": true,
+    "signer": true
+   },
+   "got_lines": {
+    "number": "Số: /2026/TT -BXD",
+    "date": "Hà Nội , ngày tháng 5 năm 2026",
+    "names": [
+     "Nguyễn Văn Sinh"
+    ]
+   }
+  },
+  {
+   "id": "image-signed-218888",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      66.88,
+      53.39,
+      89.69,
+      58.01
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      56.65,
+      49.63,
+      74.7,
+      62.22
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      57.78,
+      43.82,
+      62.53,
+      44.9
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-219422",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62.61,
+      60.32,
+      97.9,
+      72.41
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.94,
+      59.81,
+      75.66,
+      72.46
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      55.28,
+      66.99,
+      72.16,
+      80.21
+     ],
+     "kind": "pred",
+     "score": 0.504
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-215478",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.78,
+      41.2,
+      92.67,
+      48.15
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.85,
+      38.18,
+      68.33,
+      50.43
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.73,
+      37.68,
+      69.22,
+      50.32
+     ],
+     "kind": "pred",
+     "score": 0.507
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      84.53,
+      30.71,
+      87.67,
+      33.05
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-217871",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      66.48,
+      73.28,
+      89.61,
+      79.66
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.05,
+      70.77,
+      74.54,
+      83.02
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.33,
+      73.59,
+      69.52,
+      87.27
+     ],
+     "kind": "pred",
+     "score": 0.607
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      37.63,
+      65.87,
+      41.34,
+      68.55
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-220367",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      64.95,
+      55.04,
+      93.15,
+      66.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      56.73,
+      55.1,
+      74.54,
+      67.75
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-218320",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.89,
+      50.09,
+      96.37,
+      57.04
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.21,
+      46.61,
+      74.54,
+      58.75
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      59.15,
+      48.13,
+      77.28,
+      60.86
+     ],
+     "kind": "pred",
+     "score": 0.599
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-220117",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.4,
+      66.67,
+      86.46,
+      74.47
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.07,
+      60.97,
+      75.1,
+      75.5
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-220345",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.08,
+      16.7,
+      89.36,
+      26.67
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.63,
+      16.3,
+      71.31,
+      28.09
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-218373",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62.29,
+      37.21,
+      87.19,
+      43.08
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.86,
+      33.9,
+      72.36,
+      44.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      28.85,
+      25.19,
+      38.36,
+      28.49
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-218317",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.66,
+      33.96,
+      87.11,
+      42.91
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.2,
+      31.57,
+      67.93,
+      44.22
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.1,
+      30.24,
+      70.84,
+      43.61
+     ],
+     "kind": "pred",
+     "score": 0.652
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-215483",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.42,
+      41.42,
+      93.31,
+      48.32
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.33,
+      37.95,
+      68.82,
+      50.26
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.84,
+      36.87,
+      71.87,
+      49.76
+     ],
+     "kind": "pred",
+     "score": 0.58
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      84.93,
+      30.48,
+      88.32,
+      32.93
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-218889",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      66.48,
+      21.78,
+      88.88,
+      26.4
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      55.28,
+      17.67,
+      73.33,
+      30.27
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-219053",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      59.63,
+      53.45,
+      84.69,
+      62.68
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.38,
+      52.65,
+      70.51,
+      65.93
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-220361",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.39,
+      63.19,
+      88.71,
+      69.0
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.55,
+      59.89,
+      71.69,
+      73.16
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-218437",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      63.98,
+      40.51,
+      88.56,
+      46.38
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      59.87,
+      37.83,
+      74.38,
+      48.03
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      78.08,
+      30.2,
+      86.3,
+      32.48
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-220146",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      65.73,
+      22.29,
+      90.2,
+      32.77
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      58.12,
+      19.56,
+      75.45,
+      33.01
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.77,
+      29.64,
+      69.6,
+      41.31
+     ],
+     "kind": "false",
+     "score": 0.51
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-219653",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.8,
+      18.75,
+      81.39,
+      24.22
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.07,
+      14.64,
+      72.2,
+      27.92
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-220229",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     0,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      58.5,
+      65.47,
+      76.55,
+      78.01
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      70.99,
+      60.51,
+      72.52,
+      61.14
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-219282",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62.29,
+      72.48,
+      85.25,
+      76.13
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.31,
+      67.24,
+      74.86,
+      81.42
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.73,
+      12.1,
+      23.44,
+      13.83
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.03,
+      12.72,
+      65.19,
+      14.24
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.99,
+      11.64,
+      75.68,
+      13.44
+     ],
+     "kind": "false",
+     "score": 0.903
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-signed-218278",
+   "group": "image-signed",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.42,
+      53.82,
+      83.0,
+      59.69
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.39,
+      51.65,
+      68.9,
+      61.86
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      37.47,
+      44.07,
+      46.82,
+      45.84
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-218704",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.37,
+      36.79,
+      83.91,
+      46.52
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.65,
+      35.58,
+      69.92,
+      46.94
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.9,
+      37.19,
+      68.98,
+      48.54
+     ],
+     "kind": "pred",
+     "score": 0.715
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-215482",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.92,
+      41.71,
+      91.79,
+      48.97
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.12,
+      38.32,
+      68.18,
+      50.4
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.71,
+      36.01,
+      71.48,
+      48.72
+     ],
+     "kind": "pred",
+     "score": 0.562
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      83.12,
+      30.43,
+      86.62,
+      32.99
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-218702",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      63.12,
+      20.67,
+      87.11,
+      32.58
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      56.99,
+      20.28,
+      73.52,
+      32.4
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-219805",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     0,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     1,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      58.66,
+      21.02,
+      75.59,
+      33.12
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "initial",
+     "box": [
+      69.95,
+      14.68,
+      72.3,
+      16.59
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-219525",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      60.56,
+      38.96,
+      86.37,
+      50.72
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      58.0,
+      38.84,
+      73.88,
+      50.58
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218443-p79",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.85,
+      41.1,
+      84.4,
+      45.55
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      17.9,
+      41.1,
+      46.45,
+      45.14
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      53.95,
+      40.77,
+      81.78,
+      49.29
+     ],
+     "kind": "pred",
+     "score": 0.935
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.05,
+      37.27,
+      69.17,
+      49.38
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.52,
+      38.34,
+      66.18,
+      50.17
+     ],
+     "kind": "pred",
+     "score": 0.811
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219944-p93",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.34,
+      24.63,
+      80.89,
+      33.05
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.81,
+      24.7,
+      78.88,
+      32.86
+     ],
+     "kind": "pred",
+     "score": 0.958
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.53,
+      22.78,
+      65.66,
+      34.9
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.0,
+      22.15,
+      64.61,
+      34.53
+     ],
+     "kind": "pred",
+     "score": 0.873
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218549-p24",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     1
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.43,
+      84.09,
+      83.99,
+      92.51
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.91,
+      85.53,
+      84.47,
+      94.82
+     ],
+     "kind": "pred",
+     "score": 0.794
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.63,
+      82.24,
+      68.76,
+      94.36
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.36,
+      83.32,
+      69.36,
+      96.42
+     ],
+     "kind": "pred",
+     "score": 0.563
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.39,
+      19.27,
+      33.3,
+      27.08
+     ],
+     "kind": "false",
+     "score": 0.535
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.1,
+      79.01,
+      74.28,
+      80.32
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219139-p21",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.95,
+      74.51,
+      86.5,
+      82.92
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.83,
+      74.6,
+      85.13,
+      82.83
+     ],
+     "kind": "pred",
+     "score": 0.877
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.15,
+      72.66,
+      71.27,
+      84.77
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.93,
+      72.62,
+      70.11,
+      84.76
+     ],
+     "kind": "pred",
+     "score": 0.708
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      28.53,
+      14.98,
+      32.67,
+      16.67
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      25.54,
+      14.33,
+      31.5,
+      17.21
+     ],
+     "kind": "pred",
+     "score": 0.732
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.37,
+      15.29,
+      79.99,
+      16.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.43,
+      13.74,
+      78.3,
+      16.88
+     ],
+     "kind": "pred",
+     "score": 0.598
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số: /QĐ -TĐC",
+    "date": "Hà Nội , ngày … tháng … năm 20 …",
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219362-p139",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      51.85,
+      78.18,
+      80.39,
+      86.59
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      53.7,
+      78.2,
+      81.55,
+      86.52
+     ],
+     "kind": "pred",
+     "score": 0.814
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.04,
+      76.32,
+      65.17,
+      88.44
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.13,
+      75.93,
+      66.77,
+      88.86
+     ],
+     "kind": "pred",
+     "score": 0.552
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.86,
+      19.42,
+      26.67,
+      20.73
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.93,
+      19.71,
+      79.12,
+      21.02
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số: ./BC -",
+    "date": "ngày tháng năm 20",
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219944-p97",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.36,
+      65.69,
+      86.91,
+      74.1
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.95,
+      66.14,
+      84.19,
+      75.78
+     ],
+     "kind": "pred",
+     "score": 0.544
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.55,
+      63.84,
+      71.68,
+      75.96
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      27.26,
+      13.29,
+      32.89,
+      14.37
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      26.11,
+      12.85,
+      31.0,
+      14.89
+     ],
+     "kind": "pred",
+     "score": 0.934
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.47,
+      13.53,
+      72.53,
+      14.61
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.82,
+      13.4,
+      71.41,
+      15.73
+     ],
+     "kind": "pred",
+     "score": 0.893
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218669-p33",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     3,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      17.87,
+      38.39,
+      45.66,
+      47.33
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.05,
+      38.39,
+      81.84,
+      45.15
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      53,
+      55,
+      82,
+      63
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.73,
+      51.33,
+      79.29,
+      60.26
+     ],
+     "kind": "pred",
+     "score": 0.949
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      14.17,
+      36.43,
+      30.84,
+      49.3
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.0,
+      49.18,
+      64.33,
+      61.66
+     ],
+     "kind": "false",
+     "score": 0.919
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.57,
+      32.99,
+      73.52,
+      34.37
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      57.92,
+      39.33,
+      69.98,
+      45.37
+     ],
+     "kind": "false",
+     "score": 0.527
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219362-p74",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      49.57,
+      51.74,
+      78.12,
+      60.16
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.43,
+      51.21,
+      83.46,
+      60.96
+     ],
+     "kind": "pred",
+     "score": 0.964
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      45.77,
+      49.89,
+      62.89,
+      62.01
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.53,
+      50.06,
+      68.27,
+      62.96
+     ],
+     "kind": "pred",
+     "score": 0.93
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.85,
+      45.01,
+      77.6,
+      46.32
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219293-p22",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62.72,
+      55.07,
+      82.91,
+      66.96
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.14,
+      52.96,
+      85.07,
+      62.55
+     ],
+     "kind": "pred",
+     "score": 0.914
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      60.03,
+      52.45,
+      72.14,
+      69.58
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.45,
+      50.91,
+      70.64,
+      63.89
+     ],
+     "kind": "pred",
+     "score": 0.848
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219770-p99",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.64,
+      77.29,
+      86.2,
+      81.32
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      18.36,
+      77.29,
+      46.91,
+      81.32
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.84,
+      73.25,
+      70.97,
+      85.36
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      70.0,
+      73.59,
+      77.62,
+      75.0
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219942-p104",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      38.08,
+      43.8,
+      66.63,
+      47.84
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      34.28,
+      39.76,
+      51.4,
+      51.88
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.98,
+      15.43,
+      74.95,
+      16.97
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": "… . , ngày . . . . tháng . . . . năm . . . .",
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218676-p19",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.23,
+      73.19,
+      82.78,
+      78.83
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.43,
+      69.95,
+      67.55,
+      82.06
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.13,
+      68.43,
+      71.74,
+      82.06
+     ],
+     "kind": "pred",
+     "score": 0.519
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.88,
+      11.06,
+      78.92,
+      12.54
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218669-p44",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.25,
+      67.26,
+      73.71,
+      76.2
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      51.79,
+      66.34,
+      74.5,
+      75.01
+     ],
+     "kind": "pred",
+     "score": 0.955
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.39,
+      65.29,
+      62.25,
+      78.17
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.33,
+      64.99,
+      62.31,
+      77.52
+     ],
+     "kind": "pred",
+     "score": 0.791
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      60.86,
+      61.87,
+      67.77,
+      63.24
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218466-p37",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.81,
+      77.23,
+      83.36,
+      85.65
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      53.66,
+      78.08,
+      79.21,
+      87.31
+     ],
+     "kind": "pred",
+     "score": 0.908
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.79,
+      75.72,
+      66.75,
+      89.58
+     ],
+     "kind": "false",
+     "score": 0.676
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-220044-p63",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     2,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.12,
+      93.14,
+      85.67,
+      99.89
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      13,
+      93.5,
+      40,
+      99.9
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.08,
+      88.8,
+      75.87,
+      89.93
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      33,
+      14.3,
+      53.5,
+      16.5
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218281-p23",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.11,
+      80.48,
+      85.66,
+      88.89
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      19.02,
+      84.03,
+      47.58,
+      92.44
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.94,
+      79.83,
+      84.4,
+      88.77
+     ],
+     "kind": "pred",
+     "score": 0.913
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.47,
+      77.45,
+      70.24,
+      90.22
+     ],
+     "kind": "false",
+     "score": 0.783
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      68.4,
+      17.42,
+      81.8,
+      18.84
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.84,
+      65.63,
+      76.61,
+      78.55
+     ],
+     "kind": "false",
+     "score": 0.554
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": "… … … … , ngày … … tháng … … năm 20 …",
+    "names": [
+     "Passport No ./ Personal"
+    ]
+   }
+  },
+  {
+   "id": "pdf-form-218360-p45",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.92,
+      71.62,
+      83.47,
+      75.66
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.22,
+      72.56,
+      81.6,
+      81.21
+     ],
+     "kind": "pred",
+     "score": 0.821
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.12,
+      67.58,
+      68.24,
+      79.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.26,
+      71.21,
+      67.16,
+      83.58
+     ],
+     "kind": "pred",
+     "score": 0.634
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.19,
+      67.31,
+      77.01,
+      68.39
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219770-p53",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      69.45,
+      73.93,
+      90.91,
+      79.49
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      8.73,
+      73.93,
+      30.19,
+      79.49
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      66.6,
+      68.38,
+      79.47,
+      85.04
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      76.75,
+      69.65,
+      85.62,
+      71.18
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218674-p34",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     1
+    ],
+    "seal": [
+     0,
+     1,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      48.98,
+      89.39,
+      77.53,
+      97.81
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      51.64,
+      81.43,
+      80.08,
+      90.5
+     ],
+     "kind": "false",
+     "score": 0.769
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      45.17,
+      87.54,
+      62.3,
+      99.66
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      47.26,
+      76.83,
+      65.39,
+      91.5
+     ],
+     "kind": "false",
+     "score": 0.608
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219293-p14",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      49.55,
+      74.22,
+      69.74,
+      82.63
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50.3,
+      72.73,
+      73.27,
+      81.49
+     ],
+     "kind": "pred",
+     "score": 0.94
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      46.86,
+      72.37,
+      58.97,
+      84.48
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      47.92,
+      71.14,
+      61.9,
+      83.84
+     ],
+     "kind": "pred",
+     "score": 0.738
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      36.82,
+      20.51,
+      41.87,
+      21.82
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      60.94,
+      22.36,
+      67.44,
+      23.67
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219514-p96",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     1
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.12,
+      83.66,
+      85.66,
+      92.07
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      19.04,
+      85.44,
+      47.59,
+      93.85
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.22,
+      83.68,
+      85.56,
+      92.66
+     ],
+     "kind": "pred",
+     "score": 0.872
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.78,
+      80.3,
+      70.79,
+      93.03
+     ],
+     "kind": "false",
+     "score": 0.556
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      47.5,
+      34.3,
+      56.5,
+      36.6
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.86,
+      26.8,
+      75.14,
+      28.2
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": "… … … . . , ngày tháng năm",
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219942-p102",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     2,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      63.22,
+      54.17,
+      83.43,
+      62.58
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      21.82,
+      54.17,
+      42.02,
+      62.58
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.53,
+      54.04,
+      88.92,
+      64.92
+     ],
+     "kind": "pred",
+     "score": 0.929
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      60.53,
+      52.31,
+      72.65,
+      64.43
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.78,
+      53.45,
+      75.1,
+      66.88
+     ],
+     "kind": "pred",
+     "score": 0.771
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      27.67,
+      48.31,
+      35.59,
+      49.84
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.63,
+      48.31,
+      76.02,
+      49.84
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218360-p50",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.34,
+      64.74,
+      75.54,
+      73.15
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.52,
+      62.89,
+      73.59,
+      71.13
+     ],
+     "kind": "pred",
+     "score": 0.99
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.65,
+      62.88,
+      64.76,
+      75.01
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.0,
+      61.23,
+      64.14,
+      73.01
+     ],
+     "kind": "pred",
+     "score": 0.946
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      35.42,
+      16.52,
+      36.45,
+      17.82
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      70.44,
+      16.76,
+      75.5,
+      17.85
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219836-p29",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      65.78,
+      59.68,
+      94.34,
+      65.54
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.63,
+      58.67,
+      90.91,
+      69.05
+     ],
+     "kind": "pred",
+     "score": 0.869
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.88,
+      58.19,
+      76.08,
+      71.7
+     ],
+     "kind": "false",
+     "score": 0.807
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      72.53,
+      55.35,
+      82.23,
+      56.43
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-219749-p37",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.04,
+      80.56,
+      85.6,
+      88.99
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.8,
+      80.53,
+      84.89,
+      89.19
+     ],
+     "kind": "pred",
+     "score": 0.969
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.24,
+      78.72,
+      70.37,
+      90.83
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.91,
+      79.08,
+      69.95,
+      91.09
+     ],
+     "kind": "pred",
+     "score": 0.885
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      25.22,
+      15.94,
+      29.37,
+      17.63
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.06,
+      15.97,
+      26.69,
+      18.32
+     ],
+     "kind": "pred",
+     "score": 0.91
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.09,
+      16.25,
+      76.7,
+      17.67
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.32,
+      15.68,
+      75.66,
+      17.87
+     ],
+     "kind": "pred",
+     "score": 0.821
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số: /QĐ -TĐC",
+    "date": "Hà Nội , ngày … tháng … năm 20 …",
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219836-p26",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.3,
+      76.59,
+      75.5,
+      80.63
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.65,
+      76.93,
+      75.91,
+      85.82
+     ],
+     "kind": "pred",
+     "score": 0.903
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.83,
+      75.33,
+      63.72,
+      87.64
+     ],
+     "kind": "false",
+     "score": 0.685
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.69,
+      71.5,
+      70.02,
+      72.81
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218443-p73",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      22.14,
+      44.88,
+      50.68,
+      53.29
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.75,
+      46.52,
+      84.3,
+      54.93
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.13,
+      46.12,
+      81.58,
+      55.39
+     ],
+     "kind": "pred",
+     "score": 0.852
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.94,
+      44.67,
+      69.07,
+      56.78
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.7,
+      43.77,
+      67.23,
+      56.3
+     ],
+     "kind": "pred",
+     "score": 0.748
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218458-p34",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.66,
+      65.88,
+      85.21,
+      74.29
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.93,
+      66.14,
+      86.01,
+      75.1
+     ],
+     "kind": "pred",
+     "score": 0.723
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.85,
+      64.03,
+      69.98,
+      76.15
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.35,
+      63.05,
+      72.97,
+      76.2
+     ],
+     "kind": "pred",
+     "score": 0.571
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218888-p175",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     1
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      65.91,
+      12.83,
+      94.47,
+      18.62
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50.83,
+      29.69,
+      79.25,
+      38.8
+     ],
+     "kind": "false",
+     "score": 0.632
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      62.11,
+      9.67,
+      79.24,
+      21.78
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      75.83,
+      7.47,
+      86.04,
+      8.77
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-219139-p24",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      53.83,
+      30.59,
+      82.38,
+      34.62
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.02,
+      26.55,
+      67.15,
+      38.66
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218549-p28",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.35,
+      23.51,
+      72.55,
+      31.92
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.57,
+      23.56,
+      72.99,
+      32.3
+     ],
+     "kind": "pred",
+     "score": 0.972
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.66,
+      21.65,
+      61.78,
+      33.77
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.25,
+      21.55,
+      62.52,
+      33.7
+     ],
+     "kind": "pred",
+     "score": 0.874
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      59.89,
+      18.41,
+      65.69,
+      19.72
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-220045-p27",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      67.7,
+      88.38,
+      87.9,
+      99.84
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      63.39,
+      87.86,
+      91.13,
+      99.12
+     ],
+     "kind": "pred",
+     "score": 0.809
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      65.01,
+      85.54,
+      77.13,
+      102.68
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      58.67,
+      85.94,
+      76.48,
+      100.0
+     ],
+     "kind": "pred",
+     "score": 0.682
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      73.39,
+      80.11,
+      84.46,
+      82.27
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218574-p20",
+   "group": "pdf-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      49.94,
+      65.05,
+      78.49,
+      73.46
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.67,
+      65.02,
+      85.13,
+      73.3
+     ],
+     "kind": "pred",
+     "score": 0.938
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      46.13,
+      63.19,
+      63.26,
+      75.31
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.73,
+      62.75,
+      68.14,
+      74.87
+     ],
+     "kind": "pred",
+     "score": 0.81
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218321-p39",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.1,
+      46.11,
+      82.65,
+      54.53
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      50.3,
+      44.26,
+      67.42,
+      56.38
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.35,
+      37.84,
+      70.22,
+      50.86
+     ],
+     "kind": "pred",
+     "score": 0.558
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218888-p242",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      59.74,
+      10.96,
+      79.94,
+      16.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.06,
+      7.48,
+      69.17,
+      19.59
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-220045-p25",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      73.01,
+      61.93,
+      93.21,
+      70.36
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      66.09,
+      61.6,
+      93.79,
+      72.92
+     ],
+     "kind": "pred",
+     "score": 0.79
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      70.32,
+      60.08,
+      82.43,
+      72.2
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      62.3,
+      61.19,
+      81.23,
+      75.7
+     ],
+     "kind": "pred",
+     "score": 0.808
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      77.57,
+      55.71,
+      88.63,
+      57.24
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-form-218571-p16",
+   "group": "pdf-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.5,
+      88.5,
+      85.08,
+      96.91
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      17.25,
+      88.5,
+      45.82,
+      96.91
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.76,
+      88.54,
+      82.26,
+      96.4
+     ],
+     "kind": "pred",
+     "score": 0.761
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.69,
+      86.65,
+      69.84,
+      98.76
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.12,
+      83.03,
+      77.86,
+      84.45
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218732-p14",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     3,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      20,
+      71.5,
+      38,
+      79
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      41,
+      71.5,
+      59,
+      79
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      70,
+      72,
+      94,
+      79
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      59.44,
+      74.08,
+      88.23,
+      83.27
+     ],
+     "kind": "pred",
+     "score": 0.744
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      64,
+      70,
+      79,
+      80
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      24.2,
+      3.29,
+      41.64,
+      14.84
+     ],
+     "kind": "false",
+     "score": 0.525
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      55.42,
+      72.01,
+      73.6,
+      84.94
+     ],
+     "kind": "pred",
+     "score": 0.587
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      72,
+      28.5,
+      78.5,
+      30.5
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218674-p22",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      53.75,
+      69.25,
+      73.95,
+      77.67
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      51.22,
+      71.24,
+      75.41,
+      80.28
+     ],
+     "kind": "pred",
+     "score": 0.565
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.06,
+      67.4,
+      63.17,
+      79.52
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218321-p34",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      28.16,
+      81.33,
+      48.36,
+      89.75
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.1,
+      81.33,
+      75.31,
+      89.75
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      51.75,
+      82.02,
+      74.16,
+      91.01
+     ],
+     "kind": "pred",
+     "score": 0.896
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      25.47,
+      79.48,
+      37.58,
+      91.6
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.47,
+      80.34,
+      63.29,
+      93.05
+     ],
+     "kind": "false",
+     "score": 0.645
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.25,
+      73.44,
+      70.59,
+      74.97
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218732-p21",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.63,
+      66.63,
+      81.19,
+      75.05
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.29,
+      65.04,
+      82.51,
+      73.75
+     ],
+     "kind": "pred",
+     "score": 0.981
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.83,
+      64.79,
+      65.96,
+      76.89
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.09,
+      62.25,
+      69.16,
+      75.42
+     ],
+     "kind": "pred",
+     "score": 0.923
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218574-p18",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     1
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50.7,
+      84.9,
+      70.9,
+      93.32
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.66,
+      75.47,
+      73.75,
+      85.21
+     ],
+     "kind": "false",
+     "score": 0.588
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      48.01,
+      83.05,
+      60.12,
+      95.17
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218281-p38",
+   "group": "image-form",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     2,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50.08,
+      79.32,
+      70.27,
+      87.73
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      26.06,
+      80.88,
+      46.25,
+      89.3
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      52.46,
+      80.53,
+      77.17,
+      89.88
+     ],
+     "kind": "pred",
+     "score": 0.783
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      47.39,
+      77.47,
+      59.5,
+      89.58
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      58.83,
+      74.58,
+      63.0,
+      75.66
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "image-form-218458-p42",
+   "group": "image-form",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      54.9,
+      61.7,
+      75.11,
+      70.11
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.34,
+      60.22,
+      76.84,
+      69.05
+     ],
+     "kind": "pred",
+     "score": 0.953
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.22,
+      59.85,
+      64.34,
+      71.97
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.13,
+      57.36,
+      65.86,
+      70.6
+     ],
+     "kind": "pred",
+     "score": 0.795
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-218466-p44",
+   "group": "photo",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     0,
+     1
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.22,
+      77.11,
+      80.25,
+      84.85
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      56.89,
+      78.31,
+      82.56,
+      86.73
+     ],
+     "kind": "pred",
+     "score": 0.9
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.61,
+      76.31,
+      67.78,
+      88.84
+     ],
+     "kind": "false",
+     "score": 0.667
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.75,
+      72.15,
+      72.52,
+      73.48
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-218460-p23",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50.41,
+      39.87,
+      77.38,
+      44.31
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      46.68,
+      36.32,
+      63.24,
+      48.24
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      60.57,
+      31.17,
+      69.68,
+      32.82
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-219749-p33",
+   "group": "photo",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      57.42,
+      83.0,
+      83.56,
+      87.21
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.17,
+      81.53,
+      84.05,
+      90.4
+     ],
+     "kind": "pred",
+     "score": 0.607
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.85,
+      79.21,
+      69.77,
+      90.76
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.58,
+      16.66,
+      33.73,
+      18.06
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.01,
+      16.53,
+      27.68,
+      18.87
+     ],
+     "kind": "pred",
+     "score": 0.919
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.54,
+      17.55,
+      72.25,
+      19.01
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.52,
+      16.94,
+      74.27,
+      19.36
+     ],
+     "kind": "pred",
+     "score": 0.893
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-218460-p25",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     1
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     0,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      51.2,
+      26.01,
+      75.29,
+      29.59
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      55.5,
+      27.46,
+      81.32,
+      36.0
+     ],
+     "kind": "false",
+     "score": 0.93
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      47.99,
+      22.45,
+      62.44,
+      33.16
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      51.08,
+      24.65,
+      66.83,
+      37.11
+     ],
+     "kind": "pred",
+     "score": 0.759
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "photo-219567-p9",
+   "group": "photo",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     1,
+     3,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     0,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      22,
+      79,
+      40,
+      88
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      40.5,
+      79,
+      55.5,
+      88
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62,
+      79.5,
+      88,
+      87.5
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.78,
+      79.33,
+      85.78,
+      89.19
+     ],
+     "kind": "pred",
+     "score": 0.933
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.5,
+      78.5,
+      73,
+      90
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      55.49,
+      77.33,
+      73.14,
+      91.23
+     ],
+     "kind": "pred",
+     "score": 0.798
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      72.5,
+      73.9,
+      84.5,
+      75.8
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219866",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.3,
+      13.8,
+      28.3,
+      15.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.14,
+      14.65,
+      31.01,
+      18.23
+     ],
+     "kind": "pred",
+     "score": 0.608
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.6,
+      13.8,
+      66.7,
+      15.8
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.7,
+      14.42,
+      75.53,
+      16.49
+     ],
+     "kind": "false",
+     "score": 0.825
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      62.0,
+      63.04,
+      88.15,
+      74.48
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      52.98,
+      61.63,
+      73.03,
+      75.9
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219378",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      66.23,
+      79.74,
+      92.38,
+      91.27
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      57.25,
+      78.31,
+      77.21,
+      92.69
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.9,
+      10.3,
+      29.7,
+      12.4
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.65,
+      9.56,
+      28.64,
+      12.22
+     ],
+     "kind": "pred",
+     "score": 0.789
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.4,
+      10.6,
+      68.2,
+      12.6
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.81,
+      10.47,
+      75.74,
+      12.27
+     ],
+     "kind": "false",
+     "score": 0.902
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-220293",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      65.13,
+      77.95,
+      91.28,
+      89.31
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      56.04,
+      76.52,
+      76.25,
+      90.73
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.6,
+      11.8,
+      25.5,
+      13.9
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.12,
+      11.46,
+      25.42,
+      13.74
+     ],
+     "kind": "pred",
+     "score": 0.814
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.6,
+      11.8,
+      68.1,
+      14
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.91,
+      12.23,
+      76.74,
+      13.8
+     ],
+     "kind": "false",
+     "score": 0.912
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219540",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.3,
+      12.3,
+      29.3,
+      14.4
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.71,
+      12.96,
+      26.26,
+      15.23
+     ],
+     "kind": "pred",
+     "score": 0.846
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.4,
+      12.3,
+      68.6,
+      14.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.66,
+      13.49,
+      76.27,
+      15.01
+     ],
+     "kind": "false",
+     "score": 0.918
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      63.13,
+      22.51,
+      89.28,
+      33.93
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      54.11,
+      21.1,
+      74.15,
+      35.34
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-218957",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      26.1,
+      13,
+      30.4,
+      15
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.86,
+      12.97,
+      29.32,
+      15.89
+     ],
+     "kind": "pred",
+     "score": 0.786
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.2,
+      13,
+      68.2,
+      15
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.04,
+      13.46,
+      76.7,
+      15.5
+     ],
+     "kind": "false",
+     "score": 0.823
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      67.87,
+      16.7,
+      94.02,
+      27.99
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      58.78,
+      15.28,
+      78.99,
+      29.42
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219058",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      63.49,
+      77.36,
+      89.64,
+      88.97
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      54.43,
+      75.92,
+      74.56,
+      90.4
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.1,
+      10,
+      27.3,
+      12
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.24,
+      10.06,
+      24.61,
+      11.82
+     ],
+     "kind": "pred",
+     "score": 0.923
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.9,
+      10,
+      64.4,
+      12
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.34,
+      10.18,
+      75.06,
+      11.69
+     ],
+     "kind": "false",
+     "score": 0.946
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-218883",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     1,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.2,
+      11.9,
+      24.4,
+      13.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.74,
+      11.06,
+      25.48,
+      13.54
+     ],
+     "kind": "pred",
+     "score": 0.817
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.8,
+      11.9,
+      68.3,
+      13.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.0,
+      11.64,
+      74.56,
+      14.04
+     ],
+     "kind": "pred",
+     "score": 0.792
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      66,
+      36.5,
+      86,
+      45.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      59.5,
+      36,
+      75.5,
+      48.5
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219641",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     1
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.5,
+      13.8,
+      23.7,
+      15.7
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.18,
+      14.29,
+      24.69,
+      15.99
+     ],
+     "kind": "pred",
+     "score": 0.906
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      60.8,
+      13.9,
+      63.8,
+      16
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.09,
+      14.47,
+      73.51,
+      15.96
+     ],
+     "kind": "false",
+     "score": 0.915
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      71.05,
+      46.76,
+      97.33,
+      57.52
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      62.46,
+      45.41,
+      81.55,
+      58.86
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      56.67,
+      55.6,
+      74.61,
+      69.66
+     ],
+     "kind": "false",
+     "score": 0.695
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219300",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      69.36,
+      79.12,
+      95.47,
+      90.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      60.21,
+      77.68,
+      80.55,
+      91.94
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.9,
+      11.9,
+      27.4,
+      14.1
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.75,
+      11.53,
+      26.01,
+      13.7
+     ],
+     "kind": "pred",
+     "score": 0.797
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.6,
+      11.9,
+      66.4,
+      14.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.16,
+      12.27,
+      74.5,
+      13.86
+     ],
+     "kind": "false",
+     "score": 0.874
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-220073",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.7,
+      12.8,
+      27,
+      14.9
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.24,
+      12.47,
+      27.67,
+      14.7
+     ],
+     "kind": "pred",
+     "score": 0.754
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.4,
+      12.8,
+      68.3,
+      15
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.8,
+      12.97,
+      76.51,
+      14.52
+     ],
+     "kind": "false",
+     "score": 0.884
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      66.3,
+      23.6,
+      92,
+      34
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      58.7,
+      22.4,
+      76.2,
+      35.3
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219627",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      65.72,
+      75.92,
+      91.83,
+      87.44
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      56.67,
+      74.48,
+      76.77,
+      88.88
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.3,
+      11.6,
+      25.5,
+      13.5
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.23,
+      10.64,
+      25.86,
+      13.19
+     ],
+     "kind": "pred",
+     "score": 0.754
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.6,
+      11.6,
+      67.7,
+      13.6
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.32,
+      11.24,
+      75.48,
+      13.28
+     ],
+     "kind": "false",
+     "score": 0.837
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219129",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.4,
+      9.2,
+      26.4,
+      11.4
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.3,
+      9.2,
+      66.4,
+      11.4
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.72,
+      9.93,
+      76.36,
+      12.76
+     ],
+     "kind": "false",
+     "score": 0.713
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      65.13,
+      75.7,
+      91.28,
+      86.99
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      56.04,
+      74.28,
+      76.25,
+      88.42
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219216",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.2,
+      13.1,
+      26.2,
+      15.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.4,
+      13.1,
+      66.6,
+      15.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.74,
+      13.89,
+      74.24,
+      16.38
+     ],
+     "kind": "false",
+     "score": 0.74
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      63.76,
+      59.86,
+      89.91,
+      71.35
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      54.59,
+      58.41,
+      74.96,
+      72.79
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219272",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.9,
+      15,
+      24.6,
+      17
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.7,
+      13.63,
+      26.34,
+      16.03
+     ],
+     "kind": "pred",
+     "score": 0.614
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.4,
+      15,
+      67.4,
+      17
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      65.73,
+      27.72,
+      92.05,
+      37.86
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      57.46,
+      26.43,
+      75.85,
+      39.16
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219232",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      23.5,
+      11.8,
+      26.8,
+      13.8
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.03,
+      12.64,
+      25.27,
+      14.76
+     ],
+     "kind": "pred",
+     "score": 0.82
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.2,
+      11.8,
+      67,
+      13.8
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.38,
+      12.86,
+      76.07,
+      14.36
+     ],
+     "kind": "false",
+     "score": 0.911
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      65.9,
+      25.2,
+      92.2,
+      36
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      57.2,
+      23.8,
+      76.6,
+      37.4
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-218923",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.1,
+      13.1,
+      29.6,
+      15.2
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.44,
+      13.18,
+      28.48,
+      15.14
+     ],
+     "kind": "pred",
+     "score": 0.85
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      66.4,
+      13.1,
+      70.3,
+      15.2
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      69.05,
+      13.85,
+      79.66,
+      15.15
+     ],
+     "kind": "false",
+     "score": 0.943
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      62.78,
+      28.15,
+      88.93,
+      38.44
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      54.59,
+      26.86,
+      72.79,
+      39.73
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-218479",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.6,
+      11.3,
+      23.7,
+      13.2
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.93,
+      10.79,
+      25.85,
+      13.34
+     ],
+     "kind": "pred",
+     "score": 0.744
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62,
+      11.3,
+      64.7,
+      13.3
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.53,
+      11.99,
+      75.13,
+      13.41
+     ],
+     "kind": "false",
+     "score": 0.949
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      68.83,
+      60.91,
+      95.04,
+      71.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      60.69,
+      59.64,
+      78.77,
+      72.37
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219967",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      25.5,
+      13,
+      31,
+      15.1
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      25.23,
+      13.19,
+      31.35,
+      16.38
+     ],
+     "kind": "pred",
+     "score": 0.627
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.8,
+      13,
+      69.8,
+      15.2
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.68,
+      14.08,
+      78.78,
+      16.01
+     ],
+     "kind": "false",
+     "score": 0.825
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      71.97,
+      42.12,
+      98.2,
+      53.55
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      62.84,
+      40.69,
+      83.12,
+      54.98
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219530",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      69.12,
+      79.23,
+      95.27,
+      90.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      60.06,
+      77.8,
+      80.19,
+      91.92
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20,
+      12.1,
+      25.2,
+      14.1
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      20.59,
+      11.07,
+      26.0,
+      14.02
+     ],
+     "kind": "pred",
+     "score": 0.651
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62,
+      12.1,
+      64.7,
+      14.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      62.95,
+      12.25,
+      73.53,
+      14.11
+     ],
+     "kind": "false",
+     "score": 0.835
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219341",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      25.9,
+      9.6,
+      27.8,
+      11.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.6,
+      10,
+      66.4,
+      12
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "sign",
+     "box": [
+      69.97,
+      21.99,
+      96.12,
+      33.4
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 2,
+     "label": "seal",
+     "box": [
+      60.95,
+      20.56,
+      81.0,
+      34.82
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219184",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      17.5,
+      11.6,
+      20.7,
+      13.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      61.4,
+      11.6,
+      64.1,
+      13.6
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      60.5,
+      10.9,
+      72.55,
+      13.77
+     ],
+     "kind": "false",
+     "score": 0.595
+    },
+    {
+     "page": 3,
+     "label": "sign",
+     "box": [
+      67.88,
+      25.99,
+      94.14,
+      36.33
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 3,
+     "label": "seal",
+     "box": [
+      59.66,
+      24.7,
+      77.93,
+      37.62
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219085",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      64.98,
+      76.9,
+      91.21,
+      88.38
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      55.82,
+      75.47,
+      76.17,
+      89.81
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.2,
+      10,
+      27.6,
+      12.1
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.04,
+      10.39,
+      25.43,
+      12.12
+     ],
+     "kind": "pred",
+     "score": 0.942
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64,
+      10,
+      66.9,
+      12.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.01,
+      10.64,
+      75.45,
+      12.05
+     ],
+     "kind": "false",
+     "score": 0.949
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219723",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      61.51,
+      71.39,
+      87.66,
+      82.93
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      52.42,
+      69.94,
+      72.62,
+      84.37
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.3,
+      11.8,
+      27.9,
+      13.8
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.16,
+      11.97,
+      26.28,
+      14.03
+     ],
+     "kind": "pred",
+     "score": 0.861
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.8,
+      11.8,
+      66.7,
+      13.9
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.54,
+      12.13,
+      74.18,
+      13.83
+     ],
+     "kind": "false",
+     "score": 0.906
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219595",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      62.95,
+      65.52,
+      89.1,
+      76.97
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      53.78,
+      64.08,
+      74.15,
+      78.41
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.4,
+      12.4,
+      29,
+      14.4
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      24.02,
+      12.46,
+      28.49,
+      14.52
+     ],
+     "kind": "pred",
+     "score": 0.854
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.6,
+      12.4,
+      68.1,
+      14.6
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.41,
+      12.7,
+      75.07,
+      14.3
+     ],
+     "kind": "false",
+     "score": 0.889
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "pdf-scan-219726",
+   "group": "pdf-scan",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      58.9,
+      74.66,
+      85.05,
+      86.21
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      49.84,
+      73.23,
+      69.97,
+      87.64
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      22.2,
+      12,
+      27.7,
+      14.1
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      21.88,
+      12.64,
+      26.32,
+      14.88
+     ],
+     "kind": "pred",
+     "score": 0.833
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.8,
+      12,
+      66.7,
+      14.1
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.17,
+      12.63,
+      75.25,
+      14.38
+     ],
+     "kind": "false",
+     "score": 0.894
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "tried-2078224ae8e3",
+   "group": "tried",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      67,
+      79,
+      86,
+      89
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      60,
+      77,
+      80.5,
+      92.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      16,
+      14.3,
+      20.5,
+      17
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.5,
+      14,
+      71.5,
+      17
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      67.82,
+      12.91,
+      79.51,
+      15.1
+     ],
+     "kind": "false",
+     "score": 0.68
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "tried-b34b87f77ac4",
+   "group": "tried",
+   "sign_ok": false,
+   "stats": {
+    "sign": [
+     0,
+     1,
+     0
+    ],
+    "seal": [
+     0,
+     1,
+     0
+    ],
+    "number": [
+     0,
+     1,
+     1
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19,
+      14,
+      22,
+      16.3
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      18.74,
+      12.05,
+      21.53,
+      13.42
+     ],
+     "kind": "false",
+     "score": 0.961
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      57,
+      14,
+      60.5,
+      16.3
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.86,
+      12.51,
+      74.82,
+      13.91
+     ],
+     "kind": "false",
+     "score": 0.921
+    },
+    {
+     "page": 4,
+     "label": "sign",
+     "box": [
+      62,
+      59.5,
+      89,
+      69.5
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 4,
+     "label": "seal",
+     "box": [
+      57.5,
+      60.5,
+      76,
+      72.5
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  },
+  {
+   "id": "tried-f0de4448d8fc",
+   "group": "tried",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.18,
+      13.41,
+      25.59,
+      14.91
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      19.94,
+      13.06,
+      22.58,
+      14.32
+     ],
+     "kind": "pred",
+     "score": 0.947
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      64.23,
+      12.96,
+      69.03,
+      14.88
+     ],
+     "kind": "miss"
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      65.13,
+      13.32,
+      75.81,
+      14.63
+     ],
+     "kind": "false",
+     "score": 0.934
+    },
+    {
+     "page": 6,
+     "label": "sign",
+     "box": [
+      54,
+      58.5,
+      83,
+      70
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "sign",
+     "box": [
+      59.29,
+      59.76,
+      81.53,
+      67.81
+     ],
+     "kind": "pred",
+     "score": 0.993
+    },
+    {
+     "page": 6,
+     "label": "seal",
+     "box": [
+      49,
+      57,
+      66,
+      69
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 6,
+     "label": "seal",
+     "box": [
+      53.22,
+      56.93,
+      70.09,
+      69.96
+     ],
+     "kind": "pred",
+     "score": 0.974
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": "Số:",
+    "date": "Bắc Ninh , ngày tháng 6 năm 2026",
+    "names": [
+     "Mai Sơn"
+    ]
+   }
+  },
+  {
+   "id": "tried-fb2700889d13",
+   "group": "tried",
+   "sign_ok": true,
+   "stats": {
+    "sign": [
+     1,
+     1,
+     0
+    ],
+    "seal": [
+     1,
+     1,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   },
+   "detail": [
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50,
+      58.5,
+      78.5,
+      70
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "sign",
+     "box": [
+      50.26,
+      57.22,
+      76.27,
+      66.42
+     ],
+     "kind": "pred",
+     "score": 0.945
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      46,
+      57,
+      63,
+      74
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "seal",
+     "box": [
+      46.47,
+      53.7,
+      62.36,
+      66.49
+     ],
+     "kind": "pred",
+     "score": 0.848
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      16.5,
+      18.5,
+      22,
+      22
+     ],
+     "kind": "hit"
+    },
+    {
+     "page": 1,
+     "label": "number",
+     "box": [
+      15.16,
+      15.7,
+      22.57,
+      20.47
+     ],
+     "kind": "pred",
+     "score": 0.625
+    },
+    {
+     "page": 1,
+     "label": "date",
+     "box": [
+      63.5,
+      18.5,
+      74.5,
+      22
+     ],
+     "kind": "miss"
+    }
+   ],
+   "lines": {},
+   "got_lines": {
+    "number": null,
+    "date": null,
+    "names": []
+   }
+  }
+ ]
+}

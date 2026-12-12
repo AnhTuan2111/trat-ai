@@ -82,8 +82,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
 | `train_initial`, `predict_initial` | train bộ chấm dòng cho ký nháy (HistGradientBoosting của scikit-learn, ngưỡng chọn bằng chấm chéo 5 phần theo văn bản); đoán ký nháy ở trang có lớp text, `--base` ghép với dự đoán của model nhìn ảnh |
 | `predict_sign_layout` | chạy `trat/signlayout.py` trên một tệp nhãn (golden dataset, bộ trang chưa ký) theo đường đi của request (dòng theo phần trăm trang, ảnh JPEG 100 dpi) cho `bench_signzone` |
-| `bench_signzone` | chấm luật (`--rule`) hay một tệp dự đoán (`--pred`) trên golden dataset vùng ký, theo từng loại khung |
-| `bench_layout` | chấm trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
+| `sign_layout_gold` | dựng golden dataset của trat-sign-layout (`datasets/signlayout`): tệp như người dùng tải lên trang Chạy thử (PDF có lớp text, mẫu biểu, scan, ảnh, ảnh chụp, tệp đã thử), đáp án đề xuất, tờ soát bằng mắt, áp kết quả soát |
+| `bench_sign_layout` | chấm trat-sign-layout trên `datasets/signlayout` theo đường đi của trang Chạy thử: văn bản đặt đúng chữ ký, từng loại khung, các dòng chữ, theo loại tệp; `--scores` ghi điểm cho bản phát hành |
+| `bench_signzone` | bộ chấm cũ: chấm luật (`--rule`) hay một tệp dự đoán (`--pred`) trên golden dataset vùng ký cũ (chỉ trang có lớp text), theo từng loại khung |
+| `bench_layout` | bộ chấm cũ của trat-sign-layout: dòng số, dòng ngày, dòng họ tên người ký, đáp án lấy từ cổng |
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
