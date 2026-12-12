@@ -1,0 +1,191 @@
+real/218323/scan_2_0097.png
+    label: hồ sơ dự thầu, hồ sơ đề xuất và các quy định của Hợp đồng."
+    model: hồ sơ dự thẩu, hồ sơ đề xuất và các quy định của Hợp đồng."
+real/218323/scan_2_0100.png
+    label: 5 Bãi bỏ cụm từ "Cục trưởng Cục Đường cao tốc Việt Nam" theo quy định tại Nghị quyết 190/2025/QH15
+    model: 5 Bãi bỏ cụm từ "Cục trưởng Cục Đường cao tốc Việt Nam " theo quy định tại Nghị quyết 190/2025/QH15
+real/218323/scan_2_0102.png
+    label: 6 Thay thế cụm từ "Bộ Giao thông vận tải" bằng Cụm từ "Bộ Xây dựng" theo quy định tại Nghị quyết
+    model: 6 Thay thế cụm từ "Bộ Giao thông vận tái" bằng Cụm từ "Bộ Xây dựng " theo quy định tại Nghị quyết
+real/218328/scan_1_0056.png
+    label: sử dụng phà một lưỡi chở hành khách và xe ô tô"
+    model: sử dụng phà một lưỡi chở hành khách và xe ở tô"
+real/218360/scan_0_0027.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: "Căn cứ Luật Tổ chức Chỉnh phủ số 63/2025/QH15;
+real/218494/scan_0_0025.png
+    label: Theo đề nghị của Bộ trưởng Bộ Xây dựng;".
+    model: Theo đề nghị của Bộ trưởng Bộ Xây dựng; ".
+real/218494/scan_0_0032.png
+    label: Theo đề nghị của Bộ trưởng Bộ Tài nguyên và Môi trường;".
+    model: Theo đề nghị của Bộ trưởng Bộ Tài nguyên và Môi trường; ".
+real/218528/scan_0_0032.png
+    label: 2 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 3 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+real/218528/scan_1_0069.png
+    label: 3 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 3 Cụm từ "guy hoạch xây dựng" được thay thế bằng cụm từ "guy hoạch đô thị và nông thôn" theo quy
+real/218528/scan_3_0140.png
+    label: 5 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 3 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+real/218528/scan_4_0176.png
+    label: 6 Cụm từ "đồ án quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo
+    model: 5 Cụm từ "đồ án quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo
+real/218528/scan_5_0214.png
+    label: 7 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 7 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "guy hoạch đô thị và nông thôn" theo quy
+real/218574/scan_3_0110.png
+    label: "đ) 9 Cục Thủy sản và Kiểm ngư trả Giấy phép nhập khẩu thủy sản sống
+    model: "đ)9 Cục Thủy sản và Kiểm ngư trả Giấy phép nhập khẩu thủy sản sống
+real/218574/scan_3_0115.png
+    label: 5 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư" theo quy định
+    model: 55 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư" theo quy định
+real/218574/scan_3_0126.png
+    label: 8 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư" theo quy định
+    model: 8 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngu" theo quy định
+real/218667/scan_2_0075.png
+    label: 1.3"Người nộp đơn" thực hiện các thủ tục liên quan đến quyền sở hữu công
+    model: 1.3 "Người nộp đơn" thực hiện các thủ tục liên quan đến quyền sở hữu công
+real/218667/scan_3_0111.png
+    label: 11. "Thỏa ước La Hay" là Thỏa ước La Hay về đăng ký quốc tế kiểu dáng công
+    model: 11. "Thóa ước La Hay" là Thỏa ước La Hay về đăng ký quốc tế kiểu dáng công
+real/218670/scan_0_0038.png
+    label: hiện chính quyền địa phương hai cấp và phân cấp cho chính quyền địa phương".
+    model: hiện chính quyền địa phương hai cấp và phân cấp cho chính quyền địa phương ".
+real/218704/scan_1_0045.png
+    label: Kỹ thuật đánh dấu "*":
+    model: Kỹ thuật đánh dấu ".0".
+real/218704/scan_1_0053.png
+    label: kỹ thuật có dấu "*" và chịu trách nhiệm về quyết định của mình. Thời gian cho
+    model: kỹ thuật có dấu "." " và chịu trách nhiệm về quyết định của mình. Thời gian cho
+real/218914/scan_2_0115.png
+    label: sản phẩm khai thác cụ thể; hoàn thành hồ sơ "Thành phố sáng tạo về Ẩm thực"
+    model: sản phẩm khai thác cụ thể; hoàn thành hồ sơ "Thành phố sáng tạo về Ám thực"
+real/218914/scan_5_0218.png
+    label: (3) Về hồ sơ "Thành phố sáng tạo về Ẩm thực" và "Ca Huế" trình UNESCO:
+    model: (3) Về hồ sơ "Thành phố sáng tạo về Ám thực" và "Ca Huế" trình UNESCO:
+real/218951/scan_1_0069.png
+    label: tổ chức, cá nhân phản ánh về Bộ Xây dựng để nghiên cứu giải quyết./.".
+    model: tổ chức, cá nhân phân ánh về Bộ Xây dựng để nghiên cửu giải quyết./.".
+real/219016/scan_3_0138.png
+    label: 4Từ "thị trấn" được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+    model: 4 Từ "thị trấn" được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+real/219016/scan_3_0140.png
+    label: 5Từ "thị trấn" được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+    model: 5 Từ "thị trấn" được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+real/219016/scan_4_0174.png
+    label: 11Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+    model: 1 Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+real/219016/scan_4_0177.png
+    label: 12Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+    model: 12 Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+real/219127/scan_0_0027.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ
+    model: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bố
+real/219293/scan_2_0095.png
+    label: chất lượng" trên trang thông tin điện tử (website) của doanh nghiệp viễn thông.
+    model: chất lượng" trên trang thông tin điện tử (Website) của doanh nghiệp viễn thông.
+real/219293/scan_3_0126.png
+    label: a) Đăng tải "Bản công bố chất lượng dịch vụ viễn thông" trên website của
+    model: a) Đăng tải "Bản công bố chất lượng dịch vụ viễn thông" trên Website của
+real/219313/scan_0_0033.png
+    label: lĩnh vực thủy sản."
+    model: lĩnh vực thúy sản."
+real/219433/scan_1_0062.png
+    label: "Căn cứ Luật Phòng, chống tham nhũng số 36/2018/QH14 được sửa đổi, bổ sung bởi Luật số
+    model: "Căn cứ Luật Phòng, chống tham những số 36/2018/QH14 được sửa đổi, bổ sung bởi Luật số
+real/219433/scan_1_0073.png
+    label: danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ."
+    model: danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ "
+real/219433/scan_3_0142.png
+    label: hướng dẫn hoặc xem xét, giải quyết./."
+    model: hưởng dẫn hoặc xem xét, giái quyết./."
+real/219514/scan_1_0048.png
+    label: lượng thuộc phạm vi quản lý của Bộ Xây dựng."
+    model: lượng thuộc phạm vì quản lý của Bộ Xây dựng."
+real/219567/scan_4_0183.png
+    label: các điểm d, đ, e khoản 3 Điều 5 và điểm b Điều 6./."
+    model: các điểm d, đ, e khoán 3 Điều 5 và điểm b Điều 6./."
+real/219749/scan_1_0068.png
+    label: Xét đề nghị của Vụ trưởng Vụ Pháp chế và Tổng cục trưởng Tổng cục Tiêu chuẩn Đo lường Chất lượng,".
+    model: Xét đề nghị của Vụ trưởng Vụ Pháp chế và Tổng cục trưởng Tổng cục Tiêu chuẩn Đo lường Chất lượng.".
+real/219749/scan_4_0193.png
+    label: 3 Cụm từ "Tổng cục Tiêu chuẩn Đo lường Chất lượng" được thay thế bởi cụm từ "Ủy ban Tiêu chuẩn Đo
+    model: 3 Cụm từ "Tổng cục Tiêu chuẩn Đo lường Chất lượng" được thay thể bởi cụm từ "Ủy ban Tiêu chuẩn Đo
+real/219770/scan_0_0027.png
+    label: " Căn cứ Luật Giao thông đường bộ ngày 13 tháng 11 năm 2008;
+    model: "Căn cứ Luật Giao thông đường bộ ngày 13 tháng 11 năm 2008;
+real/219770/scan_0_0038.png
+    label: đến lĩnh vực vận tải đường bộ, dịch vụ hỗ trợ vận tải đường bộ, phương tiện và người lái".
+    model: đến lĩnh vực vận tải đường bộ, dịch vụ hỗ trợ vận tài đường bộ, phương tiện và người lái".
+real/219770/scan_1_0060.png
+    label: 1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 06 năm 2023".
+    model: 1. Thông tư này có hiệu lực thi hảnh từ ngày 15 tháng 06 năm 2023".
+real/219770/scan_5_0218.png
+    label: 48 Cụm từ "TC ĐBVN" được thay thế bởi cụm từ "CĐBVN" theo quy định tại khoản 3 Điều 13 Thông tư
+    model: 5 Cụm từ "TC ĐBVN" được thay thế bởi cụm từ "CDBVN" theo quy định tại khoản 3 Điều 13 Thông tư
+real/219773/scan_1_0060.png
+    label: nạo vét trong vùng nước cảng biển và vùng nước đường thủy nội địa"
+    model: nạo vét trong vùng nước cáng biển và vùng nước đường thủy nội địa"
+real/219836/scan_1_0060.png
+    label: định về chế độ báo cáo định kỳ trong lĩnh vực đường thủy nội địa."
+    model: định về chế độ báo cảo định kỳ trong lĩnh vực đường thủy nội địa."
+real/219836/scan_1_0068.png
+    label: năng chuyên môn, chứng chỉ chuyên môn thuyền viên, người lái phương tiện thủy nội địa."
+    model: năng chuyên môn, chứng chỉ chuyên môn thuyền viên, người lải phương tiện thủy nội địa."
+real/219836/scan_1_0083.png
+    label: phương hai cấp và phân cấp cho chính quyền địa phương.".
+    model: phương hai cấp và phân cấp cho chỉnh quyền địa phương.".
+real/219836/scan_5_0222.png
+    label: 6 Cụm từ "qua hệ thống bưu điện hoặc hình thức phù hợp khác" được thay thế bởi cụm từ "qua hệ thống
+    model: " Cụm từ "qua hệ thống bưu điện hoặc hình thức phù hợp khác" được thay thế bởi cụm từ "qua hệ thống
+real/219836/scan_5_0226.png
+    label: 8Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bản sao có chứng thực hoặc bản sao
+    model: "Cụm từ "bản chính" được thay thế bởi cụm từ "bán chính hoặc bán sao có chứng thực hoặc bản sao
+real/219836/scan_5_0228.png
+    label: 9Cụm từ "xuất trình" được thay thế bởi từ "xuất trình hoặc gửi" theo quy định tại khoản 9 Điều 1 của
+    model: "Cụm từ "xuất trình" được thay thế bởi từ "xuất trình hoặc gửi" theo quy định tại khoản 9 Điều 1 của
+real/219836/scan_5_0230.png
+    label: 10Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bản sao có chứng thực hoặc bản sao
+    model: "Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bàn sao có chứng thực hoặc bản sao
+real/219842/scan_1_0055.png
+    label: hải, đường thủy và đăng kiểm."
+    model: hài, đường thủy và đăng kiểm."
+real/219842/scan_4_0161.png
+    label: "Điều 27. Điều khoản thi hành
+    model: "Điều 27. Điều khoán thi hành
+real/219842/scan_5_0184.png
+    label: 2025 bằng các Phụ lục số I, II ban hành kèm theo Thông tư này."
+    model: 2025 bằng các Phụ lục số 1, II ban hành kèm theo Thông tư này."
+real/219870/scan_0_0031.png
+    label: Quốc hội ban hành Luật Chuyển đổi số.".
+    model: Quốc hội ban hành Luật Chuyển đối số.".
+real/219885/scan_3_0161.png
+    label: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê" theo quy
+    model: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyến sông có để" theo quy
+real/219885/scan_5_0238.png
+    label: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê" theo quy
+    model: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyến sông có để" theo quy
+real/219942/scan_1_0081.png
+    label: 03/2022/TT-BTNMT ngày 28 tháng 02 năm 2022 của Bộ trưởng Bộ Tài nguyên và Môi trường".
+    model: 03/2022/TT-BTNMT ngày 28 tháng 02 năm 2022 của Bộ trưởng Bộ Tài nguyên và Môi trường ".
+real/219944/scan_1_0066.png
+    label: giải quyết thủ tục hành chính trong lĩnh vực hàng hải.".
+    model: giải quyết thủ tục hành chính trong lĩnh vực hàng hái.".
+real/220038/scan_1_0065.png
+    label: định của Ủy ban nhân dân thành phố Huế liên quan đến cắt giảm, đơn giản hoá thủ tục hành chính.".
+    model: định của Ủy ban nhân dân thành phố Huế liên quan đến cất giảm, đơn giản hoá thủ tục hành chính.".
+real/220052/scan_5_0216.png
+    label: cá nhân phản ánh kịp thời về Bộ Nông nghiệp và Môi trường để xem xét, giải quyết./"
+    model: cá nhân phản ánh kịp thời về Bộ Nông nghiệp và Môi trường để xem xét, giải quyết.""
+real/220169/scan_2_0096.png
+    label: lợi thế "phên dậu" phía Bắc, Tây Bắc của Tổ quốc thành lợi thế "cửa ngõ" kết nối
+    model: lợi thế "phên dậu" phía Bắc, Tây Bắc của Tổ quốc thành lợi thế " cửa ngõ" kết nối
+real/220175/scan_0_0036.png
+    label: "Căn cứ Luật Đo đạc và bản đồ ngày 14 tháng 6 năm 2018;
+    model: "Căn cứ Luật Đo đạc và bàn đồ ngày 14 tháng 6 năm 2018;
+real/220175/scan_1_0075.png
+    label: tra, thẩm định, nghiệm thu chất lượng sản phẩm đo đạc và bản đồ."
+    model: tra, thẩm định, nghiệm thu chất lượng sản phẩm đo đạc và bán đồ."
+
+CER 0.18% (77/42006 chữ), sai 63/652 dòng, 35 ms mỗi dòng trên CUDA:0

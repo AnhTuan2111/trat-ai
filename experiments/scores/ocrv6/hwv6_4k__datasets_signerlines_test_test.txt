@@ -1,0 +1,38 @@
+img/219627_0_150_ink.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/219627_0_150_raw.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/219627_0_200_ink.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/219627_0_200_raw.png
+    label: Lê Minh Hưng
+    model: Lệ Minh Hưng
+img/218900_0_150_raw.png
+    label: Hồ Quốc Dũng
+    model: Hồ quốc Dũng
+img/218900_0_200_raw.png
+    label: Hồ Quốc Dũng
+    model: Hồ quốc Dũng
+img/218167_0_150_raw.png
+    label: Phạm Gia Túc
+    model: Thạm Gia Túc
+img/218167_0_200_raw.png
+    label: Phạm Gia Túc
+    model: Thạm Gia Túc
+img/218231_0_150_raw.png
+    label: Lê Tiến Châu
+    model: Về Tiến Châu
+img/218231_0_200_raw.png
+    label: Lê Tiến Châu
+    model: Về Tiến Châu
+img/216756_0_150_raw.png
+    label: Trần Hồng Hà
+    model: Trầm Hồng Hà
+img/216756_0_200_raw.png
+    label: Trần Hồng Hà
+    model: Trầm Hồng Hà
+
+CER 0.26% (14/5334 chữ), sai 12/372 dòng, 22 ms mỗi dòng trên CUDA:0

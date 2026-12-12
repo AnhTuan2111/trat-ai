@@ -1,0 +1,9 @@
+model/vietocr/hwv6_4k.pth datasets/signerlines_test/test.txt CER 0.26% (14/5334 chữ), sai 12/372 dòng, 22 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/govdocs/test_sample.txt CER 0.03% (34/109268 chữ), sai 24/2000 dòng, 36 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/govdocs/test_sample_scan.txt CER 0.06% (68/109268 chữ), sai 51/2000 dòng, 37 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/gov/gov_test.txt CER 0.02% (10/53239 chữ), sai 7/954 dòng, 35 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/gov/gov_test_scan.txt CER 0.04% (22/53239 chữ), sai 16/954 dòng, 37 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth experiments/lists/syn_test.txt CER 0.62% (33/5338 chữ), sai 25/200 dòng, 50 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/govdocs2/test_quotes.txt CER 0.07% (28/42006 chữ), sai 25/652 dòng, 34 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/govdocs2/test_quotes_scan.txt CER 0.18% (77/42006 chữ), sai 63/652 dòng, 35 ms mỗi dòng trên CUDA:0
+model/vietocr/hwv6_4k.pth datasets/govdocs/real_test_scan.txt CER 0.09% (1269/1352215 chữ), sai 755/24034 dòng, 34 ms mỗi dòng trên CUDA:0

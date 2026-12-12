@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Ký tự đúng, bản scan",
+  "value": 0.99906,
+  "detail": "1.269 ký tự sai trên 1.352.215, 24.034 dòng (bản trước 1.805)"
+ },
+ {
+  "name": "Ký tự đúng, lớp text",
+  "value": 0.99969,
+  "detail": "34 ký tự sai trên 109.268, 2.000 dòng (bản trước 33)"
+ },
+ {
+  "name": "Ký tự đúng, văn bản cổng Chính phủ, bản scan",
+  "value": 0.99959,
+  "detail": "22 ký tự sai trên 53.239, 954 dòng (bản trước 48)"
+ },
+ {
+  "name": "Dòng có ngoặc kép, đọc đúng ngoặc",
+  "value": 0.99693,
+  "detail": "650/652 dòng (bản trước 649)"
+ },
+ {
+  "name": "Dòng số ký hiệu bản scan thật, đúng cả số",
+  "value": 0.93839,
+  "detail": "198/211 dòng ở 150 dpi, bản trước 199/211 trong cùng lượt đo"
+ },
+ {
+  "name": "Dòng tên người ký bản scan thật, đúng cả dòng",
+  "value": 0.96774,
+  "detail": "360/372 dòng, bản trước 361/372"
+ },
+ {
+  "name": "Người ký đúng, OCR mọi trang rồi trat-extract, 229 bản scan",
+  "value": 0.77293,
+  "detail": "177/229 khi bỏ mực phần dưới trang, bản trước 178 trong cùng lượt đo"
+ },
+ {
+  "name": "Ký tự đúng, chữ viết tay, ảnh chụp trên web",
+  "value": 0.93796,
+  "detail": "1.405 ký tự sai trên 22.645, 724 dòng (bản trước 8.671)"
+ },
+ {
+  "name": "Ký tự đúng, chữ viết tay, Cinnamon",
+  "value": 0.9534,
+  "detail": "593 ký tự sai trên 12.724, 229 dòng (bản trước 11.599)"
+ },
+ {
+  "name": "Ký tự đúng, chữ viết tay, HenryBui",
+  "value": 0.89254,
+  "detail": "1.408 ký tự sai trên 13.102, 201 dòng (bản trước 4.968)"
+ }
+]

@@ -1,0 +1,50 @@
+real/119-nb-kem/scan_1_0062.png
+    label: b) Tuyên truyền, giáo dục sức khỏe cho cộng đồng.
+    model: b) Tuyên truyền, giáo dục sức khóe cho cộng đồng.
+real/119-nb-kem/scan_2_0093.png
+    label: d) Phòng Tổ chức - Hành chính
+    model: d) Phòng Tổ chức - Hành chính.
+real/119-nb/scan_1_0059.png
+    label: TC_VP7_Q_168
+    model: TC.VP7,Q.063
+real/2317_qdttg_25112026_2-si/scan_2_0072.png
+    label: nhiên. Định hướng các giải pháp kỹ thuật phải tuân thủ nguyên tắc thuận theo
+    model: nhiên. Định hướng các giải pháp kỹ thuật phải tuân thù nguyên tắc thuận theo
+real/2317_qdttg_25112026_2-si/scan_2_0079.png
+    label: 2. Phục hồi các dòng sông kết hợp tiêu thoát nước, giảm ngập úng là động
+    model: 2. Phục hồi các dòng sông kết hợp tiêu thoát nước, giám ngập úng là động
+real/2317_qdttg_25112026_2-si/scan_2_0095.png
+    label: đúng các vấn đề cấp bách nhất để ưu tiên tập trung giải quyết dứt điểm bảo đảm
+    model: đúng các vấn đề cấp bách nhất đề ưu tiên tập trung giải quyết dứt điểm bảo đảm
+real/44-byt.signed/scan_0_0032.png
+    label: b) Chỉ gia hạn giấy đăng ký lưu hành đối với thuốc đã có tài liệu chứng minh
+    model: b) Chi gia hạn giấy đăng ký lưu hành đối với thuốc đã có tài liệu chứng minh
+real/84-bxd.signed/scan_2_0107.png
+    label: 1. Phạm vi đánh giá khả năng chống chịu với biến đổi khí hậu của đô thị
+    model: 1. Phạm vi đánh giá khả năng chống chịu với biến đồi khí hậu của đô thị
+real/84-bxd.signed/scan_4_0169.png
+    label: - Văn phòng Trung ương và các Ban của Đảng;
+    model: - Văn phòng Trung ương và các Ban của Đàng;
+real/84-bxd.signed/scan_4_0180.png
+    label: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật(BTP);
+    model: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật (BTP);
+real/84-bxd.signed/scan_4_0185.png
+    label: - Lưu: VT, PTĐT (03 bản)
+    model: - Lưu: VT, PTĐT (03 bản).
+real/signed-2025-63-pt/scan_0_0013.png
+    label: điều của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại
+    model: điều của Luật Nhập cảnh, xuất cảnh, quá cánh, cư trủ của người nước ngoài tại
+real/signed-2025-63-pt/scan_0_0023.png
+    label: Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trú của
+    model: Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quả cảnh, cư trủ của
+real/signed-2025-63-pt/scan_0_0027.png
+    label: quản lý người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.
+    model: quản lý người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ,
+real/signed-2025-63-pt/scan_1_0052.png
+    label: - Website Chính phủ;
+    model: - Wcbsite Chính phủ;
+real/signed-2025-63-pt/scan_5_0203.png
+    label: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú
+    model: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú,
+
+CER 0.04% (22/53239 chữ), sai 16/954 dòng, 37 ms mỗi dòng trên CUDA:0

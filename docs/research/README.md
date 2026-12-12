@@ -8,6 +8,7 @@ Mười tác vụ của hệ thống, tác vụ nào đã làm và model ứng v
 Gợi ý lĩnh vực theo danh sách của cơ quan (issue #17): [field-suggestion.md](field-suggestion.md).
 Chatbot hỏi đáp trên kho văn bản, golden set và điểm của e5-small kèm Gemma 4 E2B (issue #35):
 [rag-chatbot.md](rag-chatbot.md).
+OCR chữ viết tay, nguồn dữ liệu và điểm của trat-ocr v6: [handwriting-ocr.md](handwriting-ocr.md).
 
 ## Đọc chữ trong dòng
 

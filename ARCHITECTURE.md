@@ -60,7 +60,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `read_page` | OCR một trang, ghi ảnh từng dòng và dataset nháp vào `out/<trang>/` |
 | `make_lines` | sinh ảnh dòng chữ kèm label |
 | `pdf_lines` | cắt dòng thật từ PDF có lớp text, chia train, val, test theo văn bản |
-| `finetune` | fine-tune VietOCR trên dataset train và val |
+| `finetune` | fine-tune VietOCR trên dataset train và val; `--init` đi từ một bản fine-tune có sẵn, `--ckpt` lưu checkpoint để chạy tiếp khi phiên GPU bị cắt |
+| `hw_data` | gom dòng chữ viết tay (Cinnamon, HenryBui, ảnh web đã gắn nhãn) cùng dòng chữ in thành bộ train VietOCR, ảnh cao 64 px |
 | `score` | tính CER của một model trên một dataset |
 | `find_fields`, `eval_fields` | tìm chỗ điền số và ngày; đo trên PDF sạch và bản scan giả lập |
 | `seal_check` | đo việc tìm con dấu trên PDF đã ký số |

@@ -1,0 +1,77 @@
+data/test/00003.png
+    label: - Như Điều 8;
+    model: - Như Điệu 8;
+data/test/00012.png
+    label: - Như Điều 3;
+    model: - Như Điều 5;
+data/test/00021.png
+    label: Lê Ngọc Ánh
+    model: 12 Ngọc Ánh
+data/test/00028.png
+    label: - Như Điều 6;
+    model: 1 - Như Điều 6;
+data/test/00046.png
+    label: Trần Thị Bưởi
+    model: Trần Thị Bưới
+data/test/00054.png
+    label: Điều 5. Thẩm định quy trình xử lý văn bản đến
+    model: Điều 5. Thăm định quy trình xử lý văn bản đến
+data/test/00058.png
+    label: - Như Điều 8;
+    model: - Nhừ Điều 8;
+data/test/00059.png
+    label: Về việc thẩm định đề án chuyển đổi số
+    model: Về việc thẩm định đề án chuyển đối số
+data/test/00064.png
+    label: Nguyễn Đức Thắng
+    model: Nguyễn Đức Thăng
+data/test/00066.png
+    label: Điều 6. Nghiệm thu kế hoạch sử dụng ngân sách
+    model: Điều 6. Nghiệm Nhu kế hoạch sử dụng ngân sách
+data/test/00087.png
+    label: Quảng Ngãi, ngày 26 tháng 06 năm 2026
+    model: Quảng Ngãi/ngày 26 tháng 06 năm 2026
+data/test/00088.png
+    label: - Như Điều 9;
+    model: - Như Điều 93;
+data/test/00089.png
+    label: Điều 4. Tổng kết đề án chuyển đổi số
+    model: Điều 4, Tổng kết đề án chuyển đổi số
+data/test/00091.png
+    label: Điều 7. Điều chỉnh kế hoạch sử dụng ngân sách
+    model: Điều 7. Điều chỉnh kể hoạch sử dụng ngân sách
+data/test/00100.png
+    label: Võ Thanh Trường
+    model: Rõ Thanh Trường
+data/test/00106.png
+    label: Điều 2. Ban hành danh mục hồ sơ lưu trữ
+    model: Điều 2. Ban hành danh muê hồ sơ lưu trữ
+data/test/00107.png
+    label: Về việc ban hành danh mục hồ sơ lưu trữ
+    model: Về việc ban hành danh mục hồ sơ hải trất
+data/test/00122.png
+    label: Điều 6. Bãi bỏ dự toán kinh phí thường xuyên
+    model: Điều 6. Bãi bò dự toán kinh phí thường xuyên
+data/test/00128.png
+    label: Điều 5. Nghiệm thu quy trình xử lý văn bản đến
+    model: Điều 5, Nghiệm thu quy trình xử lý văn bản đến
+data/test/00133.png
+    label: Về việc tổng kết dự toán kinh phí thường xuyên
+    model: Về việc tổng kết dư toán kinh phí thường xuyên
+data/test/00134.png
+    label: Về việc triển khai kế hoạch sử dụng ngân sách
+    model: Về việc triển khai kế hoách sử dụng ngân sách
+data/test/00156.png
+    label: Số: 3630/GM-TTHC
+    model: Số: 3630/CM-TTHC
+data/test/00164.png
+    label: Số: 410/TB-UBND
+    model: SốL 410/TB-UBND
+data/test/00177.png
+    label: Nguyễn Văn Hưởng
+    model: Nguyễn Văn Hướng
+data/test/00195.png
+    label: Về việc tổng kết kế hoạch sử dụng ngân sách
+    model: Về việc tổng kết kế hoạch sửi dụng ngân sách
+
+CER 0.62% (33/5338 chữ), sai 25/200 dòng, 50 ms mỗi dòng trên CUDA:0
