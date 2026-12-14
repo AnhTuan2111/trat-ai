@@ -1,0 +1,254 @@
+real/218140/scan_3_0115.png
+    label: DANH MỤC BỆNH BẨM SINH KHUYẾN KHÍCH
+    model: DANH MỤC BỆNH BẢM SINH KHUYẾN KHÍCH
+real/218888/scan_0_0027.png
+    label: ĐÌNH CHỈ HOẠT ĐỘNG, THU HỒI GIẤY CHỨNG NHẬN ĐỦ ĐIỀU
+    model: ĐÌNH CHỈ HOẠT ĐỘNG, THU HÒI GIẤY CHỨNG NHẬN ĐỦ ĐIỀU
+real/218140/scan_2_0101.png
+    label: - Ngân hàng Phát triển Việt Nam;
+    model: - Ngân hảng Phát triển Việt Nam;
+real/220229/scan_0_0020.png
+    label: Bộ trưởng Bộ Xây dựng ban hành Thông tư công bố vùng nước cảng
+    model: Bộ trưởng Bộ Xây dựng ban hành Thông tư công bổ vùng nước cảng
+real/217871/scan_0_0014.png
+    label: biện pháp để tổ chức, hướng dẫn thi hành Luật Ban hành văn bản quy phạm
+    model: biện pháp để tổ chức, hưởng dẫn thi hành Luật Ban hành văn bản quy phạm
+real/218946/scan_1_0074.png
+    label: - Các liên đoàn, hiệp hội thể thao quốc gia;
+    model: - Các liên đoản, hiệp hội thể thao quốc gia;
+real/218278/scan_1_0053.png
+    label: nước để tổ chức thẩm định dự thảo văn bản quy phạm pháp luật ban hành quy
+    model: nước để tổ chức thẩm định dự tháo văn bản quy phạm pháp luật ban hành quy
+real/218278/scan_2_0091.png
+    label: Riêng đối với hoạt động tiêu chuẩn, hoạt động quy chuẩn kỹ thuật thuộc lĩnh vực
+    model: Riêng đối với hoạt động tiêu chuấn, hoạt động quy chuẩn kỹ thuật thuộc lĩnh vực
+real/219588/scan_3_0093.png
+    label: Cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu,Từ đủ 02 năm
+    model: Cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu, Từ đủ 02 năm
+real/219514/scan_2_0092.png
+    label: kiểm Việt Nam;
+    model: kiếm Việt Nam;
+real/217871/scan_1_0068.png
+    label: thi hành pháp luật, Bộ Tư pháp;
+    model: thỉ hành pháp luật, Bộ Tư pháp;
+real/217871/scan_1_0071.png
+    label: - Đoàn đại biểu Quốc hội tỉnh;
+    model: - Đoản đại biểu Quốc hội tỉnh;
+real/218951/scan_1_0062.png
+    label: - Cổng TTĐT Bộ Xây dựng (để đăng tải);
+    model: - Cống TTĐT Bộ Xây dựng (để đăng tải);
+real/218320/scan_0_0021.png
+    label: Căn cứNghị định số 171/2025/NĐ-CPquy định về đào tạo, bồi dưỡng công chức;
+    model: Căn cứ Nghị định số 171/2025/NĐ-CP quy định về đào tạo, bồi dưỡng công chức;
+real/218317/scan_4_0180.png
+    label: - Công báo; Cổng Thông tin điện tử Chính phủ;
+    model: - Công báo; Cổng Thông tin điện từ Chính phủ;
+real/218946/scan_1_0062.png
+    label: - Văn phòng Quốc hội;
+    model: - Văn phỏng Quốc hội;
+real/219016/scan_4_0069.png
+    label: CƠ SỞ GIÁO DỤC MẦM NON ĐỘC LẬP 11
+    model: CƠ SỞ GIÁO DỤC MẦM NON ĐỘC LẬP1
+real/218676/scan_2_0100.png
+    label: điều của các Thông tư trong lĩnh vực quản lý ngoại hối liên quan đến phân cấp, đơn giản hóa
+    model: điều của các Thông tư trong lĩnh vực quản lý ngoại hối liên quan đến phân cấp, đơn gián hóa
+real/219261/scan_0_0023.png
+    label: Xét đề nghị của Vụ trưởng Vụ Tổ chức cán bộ và Cục trưởng Cục Lâm nghiệp1,
+    model: Xét đề nghị của Vụ trưởng Vụ Tổ chức cán bộ và Cục trưởng Cục Lâm nghiệp 1,
+real/218528/scan_3_0124.png
+    label: quy hoạch đô thị và nông thôn5 hoặc quy hoạch có tính chất kỹ thuật chuyên ngành
+    model: quy hoạch đô thị và nông thôn 5 hoặc quy hoạch có tính chất kỹ thuật chuyên ngành
+real/218259/scan_0_0022.png
+    label: giảm nghèo bền vững và phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số
+    model: giám nghèo bền vững và phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số
+real/215483/scan_1_0052.png
+    label: - Thường trực HĐND tỉnh;
+    model: - Thưởng trực HĐND tỉnh;
+real/218217/scan_5_0186.png
+    label: phủ về quản lý hoạt động thông tin đối ngoại, có hiệu lực kể từ ngày 01 tháng 7 năm 2026.
+    model: phủ về quản lý hoạt động thông tin đổi ngoại, có hiệu lực kể từ ngày 01 tháng 7 năm 2026.
+real/219588/scan_3_0118.png
+    label: a) Tham mưu văn bản hướng dẫn về kiểm dịch động vật
+    model: a) Tham mưu văn bản hướng dẫn về kiểm dịch động vật;
+real/220045/scan_0_0021.png
+    label: Căn cứ Nghị định số 70/2014/NĐ-CP của Chính phủ quy định chi tiết thi
+    model: Căn cứ Nghị định số 70/2014/NĐ-CP của Chính phủ quy định chỉ tiết thi
+real/218674/scan_4_0141.png
+    label: bản xác nhận đăng ký.
+    model: bán xác nhận đăng ký.
+real/218140/scan_3_0158.png
+    label: Hội chứng Arnold Chiari
+    model: Hội chứng Amold Chiari
+real/218282/scan_0_0023.png
+    label: hoạt động, định mức khoán chi xây dựng Thông tư, Thông tư liên tịch và một số nội
+    model: hoạt động, định mức khoán chí xây dựng Thông tư, Thông tư liên tịch và một số nội
+real/218563/scan_0_0000.png
+    label: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCHCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+    model: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+real/218282/scan_1_0059.png
+    label: DUNG CHI, ĐỊNH MỨC CHI; THÙ LAO, THUÊ KHOÁN VÀ SỬ DỤNG
+    model: DUNG CHI, ĐỊNH MỨC CHI; THỦ LAO, THUÊ KHOÁN VÀ SỬ DỤNG
+real/218323/scan_2_0095.png
+    label: bộ máy nhà nước có hiệu lực thi hành từ ngày 19/02/2025.
+    model: bộ máy nhả nước có hiệu lực thi hành từ ngảy 19/02/2025.
+real/218217/scan_5_0160.png
+    label: quan ngang bộ,19 Ủy ban nhân dân cấp tỉnh tuân thủ các quy định của pháp luật
+    model: quan ngang bộ, 19 Ủy ban nhân dân cấp tỉnh tuân thủ các quy định của pháp luật
+real/218674/scan_1_0056.png
+    label: Căn cứ Pháp lệnh Ngoại hối số 28/2005/PL-UBTVQH11 được sửa đổi, bổ sung bởi
+    model: Căn cứ Pháp lệnh Ngoại hối số 28/2005/PL-UBTVQH11 được sửa đối, bổ sung bởi
+real/219578/scan_2_0081.png
+    label: công nghệ từ lãnh thổ Việt Nam qua biên giới ra nước ngoài.
+    model: công nghệ từ lãnh thố Việt Nam qua biên giới ra nước ngoài.
+real/219690/scan_1_0044.png
+    label: l) Luật sửa đổi, bổ sung một số điều của Luật Thuế xuất khẩu, thuế nhập khẩu;
+    model: l) Luật sửa đổi, bổ sung một số điều của Luật Thuế xuất khấu, thuế nhập khẩu;
+real/218278/scan_4_0156.png
+    label: kế hoạch xây dựng tiêu chuẩn quốc gia, kế hoạch xây dựng quy chuẩn kỹ thuật;
+    model: kế hoạch xây dựng tiêu chuẩn quốc gia, kế hoạch xây dựng quy chuấn kỹ thuật;
+real/218528/scan_3_0135.png
+    label: b) Thông tin chi tiết: Các văn bản của cơ quan nhà nước có thẩm quyền, kết
+    model: b) Thông tin chỉ tiết: Các văn bản của cơ quan nhà nước có thẩm quyền, kết
+real/218571/scan_5_0186.png
+    label: 2. Giấy xác nhận khuyết tật hình chữ nhật, khổ 66 mm x 98 mm, nền màu ểẩế
+    model: 2. Giấy xác nhận khuyết tật hình chữ nhật, khổ 66 mm x 98 mm, nền màu
+real/219578/scan_1_0049.png
+    label: 2.2(được bãi bỏ)
+    model: 2. 2 (được bãi bỏ)
+real/215480/scan_1_0056.png
+    label: - Cổng thông tin điện tử Chính phủ;
+    model: - Cổng thông tin điện tử Chính phú;
+real/218932/scan_0_0033.png
+    label: ngạch xuất khẩu thủy sản đạt hơn 1,1 tỷ USD; công tác cải cách hành chính,
+    model: ngạch xuất khấu thủy sản đạt hơn 1,1 tỷ USD; công tác cải cách hành chính,
+real/218281/scan_1_0054.png
+    label: Việt Nam hoặc Cảng vụ đường thủy nội địa trực thuộc Sở Xây dựng hoặc cơ quan
+    model: Việt Nam hoặc Cảng vụ đường thùy nội địa trực thuộc Sở Xây dựng hoặc cơ quan
+real/218443/scan_3_0115.png
+    label: theo mẫu 1a quy định tại Phụ lục V ban hành kèm theo Thông tư này.
+    model: theo mẫu la quy định tại Phụ lục V ban hành kèm theo Thông tư này.
+real/219749/scan_5_0235.png
+    label: 04/2026/TT-BKHCN, có hiệu lực kể từ ngày 15 tháng 4 năm 2026.
+    model: 04/2026/TT-BKHCN, có hiệu lực kể tử ngày 15 tháng 4 năm 2026.
+real/218278/scan_1_0050.png
+    label: quyết toán kinh phí ngân sách nhà nước để tổ chức thẩm định dự thảo văn bản
+    model: quyết toán kinh phí ngân sách nhà nước để tổ chức thẩm định dự tháo văn bản
+real/218281/scan_2_0086.png
+    label: vào cảng); thời gian vào, rời cảng; danh sách thuyền viên, người lái; danh sách
+    model: vào cảng); thời gian vào, rời cáng; danh sách thuyền viên, người lái; danh sách
+real/220052/scan_4_0147.png
+    label: quyền;
+    model: quyển;
+real/218321/scan_2_0110.png
+    label: với dịch vụ KT1 và dịch vụ KT1 theo độ mật; 03 ngày đối với dịch vụ KT1 Hỏa tốc;
+    model: với dịch vụ KT1 và dịch vụ KT1 theo độ mật; 03 ngày đối với dịch vụ KT1 Hóa tốc;
+real/217871/scan_0_0018.png
+    label: Ủy ban nhân dân xã, phường, đặc khu thuộc tỉnh, thành phố trực thuộc
+    model: Ủy ban nhân dân xã, phường, đặc khu thuộc tính, thành phố trực thuộc
+real/218323/scan_3_0097.png
+    label: KÈM THEO THÔNG TƯ7
+    model: KỀM THEO THÔNG TƯ7
+real/220367/scan_0_0012.png
+    label: số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Ban hành văn bản quy
+    model: số điều và biện pháp để tổ chức, hưởng dẫn thi hành Luật Ban hành văn bản quy
+real/219066/scan_0_0029.png
+    label: Bộ Nội vụ chịu trách nhiệm toàn diện về nội dung hồ sơ Đề án, các dự thảo
+    model: Bộ Nội vụ chịu trách nhiệm toàn diện về nội dung hồ sơ Đề án, các dự tháo
+real/218326/scan_2_0092.png
+    label: Bến sử dụng phà một lưỡi khi tham gia vào hoạt động vận tải chở hành khách
+    model: Bến sử dụng phà một lưỡi khi tham gia vào hoạt động vận tái chở hành khách
+real/215480/scan_1_0051.png
+    label: - Lãnh đạo UBND tỉnh;
+    model: - Lãnh đạo UBND tính;
+real/219525/scan_1_0053.png
+    label: xét khen thưởng (trừ trường hợp nghỉ thai sản theo quy định của pháp luật).
+    model: xét khen thường (trừ trường hợp nghỉ thai sản theo quy định của pháp luật).
+real/219690/scan_4_0116.png
+    label: trì thẩm tra
+    model: tri thẩm tra
+real/218472/scan_2_0068.png
+    label: là 135 o, chiều dài 55 mm, chiều cao 35 mm; nền màu xanh lam đậm; ở giữa có
+    model: là 135 3, chiều dài 55 mm, chiều cao 35 mm; nền màu xanh lam đậm; ở giữa có
+real/218259/scan_4_0169.png
+    label: PHÁT TRIỂN CƠ SỞ HẠ TẦNG VÙNG NGUYÊN LIỆU TẬP TRUNG;
+    model: PHÁT TRIỂN CƠ SỞ HẠ TẦNG VùNG NGUYÊN LIỆU TẬP TRUNG;
+real/217274/scan_1_0065.png
+    label: 2026.
+    model: /2026.
+real/218323/scan_2_0075.png
+    label: Chánh Văn phòng Bộ, 4 , Vụ trưởng các Vụ, Cục trưởng Cục Đường bộ
+    model: Chánh Văn phòng Bộ, 4, Vụ trưởng các Vụ, Cục trưởng Cục Đường bộ
+real/218281/scan_0_0015.png
+    label: chuyên ngành tại cảng thủy nội địa, bến thủy nội địa, khu neo đậu và quản lý hoạt
+    model: chuyên ngành tại cáng thủy nội địa, bến thủy nội địa, khu neo đậu và quản lý hoạt
+real/219624/scan_0_0025.png
+    label: Quốc hội, ý kiến thẩm tra sơ bộ của Ủy ban Kinh tế và Tài chính của Quốc hội
+    model: Quốc hội, ý kiến thẩm tra sơ bộ của Ủy ban Kinh tế và Tải chính của Quốc hội
+real/218140/scan_2_0093.png
+    label: - Văn phòng Tổng Bí thư;
+    model: - Văn phòng Tổng Bí thư,
+real/218549/scan_5_0124.png
+    label: trong trường hợp hoàn trả vốn góp cho thành viên dẫn đến mức vốn điều lệ thấp
+    model: trong trường hợp hoàn trà vốn góp cho thành viên dẫn đến mức vốn điều lệ thấp
+real/220229/scan_2_0071.png
+    label: - UBND các tỉnh, thành phố trực thuộc Trung ương;
+    model: - UBND các tinh, thành phố trực thuộc Trung ương;
+real/218278/scan_1_0044.png
+    label: triển, trong lĩnh vực khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số cho
+    model: triển, trong lĩnh vực khoa học, công nghệ, đổi mới sáng tạo và chuyến đổi số cho
+real/218472/scan_4_0149.png
+    label: cho nam được thể hiện tại hình 7 Phụ lục II ban hành kèm theo Thông tư này.
+    model: cho nam được thế hiện tại hình 7 Phụ lục II ban hành kèm theo Thông tư này.
+real/218443/scan_3_0111.png
+    label: VẬN CHUYỂN RA KHỎI ĐỊA BÀN CẤP TỈNH
+    model: VẬN CHUYỂN RA KHỏI ĐỊA BÀN CẤP TỈNH
+real/218443/scan_0_0024.png
+    label: Căn cứ Luật Thú y số 79/2015/QH13 được sửa đổi, bổ sung bởi Luật số 146/2025/QH15;
+    model: Căn cử Luật Thú y số 79/2015/QH13 được sửa đổi, bổ sung bởi Luật số 146/2025/QH15;
+real/218528/scan_4_0152.png
+    label: xây dựng; chủ đầu tư (chủ hộ gia đình đối với nhà ở riêng lẻ); quy mô đầu tư xây
+    model: xây dựng; chủ đầu tư (chủ hộ gia đình đối với nhà ở riêng lé); quy mô đầu tư xây
+real/218317/scan_4_0181.png
+    label: - Các Vụ, Cục, Văn phòng Bộ - Bộ Y tế;
+    model: - Các Vụ, Cục, Văn phỏng Bộ - Bộ Y tế;
+real/218321/scan_1_0072.png
+    label: a)Tên của dịch vụ;
+    model: a) Tên của dịch vụ;
+real/219127/scan_0_0032.png
+    label: Căn cứ Nghị quyết số 189/2025/QH15 ngày 19 tháng 02 năm 2025 về một số cơ chế,
+    model: Căn cứ Nghị quyết số 189/2025/QH15 ngày 19 tháng 02 năm 2025 về một số cơ chế;
+real/218140/scan_3_0151.png
+    label: Bệnh não úng thủy bẩm sinh
+    model: Bệnh não ủng thủy bẩm sinh
+real/219881/scan_1_0061.png
+    label: khí năm 1993 đã được sửa đổi, bổ sung một số điều theo Luật số 19/2000/QH10 và Luật số
+    model: khi năm 1993 đã được sửa đổi, bổ sung một số điều theo Luật số 19/2000/QH10 và Luật số
+real/215478/scan_1_0061.png
+    label: TC_VP7_Q_161
+    model: TC VP7 Q 161
+real/219944/scan_1_0063.png
+    label: Căn cứ Luật Đầu tư ngày 17 tháng 6 năm 2020;
+    model: Căn cử Luật Đầu tư ngày 17 tháng 6 năm 2020;
+real/219261/scan_1_0049.png
+    label: - Cổng thông tin điện tử Chính phủ (để đăng tải);
+    model: - Cổng thông tin điện tứ Chính phủ (để đăng tải);
+real/219016/scan_4_0067.png
+    label: Điều 7. 9 (được bãi bỏ)
+    model: Điều 7.9 (được bãi bỏ)
+real/218323/scan_0_0029.png
+    label: quản lý, bảo dưỡng thường xuyên đường bộ 1
+    model: quản lý, bảo dưỡng thường xuyên đường bộ1
+real/219588/scan_3_0110.png
+    label: hành chính và áp dụng biện pháp khắc phục hậu quả Từ đủ 03 năm ế
+    model: hành chính và áp dụng biện pháp khắc phục hậu quả Từ đủ 03 năm
+real/219770/scan_5_0159.png
+    label: A. DANH MỤC CÁC TỪ VIẾT TẮT2
+    model: A. DANH MỤC CÁC TỪ VIẾT TẤT
+real/218259/scan_4_0149.png
+    label: đ) Đánh giá rủi ro thiên tai, sơ họa bản đồ rủi ro thiên tai, diễn tập phòng,
+    model: đ) Đánh giá rùi ro thiên tai, sơ họa bản đồ rủi ro thiên tai, diễn tập phòng,
+real/218667/scan_3_0112.png
+    label: trong đó có yêu cầu bảo hộ kiểu dáng công nghiệp tại bất kỳ thành viên nào của Thỏa
+    model: trong đó có yêu cầu bảo hộ kiểu dáng công nghiệp tại bất kỷ thành viên nào của Thỏa
+
+CER 0.09% (96/109268 chữ), sai 84/2000 dòng, 102 ms mỗi dòng trên CUDA:0

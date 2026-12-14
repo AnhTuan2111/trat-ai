@@ -1,0 +1,50 @@
+data/test/00004.png
+    label: Số: 1730/TTr-HĐND
+    model: Số: 1730/T Tr-HĐND
+data/test/00012.png
+    label: - Như Điều 3;
+    model: - Như Điều 5;
+data/test/00021.png
+    label: Lê Ngọc Ánh
+    model: 10 Ngọc Ánh
+data/test/00045.png
+    label: Về việc tổng kết quy chế văn thư lưu trữ
+    model: Về việc tông kết quy chế văn thư lưu trữ
+data/test/00054.png
+    label: Điều 5. Thẩm định quy trình xử lý văn bản đến
+    model: Điều 5. Thẩm đình quy trình xử lý văn bản đến
+data/test/00063.png
+    label: Điều 1. Triển khai dự toán kinh phí thường xuyên
+    model: Điều 1. Triển khai dự toán kinh phị thường xuyên
+data/test/00064.png
+    label: Nguyễn Đức Thắng
+    model: Nguyễn Đức Tháng
+data/test/00087.png
+    label: Quảng Ngãi, ngày 26 tháng 06 năm 2026
+    model: Quảng Ngài ngày 26 tháng 06 năm 2026
+data/test/00089.png
+    label: Điều 4. Tổng kết đề án chuyển đổi số
+    model: Điều 4, Tổng kết đề án chuyển đổi số
+data/test/00091.png
+    label: Điều 7. Điều chỉnh kế hoạch sử dụng ngân sách
+    model: Điều 7. Điều chính kể hoạch sử dụng ngân sách
+data/test/00093.png
+    label: Điều 4. Thẩm định dự toán kinh phí thường xuyên
+    model: Điều 4. Thẩm đinh dự toán kinh phí thường xuyên
+data/test/00100.png
+    label: Võ Thanh Trường
+    model: Về Thanh Trường
+data/test/00106.png
+    label: Điều 2. Ban hành danh mục hồ sơ lưu trữ
+    model: Điều 2. Ban hành danh mục kổ sơ lưu trữ
+data/test/00107.png
+    label: Về việc ban hành danh mục hồ sơ lưu trữ
+    model: Về việc ban hành danh mục hồ sơ hưu trữ
+data/test/00115.png
+    label: Số: 2876/QĐ-VPUBND
+    model: Số, 2876/QĐ-VPUBND
+data/test/00164.png
+    label: Số: 410/TB-UBND
+    model: Sối 410/TB-UBND
+
+CER 0.37% (20/5338 chữ), sai 16/200 dòng, 53 ms mỗi dòng trên CUDA:0

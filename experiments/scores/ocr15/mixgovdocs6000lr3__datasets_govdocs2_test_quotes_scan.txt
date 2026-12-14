@@ -1,0 +1,1475 @@
+real/218323/scan_0_0032.png
+    label: "Căn cứ Luật Đường bộ số 35/2024/QH15;
+    model: 1 Căn cứ Luật Đường bộ số 35/2024/QH15;
+real/218323/scan_1_0070.png
+    label: Giao thông vận tải ban hành định mức quản lý, bảo dưỡng thường xuyên đường bộ.".
+    model: Giao thông vận tải ban hành định mức quản lý, bảo dường thường xuyên đường bộ.".
+real/218323/scan_2_0091.png
+    label: Thông tư có hiệu lực kể từ ngày 15 tháng 01 năm 2025.".
+    model: Thông tư có hiệu lực kế từ ngày 15 tháng 01 năm 2025. 7.
+real/218323/scan_2_0094.png
+    label: "Điều 2. Điều khoản chuyển tiếp
+    model: - Điều 2. Điều khoản chuyển tiếp
+real/218323/scan_2_0097.png
+    label: hồ sơ dự thầu, hồ sơ đề xuất và các quy định của Hợp đồng."
+    model: hồ sơ dự thẩu, hồ sơ đề xuất và các quy định của Hợp đồng. "
+real/218323/scan_2_0098.png
+    label: 4 Bãi bỏ cụm từ "Chánh Thanh tra Bộ" theo quy định tại Nghị quyết 190/2025/QH15 ngày 19/02/2025 của
+    model: 4 Bãi bỏ cụm từ "Chánh Thanh tra Bộ " theo quy định tại Nghị quyết 190/2025/QH15 ngày 19/02/2025 của
+real/218323/scan_2_0100.png
+    label: 5 Bãi bỏ cụm từ "Cục trưởng Cục Đường cao tốc Việt Nam" theo quy định tại Nghị quyết 190/2025/QH15
+    model: 4 Bãi bỏ cụm từ "Cục trưởng Cục Đường cao tốc Việt Nam 1 theo quy định tại Nghị quyết 190/2025/QH15
+real/218323/scan_2_0102.png
+    label: 6 Thay thế cụm từ "Bộ Giao thông vận tải" bằng Cụm từ "Bộ Xây dựng" theo quy định tại Nghị quyết
+    model: 6 Thay thế cụm từ "Bộ Giao thóng vận tải " bằng Cụm tử "Bộ Xây dựng " theo quy định tại Nghị quyết
+real/218326/scan_1_0043.png
+    label: quan đến quản lý, khai thác, sử dụng, bảo trì và bảo vệ đường bộ".
+    model: quan đến quản lý. khai thác, sử dụng, bảo trì và bảo vệ đường bộ 1
+real/218326/scan_1_0046.png
+    label: "Căn cứ Luật Đường bộ số 35/2024/QH15;
+    model: - Căn cử Luật Đường bộ số 35/2024/QH15;
+real/218328/scan_1_0041.png
+    label: "Căn cứ Luật Đường bộ số 35/2024/QH15;
+    model: : Căn cứ Luật Đưởng bộ số 35/2024/QH15;
+real/218328/scan_1_0056.png
+    label: sử dụng phà một lưỡi chở hành khách và xe ô tô"
+    model: sử dụng phà một lưỡi chở hành khách và xe ỏ tô"
+real/218328/scan_2_0088.png
+    label: ra phải được đáp ứng về nguồn nhân lực, vật lực theo phương châm bốn tại chỗ "chỉ
+    model: ra phải được đáp ứng về nguồn nhân lực, vật lực theo phương châm bốn tại chỗ "chi
+real/218360/scan_0_0027.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: -Căn cứ Luật Tổ chức Chỉnh phủ số 63/2025/QH15;
+real/218360/scan_2_0101.png
+    label: 2 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 2 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_2_0104.png
+    label: 3 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 3 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_2_0107.png
+    label: 4 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 4 Cụm từ "Nông nghiệp và Phát triển nông thôn 3 được thay thế bằng cụm từ "Nông
+real/218360/scan_2_0110.png
+    label: 5 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 5 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_2_0113.png
+    label: 6 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 6 Cụm tử "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_3_0148.png
+    label: 8 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 3 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_3_0151.png
+    label: 9 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 9 Cụm từ "Nông nghiệp và Phát triển nông thôn 3 được thay thế bằng cụm từ "Nông
+real/218360/scan_4_0186.png
+    label: 10 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 10 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_4_0189.png
+    label: 11 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 11 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_5_0209.png
+    label: 12 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 12 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_5_0212.png
+    label: 13 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 13 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_5_0218.png
+    label: 15 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 15 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_5_0221.png
+    label: 16 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 16 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_5_0224.png
+    label: 17 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 17 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218360/scan_5_0227.png
+    label: 18 Cụm từ "Nông nghiệp và Phát triển nông thôn" được thay thế bằng cụm từ "Nông
+    model: 18 Cụm từ "Nông nghiệp và Phát triển nông thôn7 được thay thế bằng cụm từ "Nông
+real/218442/scan_1_0058.png
+    label: quan đến quản lý, khai thác, sử dụng, bảo trì và bảo vệ đường bộ.".
+    model: quan đến quản lý, khai thác, sử dụng, bảo trì và bảo vệ đưởng bộ. 7.
+real/218443/scan_0_0022.png
+    label: "Căn cứ Luật An toàn thực phẩm số 55/2010/QH12;
+    model: - Căn cử Luật An toàn thực phẩm số 55/2010/QH12;
+real/218458/scan_1_0061.png
+    label: chức nước ngoài khác có hoạt động ngân hàng."
+    model: chức nước ngoài khác có hoạt động ngân hàng. "
+real/218458/scan_1_0066.png
+    label: "Căn cứ Luật Ngân hàng Nhà nước Việt Nam số 46/2010/QH12;
+    model: C Căn cứ Luật Ngân hàng Nhà nước Việt Nam số 46/2010/QH12;
+real/218458/scan_1_0075.png
+    label: thành lập và hoạt động ngân hàng"
+    model: thành lập và hoạt động ngân hàng "
+real/218458/scan_3_0142.png
+    label: 4 Cụm từ "Ngân hàng Nhà nước chi nhánh tỉnh, thành phố trực thuộc Trung ương" được
+    model: 4 Cụm tử "Ngân hàng Nhà nước chi nhánh tỉnh, thành phố trực thuộc Trung ương7 được
+real/218458/scan_3_0143.png
+    label: thay bằng cụm từ "Ngân hàng Nhà nước chi nhánh Khu vực" theo quy định tại Điều 2 của
+    model: thay bằng cụm từ "Ngân hàng Nhà nước chi nhánh Khu vực7 theo quy định tại Điều 2 của
+real/218460/scan_1_0064.png
+    label: thành lập và hoạt động ngân hàng"
+    model: thành lập và hoạt động ngân hàng 1
+real/218466/scan_1_0057.png
+    label: ngân hàng."
+    model: ngân hàng. "
+real/218466/scan_1_0071.png
+    label: thành lập và hoạt động ngân hàng"
+    model: thành lập và hoạt động ngân hàng "
+real/218466/scan_4_0178.png
+    label: 4 Cụm từ "hoặc nộp trực tuyến qua Cổng dịch vụ công quốc gia hoặc qua Cổng dịch vụ
+    model: 4 Cụm từ "hoặc nộp trực tuyển qua Cổng dịch vụ công quốc gia hoặc qua Cổng dịch vụ
+real/218466/scan_4_0179.png
+    label: công Ngân hàng Nhà nước (nếu có)" được bổ sung theo quy định tại điểm a khoản 2 Điều 2 của
+    model: công Ngân hàng Nhà nước (nếu có) được bổ sung theo quy định tại điểm a khoản 2 Điều 2 của
+real/218466/scan_4_0184.png
+    label: 5 Cụm từ "hoặc nộp trực tuyến qua Cổng dịch vụ công quốc gia hoặc qua Cổng dịch vụ
+    model: - Cụm từ "hoặc nộp trực tuyển qua Cổng dịch vụ công quốc gia hoặc qua Cổng dịch vụ
+real/218466/scan_4_0185.png
+    label: công Ngân hàng Nhà nước (nếu có)" được bổ sung theo quy định tại điểm a khoản 2 Điều 2 của
+    model: công Ngân hàng Nhà nước (nếu có) được bổ sung theo quy định tại điểm a khoản 2 Điều 2 của
+real/218466/scan_5_0210.png
+    label: thành lập và tên dự kiến tổ chức tín dụng phi ngân hàng".
+    model: thành lập và tên dự kiến tổ chức tín dụng phi ngân hàng7.
+real/218491/scan_0_0031.png
+    label: Chính phủ ban hành Nghị định quy định chi tiết một số điều của Luật Giá.".
+    model: Chính phủ ban hành Nghị định quy định chi tiết một số điều của Luật Giá. 1.
+real/218494/scan_0_0021.png
+    label: "Căn cứ Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015;
+    model: - Căn cử Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015;
+real/218494/scan_0_0025.png
+    label: Theo đề nghị của Bộ trưởng Bộ Xây dựng;".
+    model: Theo đề nghị của Bộ trưởng Bộ Xây dựng; 7;
+real/218494/scan_0_0032.png
+    label: Theo đề nghị của Bộ trưởng Bộ Tài nguyên và Môi trường;".
+    model: Theo đề nghị của Bộ trưởng Bộ Tài nguyên và Môi trường; 7
+real/218494/scan_1_0073.png
+    label: Theo đề nghị của Bộ trưởng Bộ Tài chính;".
+    model: Theo đề nghị của Bộ trưởng Bộ Tài chính; ;
+real/218528/scan_0_0032.png
+    label: 2 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 1 Cụm từ "quy hoạch xây dựng7 được thay thế bằng cụm tử "quy hoạch đô thị và nông thôn 7 theo quy
+real/218528/scan_1_0069.png
+    label: 3 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 4 Cụm từ "quy hoạch xây dựng 1 được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn 7 theo quy
+real/218528/scan_3_0140.png
+    label: 5 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 5 Cụm từ "quy hoạch xây dựng 1 được thay thế bằng cụm tử "quy hoạch đô thị và nông thôn 7 theo quy
+real/218528/scan_4_0176.png
+    label: 6 Cụm từ "đồ án quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo
+    model: 4 Cụm tử "đồ ản quy hoạch xây dựng 1 được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo
+real/218528/scan_5_0214.png
+    label: 7 Cụm từ "quy hoạch xây dựng" được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+    model: 7 Cụm từ "quy hoạch xây dựng7 được thay thế bằng cụm từ "quy hoạch đô thị và nông thôn" theo quy
+real/218530/scan_1_0066.png
+    label: xây dựng."
+    model: xây dựng, "
+real/218530/scan_5_0174.png
+    label: "Điều 5. Hiệu lực thi hành
+    model: - Điều 5. Hiệu lực thí hành
+real/218530/scan_5_0177.png
+    label: thực hiện theo hợp đồng đã ký./."
+    model: thực hiện theo hợp đồng đã ký./.
+real/218549/scan_1_0066.png
+    label: đơn giản hóa thủ tục hành chính."
+    model: đơn giản hóa thủ tục hành chính. "
+real/218571/scan_0_0027.png
+    label: "Căn cứ Luật Cư trú ngày 13 tháng 11 năm 2020;
+    model: -Căn cử Luật Cư trủ ngày 13 tháng 11 năm 2020;
+real/218571/scan_1_0056.png
+    label: tật do Hội đồng xác định mức độ khuyết tật thực hiện."
+    model: tật do Hội đổng xác định mức độ khuyết tật thực hiện. "
+real/218571/scan_3_0117.png
+    label: với trẻ em dưới 6 tuổi" theo Mẫu số 02 ban hành kèm theo Thông tư này để xác
+    model: với trẻ em dưới 6 tuổi7 theo Mẫu số 02 ban hành kèm theo Thông tư này để xác
+real/218571/scan_3_0124.png
+    label: tật và sử dụng "Phiếu xác định mức độ khuyết tật đối với người từ đủ 6 tuổi trở
+    model: tật và sử dụng -Phiếu xác định mức độ khuyết tật đối với người từ đủ 6 tuổi trở
+real/218571/scan_3_0125.png
+    label: lên" theo Mẫu số 03 ban hành kèm theo Thông tư này để xác định dạng khuyết tật
+    model: lên 3 theo Mẫu số 03 ban hành kèm theo Thông tư này để xác định dạng khuyết tật
+real/218574/scan_0_0029.png
+    label: lĩnh vực thủy sản."
+    model: lĩnh vực thủy sản. "
+real/218574/scan_1_0063.png
+    label: "Căn cứ Luật Thủy sản số 18/2017/QH14 được sửa đổi, bổ sung bởi Luật số 31/2024/QH15, Luật số
+    model: CCn cứ Luật Thủy sản số 18/2017/QH14 được sửa đổi, bổ sung bởi Luật số 31/2024/QH15, Luật số
+real/218574/scan_3_0110.png
+    label: "đ) 9 Cục Thủy sản và Kiểm ngư trả Giấy phép nhập khẩu thủy sản sống
+    model: ởđ)9 Cục Thủy sản và Kiểm ngư trả Giấy phép nhập khẩu thủy sản sống
+real/218574/scan_3_0115.png
+    label: 5 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư" theo quy định
+    model: 5 Cụm tử Tổng cục Thủy sản đ ợc thay thế bằng cụm từ "Cục Thủy sản và Kiếm ngư theo quy định
+real/218574/scan_3_0119.png
+    label: 6 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư" theo quy định
+    model: 6 Cụm từ Tổng cục Thủy sản 1 được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư7 theo quy định
+real/218574/scan_3_0123.png
+    label: 7 Cụm từ "30 ngày" được thay thế bằng cụm từ "28 ngày" theo quy định tại khoản 3 Điều 3 Thông tư số
+    model: 7 Cụn từ 33 ngày 1 được thay thế bằng cụm từ "28 ngày7 theo quy định tại khoản 3 Điều 3 Thông tư số
+real/218574/scan_3_0126.png
+    label: 8 Cụm từ "Tổng cục Thủy sản" được thay thế bằng cụm từ "Cục Thủy sản và Kiểm ngư" theo quy định
+    model: 8 Cụm từ Tổng cục Thủy sản 1 được thay thế bằng cụm tử "Cục Thủy sản và Kiểm ngư theo quy định
+real/218667/scan_2_0075.png
+    label: 1.3"Người nộp đơn" thực hiện các thủ tục liên quan đến quyền sở hữu công
+    model: 1.3 " Người nộp đơn 1 thực hiện các thủ tục liên quan đến quyền sở hữu công
+real/218667/scan_2_0080.png
+    label: 2. "Thủ tục liên quan đến quyền sở hữu công nghiệp" tại Thông tư này bao gồm
+    model: 2. ởThủ tục liên quan đến quyền sở hữu công nghiệp7 tại Thông tư này bao gồm
+real/218667/scan_2_0088.png
+    label: 3. "Người khiếu nại" là tổ chức, cá nhân thực hiện việc khiếu nại liên quan đến
+    model: 3. . Người khiếu nại 1 là tổ chức, cá nhân thực hiện việc khiếu nại liên quan đến
+real/218667/scan_2_0091.png
+    label: 4. "Luật Sở hữu trí tuệ" là Luật Sở hữu trí tuệ số 50/2005/QH11 được sửa đổi,
+    model: 4. "Luật Sở hữu trí tuệ7 là Luật Sở hữu trí tuệ số 50/2005/QH11 được sửa đổi,
+real/218667/scan_2_0101.png
+    label: 7. "Hiệp ước PCT" là Hiệp ước hợp tác bằng sáng chế năm 1970, được sửa đổi
+    model: 7. HHệp ước PCT" là Hiệp ước hợp tác bằng sáng chế năm 1970, được sửa đổi
+real/218667/scan_2_0103.png
+    label: 8. "Hiệp ước Budapest" là Hiệp ước Budapest về sự công nhận quốc tế đối với
+    model: 8. .Hiệp ước Budapest7 là Hiệp ước Budapest về sự công nhận quốc tế đối với
+real/218667/scan_2_0106.png
+    label: 9. "Thỏa ước Madrid" là Thỏa ước Madrid về đăng ký quốc tế nhãn hiệu năm
+    model: 9. . Thỏa ước Madrid7 là Thỏa ước Madrid về đăng ký quốc tế nhãn hiệu năm
+real/218667/scan_2_0108.png
+    label: 10. "Nghị định thư Madrid" là Nghị định thư liên quan đến Thỏa ước Madrid
+    model: 10. -Nghị định thư Madrid" là Nghị định thư liên quan đến Thỏa ước Madrid
+real/218667/scan_3_0111.png
+    label: 11. "Thỏa ước La Hay" là Thỏa ước La Hay về đăng ký quốc tế kiểu dáng công
+    model: 11. TTóó ước La Hay7 là Thỏa ước La Hay về đăng ký quốc tế kiểu dáng công
+real/218667/scan_3_0113.png
+    label: 12. "Đơn PCT" là đơn đăng ký sáng chế nộp theo Hiệp ước PCT.
+    model: 12. "Đơn PCT" là đơn đăng kỷ sáng chế nộp theo Hiệp ước PCT.
+real/218667/scan_3_0114.png
+    label: 13. "Đơn PCT có chỉ định hoặc chọn Việt Nam" là Đơn PCT được nộp tại bất kỳ
+    model: 13. . Đơn PCT có chỉ định hoặc chọn Việt Nam7 là Đơn PCT được nộp tại bất kỳ
+real/218667/scan_3_0117.png
+    label: 14. "Đơn PCT vào giai đoạn quốc gia" là Đơn PCT có chỉ định hoặc có chọn Việt
+    model: 14. TĐơn PCT vào giai đoạn quốc gia7 là Đơn PCT có chỉ định hoặc có chọn Việt
+real/218667/scan_3_0119.png
+    label: 15. "Đơn PCT có nguồn gốc Việt Nam" là Đơn PCT được nộp từ Việt Nam,
+    model: 15. "Đơn PCT có nguồn gốc Việt Nam7 là Đơn PCT được nộp từ Việt Nam,
+real/218667/scan_3_0121.png
+    label: 16. "Đơn Madrid" là đơn đăng ký quốc tế nhãn hiệu nộp theo Thỏa ước Madrid
+    model: 16. Đơn Madrid7 là đơn đăng ký quốc tế nhãn hiệu nộp theo Thỏa ước Madrid
+real/218667/scan_3_0126.png
+    label: 18. "Đơn Madrid có chỉ định Việt Nam" là Đơn Madrid yêu cầu bảo hộ nhãn hiệu
+    model: 18. . Đơn Madrid có chỉ định Việt Nam7 là Đơn Madrid yêu cầu bảo hộ nhãn hiệu
+real/218667/scan_3_0129.png
+    label: 19. "Đơn La Hay" là đơn đăng ký quốc tế kiểu dáng công nghiệp nộp theo Thỏa
+    model: 19. ĐĐnn La Hay7 là đơn đăng ký quốc tế kiểu dáng công nghiệp nộp theo Thỏa
+real/218667/scan_3_0131.png
+    label: 20. "Đơn La Hay có chỉ định Việt Nam" là Đơn La Hay yêu cầu bảo hộ kiểu dáng
+    model: 20. - Đơn La Hay có chỉ định Việt Nam7 là Đơn La Hay yêu cầu bảo hộ kiểu dáng
+real/218667/scan_3_0134.png
+    label: 21. "Đơn La Hay có nguồn gốc Việt Nam" là Đơn La Hay được nộp từ Việt Nam,
+    model: 21. ĐĐnn La Hay có nguồn gốc Việt Nam" là Đơn La Hay được nộp từ Việt Nam,
+real/218667/scan_3_0137.png
+    label: 22. "Văn phòng quốc tế" là Văn phòng quốc tế của Tổ chức Sở hữu trí tuệ thế
+    model: 22. "Văn phòng quốc tế: là Văn phòng quốc tế của Tổ chức Sở hữu trí tuệ thế
+real/218670/scan_0_0038.png
+    label: hiện chính quyền địa phương hai cấp và phân cấp cho chính quyền địa phương".
+    model: hiện chính quyền địa phương hai cấp và phân cấp cho chính quyền địa phương "
+real/218670/scan_3_0143.png
+    label: 2 Cụm từ "Tài nguyên và Môi trường, Nông nghiệp và Phát triển nông thôn, Tài chính, Kế
+    model: 2 Cụm từ TTi nguyên và Môi trường, Nông nghiệp và Phát triển nông thôn, Tài chính, Kế
+real/218670/scan_3_0144.png
+    label: hoạch và Đầu tư" được thay thế bằng cụm từ "Nông nghiệp và Môi trường, Tài chính" theo
+    model: hoạch và Đầu tư 1 được thay thế bằng cụm từ "Nông nghiệp và Môi trường, Tài chính 1 theo
+real/218674/scan_1_0053.png
+    label: với các giao dịch vốn để thực thi phương án cắt giảm, đơn giản hóa thủ tục hành chính."
+    model: với các giao dịch vốn để thực thi phương án cắt giảm, đơn gián hóa thủ tục hành chính."
+real/218674/scan_1_0067.png
+    label: thủ tục hành chính."
+    model: thủ tục hành chính. "
+real/218674/scan_2_0082.png
+    label: người không cư trú (sau đây gọi là "Bên cho vay").
+    model: người không cư trú (sau đây gọi là "Bên cho vay3).
+real/218674/scan_2_0084.png
+    label: không cư trú (sau đây gọi là "Bên bảo lãnh").
+    model: không cư trú (sau đây gọi là "Bên bảo lãnh )).
+real/218676/scan_1_0048.png
+    label: ngoại hối nhà nước.".
+    model: ngoại hối nhà nước. 7.
+real/218676/scan_1_0053.png
+    label: "Căn cứ Luật Ngân hàng Nhà nước ngày 16 tháng 6 năm 2010;
+    model: +Căn cứ Luật Ngân hàng Nhà nước ngày 16 tháng 6 năm 2010;
+real/218676/scan_1_0066.png
+    label: Việt Nam và tổ chức tín dụng được phép hoạt động ngoại hối."
+    model: Việt Nam và tổ chức tín dụng được phép hoạt động ngoại hối. "
+real/218676/scan_2_0107.png
+    label: thủ tục hành chính."
+    model: thủ tục hành chính. "
+real/218681/scan_1_0052.png
+    label: thanh toán."
+    model: thanh toán, "
+real/218681/scan_1_0069.png
+    label: thanh toán."
+    model: thanh toán, "
+real/218683/scan_0_0023.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: - Căn cứ Luật Tổ chức Chính phủ sổ 63/2025/QH15;
+real/218683/scan_0_0028.png
+    label: quyền hạn và cơ cấu tổ chức của Ngân hàng Nhà nước Việt Nam."
+    model: quyền hạn và cơ cấu tổ chức của Ngân hàng Nhà nước Việt Nam. 1
+real/218704/scan_0_0032.png
+    label: "5. Khuyến khích các cơ sở khám bệnh, chữa bệnh tham gia các chương
+    model: 45. Khuyến khích các cơ sở khám bệnh, chữa bệnh tham gia các chương
+real/218704/scan_0_0035.png
+    label: đã được công nhận."
+    model: đã được công nhận. 1
+real/218704/scan_1_0041.png
+    label: "Kỹ thuật đánh dấu "+": Kỹ thuật sơ cứu, cấp cứu, điều dưỡng các trình độ
+    model: "Kỹ thuật đánh dấu "+:: Kỹ thuật sơ cứu, cấp cứu, điều dưỡng các trình độ
+real/218704/scan_1_0045.png
+    label: Kỹ thuật đánh dấu "*":
+    model: Kỹ thuật đánh dấu " 11
+real/218704/scan_1_0053.png
+    label: kỹ thuật có dấu "*" và chịu trách nhiệm về quyết định của mình. Thời gian cho
+    model: kỹ thuật có dấu ưới và chịu trách nhiệm về quyết định của mình. Thời gian cho
+real/218704/scan_1_0054.png
+    label: phép thực hiện kỹ thuật tối đa đến hết ngày 31 tháng 12 năm 2029."
+    model: phép thực hiện kỹ thuật tối đa đến hết ngày 31 tháng 12 năm 2029.7
+real/218704/scan_1_0055.png
+    label: "Điều 34. Hồ sơ khám sức khỏe
+    model: - Điều 34. Hồ sơ khám sức khỏe
+real/218704/scan_2_0073.png
+    label: Khám bệnh, chữa bệnh số 15/2023/QH15."
+    model: Khám bệnh, chữa bệnh số 15/2023/QH15.7
+real/218704/scan_2_0074.png
+    label: "Điều 36. Nội dung khám sức khỏe
+    model: - Điều 36. Nội dung khám sức khỏe
+real/218704/scan_3_0109.png
+    label: "1. Ban hành kèm theo Thông tư này:
+    model: +1. Ban hành kèm theo Thông tư này:
+real/218704/scan_3_0113.png
+    label: ban hành kèm theo Thông tư này được thực hiện từ ngày 01 tháng 01 năm 2028."
+    model: ban hành kèm theo Thông tư này được thực hiện từ ngày 01 tháng 01 năm 2028.7
+real/218704/scan_3_0114.png
+    label: "3. Cơ sở khám bệnh, chữa bệnh đã được cơ quan nhà nước có thẩm quyền
+    model: ở3. Cơ sở khám bệnh, chữa bệnh đã được cơ quan nhà nước có thẩm quyền
+real/218704/scan_3_0136.png
+    label: kỹ thuật đó của Thông tư số 21/2017/TT-BYT)."
+    model: kỹ thuật đó của Thông tư số 21/2017/TT-BYT).7
+real/218704/scan_4_0138.png
+    label: "Điều 5. Tổ chức thực hiện
+    model: - Điều 5. Tổ chức thực hiện
+real/218704/scan_4_0157.png
+    label: lục số 02 ban hành kèm theo Thông tư này từ ngày 01 tháng 01 năm 2028."
+    model: lục số 02 ban hành kèm theo Thông tư này từ ngày 01 tháng 01 năm 2028.7
+real/218704/scan_4_0158.png
+    label: 4. Bãi bỏ cụm từ "Danh mục kỹ thuật thực hiện đến ngày 30/6/2026" tại
+    model: 4. Bãi bỏ cụm từ "Danh mục kỹ thuật thực hiện đến ngày 30/6/2026 1 tại
+real/218704/scan_4_0160.png
+    label: 5. Bãi bỏ cụm từ "Danh mục kỹ thuật thực hiện từ ngày 01/7/2026" tại
+    model: 5. Bãi bỏ cụm từ ởDanh mục kỹ thuật thực hiện từ ngày 01/7/20267 tại
+real/218704/scan_4_0164.png
+    label: Bổ sung mục "3. Khám mắt" tại Phần II Phụ lục số 03.
+    model: Bổ sung mục "3. Khám mắt 3 tại Phần II Phụ lục số 03.
+real/218732/scan_1_0063.png
+    label: ứng dịch vụ ngoại hối của các tổ chức không phải là tổ chức tín dụng."
+    model: ứng dịch vụ ngoại hối của các tổ chức không phải là tổ chức tín dụng. "
+real/218888/scan_1_0046.png
+    label: kiểm xe cơ giới theo quy định tại điểm này.".
+    model: kiểm xe cơ giới theo quy định tại điểm này.7.
+real/218888/scan_1_0048.png
+    label: "c) Kết quả đánh giá phù hợp với Quy chuẩn kỹ thuật quốc gia về cơ sở vật
+    model: ăc) Kết quả đánh giá phù hợp với Quy chuẩn kỹ thuật quốc gia về cơ sở vật
+real/218888/scan_1_0052.png
+    label: "5. Kết quả đánh giá phù hợp với Quy chuẩn kỹ thuật quốc gia về cơ sở vật
+    model: 45. Kết quả đánh giá phù hợp với Quy chuẩn kỹ thuật quốc gia về cơ sở vật
+real/218888/scan_1_0057.png
+    label: "3. Kiểm tra xác nhận thực tế
+    model: 6.3. Kiểm tra xác nhận thực tế
+real/218888/scan_2_0076.png
+    label: quy định tại Phụ lục X ban hành kèm theo Thông tư này.".
+    model: quy định tại Phụ lục X ban hành kèm theo Thông tư này.7.
+real/218888/scan_2_0077.png
+    label: "e) Kết quả đánh giá phù hợp với Quy chuẩn kỹ thuật quốc gia về cơ sở vật
+    model: +e) Kết quả đánh giá phù hợp với Quy chuẩn kỹ thuật quốc gia về cơ sở vật
+real/218888/scan_2_0085.png
+    label: "3. Công bố trên trang thông tin điện tử của Cục Đăng kiểm Việt Nam danh
+    model: 53. Công bố trên trang thông tin điện tử của Cục Đăng kiểm Việt Nam danh
+real/218888/scan_2_0087.png
+    label: định của pháp luật về chất lượng sản phẩm, hàng hóa.".
+    model: định của pháp luật về chất lượng sản phẩm, hàng hóa.7.
+real/218888/scan_2_0088.png
+    label: "4. Cấp quyền khai thác thử nghiệm các phần mềm do Cục Đăng kiểm Việt
+    model: +4. Cấp quyền khai thác thử nghiệm các phần mềm do Cục Đăng kiểm Việt
+real/218888/scan_2_0091.png
+    label: "3. Công bố trên trang thông tin điện tử của Sở Xây dựng danh sách các cơ
+    model: 43. Công bố trên trang thông tin điện tử của Sở Xây dựng danh sách các cơ
+real/218888/scan_2_0094.png
+    label: hoạt động thuộc phạm vi quản lý của địa phương.".
+    model: hoạt động thuộc phạm vi quản lý của địa phương.7.
+real/218888/scan_3_0095.png
+    label: "Điều 16a. Trách nhiệm của tổ chức thành lập cơ sở đăng kiểm
+    model: + Điều 16a. Trách nhiệm của tổ chức thành lập cơ sở đăng kiểm
+real/218888/scan_3_0103.png
+    label: thời gian vận hành thử toàn bộ hệ thống kiểm định của cơ sở đăng kiểm.".
+    model: thời gian vận hành thử toàn bộ hệ thống kiểm định của cơ sở đăng kiểm.7.
+real/218888/scan_3_0104.png
+    label: Điều 9. Thay thế cụm từ "kiểm tra, đánh giá" bằng cụm từ "kiểm tra
+    model: Điều 9. Thay thế cụm từ +kiểm tra, đánh giá5 bằng cụm từ +kiểm tra
+real/218888/scan_3_0105.png
+    label: xác nhận" tại khoản 2, khoản 3, khoản 4, khoản 5, khoản 6 Điều 4; tại khoản
+    model: xác nhận 3 tại khoản 2, khoản 3, khoản 4, khoản 5, khoản 6 Điều 4; tại khoản
+real/218888/scan_3_0107.png
+    label: Điều 10. Thay thế cụm từ "Kết quả đánh giá, chứng nhận cơ sở đăng
+    model: Điều 10. Thay thế cụm từ +Kết quả đánh giá, chứng nhận cơ sở đăng
+real/218888/scan_3_0110.png
+    label: tô, xe gắn máy" bằng cụm từ "Kết quả đánh giá phù hợp với Quy chuẩn kỹ
+    model: tô, xe gắn máy" bằng cụm từ +Kết quả đánh giá phù hợp với Quy chuẩn kỹ
+real/218888/scan_3_0112.png
+    label: cơ sở kiểm định khí thải xe mô tô, xe gắn máy QCVN 103:2024/BGTVT" tại
+    model: cơ sở kiểm định khí thải xe mô tô, xe gắn máy QCVN 103:2024/BGTVT7 tại
+real/218888/scan_3_0126.png
+    label: "Điều 1. Phạm vi điều chỉnh
+    model: - Điều 1. Phạm vi điều chỉnh
+real/218888/scan_3_0127.png
+    label: Thông tư quy định về phân loại phương tiện giao thông đường bộ.".
+    model: Thông tư quy định về phân loại phương tiện giao thông đường bộ.7.
+real/218888/scan_3_0129.png
+    label: "Điều 2. Đối tượng áp dụng
+    model: - Điều 2. Đối tượng áp dụng
+real/218888/scan_4_0131.png
+    label: loại phương tiện giao thông đường bộ.".
+    model: loại phương tiện giao thông đường bộ. ..
+real/218888/scan_4_0133.png
+    label: "Điều 3. Giải thích từ ngữ
+    model: - Điều 3. Giải thích từ ngữ
+real/218888/scan_4_0148.png
+    label: xanh, thân thiện môi trường được phân loại tại Chương IV Thông tư này.".
+    model: xanh, thân thiện môi trường được phân loại tại Chương IV Thông tư này.7.
+real/218888/scan_4_0150.png
+    label: "3. Máy kéo được phân loại theo quy định tại Phụ lục XII ban hành kèm
+    model: 43. Máy kéo được phân loại theo quy định tại Phụ lục XII ban hành kèm
+real/218888/scan_4_0151.png
+    label: theo Thông tư này.".
+    model: theo Thông tư này. ..
+real/218888/scan_4_0153.png
+    label: "Chương III
+    model: + Chương III
+real/218888/scan_4_0155.png
+    label: THEO CẤP ĐỘ TỰ ĐỘNG HÓA"
+    model: THEO CẤP ĐỘ TỰ ĐỘNG HÓA 
+real/218888/scan_4_0157.png
+    label: "Điều 7. Phương tiện giao thông thông thường
+    model: - Điều 7. Phương tiện giao thông thông thường
+real/218888/scan_4_0163.png
+    label: XIII ban hành kèm theo Thông tư này).".
+    model: XIII ban hành kèm theo Thông tư này).3.
+real/218888/scan_4_0165.png
+    label: "Điều 8. Phương tiện giao thông thông minh
+    model: + Điều 8. Phương tiện giao thông thông minh
+real/218888/scan_5_0170.png
+    label: Thông tư này).".
+    model: Thông tư này). 3.
+real/218888/scan_5_0172.png
+    label: "Chương IV
+    model: - Chương IV
+real/218914/scan_2_0115.png
+    label: sản phẩm khai thác cụ thể; hoàn thành hồ sơ "Thành phố sáng tạo về Ẩm thực"
+    model: sản phẩm khai thác cụ thể; hoàn thành hồ sơ ở Thành phố sáng tạo về Ám thực"
+real/218914/scan_5_0218.png
+    label: (3) Về hồ sơ "Thành phố sáng tạo về Ẩm thực" và "Ca Huế" trình UNESCO:
+    model: (3) Về hồ sơ ở Thành phố sáng tạo về Ám thực  và "Ca Huế" trình UNESCO:
+real/218922/scan_4_0143.png
+    label: giá chung bằng văn bản và xếp loại dự thảo Tài liệu theo một trong ba loại: "Đạt",
+    model: giá chung bằng văn bản và xếp loại dự thảo Tài liệu theo một trong ba loại: "Đạt 1,
+real/218922/scan_4_0144.png
+    label: "Đạt nhưng cần sửa chữa", "Không đạt".
+    model: "Đạt nhưng cần sửa chữa.,, +Không đạt7.
+real/218922/scan_4_0146.png
+    label: Thông tư này vào một trong ba loại: "Đạt", "Đạt nhưng cần sửa chữa", "Không đạt".
+    model: Thông tư này vào một trong ba loại: 1 Đạt7, - Đạt nhưng cần sửa chữa), "Không đạt7.
+real/218922/scan_4_0147.png
+    label: Dự thảo Tài liệu được xếp loại "Đạt" khi tất cả các tiêu chuẩn quy định
+    model: Dự thảo Tài liệu được xếp loại "Đạt 3 khi tất cả các tiêu chuẩn quy định
+real/218922/scan_4_0148.png
+    label: tại Điều 4 Thông tư này đều được đánh giá xếp loại "Đạt".
+    model: tại Điều 4 Thông tư này đều được đánh giá xếp loại "Đạt 3.
+real/218922/scan_4_0149.png
+    label: Dự thảo Tài liệu được xếp loại "Đạt nhưng cần sửa chữa" khi có ít nhất 3/4
+    model: Dự thảo Tài liệu được xếp loại "Đạt nhưng cần sửa chữa.  khi có ít nhất 3/4
+real/218922/scan_4_0151.png
+    label: loại "Đạt" hoặc "Đạt nhưng cần sửa chữa".
+    model: loại "Đạt 3 hoặc "Đạt nhưng cần sửa chữa7.
+real/218922/scan_4_0152.png
+    label: Dự thảo Tài liệu xếp loại "Không đạt" khi có trên 1/4 (một phần tư) tổng số
+    model: Dự thảo Tài liệu xếp loại "Không đạt 1 khi có trên 1/4 (một phần tư) tổng số
+real/218922/scan_4_0153.png
+    label: tiêu chuẩn "Không đạt" hoặc tiêu chuẩn tại khoản 1 Điều 4 Thông tư này được đánh
+    model: tiêu chuẩn "Không đạt 1 hoặc tiêu chuẩn tại khoản 1 Điều 4 Thông tư này được đánh
+real/218922/scan_4_0154.png
+    label: giá xếp loại "Không đạt".
+    model: giá xếp loại "Không đạt3.
+real/218922/scan_4_0156.png
+    label: trong ba loại: "Đạt", "Đạt nhưng cần sửa chữa", "Không đạt".
+    model: trong ba loại: "Đạt3, "Đạt nhưng cần sửa chữa), "Không đạt7.
+real/218922/scan_4_0157.png
+    label: Dự thảo Tài liệu được xếp loại "Đạt" khi tất cả thành viên Hội đồng đánh giá
+    model: Dự thảo Tài liệu được xếp loại "Đạt 1 khi tất cả thành viên Hội đồng đánh giá
+real/218922/scan_4_0158.png
+    label: xếp loại "Đạt".
+    model: xếp loại "Đạt 3.
+real/218922/scan_4_0160.png
+    label: (ba phần tư) tổng số thành viên Hội đồng đánh giá xếp loại "Đạt" hoặc "Đạt nhưng
+    model: (ba phần tư) tổng số thành viên Hội đồng đánh giá xếp loại "Đạt 1 hoặc "Đạt nhưng
+real/218922/scan_4_0161.png
+    label: cần sửa chữa".
+    model: cần sửa chữa..
+real/218922/scan_4_0162.png
+    label: Dự thảo Tài liệu xếp loại "Không đạt" khi có trên 1/4 (một phần tư) tổng số
+    model: Dự thảo Tài liệu xếp loại "Không đạt7 khi có trên 1/4 (một phần tư) tổng số
+real/218922/scan_4_0163.png
+    label: thành viên Hội đồng đánh giá xếp loại "Không đạt".
+    model: thành viên Hội đồng đánh giá xếp loại "Không đạt3.
+real/218922/scan_4_0164.png
+    label: Trường hợp dự thảo Tài liệu được Hội đồng xếp loại "Đạt", đơn vị được giao
+    model: Trường hợp dự thảo Tài liệu được Hội đồng xếp loại "Đạt , đơn vị được giao
+real/218922/scan_4_0171.png
+    label: Trường hợp dự thảo Tài liệu xếp loại "Không đạt" thì dự thảo Tài liệu phải
+    model: Trường hợp dự thảo Tài liệu xếp loại "Không đạt 3 thì dự thảo Tài liệu phải
+real/218935/scan_0_0031.png
+    label: thực hiện nhưng chưa được chuẩn hóa hoặc còn phát sinh "giấy phép con", các
+    model: thực hiện nhưng chưa được chuẩn hóa hoặc còn phát sinh "giấy phép con7, các
+real/218951/scan_0_0029.png
+    label: "Căn cứ Luật An toàn, vệ sinh lao động số 84/2015/QH13;
+    model: - Căn cứ Luật An toàn, vệ sinh lao động số 84/2015/QH13;
+real/218951/scan_0_0035.png
+    label: trong thi công xây dựng thuộc phạm vi quản lý của Bộ Xây dựng.".
+    model: trong thí công xây dựng thuộc phạm vi quản lý của Bộ Xây dựng. 1
+real/218951/scan_1_0067.png
+    label: "Điều 9. Điều khoản thi hành
+    model: 1 Điều 9. Điều khoản thi hành
+real/218951/scan_1_0069.png
+    label: tổ chức, cá nhân phản ánh về Bộ Xây dựng để nghiên cứu giải quyết./.".
+    model: tổ chức, cá nhân phản ánh về Bộ Xây dựng để nghiên cửu giải quyết./. ,
+real/219016/scan_1_0078.png
+    label: thi hành Thông tư này."
+    model: thỉ hành Thông tư này. "
+real/219016/scan_2_0108.png
+    label: 3 Cụm từ "người nuôi dưỡng, chăm sóc, giáo dục trẻ" được bãi bỏ theo quy định tại điểm a
+    model: 3 Cụm từ "người nuôi dưỡng, chăm sóc, giáo dục trê" được bãi bỏ theo quy định tại điểm a
+real/219016/scan_3_0138.png
+    label: 4Từ "thị trấn" được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+    model: 4 Từ "thị trấn7 được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+real/219016/scan_3_0140.png
+    label: 5Từ "thị trấn" được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+    model: Từ "thị trấn 1 được bãi bỏ theo quy định tại điểm b khoản 1 Điều 10 của Thông tư số
+real/219016/scan_4_0174.png
+    label: 11Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+    model: 11 Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+real/219016/scan_4_0175.png
+    label: được thay thế bởi cụm từ "cơ sở giáo dục mầm non độc lập" theo quy định tại điểm a khoản 2
+    model: được thay thế bởi cụm từ +cơ sở giáo dục mầm non độc lập 1 theo quy định tại điểm a khoản 2
+real/219016/scan_4_0177.png
+    label: 12Cụm từ "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+    model: 12 Cụm tử "nhóm trẻ độc lập quy mô trên 07 trẻ, lớp mẫu giáo độc lập, lớp mầm non độc lập"
+real/219016/scan_4_0178.png
+    label: được thay thế bởi cụm từ "cơ sở giáo dục mầm non độc lập" theo quy định tại điểm a khoản 2
+    model: được thay thế bởi cụm từ "cơ sở giáo dục mẩm non độc lập 1 theo quy định tại điểm a khoản 2
+real/219016/scan_5_0213.png
+    label: 13 Cụm từ "Quản lý chuyên môn" được sửa đổi bởi cụm từ "Người quản lý chuyên môn"
+    model: 13 Cụm tử "Quản lý chuyên môn" được sửa đổi bởi cụm tử "Người quản lý chuyên môn"
+real/219053/scan_0_0034.png
+    label: Điều kiện, tiêu chuẩn của "người trực tiếp tham gia giải quyết vụ việc" và (iii)
+    model: Điều kiện, tiêu chuẩn của +người trực tiếp tham gia giải quyết vụ việc 3 và (iii)
+real/219053/scan_0_0035.png
+    label: "Người đứng đầu Cơ quan chủ trì, Cơ quan đại diện pháp lý chịu trách nhiệm về
+    model: -Người đứng đầu Cơ quan chủ trì, Cơ quan đại diện pháp lý chịu trách nhiệm về
+real/219053/scan_0_0037.png
+    label: hưởng hỗ trợ từ ngân sách nhà nước" nhằm bảo đảm quy định chặt chẽ, hỗ trợ
+    model: hưởng hỗ trợ từ ngân sách nhà nước 3 nhằm bảo đảm quy định chặt chẽ, hỗ trợ
+real/219053/scan_1_0041.png
+    label: khoản 2 Điều 2 dự thảo Nghị định quy định về "nguyên đơn" để bảo đảm sớm xác
+    model: khoản 2 Điều 2 dự thảo Nghị định quy định về " nguyên đơn" để bảo đảm sớm xác
+real/219053/scan_1_0043.png
+    label: thể hiện ý định khởi kiện"; (iii) Quy định rõ trách nhiệm của các cơ quan liên quan
+    model: thế hiện ý định khởi kiện"; (iii) Quy định rõ trách nhiệm của các cơ quan liên quan
+real/219053/scan_1_0049.png
+    label: Điều 28 dự thảo như sau: "1. Bộ Tư pháp theo dõi, đôn đốc việc tổ chức thi hành Nghị
+    model: Điều 28 dự thảo như sau: 41. Bộ Tư pháp theo dõi, đôn đốc việc tổ chức thi hành Nghị
+real/219053/scan_1_0053.png
+    label: phát sinh trong quá trình thực hiện Chương II của Nghị định này".
+    model: phát sinh trong quá trình thực hiện Chương II của Nghị định này 1.
+real/219109/scan_0_0033.png
+    label: lệnh Ưu đãi người có công với cách mạng số 02/2020/UBTVQH14.".
+    model: lệnh Ưu đãi người có công với cách mạng số 02/2020/UBTVQH14.7;
+real/219127/scan_0_0027.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ
+    model: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bố
+real/219127/scan_1_0076.png
+    label: xây dựng Dự án điện hạt nhân Ninh Thuận;".
+    model: xây dựng Dự án điện hạt nhân Ninh Thuận;7.
+real/219127/scan_4_0191.png
+    label: 2 Cụm từ "Người đứng đầu cơ quan có thẩm quyền" được thay thế bởi cụm từ "Chủ đầu
+    model: 2 Cụm từ "Người đứng đầu cơ quan có thẩm quyền 1 được thay thế bởi cụm từ "Chủ đầu
+real/219127/scan_4_0192.png
+    label: tư" theo quy định tại khoản 2 Điều 1 của Nghị quyết số 121/2026/UBTVQH15, có hiệu lực kể
+    model: tư theo quy định tại khoản 2 Điều 1 của Nghị quyết số 121/2026/UBTVQH15, có hiệu lực kể
+real/219139/scan_0_0038.png
+    label: "Điều 5. Lập hồ sơ đề nghị chỉ định tổ chức giữ chuẩn quốc gia, phê
+    model: + Điều 5. Lập hồ sơ đề nghị chỉ định tổ chức giữ chuẩn quốc gia, phê
+real/219139/scan_2_0092.png
+    label: không hoàn thành trách nhiệm (bản sao).".
+    model: không hoàn thành trách nhiệm (bản sao).7.
+real/219139/scan_2_0094.png
+    label: "Điều 6. Xử lý hồ sơ
+    model: - Điều 6. Xử lý hồ sơ
+real/219139/scan_3_0119.png
+    label: "2. Quyết định phê duyệt, chỉ định theo Mẫu 1c. QĐCĐPD tại Phụ lục ban
+    model: 02. Quyết định phê duyệt, chỉ định theo Mẫu 1c. QĐCĐPD tại Phụ lục ban
+real/219139/scan_3_0129.png
+    label: h) Địa chỉ nơi đặt chuẩn quốc gia.".
+    model: h) Địa chỉ nơi đặt chuẩn quốc gia.7.
+real/219139/scan_3_0131.png
+    label: "3. Trường hợp 01 quyết định phê duyệt, chỉ định được ban hành để phê
+    model: 03. Trường hợp 01 quyết định phê duyệt, chỉ định được ban hành để phê
+real/219139/scan_3_0134.png
+    label: Điều này phải ghi riêng cho từng chuẩn quốc gia.".
+    model: Điều này phải ghi riêng cho từng chuẩn quốc gia.7.
+real/219139/scan_3_0136.png
+    label: "4. Trong thời hạn tạm thời đình chỉ quy định tại khoản 2 Điều này, sau khi
+    model: 44. Trong thời hạn tạm thời đình chỉ quy định tại khoản 2 Điều này, sau khi
+real/219139/scan_3_0140.png
+    label: này; việc xử lý hồ sơ thực hiện theo quy định tại Điều 6 của Thông tư này.".
+    model: này; việc xử lý hồ sơ thực hiện theo quy định tại Điều 6 của Thông tư này.7.
+real/219139/scan_3_0142.png
+    label: 1. Cụm từ "ĐIỀU CHỈNH PHẠM VI" tại tên Mục 5 Chương II.
+    model: 1. Cụm từ "ĐIỀU CHỈNH PHẠM VI tại tên Mục 5 Chương II.
+real/219139/scan_4_0161.png
+    label: "Điều 7. Hồ sơ đăng ký phê duyệt mẫu
+    model: - Điều 7. Hồ sơ đăng ký phê duyệt mẫu
+real/219139/scan_5_0202.png
+    label: các tài liệu liên quan đến nội dung đề nghị điều chỉnh (bản sao).".
+    model: các tài liệu liên quan đến nội dung đề nghị điều chỉnh (bản sao).7.
+real/219139/scan_5_0204.png
+    label: "Điều 8. Xử lý hồ sơ đăng ký phê duyệt mẫu
+    model: " Điều 8. Xử lý hồ sơ đăng ký phê duyệt mẫu
+real/219139/scan_5_0229.png
+    label: phê duyệt mẫu theo quy định tại Điều 13 của Thông tư này.".
+    model: phê duyệt mẫu theo quy định tại Điều 13 của Thông tư này.7.
+real/219167/scan_0_0027.png
+    label: tháng 4 năm 2026, Ban chấp hành Trung ương Đảng xác định "đến năm 2030 đưa
+    model: tháng 4 năm 2026, Ban chấp hành Trung ương Đàng xác định "đến năm 2030 đưa
+real/219167/scan_0_0029.png
+    label: đường bộ cao tốc theo quy hoạch". Do đó, nhiệm vụ trọng tâm hiện nay là tập
+    model: đường bộ cao tốc theo quy hoạch ". Do đó, nhiệm vụ trọng tâm hiện nay là tập
+real/219167/scan_0_0039.png
+    label: quy hoạch".
+    model: quy hoạch ;;
+real/219261/scan_0_0033.png
+    label: liên tịch ban hành."
+    model: liên tịch ban hành. 1
+real/219261/scan_1_0066.png
+    label: "Điều 3. Hiệu lực thi hành
+    model: " Điều 3. Hiệu lực thi hành
+real/219261/scan_1_0069.png
+    label: Thông tư này./."
+    model: Thông tư này./.
+real/219293/scan_1_0057.png
+    label: chất lượng dịch vụ viễn thông."
+    model: chất lượng dịch vụ viễn thông. 1
+real/219293/scan_1_0062.png
+    label: quản lý nhà nước của Bộ Thông tin và Truyền thông."
+    model: quản lý nhà nước của Bộ Thông tin và Truyền thông, 1
+real/219293/scan_1_0073.png
+    label: của Bộ Khoa học và Công nghệ."
+    model: của Bộ Khoa học và Công nghệ. "
+real/219293/scan_2_0081.png
+    label: Theo từng thời kỳ, Bộ Thông tin và Truyền thông ban hành "Danh mục
+    model: Theo từng thời kỳ, Bộ Thông tin và Truyền thông ban hành ởDanh mục
+real/219293/scan_2_0082.png
+    label: dịch vụ viễn thông bắt buộc quản lý chất lượng" phù hợp với chính sách, yêu
+    model: dịch vụ viễn thông bắt buộc quản lý chất lượng7 phù hợp với chính sách, yêu
+real/219293/scan_2_0091.png
+    label: lý chất lượng", mức chất lượng công bố không được trái với mức quy định của
+    model: lý chất lượng7, mức chất lượng công bố không được trái với mức quy định của
+real/219293/scan_2_0095.png
+    label: chất lượng" trên trang thông tin điện tử (website) của doanh nghiệp viễn thông.
+    model: chất lượng 7 trên trang thông tin điện tử (website) của doanh nghiệp viễn thông.
+real/219293/scan_2_0100.png
+    label: hàng theo đúng chất lượng dịch vụ mà doanh nghiệp đã công bố".
+    model: hàng theo đúng chất lượng dịch vụ mà doanh nghiệp đã công bố7.
+real/219293/scan_2_0102.png
+    label: vụ thuộc "Danh mục dịch vụ viễn thông bắt buộc quản lý chất lượng"
+    model: vụ thuộc ởDanh mục dịch vụ viễn thông bắt buộc quản lý chất lượng5
+real/219293/scan_3_0118.png
+    label: doanh nghiệp "Bản tiếp nhận công bố chất lượng dịch vụ viễn thông" theo mẫu
+    model: doanh nghiệp "Bản tiếp nhận công bố chất lượng dịch vụ viễn thông7 theo mẫu
+real/219293/scan_3_0125.png
+    label: thông", doanh nghiệp viễn thông có trách nhiệm:
+    model: thông ,, doanh nghiệp viễn thông có trách nhiệm:
+real/219293/scan_3_0126.png
+    label: a) Đăng tải "Bản công bố chất lượng dịch vụ viễn thông" trên website của
+    model: a) Đăng tải "Bản công bố chất lượng dịch vụ viễn thông 3 trên website của
+real/219293/scan_3_0128.png
+    label: b) Niêm yết "Bản công bố chất lượng dịch vụ viễn thông" tại nơi dễ nhìn
+    model: b) Niêm yết "Bản công bố chất lượng dịch vụ viễn thông7 tại nơi dễ nhìn
+real/219293/scan_3_0134.png
+    label: quản lý chất lượng", doanh nghiệp viễn thông được cơ quan nhà nước có thẩm
+    model: quản lý chất lượng7, doanh nghiệp viễn thông được cơ quan nhà nước có thẩm
+real/219293/scan_4_0166.png
+    label: quản lý chất lượng" có sự cố làm cho việc sử dụng dịch vụ trên địa bàn một hay
+    model: quản lý chất lượng 1 có sự cố làm cho việc sử dụng dịch vụ trên địa bàn một hay
+real/219293/scan_5_0190.png
+    label: lượng đối với dịch vụ viễn thông thuộc "Danh mục dịch vụ viễn thông bắt buộc
+    model: lượng đối với dịch vụ viễn thông thuộc ở Danh mục dịch vụ viễn thông bắt buộc
+real/219293/scan_5_0191.png
+    label: quản lý chất lượng".
+    model: quản lý chất lượng7.
+real/219305/scan_0_0031.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: "Căn cứ Luật Tổ chức Chỉnh phủ số 63/2025/QH15;
+real/219305/scan_1_0073.png
+    label: tư thuộc lĩnh vực tổ chức cán bộ và thông tư có liên quan thuộc phạm vi quản lý của Bộ Tư pháp.".
+    model: tư thuộc lĩnh vực tổ chức cán bộ và thông tư có liên quan thuộc phạm vi quản lý của Bộ Tư pháp. 1
+real/219305/scan_3_0142.png
+    label: Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2025.".
+    model: Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2025. 1
+real/219313/scan_0_0033.png
+    label: lĩnh vực thủy sản."
+    model: lĩnh vực thủy sản. "
+real/219313/scan_5_0190.png
+    label: protection.";
+    model: protection. ;;
+real/219362/scan_0_0038.png
+    label: lĩnh vực thủy sản."
+    model: lĩnh vực thủy sản "
+real/219422/scan_1_0063.png
+    label: sức khỏe toàn diện: Nội dung về đầu tư xây dựng "Nền tảng Trạm y tế xã";
+    model: sức khỏe toàn diện: Nội dung về đầu tư xây dựng "Nền tảng Trạm y tế xã1;
+real/219422/scan_4_0188.png
+    label: dẫn chẩn đoán và điều trị bệnh sốt rét"; hóa chất, vật tư phục vụ nhiệm vụ giám
+    model: dẫn chẩn đoán và điều trị bệnh sốt rét ;; hóa chất, vật tư phục vụ nhiệm vụ giám
+real/219422/scan_5_0200.png
+    label: Bộ Y tế về việc ban hành tài liệu chuyên môn "Hướng dẫn Chẩn đoán và điều trị
+    model: Bộ Y tế về việc ban hành tài liệu chuyên môn HHớớg dẫn Chẩn đoán và điều trị
+real/219422/scan_5_0201.png
+    label: các bệnh Da liễu".
+    model: các bệnh Da liễu 3.
+real/219433/scan_1_0062.png
+    label: "Căn cứ Luật Phòng, chống tham nhũng số 36/2018/QH14 được sửa đổi, bổ sung bởi Luật số
+    model: "Căn cứ Luật Phông, chống tham nhũng số 36/2018/QH14 được sửa đổi, bổ sung bởi Luật số
+real/219433/scan_1_0073.png
+    label: danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ."
+    model: danh, hợp tác xã sau khi thỏi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ "
+real/219433/scan_3_0137.png
+    label: "Điều 2. Điều khoản thi hành
+    model: - Điều 2. Điều khoản thi hành
+real/219433/scan_3_0142.png
+    label: hướng dẫn hoặc xem xét, giải quyết./."
+    model: hưởng dẫn hoặc xem xét, giải quyết./. 1
+real/219514/scan_1_0048.png
+    label: lượng thuộc phạm vi quản lý của Bộ Xây dựng."
+    model: lượng thuộc phạm vi quản lý của Bộ Xây dựng. "
+real/219514/scan_1_0059.png
+    label: Xây dựng."
+    model: Xây dựng, "
+real/219525/scan_0_0036.png
+    label: Điều 3. Tiêu chuẩn xét tặng danh hiệu "Lao động tiên tiến"
+    model: Điều 3. Tiêu chuẩn xét tặng danh hiệu +Lao động tiên tiến7
+real/219525/scan_1_0044.png
+    label: 2. Việc xem xét, đề nghị cấp có thẩm quyền tặng danh hiệu "Lao động tiên
+    model: 2. Việc xem xét, đề nghị cấp có thẩm quyền tặng danh hiệu ở a o động tiên
+real/219525/scan_1_0045.png
+    label: tiến" trong một số trường hợp cụ thể thực hiện như sau:
+    model: tiến. trong một số trường hợp cụ thể thực hiện như sau:
+real/219525/scan_1_0050.png
+    label: đó được tính là thời gian công tác để bình xét danh hiệu "Lao động tiên tiến";
+    model: đó được tính là thời gian công tác để bình xét danh hiệu "Lao động tiên tiến7;
+real/219525/scan_1_0057.png
+    label: c) Không bình xét danh hiệu "Lao động tiên tiến" đối với cá nhân mới tuyển
+    model: c) Không bình xét danh hiệu "Lao động tiên tiến 3 đối với cá nhân mới tuyển
+real/219525/scan_1_0061.png
+    label: Điều 4. Tiêu chuẩn, đối tượng xét tặng danh hiệu "Cờ thi đua của Bộ
+    model: Điều 4. Tiêu chuẩn, đối tượng xét tặng danh hiệu 4Cờ thi đua của Bộ
+real/219525/scan_1_0062.png
+    label: Nội vụ"
+    model: Nội vụ 7
+real/219525/scan_1_0063.png
+    label: 1. Danh hiệu "Cờ thi đua của Bộ Nội vụ" được xét tặng hằng năm cho tập
+    model: 1. Danh hiệu "Cờ thi đua của Bộ Nội vự 7 được xét tặng hằng năm cho tập
+real/219525/scan_1_0068.png
+    label: 2. Danh hiệu "Cờ thi đua của Bộ Nội vụ" được xét tặng cho tập thể dẫn đầu
+    model: 2. Danh hiệu "Cờ thi đua của Bộ Nội vự 5 được xét tặng cho tập thể dẫn đầu
+real/219525/scan_1_0071.png
+    label: 3. Đối tượng xét tặng danh hiệu "Cờ thi đua của Bộ Nội vụ" bao gồm:
+    model: 3. Đối tượng xét tặng danh hiệu "Cờ thi đua của Bộ Nội vụ 5 bao gồm:
+real/219525/scan_2_0080.png
+    label: Điều 5. Tiêu chuẩn, đối tượng xét tặng danh hiệu "Tập thể lao động xuất sắc"
+    model: Điều 5. Tiêu chuẩn, đối tượng xét tặng danh hiệu + Tập thể lao động xuất sắc"
+real/219525/scan_2_0094.png
+    label: Điều 6. Tiêu chuẩn, đối tượng xét tặng danh hiệu "Tập thể lao động tiên tiến"
+    model: Điều 6. Tiêu chuẩn, đối tượng xét tặng danh hiệu + Tập thể lao động tiên tiến"
+real/219525/scan_2_0095.png
+    label: 1. Danh hiệu "Tập thể lao động tiên tiến" được xét tặng hằng năm cho tập
+    model: 1. Danh hiệu "Tập thế lao động tiên tiến" được xét tặng hằng năm cho tập
+real/219525/scan_3_0124.png
+    label: đến thời điểm đề nghị được tặng danh hiệu "Chiến sĩ thi đua cơ sở" hoặc có 02
+    model: đến thời điểm đề nghị được tặng danh hiệu "Chiến sĩ thi đua cơ sở 1 hoặc có 02
+real/219558/scan_1_0069.png
+    label: phạm pháp luật thuộc thẩm quyền của Bộ trưởng Bộ Văn hóa, Thể thao và Du lịch".
+    model: phạm pháp luật thuộc thẩm quyền của Bộ trưởng Bộ Văn hóa, Thể thao và Du lịch 1.
+real/219558/scan_5_0204.png
+    label: "Điều 3. Hiệu lực thi hành
+    model: " Điều 3. Hiệu lực thi hành
+real/219558/scan_5_0209.png
+    label: cá nhân có liên quan chịu trách nhiệm thi hành Thông tư này.".
+    model: cá nhân có liên quan chịu trách nhiệm thi hành Thông tư này. 1.
+real/219558/scan_5_0213.png
+    label: "Điều 3. Hiệu lực thi hành
+    model: " Điều 3. Hiệu lực thi hành
+real/219558/scan_5_0218.png
+    label: quan, tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Thông tư này.".
+    model: quan, tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Thông tư này. 1.
+real/219562/scan_0_0036.png
+    label: cấp và phân cấp cho chính quyền địa phương."
+    model: cấp và phân cấp cho chỉnh quyền địa phương. 1
+real/219562/scan_5_0209.png
+    label: "Điều 31. Hiệu thi hành
+    model: - Điều 31. Hiệu thi hành
+real/219567/scan_2_0103.png
+    label: Nông nghiệp và Môi trường" theo quy định tại Điều 6 của Thông tư số 85/2025/TT-NHNN,
+    model: Nông nghiệp và Môi trường7 theo quy định tại Điều 6 của Thông tư số 85/2025/TT-NHNN,
+real/219567/scan_2_0105.png
+    label: 3 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn" được thay thế bởi cụm từ "Bộ
+    model: 3 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn7 được thay thế bởi cụm từ "Bộ
+real/219567/scan_2_0106.png
+    label: Nông nghiệp và Môi trường" theo quy định tại Điều 6 của Thông tư số 85/2025/TT-NHNN,
+    model: Nông nghiệp và Môi trường7 theo quy định tại Điều 6 của Thông tư số 85/2025/TT-NHNN,
+real/219567/scan_3_0139.png
+    label: 5 Cụm từ "Vụ Tín dụng các ngành kinh tế" được thay thế bởi cụm từ "Vụ Tín dụng"
+    model: 5 Cụm từ "Vụ Tín dụng các ngành kinh tế" được thay thế bởi cụm từ "Vụ Tỉn dụng"
+real/219567/scan_3_0147.png
+    label: 8 Cụm từ "Vụ Tín dụng các ngành kinh tế" được thay thế bởi cụm từ "Vụ Tín dụng"
+    model: 5 Cụm từ "Vụ Tín dụng các ngành kinh tế" được thay thế bởi cụm từ "Vụ Tín dụng"
+real/219567/scan_4_0164.png
+    label: "Điều 24. Trách nhiệm tổ chức thực hiện
+    model: + Điều 24. Trách nhiệm tổ chức thực hiện
+real/219567/scan_4_0183.png
+    label: các điểm d, đ, e khoản 3 Điều 5 và điểm b Điều 6./."
+    model: các điểm d, đ, e khoản 3 Điều 5 và điểm b Điều 6./. 1
+real/219567/scan_4_0186.png
+    label: "Điều 11. Điều khoản thi hành
+    model: 6 Điều 11. Điều khoản thi hành
+real/219567/scan_4_0190.png
+    label: ngân hàng nước ngoài chịu trách nhiệm tổ chức thực hiện Thông tư này."
+    model: ngân hàng nước ngoài chịu trách nhiệm tổ chức thực hiện Thông tư này. 1
+real/219574/scan_0_0033.png
+    label: sung một số điều theo Luật số 35/2018/QH14.".
+    model: sung một số điều theo Luật số 35/2018/QH14.7.
+real/219574/scan_0_0037.png
+    label: Quốc hội ban hành Luật An ninh mạng.".
+    model: Quốc hội ban hành Luật An ninh mạng.7.
+real/219574/scan_0_0039.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung
+    model: 1 Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung
+real/219574/scan_1_0064.png
+    label: Quốc hội ban hành Luật Dự trữ quốc gia.".
+    model: Quốc hội ban hành Luật Dự trữ quốc gia.7;
+real/219578/scan_0_0021.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: + Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219578/scan_0_0022.png
+    label: Quốc hội ban hành Luật Giá.".
+    model: Quốc hội ban hành Luật Giá.7.
+real/219578/scan_0_0026.png
+    label: Quốc hội ban hành Luật Khoa học, công nghệ và đổi mới sáng tạo.".
+    model: Quốc hội ban hành Luật Khoa học, công nghệ và đổi mới sáng tạo.7.
+real/219578/scan_1_0072.png
+    label: 16/2023/QH15, Luật số 93/2025/QH15 và Luật số 115/2025/QH15.".
+    model: 16/2023/QH15, Luật số 93/2025/QH15 và Luật số 115/2025/QH15.7.
+real/219665/scan_1_0074.png
+    label: tổ chức, cá nhân."
+    model: tổ chức, cá nhân. "
+real/219665/scan_2_0083.png
+    label: Thuật ngữ "giao dịch ngoại tệ" tại Thông tư này đồng nghĩa với thuật ngữ
+    model: Thuật ngữ "giao dịch ngoại tệ. tại Thông tư này đồng nghĩa với thuật ngữ
+real/219690/scan_1_0066.png
+    label: xảy ra việc lồng ghép "lợi ích nhóm", lợi ích cục bộ trong công tác xây dựng
+    model: xảy ra việc lồng ghép "lợi ích nhóm7, lợi ích cục bộ trong công tác xây dựng
+real/219713/scan_0_0036.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: - Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+real/219713/scan_1_0062.png
+    label: đầu tư xây dựng tuyến đường sắt quốc gia, tuyến đường sắt địa phương."
+    model: đầu tư xây dựng tuyến đường sắt quốc gia, tuyến đường sắt địa phương. 1
+real/219713/scan_1_0064.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: - Căn cử Luật Tổ chức Chỉnh phủ số 63/2025/QH15;
+real/219749/scan_1_0056.png
+    label: "Căn cứ Luật Đo lường ngày 11 tháng 11 năm 2011;
+    model: CCnn cử Luật Đo lường ngày 11 tháng 11 năm 2011;
+real/219749/scan_1_0061.png
+    label: đối với phương tiện đo nhóm 2.".
+    model: đối với phương tiện đo nhóm 2.7.
+real/219749/scan_1_0063.png
+    label: "Căn cứ Luật Đo lường ngày 11 tháng 11 năm 2011;
+    model: "Căn cử Luật Đo lường ngày 11 tháng 11 năm 2011;
+real/219749/scan_1_0068.png
+    label: Xét đề nghị của Vụ trưởng Vụ Pháp chế và Tổng cục trưởng Tổng cục Tiêu chuẩn Đo lường Chất lượng,".
+    model: Xét đề nghị của Vụ trưởng Vụ Pháp chế và Tổng cục trưởng Tổng cục Tiêu chuẩn Đo lường Chất lượng, 1
+real/219749/scan_1_0070.png
+    label: "Căn cứ Luật Đo lường ngày 11 tháng 11 năm 2011;
+    model: "Căn cử Luật Đo lưởng ngày 11 tháng 11 năm 2011;
+real/219749/scan_2_0075.png
+    label: năm 2019 của Bộ trưởng Bộ Khoa học và Công nghệ.".
+    model: năm 2019 của Bộ trưởng Bộ Khoa học và Công nghệ. 1.
+real/219749/scan_2_0080.png
+    label: Đo lường Chất lượng Quốc gia.".
+    model: Đo lường Chất lượng Quốc gia. 1.
+real/219749/scan_2_0090.png
+    label: học và Công nghệ.".
+    model: học và Công nghệ. ".
+real/219749/scan_3_0131.png
+    label: lường chất lượng.".
+    model: lưởng chất lượng. 7.
+real/219749/scan_3_0143.png
+    label: luật về đầu tư kinh doanh.".
+    model: luật về đầu tư kinh doanh. 7.
+real/219749/scan_4_0193.png
+    label: 3 Cụm từ "Tổng cục Tiêu chuẩn Đo lường Chất lượng" được thay thế bởi cụm từ "Ủy ban Tiêu chuẩn Đo
+    model: 3 Cụm từ "Tổng cục Tiêu chuẩn Đo lường Chất lượng 1 được thay thế bởi cụm từ "Ủy ban Tiêu chuẩn Đo
+real/219759/scan_0_0022.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: 1 Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+real/219759/scan_0_0036.png
+    label: Bộ Xây dựng.".
+    model: Bộ Xây dựng. ".
+real/219770/scan_0_0027.png
+    label: " Căn cứ Luật Giao thông đường bộ ngày 13 tháng 11 năm 2008;
+    model: + Căn cứ Luật Giao thông đường bộ ngày 13 tháng 11 năm 2008;
+real/219770/scan_0_0038.png
+    label: đến lĩnh vực vận tải đường bộ, dịch vụ hỗ trợ vận tải đường bộ, phương tiện và người lái".
+    model: đến lĩnh vực vận tải đường bộ, dịch vụ hỗ trợ vận tài đường bộ, phương tiện và người lài7.
+real/219770/scan_1_0060.png
+    label: 1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 06 năm 2023".
+    model: 1. Thông tư này có hiệu lực thi hảnh từ ngày 15 tháng 06 năm 2023);
+real/219770/scan_5_0218.png
+    label: 48 Cụm từ "TC ĐBVN" được thay thế bởi cụm từ "CĐBVN" theo quy định tại khoản 3 Điều 13 Thông tư
+    model: 3 Cụm tử TC ĐBVN7 được thay thế bởi cụm từ -CĐBVN7 theo quy định tại khoản 3 Điều 13 Thông tư
+real/219773/scan_1_0046.png
+    label: "Căn cứ Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015; Luật sửa đổi, bổ sung một số điều của Luật
+    model: CCN Cứ Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015; Luật sửa đổi, bổ sung một số điều của Luật
+real/219773/scan_1_0060.png
+    label: nạo vét trong vùng nước cảng biển và vùng nước đường thủy nội địa"
+    model: nạo vết trong vùng nước cáng biển và vùng nước đường thủy nội địa "
+real/219773/scan_1_0062.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: - Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+real/219778/scan_0_0021.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: "Căn cứ Luật Tổ chức Chỉnh phủ số 63/2025/QH15;
+real/219778/scan_2_0102.png
+    label: "Điều 137. Hiệu lực thi hành
+    model: - Điều 137. Hiệu lực thi hành
+real/219778/scan_3_0131.png
+    label: định này."
+    model: định này. "
+real/219835/scan_0_0025.png
+    label: năm 2020";
+    model: năm 20201;
+real/219835/scan_0_0030.png
+    label: "Căn cứ Luật Tổ chức Chính phủ ngày 18 tháng 2 năm 2025;
+    model: i Căn cứ Luật Tổ chức Chính phủ ngày 18 tháng 2 năm 2025;
+real/219835/scan_1_0074.png
+    label: 2 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn" được thay thế bởi cụm từ "Bộ Nông nghiệp
+    model: 2 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn7 được thay thế bởi cụm từ "Bộ Nông nghiệp
+real/219835/scan_1_0075.png
+    label: và Môi trường" theo quy định tại Điều 29 của Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+    model: và Môi trường7 theo quy định tại Điều 29 của Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+real/219835/scan_1_0081.png
+    label: quan thì thực hiện theo quy định tại Thông tư này."
+    model: quan thì thực hiện theo quy định tại Thông tư này. "
+real/219835/scan_1_0082.png
+    label: 4 Cụm từ "Vụ Khoa học công nghệ và Môi trường" được thay thế bởi cụm từ "Vụ Khoa học và
+    model: 4 Cụm từ "Vụ Khoa học công nghệ và Môi trường T được thay thế bởi cụm tử "Vụ Khoa học và
+real/219835/scan_1_0083.png
+    label: Công nghệ" theo quy định tại Điều 29 của Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+    model: Công nghệ 1 theo quy định tại Điều 29 của Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+real/219836/scan_0_0033.png
+    label: "Căn cứ Nghị định số 12/2017/NĐ-CP ngày 10 tháng 12 năm 2017 của Chính phủ quy định chức năng,
+    model: CCn cứ Nghị định số 12/2017/NĐ-CP ngày 10 tháng 12 năm 2017 của Chính phủ quy định chức năng,
+real/219836/scan_1_0060.png
+    label: định về chế độ báo cáo định kỳ trong lĩnh vực đường thủy nội địa."
+    model: định về chế độ báo cảo định kỳ trong lĩnh vực đường thủy nội địa."
+real/219836/scan_1_0068.png
+    label: năng chuyên môn, chứng chỉ chuyên môn thuyền viên, người lái phương tiện thủy nội địa."
+    model: năng chuyên môn, chứng chỉ chuyên môn thuyền viên, người lải phương tiện thủy nội địa. 1
+real/219836/scan_1_0083.png
+    label: phương hai cấp và phân cấp cho chính quyền địa phương.".
+    model: phương hai cấp và phân cấp cho chỉnh quyền địa phương. 1.
+real/219836/scan_4_0184.png
+    label: hiện đăng ký phương tiện quy định tại khoản 2 Điều này.".
+    model: hiện đăng ký phương tiện quy định tại khoản 2 Điều này.7.
+real/219836/scan_5_0222.png
+    label: 6 Cụm từ "qua hệ thống bưu điện hoặc hình thức phù hợp khác" được thay thế bởi cụm từ "qua hệ thống
+    model: 4 Cụn tử "qua hệ thống bưu điện hoặc hình thức phù hợp khác" được thay thể bởi cụm từ "qua hệ thống
+real/219836/scan_5_0226.png
+    label: 8Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bản sao có chứng thực hoặc bản sao
+    model: 1 Cụm từ "bản chính 1 được thay thế bởi cụm từ "bán chính hoặc bản sao có chứng thực hoặc bản sao
+real/219836/scan_5_0228.png
+    label: 9Cụm từ "xuất trình" được thay thế bởi từ "xuất trình hoặc gửi" theo quy định tại khoản 9 Điều 1 của
+    model: 7 Cụm từ "xuất trình 1 được thay thể bởi từ "xuất trình hoặc gia 1 theo quy định tại khoản 9 Điều 1 của
+real/219836/scan_5_0230.png
+    label: 10Cụm từ "bản chính" được thay thế bởi cụm từ "bản chính hoặc bản sao có chứng thực hoặc bản sao
+    model: 1 Cụm tử "bản chính 1 được thay thế bởi cụn tử "bản chính hoặc bản sao có chứng thực hoặc bản sao
+real/219841/scan_1_0061.png
+    label: "Điều 2. Thông tư này có hiệu lực thi hành kể từ ngày 28 tháng 11 năm 2016. Bãi bỏ các văn bản sau:
+    model: - Điều 2. Thông tư này có hiệu lực thi hành kể từ ngày 28 tháng 11 năm 2016, Bãi bỏ các văn bản sau:
+real/219841/scan_1_0066.png
+    label: Quy chuẩn kỹ thuật quốc gia về trang bị an toàn tàu biển.".
+    model: Quy chuẩn kỹ thuật quốc gia về trang bị an toàn tảu biển.7.
+real/219841/scan_2_0070.png
+    label: "Điều 2. Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018.".
+    model: "Điều 2. Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018:1.
+real/219841/scan_4_0085.png
+    label: "Lời nói đầu
+    model: - Lời nói đầu
+real/219841/scan_5_0103.png
+    label: viết tắt là "tàu").
+    model: viết tất là "tàu").
+real/219842/scan_1_0055.png
+    label: hải, đường thủy và đăng kiểm."
+    model: hải, đường thủy và đăng kiểm. 1
+real/219842/scan_1_0057.png
+    label: "Căn cứ Nghị định số 33/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm
+    model: TCăn cứ Nghị định số 33/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm
+real/219842/scan_1_0062.png
+    label: thuộc phạm vi quản lý của Bộ Xây dựng."
+    model: thuộc phạm vi quản lý của Bộ Xây dựng. "
+real/219842/scan_4_0155.png
+    label: "Điều 3. Điều khoản thi hành
+    model: - Điều 3. Điều khoản thi hành
+real/219842/scan_4_0159.png
+    label: hành Thông tư này./."
+    model: hành Thông tư này./.
+real/219842/scan_4_0161.png
+    label: "Điều 27. Điều khoản thi hành
+    model: 1 Điều 27. Điều khoản thi hành
+real/219842/scan_4_0162.png
+    label: Thông tư này có hiệu lực thi hành kể từ ngày 29 tháng 12 năm 2025."
+    model: Thông tư này có hiệu lực thí hành kể từ ngày 29 tháng 12 năm 2025.7
+real/219842/scan_5_0184.png
+    label: 2025 bằng các Phụ lục số I, II ban hành kèm theo Thông tư này."
+    model: 2025 bằng các Phụ lục số 1, II ban hành kèm theo Thông tư này. "
+real/219847/scan_0_0030.png
+    label: sung một số điều theo Luật số 35/2018/QH14.".
+    model: sung một số điều theo Luật số 35/2018/QH14:7.
+real/219847/scan_1_0078.png
+    label: 48/2019/QH14 đã được sửa đổi, bổ sung một số điều theo Luật số 98/2025/QH15.".
+    model: 48/2019/QH14 đã được sửa đổi, bổ sung một số điều theo Luật số 98/2025/QH15:7.
+real/219870/scan_0_0022.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: + Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219870/scan_0_0023.png
+    label: Quốc hội ban hành Luật Dữ liệu.".
+    model: Quốc hội ban hành Luật Dữ liệu.7.
+real/219870/scan_0_0027.png
+    label: Quốc hội ban hành Luật An ninh mạng.".
+    model: Quốc hội ban hành Luật An ninh mạng.7.
+real/219870/scan_0_0031.png
+    label: Quốc hội ban hành Luật Chuyển đổi số.".
+    model: Quốc hội ban hành Luật Chuyển đổi số. 1,
+real/219870/scan_1_0071.png
+    label: 16/2023/QH15, Luật số 93/2025/QH15 và Luật số 115/2025/QH15.".
+    model: 16/2023/QH15, Luật số 93/2025/QH15 và Luật số 115/2025/QH15.7,
+real/219870/scan_3_0138.png
+    label: 3 Cụm từ "an toàn thông tin mạng và" được bãi bỏ theo quy định tại điểm a khoản 8 Điều
+    model: 3 Cụm từ "an toàn thông tin mạng và 1 được bãi bỏ theo quy định tại điểm a khoản 8 Điều
+real/219870/scan_3_0140.png
+    label: 4 Cụm từ "pháp luật về an toàn thông tin mạng," được bãi bỏ theo quy định tại điểm b
+    model: 4 Cụm tử "pháp luật về an toàn thông tin mạng,7 được bãi bỏ theo quy định tại điểm b
+real/219871/scan_1_0060.png
+    label: dùng số 59/2010/QH12.".
+    model: dùng số 59/2010/QH12.7.
+real/219871/scan_1_0063.png
+    label: Quốc hội ban hành Luật Doanh nghiệp.".
+    model: Quốc hội ban hành Luật Doanh nghiệp.7.
+real/219871/scan_1_0066.png
+    label: Quốc hội ban hành Luật Bảo vệ môi trường.".
+    model: Quốc hội ban hành Luật Bảo vệ môi trường.7.
+real/219871/scan_1_0068.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: i Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219871/scan_1_0069.png
+    label: Quốc hội ban hành Luật Giá.".
+    model: Quốc hội ban hành Luật Giá.7.
+real/219871/scan_1_0072.png
+    label: Quốc hội ban hành Luật Tài nguyên nước.".
+    model: Quốc hội ban hành Luật Tài nguyên nước.7.
+real/219871/scan_1_0075.png
+    label: Quốc hội ban hành Luật Địa chất và khoáng sản.".
+    model: Quốc hội ban hành Luật Địa chất và khoáng sán.7.
+real/219871/scan_2_0108.png
+    label: 31/2024/QH15 và Luật số 43/2024/QH15; Luật Trồng trọt số 31/2018/QH14.".
+    model: 31/2024/QH15 và Luật số 43/2024/QH15; Luật Trồng trọt số 31/2018/QH14.7.
+real/219871/scan_2_0130.png
+    label: 18/2023/QH15, Luật số 47/2024/QH15, Luật số 84/2025/QH15 và Luật số 146/2025/QH15.".
+    model: 18/2023/QH15, Luật số 47/2024/QH15, Luật số 84/2025/QH15 và Luật số 146/2025/QH15:7,
+real/219871/scan_2_0131.png
+    label: 2 Cụm từ ", quy hoạch" được bãi bỏ theo quy định tại điểm b khoản 7 Điều 13 của Luật
+    model: 2 Cụm từ 4, quy hoạch 1 được bãi bỏ theo quy định tại điểm b khoản 7 Điều 13 của Luật
+real/219871/scan_3_0168.png
+    label: 3 Cụm từ "quy hoạch thủy lợi" được thay thế bởi cụm từ "quy hoạch liên quan về thủy
+    model: 3 Cụm từ "quy hoạch thủy lợi7 được thay thế bởi cụm từ "quy hoạch liên quan về thủy
+real/219871/scan_3_0169.png
+    label: lợi" theo quy định tại điểm c khoản 8 Điều 13 của Luật số 146/2025/QH15, có hiệu lực kể từ
+    model: lợi" theo quy định tại điểm c khoản 8 Điều 13 của Luật số 146/2025/QH15, có hiệu lực kế từ
+real/219871/scan_4_0207.png
+    label: nghiệp và Môi trường" theo quy định tại điểm d khoản 8 Điều 13 của Luật số 146/2025/QH15,
+    model: nghiệp và Môi trường7 theo quy định tại điểm d khoản 8 Điều 13 của Luật số 146/2025/QH15,
+real/219871/scan_5_0244.png
+    label: 6 Cụm từ "quy hoạch thủy lợi" được thay thế bởi cụm từ "quy hoạch liên quan về thủy
+    model: 6 Cụm từ "quy hoạch thủy lợi" được thay thế bởi cụm tử "quy hoạch liên quan về thủy
+real/219871/scan_5_0245.png
+    label: lợi" theo quy định tại điểm c khoản 8 Điều 13 của Luật số 146/2025/QH15, có hiệu lực kể từ
+    model: lợi7 theo quy định tại điểm c khoản 8 Điều 13 của Luật số 146/2025/QH15, có hiệu lực kể từ
+real/219872/scan_0_0025.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: "Căn cứ Hiến pháp nước Cộng hỏa xã hội chủ nghĩa Việt Nam;
+real/219872/scan_0_0033.png
+    label: Luật Hải quan số 54/2014/QH13.".
+    model: Luật Hải quan số 54/2014/QH13.7.
+real/219872/scan_1_0035.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: i Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219872/scan_1_0063.png
+    label: Bảo vệ quyền lợi người tiêu dùng số 59/2010/QH12.".
+    model: Bảo vệ quyền lợi người tiêu dùng số 59/2010/QH12.7.
+real/219872/scan_1_0065.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: i Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219872/scan_2_0110.png
+    label: số 31/2024/QH15, Luật số 43/2024/QH15 và Luật số 56/2024/QH15.".
+    model: số 31/2024/QH15, Luật số 43/2024/QH15 và Luật số 56/2024/QH15.7.
+real/219872/scan_2_0114.png
+    label: Quốc hội ban hành Luật Công nghệ cao.".
+    model: Quốc hội ban hành Luật Công nghệ cao.7.
+real/219872/scan_2_0120.png
+    label: 35/2018/QH14, Luật số 07/2022/QH15, Luật số 90/2025/QH15 và Luật số 133/2025/QH15.".
+    model: 35/2018/QH14, Luật số 07/2022/QH15, Luật số 90/2025/QH15 và Luật số 133/2025/QH15:7.
+real/219873/scan_0_0028.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: -Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219873/scan_0_0029.png
+    label: Quốc hội ban hành Luật Công nghiệp công nghệ số.".
+    model: Quốc hội ban hành Luật Công nghiệp công nghệ số:7.
+real/219873/scan_0_0031.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung
+    model: TCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung
+real/219873/scan_0_0034.png
+    label: thôn số 47/2024/QH15 đã được sửa đổi, bổ sung một số điều theo Luật số 71/2025/QH15.".
+    model: thôn số 47/2024/QH15 đã được sửa đổi, bổ sung một số điều theo Luật số 71/2025/QH15:7.
+real/219881/scan_1_0068.png
+    label: dùng số 59/2010/QH12."
+    model: dùng số 59/2010/QH12:)
+real/219881/scan_1_0072.png
+    label: Quốc hội ban hành Luật Quy hoạch.".
+    model: Quốc hội ban hành Luật Quy hoạch.7.
+real/219885/scan_1_0032.png
+    label: Quốc hội ban hành Luật Trưng mua, trưng dụng tài sản.".
+    model: Quốc hội ban hành Luật Trưng mua, trưng dụng tài sản.7,
+real/219885/scan_1_0034.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: - Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219885/scan_1_0063.png
+    label: dùng số 59/2010/QH12.".
+    model: dùng số 59/2010/QH12;7
+real/219885/scan_1_0065.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: - Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219885/scan_1_0068.png
+    label: Luật số 15/2008/QH12, Luật số 35/2018/QH14.".
+    model: Luật số 15/2008/QH12, Luật số 35/2018/QH14:
+real/219885/scan_1_0070.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: - Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219885/scan_1_0071.png
+    label: Quốc hội ban hành Luật Phòng thủ dân sự.".
+    model: Quốc hội ban hành Luật Phòng thủ dân sự 7
+real/219885/scan_1_0073.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+    model: - Căn cứ Hiển pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+real/219885/scan_1_0074.png
+    label: Quốc hội ban hành Luật Quy hoạch đô thị và nông thôn.".
+    model: Quốc hội ban hành Luật Quy hoạch đô thị và nông thôn.7,
+real/219885/scan_1_0076.png
+    label: "Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung
+    model: - Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung
+real/219885/scan_1_0078.png
+    label: Quốc hội ban hành Luật Thanh tra.".
+    model: Quốc hội ban hành Luật Thanh tra. ,
+real/219885/scan_2_0107.png
+    label: 31/2024/QH15 và Luật số 43/2024/QH15; Luật Trồng trọt số 31/2018/QH14.".
+    model: 31/2024/QH15 và Luật số 43/2024/QH15; Luật Trồng trọt số 31/2018/QH14.7.
+real/219885/scan_2_0129.png
+    label: 18/2023/QH15, Luật số 47/2024/QH15, Luật số 84/2025/QH15 và Luật số 146/2025/QH15.".
+    model: 18/2023/QH15, Luật số 47/2024/QH15, Luật số 84/2025/QH15 và Luật số 146/2025/QH15:7.
+real/219885/scan_3_0160.png
+    label: 2 Cụm từ "quy hoạch phòng, chống lũ của tuyến sông có đê, quy hoạch đê điều" được
+    model: 2 Cụm từ "quy hoạch phòng, chống lũ của tuyến sông có đê, quy hoạch đê điều7 được
+real/219885/scan_3_0164.png
+    label: 3 Cụm từ "Ban chỉ huy phòng, chống thiên tai và tìm kiếm cứu nạn" được thay thế bởi
+    model: 3 Cụm từ "Ban chỉ huy phòng, chống thiên tai và tìm kiếm cứu nạn 7 được thay thế bởi
+real/219885/scan_3_0165.png
+    label: cụm từ "Ban chỉ huy phòng thủ dân sự" theo quy định tại điểm a khoản 1 Điều 54 của Luật
+    model: cụm từ "Ban chỉ huy phòng thủ dân sự 1 theo quy định tại điểm a khoản 1 Điều 54 của Luật
+real/219885/scan_5_0234.png
+    label: 8 Cụm từ "quy hoạch phòng, chống thiên tai và thủy lợi" được thay thế bởi cụm từ "quy
+    model: 3 Cụm từ "quy hoạch phòng, chống thiên tai và thủy lợi7 được thay thế bởi cụm từ "quy
+real/219885/scan_5_0235.png
+    label: hoạch tài nguyên nước, thủy lợi và phòng, chống thiên tai" theo quy định tại điểm d khoản 16
+    model: hoạch tài nguyên nước, thủy lợi và phòng, chống thiên tai7 theo quy định tại điểm d khoản 16
+real/219885/scan_5_0237.png
+    label: 9 Cụm từ "quy hoạch phòng, chống lũ của tuyến sông có đê, quy hoạch đê điều" được
+    model: 9 Cụm từ "quy hoạch phòng, chống lũ của tuyến sông có đê, quy hoạch đê điều7 được
+real/219885/scan_5_0238.png
+    label: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê" theo quy
+    model: thay thế bởi cụm từ "quy hoạch đê điều và phòng, chống lũ của tuyển sông có để" theo quy
+real/219942/scan_1_0055.png
+    label: "Căn cứ Luật Lưu trữ ngày 21 tháng 6 năm 2024;
+    model: "Căn cử Luật Lưu trữ ngày 21 tháng 6 năm 2024;
+real/219942/scan_1_0079.png
+    label: lĩnh vực nông nghiệp và môi trường."
+    model: lĩnh vực nông nghiệp và môi trưởng, "
+real/219942/scan_1_0081.png
+    label: 03/2022/TT-BTNMT ngày 28 tháng 02 năm 2022 của Bộ trưởng Bộ Tài nguyên và Môi trường".
+    model: 03/2022/TT-BTNMT ngày 28 tháng 02 năm 2022 của Bộ trưởng Bộ Tài nguyễn và Môi trường 1.
+real/219944/scan_1_0051.png
+    label: Chính phủ ban hành Nghị định quy định tiêu chí phân loại cảng biển Việt Nam.".
+    model: Chính phủ ban hành Nghị định quy định tiêu chí phân loại cảng biển Việt Nam:1.
+real/219944/scan_1_0066.png
+    label: giải quyết thủ tục hành chính trong lĩnh vực hàng hải.".
+    model: giải quyết thủ tục hành chính trong lĩnh vực hàng hái.1.
+real/219944/scan_1_0075.png
+    label: "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+    model: - Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;
+real/219944/scan_1_0086.png
+    label: tục hành chính liên quan đến hoạt động sản xuất, kinh doanh thuộc phạm vi quản lý của Bộ Xây dựng."
+    model: tục hành chính liên quan đến hoạt động sản xuất, kinh doanh thuộc phạm vi quản lý của Bộ Xây dựng, 1
+real/220038/scan_0_0031.png
+    label: "Căn cứ Luật Tổ chức chính quyền địa phương số 72/2025/QH15;
+    model: "Căn cử Luật Tổ chức chính quyền địa phương số 72/2025/QH15;
+real/220038/scan_0_0038.png
+    label: nhân nhân dân", "Nghệ nhân Ưu tú" trong lĩnh vực nghề thủ công mỹ nghệ;
+    model: nhân nhân dân 7. "Nghệ nhân Ưu tủ " trong lĩnh vực nghề thủ công mỹ nghệ;
+real/220038/scan_1_0065.png
+    label: định của Ủy ban nhân dân thành phố Huế liên quan đến cắt giảm, đơn giản hoá thủ tục hành chính.".
+    model: định của Ủy ban nhân dân thành phố Huế liên quan đến cất giám, đơn giản hoá thủ tục hành chính. 1
+real/220038/scan_1_0068.png
+    label: "Điều 5. Điều khoản thi hành
+    model: - Điều 5. Điều khoản thì hành
+real/220038/scan_1_0069.png
+    label: 1. Quyết định này có hiệu lực thi hành kể từ ngày 25 tháng 10 năm 2026."
+    model: 1. Quyết định này có hiệu lực thi hành kể từ ngày 25 tháng 10 năm 2026. 
+real/220038/scan_1_0072.png
+    label: "2. Chánh Văn phòng Ủy ban nhân dân thành phố; Thủ trưởng các cơ quan chuyên môn thuộc Ủy
+    model: 12. Chánh Văn phòng Ủy ban nhân dân thành phổ; Thủ trưởng các cơ quan chuyên môn thuộc Ủy
+real/220038/scan_1_0074.png
+    label: này./."
+    model: này.A 7
+real/220044/scan_0_0040.png
+    label: chuẩn kỹ thuật quốc gia trong lĩnh vực thú y."
+    model: chuẩn kỹ thuật quốc gia trong lĩnh vực thủ y. "
+real/220044/scan_1_0060.png
+    label: "Điều 2. Điều khoản thi hành
+    model: - Điều 2. Điều khoản thi hành
+real/220045/scan_0_0034.png
+    label: "Căn cứ Luật Ngân hàng Nhà nước Việt Nam số 46/2010/QH12;
+    model: "Cân cứ Luật Ngân hàng Nhà nước Việt Nam số 46/2010/QH12;
+real/220052/scan_2_0068.png
+    label: Dòng trên: "Socialist Republic of Vietnam"
+    model: Dòng trên: "Socialist Republic of Vietnam7
+real/220052/scan_2_0069.png
+    label: Dòng dưới: "Plant Quarantine Service".
+    model: Dòng dưới: "Plant Quarantine Service7.
+real/220052/scan_2_0076.png
+    label: tiếng Anh: "Plant Quarantine of Vietnam".
+    model: tiếng Anh: "Plant Quarantine of Vietnam7,
+real/220052/scan_2_0086.png
+    label: lựa chọn thích hợp, ghi nội dung vào các mục "trường hợp khác" hoặc "kết luận
+    model: lựa chọn thích hợp, ghi nội dung vào các mục +trường hợp khác" hoặc "kết luận
+real/220052/scan_2_0087.png
+    label: khác" phù hợp với thực tế.
+    model: khác 7 phủ hợp với thực tế.
+real/220052/scan_3_0106.png
+    label: được cấp cho chủ vật thể. Bản chính được đóng dấu "Origin", bản sao được
+    model: được cấp cho chủ vật thể. Bản chính được đóng dấu "Origin7, bản sao được
+real/220052/scan_3_0107.png
+    label: đóng dấu "Copy".
+    model: đóng dấu "Copy7;
+real/220052/scan_3_0116.png
+    label: của cơ quan" tại mẫu giấy quy định tại Phụ lục V và Phụ lục VI ban hành kèm
+    model: của cơ quan7 tại mẫu giấy quy định tại Phụ lục V và Phụ lục VI ban hành kèm
+real/220052/scan_3_0135.png
+    label: 2 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ
+    model: 2 Cụm từ "Cục Bảo vệ thực vật 1 được thay thế bởi cụm tử "Cục Trồng trợt và Bảo vệ
+real/220052/scan_3_0136.png
+    label: thực vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+    model: thực vật 1 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+real/220052/scan_4_0167.png
+    label: thực vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+    model: thực vật 7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+real/220052/scan_5_0180.png
+    label: 5 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ
+    model: 5 Cụm từ "Cục Bảo vệ thực vật7 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ
+real/220052/scan_5_0181.png
+    label: thực vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+    model: thực vật7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+real/220052/scan_5_0185.png
+    label: "Điều 30. Hiệu lực thi hành
+    model: " Điều 30. Hiệu lực thi hành
+real/220169/scan_0_0014.png
+    label: tế - xã hội và mục tiêu tăng trưởng "2 con số", giải ngân vốn đầu tư công, vận hành
+    model: tế - xã hội và mục tiêu tăng trưởng "2 con số ,, giải ngân vốn đầu tư công, vận hành
+real/220169/scan_0_0029.png
+    label: mục tiêu tăng trưởng "2 con số", phát triển kinh tế - xã hội, bảo đảm quốc phòng,
+    model: mục tiêu tăng trưởng "2 con số ,, phát triển kinh tế - xã hội, bảo đảm quốc phòng
+real/220169/scan_1_0076.png
+    label: được xác định theo nguyên tắc "6 rõ: rõ người, rõ việc, rõ thời gian, rõ trách
+    model: được xác định theo nguyên tắc 76 rõ: rõ người, rõ việc, rõ thời gian, rõ trách
+real/220175/scan_0_0036.png
+    label: "Căn cứ Luật Đo đạc và bản đồ ngày 14 tháng 6 năm 2018;
+    model: - Căn cứ Luật Đo đạc và bản đồ ngày 14 tháng 6 năm 2018;
+real/220175/scan_1_0075.png
+    label: tra, thẩm định, nghiệm thu chất lượng sản phẩm đo đạc và bản đồ."
+    model: tra, thẩm định, nghiệm thu chất lượng sản phẩm đo đạc và bán đồ. "
+real/220177/scan_0_0035.png
+    label: Thông tư quy định định mức kinh tế - kỹ thuật thuộc lĩnh vực đo đạc, bản đồ và thông tin địa lý.".
+    model: Thông tư quy định định mức kinh tế - kỹ thuật thuộc lĩnh vực đo đạc, bản đồ và thông tin địa lý. 1
+real/220177/scan_0_0037.png
+    label: "Căn cứ Luật Đo đạc và bản đồ số 27/2018/QH14;
+    model: - Căn cứ Luật Đo đạc và bản đồ số 27/2018/QH14;
+real/220177/scan_1_0050.png
+    label: đạc và bản đồ.".
+    model: đạc và bản đồ. ".
+real/220177/scan_1_0053.png
+    label: "Điều 15. Quy định chuyển tiếp
+    model: : Điều 15. Quy định chuyển tiếp
+real/220177/scan_1_0060.png
+    label: "Điều 2. Hiệu lực thi hành
+    model: 1 Điều 2. Hiệu lực thỉ hành
+real/220177/scan_1_0085.png
+    label: Bộ Nông nghiệp và Môi trường để xem xét, quyết định./.".
+    model: Bộ Nông nghiệp và Môi trường để xem xét, quyết định./. 1.
+real/220180/scan_1_0064.png
+    label: định thẩm quyền quản lý nhà nước trong lĩnh vực trồng trọt và bảo vệ thực vật."
+    model: định thẩm quyền quản lý nhà nước trong lĩnh vực trồng trọt và bảo vệ thực vật. "
+real/220180/scan_2_0086.png
+    label: 2 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+    model: 2 Cụm từ "Cục Bảo vệ thực vật 1 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+real/220180/scan_2_0087.png
+    label: vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+    model: vật 3 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+real/220180/scan_2_0089.png
+    label: 3 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn" được thay thế bởi cụm từ "Bộ Nông
+    model: 3 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn7 được thay thế bởi cụm từ "Bộ Nông
+real/220180/scan_2_0090.png
+    label: nghiệp và Môi trường" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu
+    model: nghiệp và Môi trường7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu
+real/220180/scan_2_0092.png
+    label: 4 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+    model: 4 Cụm từ "Cục Bảo vệ thực vật 7 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+real/220180/scan_2_0093.png
+    label: vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+    model: vật7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+real/220180/scan_2_0096.png
+    label: nghiệp và Môi trường" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu
+    model: nghiệp và Môi trường7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu
+real/220180/scan_2_0100.png
+    label: "Điều 30. Hiệu lực thi hành
+    model: i Điều 30. Hiệu lực thi hành
+real/220180/scan_3_0129.png
+    label: phạm pháp luật có liên quan thì thực hiện theo quy định tại Thông tư này."
+    model: phạm pháp luật có liên quan thì thực hiện theo quy định tại Thông tư này. 1
+real/220180/scan_3_0130.png
+    label: 7 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+    model: 7 Cụm từ "Cục Bảo vệ thực vật 1 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+real/220180/scan_3_0131.png
+    label: vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+    model: vật7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+real/220180/scan_3_0133.png
+    label: 8 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+    model: 3 Cụm từ "Cục Bảo vệ thực vật 1 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+real/220180/scan_3_0134.png
+    label: vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+    model: vật7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+real/220180/scan_4_0160.png
+    label: 9 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn" được thay thế bởi cụm từ "Bộ Nông
+    model: 9 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn7 được thay thế bởi cụm từ "Bộ Nông
+real/220180/scan_4_0161.png
+    label: nghiệp và Môi trường" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu
+    model: nghiệp và Môi trường7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu
+real/220180/scan_4_0163.png
+    label: 10 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+    model: 19 Cụm từ "Cục Bảo vệ thực vật 1 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ thực
+real/220180/scan_4_0164.png
+    label: vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày 01
+    model: vật7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kế từ ngày 01
+real/220298/scan_1_0074.png
+    label: quả hoạt động của công ty nông, lâm nghiệp.".
+    model: quả hoạt động của công ty nông, lãm nghiệp. 7,
+real/220304/scan_1_0055.png
+    label: "Căn cứ Luật Tổ chức Chính phủ ngày 18 tháng 2 năm 2025;
+    model: "Căn cứ Luật Tổ chức Chỉnh phủ ngày 18 tháng 2 năm 2025;
+real/220304/scan_2_0086.png
+    label: "Điều 3. Điều khoản thi hành
+    model: 1 Điều 3. Điều khoản thi hành
+real/220304/scan_2_0105.png
+    label: theo quy định."
+    model: theo quy định. 7
+real/220304/scan_2_0108.png
+    label: "Điều 30. Hiệu lực thi hành
+    model: i Điều 30. Hiệu lực thi hành
+real/220304/scan_2_0112.png
+    label: phạm pháp luật có liên quan thì thực hiện theo quy định tại Thông tư này."
+    model: phạm pháp luật có liên quan thi thực hiện theo quy định tại Thông tư này. 1
+real/220304/scan_2_0113.png
+    label: 11 Cụm từ "Vụ Khoa học, Công nghệ và Môi trường" được thay thế bởi cụm từ "Vụ
+    model: 11 Cụm từ "Vụ Khoa học, Công nghệ và Môi trường được thay thế bởi cụm từ "Vụ
+real/220304/scan_2_0114.png
+    label: Khoa học và Công nghệ" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có
+    model: Khoa học và Công nghệ 1 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có
+real/220304/scan_3_0123.png
+    label: thực vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+    model: thực vật 1 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kế từ ngày
+real/220304/scan_3_0125.png
+    label: 13 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn" được thay thế bởi cụm từ "Bộ
+    model: 13 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn7 được thay thế bởi cụm từ "Bộ
+real/220304/scan_3_0126.png
+    label: Nông nghiệp và Môi trường" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có
+    model: Nông nghiệp và Môi trường7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có
+real/220304/scan_4_0143.png
+    label: 17 Cụm từ "Cục Bảo vệ thực vật" được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ
+    model: 17 Cụm từ "Cục Bảo vệ thực vật 1 được thay thế bởi cụm từ "Cục Trồng trọt và Bảo vệ
+real/220304/scan_4_0144.png
+    label: thực vật" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+    model: thực vật7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có hiệu lực kể từ ngày
+real/220304/scan_4_0146.png
+    label: 18 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn" được thay thế bởi cụm từ "Bộ
+    model: 18 Cụm từ "Bộ Nông nghiệp và Phát triển nông thôn 3 được thay thế bởi cụm từ "Bộ
+real/220304/scan_4_0147.png
+    label: Nông nghiệp và Môi trường" theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có
+    model: Nông nghiệp và Môi trường 7 theo quy định tại Điều 29 Thông tư số 12/2025/TT-BNNMT, có
+real/220332/scan_1_0056.png
+    label: ưu tiên dùng hàng Việt Nam".
+    model: ưu tiên dùng hàng Việt Nam7;
+real/220332/scan_1_0066.png
+    label: của Thủ tướng Chính phủ phê duyệt Chương trình "Hàng Việt vì người Việt"
+    model: của Thủ tướng Chính phủ phê duyệt Chương trình HHng Việt vi người Việt"
+real/220332/scan_3_0145.png
+    label: hiện Chương trình "Hàng Việt vì người Việt" nhằm thúc đẩy tiêu dùng hàng Việt
+    model: hiện Chương trình HHnn Việt vì người Việt 1 nhằm thúc đẩy tiêu dùng hàng Việt
+real/220332/scan_4_0187.png
+    label: động trong Chương trình "Hàng Việt vì người Việt".
+    model: động trong Chương trình "Hàng Việt vì người Việt 3.
+real/220345/scan_2_0091.png
+    label: liệu Hệ thống thông tin trợ giúp pháp lý" và "Tài liệu đặc tả API tích hợp dữ liệu
+    model: liệu Hệ thống thông tin trợ giúp pháp lý1 và "Tài liệu đặc tả API tích hợp dữ liệu
+real/220345/scan_2_0092.png
+    label: TGPL dành cho Kho dữ liệu dùng chung Bộ Tư pháp" dành cho các cơ quan, đơn
+    model: TGPL dành cho Kho dữ liệu dùng chung Bộ Tư pháp7 dành cho các cơ quan, đơn
+
+CER 2.20% (924/42006 chữ), sai 491/652 dòng, 115 ms mỗi dòng trên CUDA:0

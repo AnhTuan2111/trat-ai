@@ -1,0 +1,4695 @@
+{
+ "summary": "PP-OCRv6_small_rec datasets\\gov\\gov_test_scan.txt: CER 14.36% (7647/53239 chữ), sai 938/954 dòng, 84 ms mỗi dòng trên CPU",
+ "wrong": [
+  {
+   "image": "real/119-nb-kem/scan_0_0000.png",
+   "truth": "ỦY BAN NHÂN DÂN",
+   "paddle": "ÚYBANNHÂN DÂN"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0001.png",
+   "truth": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CQNG HÒA XÃ HQI CHÚ NGHÍA VIT NAM"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0002.png",
+   "truth": "TỈNH NINH BÌNH",
+   "paddle": "TINH NINHBINH"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0003.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đc lâp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0004.png",
+   "truth": "QUY ĐỊNH",
+   "paddle": "QUYDINH"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0005.png",
+   "truth": "Chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức",
+   "paddle": "Chc năng, nhim v, quyèn hn và co cu t chrc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0006.png",
+   "truth": "của Bệnh viện Đa khoa Nho Quan thuộc Sở Y tế tỉnh Ninh Bình",
+   "paddle": "ca Bnh vin Đa khoa Nho Quan thuc S Y t tinh Ninh Binh"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0007.png",
+   "truth": "(Ban hành kèm theo Quyết định số",
+   "paddle": "(Ban hành kèmtheo Quyt đinh s"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0008.png",
+   "truth": "/2025/QĐ-UBND)",
+   "paddle": "/2025/QD-UBND)"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0009.png",
+   "truth": "Chương I",
+   "paddle": "ChuongI"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0010.png",
+   "truth": "NHỮNG QUY ĐỊNH CHUNG",
+   "paddle": "NHÜNG QUYDINH CHUNG"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0011.png",
+   "truth": "Điều 1. Phạm vi điều chỉnh, đối tượng áp dụng",
+   "paddle": "Điu 1. Phm vi diu chinh, đi tưng áp dng"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0012.png",
+   "truth": "1. Quy định này quy định chức năng, nhiệm vụ, quyền hạn, cơ cấu tổ chức",
+   "paddle": "1. Quy đnh này quy đnh chc năng, nhim v, quyn hn, cơ cu t chc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0013.png",
+   "truth": "của Bệnh viện Đa khoa Nho Quan thuộc Sở Y tế tỉnh Ninh Bình (sau đây gọi tắt",
+   "paddle": "cùa Bnh vin Đa khoa Nho Quan thuc S Y t tinh Ninh Binh (sau đây goi tt"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0014.png",
+   "truth": "là Bệnh viện).",
+   "paddle": "là Bnh viên)."
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0015.png",
+   "truth": "2. Quy định này áp dụng đối với Bệnh viện và các tổ chức, cá nhân khác",
+   "paddle": "2. Quy đnh này áp dng đi vi Bnhvin và các t chc, cá nhân khác"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0017.png",
+   "truth": "1. Bệnh viện là đơn vị sự nghiệp y tế công lập thuộc Sở Y tế, chịu sự quản",
+   "paddle": "1. Bnh vin là đon vi s nghip y t công lâp thuc S Y t, chu s qun"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0018.png",
+   "truth": "lý toàn diện, điều hành trực tiếp của Sở Y tế.",
+   "paddle": "lý toàn din, diu hành trc tip cùa S Y t."
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0019.png",
+   "truth": "2. Bệnh viện có tư cách pháp nhân, có con dấu và tài khoản riêng tại",
+   "paddle": "2. Bnh vin có tư cách pháp nhân, có con du và tài khon riêng tąi"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0020.png",
+   "truth": "Kho bạc nhà nước và ngân hàng theo quy định của pháp luật.",
+   "paddle": "Kho bc nhà nuóc và ngân hàng theo quy dnh cua pháplut."
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0021.png",
+   "truth": "Chương II",
+   "paddle": "ChuongII"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0022.png",
+   "truth": "CHỨC NĂNG, NHIỆM VỤ, QUYỀN HẠN, CƠ CẤU TỔ CHỨC",
+   "paddle": "CHÚC NÃNG, NHIM VU, QUYÉN HAN, CO CÁU TÓ CHÚC"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0023.png",
+   "truth": "Điều 3. Chức năng",
+   "paddle": "Dièu 3. Chúrc năng"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0024.png",
+   "truth": "Bệnh viện có chức năng khám, chữa bệnh và chăm sóc sức khỏe cho nhân",
+   "paddle": "Bnh vin có chc năng khám, cha bnh và chǎm sóc súc khe cho nhân"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0025.png",
+   "truth": "dân trong và ngoài tỉnh.",
+   "paddle": "dân trong và ngoàitinh."
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0026.png",
+   "truth": "Điều 4. Nhiệm vụ, quyền hạn",
+   "paddle": "Đièu 4. Nhiêm vų, quyèn hąn"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0027.png",
+   "truth": "1. Cấp cứu, khám bệnh, chữa bệnh:",
+   "paddle": "1. Cp cu, khám bnh, cha bnh:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0028.png",
+   "truth": "a) Tiếp nhận tất cả các trường hợp người bệnh từ ngoài vào hoặc từ các bệnh",
+   "paddle": "a) Tip nhn tt c các trưng hp ngưi bnh t ngoài vào hoc t các bnh"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0029.png",
+   "truth": "viện khác chuyển đến để cấp cứu, khám bệnh, chữa bệnh nội trú và ngoại trú;",
+   "paddle": "vin khác chuyn đn đ cp cu, khám bnh, cha bnh ni trú và ngoi trú;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0030.png",
+   "truth": "b) Tổ chức khám sức khỏe và chứng nhận sức khỏe theo quy định của",
+   "paddle": "b) T chc khám súc khe và chng nhn sc khe theo quy đnh cúa"
+  },
+  {
+   "image": "real/119-nb-kem/scan_0_0031.png",
+   "truth": "Nhà nước;",
+   "paddle": "Nhà nuóc;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0032.png",
+   "truth": "c) Có trách nhiệm giải quyết hầu hết các bệnh tật trong tỉnh và các ngành;",
+   "paddle": "c) Có trách nhim giái quyt hàu ht các bnh tt trong tinh và các ngành;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0033.png",
+   "truth": "d) Tổ chức khám giám định sức khỏe, khám giám định pháp y khi hội",
+   "paddle": "d) T chc khám giám djnh súc khe, khám giám djnh pháp y khi hi"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0034.png",
+   "truth": "đồng giám định y khoa tỉnh hoặc cơ quan bảo vệ pháp luật trưng cầu;",
+   "paddle": "đồng giám đinh y khoa tinh hoc co quan bo vê pháp lut trưng cu;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0035.png",
+   "truth": "đ) Chuyển người bệnh lên tuyến trên khi Bệnh viện không đủ khả năng",
+   "paddle": "d) Chuyn ngưi bnh lên tuyn trên khi Bnh vin không dù khà nāng"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0036.png",
+   "truth": "giải quyết.",
+   "paddle": "giai quyét."
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0037.png",
+   "truth": "2. Đào tạo cán bộ y tế:",
+   "paddle": "2. Đào tao cán bô y té:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0038.png",
+   "truth": "a) Bệnh viện là cơ sở thực hành trong đào tạo khối ngành sức khỏe và",
+   "paddle": "a) Bnh vin là co s thc hành trong dào to khi ngành sc khe và"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0039.png",
+   "truth": "hướng dẫn thực hành để làm điều kiện cấp giấy phép hành nghề khám bệnh,",
+   "paddle": "hưóng dn thc hành đ làm diu kin cp giy phép hành nghè khám bênh,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0040.png",
+   "truth": "chữa bệnh theo quy định của pháp luật;",
+   "paddle": "chūa bênh theoquy dinh cúa pháp lut;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0041.png",
+   "truth": "b) Tổ chức đào tạo liên tục cho các thành viên trong Bệnh viện và tuyến",
+   "paddle": "b) T chc đào tao liên tuc cho các thành viên trong Bnh vin và tuyn"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0042.png",
+   "truth": "dưới để nâng cấp trình độ chuyên môn và kỹ năng quản lý chăm sóc sức khỏe",
+   "paddle": "dui d nâng cp trinh d chuyên môn và ký nāng quàn lý chām sóc sc khóe"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0043.png",
+   "truth": "ban đầu.",
+   "paddle": "ban dàu."
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0044.png",
+   "truth": "3. Nghiên cứu khoa học về y học:",
+   "paddle": "3. Nghiên cru khoa hoc vè y hoc:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0045.png",
+   "truth": "a) Tổ chức nghiên cứu, hợp tác nghiên cứu các đề tài y học ở cấp Nhà",
+   "paddle": "a) T chc nghiên cu, hop tác nghiên cru các dè tài y hoc  cp Nhà"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0046.png",
+   "truth": "nước, cấp Bộ hoặc cấp cơ sở, chú trọng nghiên cứu về y học cổ truyền kết hợp",
+   "paddle": "nưc, cp B hoc cp co s, chú trong nghiên cu v y hoc c truyèn kt hop"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0047.png",
+   "truth": "với y học hiện đại và các phương pháp chữa bệnh không dùng thuốc;",
+   "paddle": "vói y hoc hin đai và các phưong pháp cha bênh không dùng thuc;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0048.png",
+   "truth": "b) Nghiên cứu triển khai dịch tễ học cộng đồng trong công tác chăm sóc",
+   "paddle": "b) Nghiên cru trin khai djch t hoc công dòng trong công tác chǎm sóc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0049.png",
+   "truth": "sức khỏe ban đầu lựa chọn ưu tiên thích hợp trong địa bàn tỉnh và các ngành;",
+   "paddle": "sc khóe ban đu la chon ưu tiên thích hop trong đja bàn tinh và các ngành;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0050.png",
+   "truth": "c) Kết hợp với Bệnh viện tuyến trên và các Bệnh viện chuyên khoa đầu",
+   "paddle": "c) Kt hơp vi Bnh vin tuyn trên và các Bnh vin chuyên khoa đàu"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0051.png",
+   "truth": "ngành để phát triển kỹ thuật của Bệnh viện.",
+   "paddle": "ngành đ phát trin k thut cùa Bnh vin."
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0052.png",
+   "truth": "4. Chỉ đạo tuyến dưới về chuyên môn, kỹ thuật:",
+   "paddle": "4. Chi đao tuyn dưi vè chuyên môn, ký thut:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0053.png",
+   "truth": "a) Lập kế hoạch và chỉ đạo tuyến dưới (trạm y tế cấp xã) thực hiện các",
+   "paddle": "a) Lâp k hoch và chi đao tuyn dưi (tram y t cp xā) thc hin các"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0054.png",
+   "truth": "phác đồ chẩn đoán và điều trị;",
+   "paddle": "phác dò chn doán và diu tri;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0055.png",
+   "truth": "b) Tổ chức hỗ trợ Trạm Y tế các xã, phường thực hiện công tác khám,",
+   "paddle": "b) T chc h tro Tram Y t các xā, phưòng thưe hin công tác khám,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0056.png",
+   "truth": "chữa bệnh, ký hợp đồng với cơ quan bảo hiểm xã hội để tổ chức khám bệnh,",
+   "paddle": "chūa bnh, ký hop đồng vi cơ quan bào him xā hi đ t chúc khám bnh,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0057.png",
+   "truth": "chữa bệnh bảo hiểm y tế (nếu có) theo quy định của pháp luật và các chương",
+   "paddle": "cha bnh báo him y t (nu có) theo quy djnh cùa pháp lut và các chưong"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0058.png",
+   "truth": "trình y tế theo sự phân công của Sở Y tế.",
+   "paddle": "trinh y t theo s phân công cùa Sò Y t."
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0059.png",
+   "truth": "5. Phòng bệnh:",
+   "paddle": "5. Phòngbênh:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0060.png",
+   "truth": "a) Phối hợp với các cơ sở y tế dự phòng thường xuyên thực hiện nhiệm vụ",
+   "paddle": "a) Phi hop vi các co s y t d phòng thưòng xuyên thc hin nhim vu"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0061.png",
+   "truth": "phòng bệnh, chống dịch;",
+   "paddle": "phòng bênh, chông dich;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0062.png",
+   "truth": "b) Tuyên truyền, giáo dục sức khỏe cho cộng đồng.",
+   "paddle": "b) Tuyên truyèn, giáo duc sc khôe cho công dng."
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0063.png",
+   "truth": "6. Tham gia các chương trình hợp tác với các tổ chức hoặc cá nhân nước",
+   "paddle": "6. Tham gia các chưong trinh hop tác vói các t chúc hoc cá nhân nuc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_1_0064.png",
+   "truth": "ngoài theo đúng quy định của Nhà nước.",
+   "paddle": "ngoài theo dúng quy dinh cúa Nhà nuóc."
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0065.png",
+   "truth": "7. Quản lý kinh tế y tế:",
+   "paddle": "7. Quàn lý kinh t y t:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0066.png",
+   "truth": "a) Có kế hoạch sử dụng hiệu quả Ngân sách Nhà nước cấp và các nguồn",
+   "paddle": "a) Có k hoch s dng hiu qu Ngân sách Nhà nưc cp và các nguồn"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0067.png",
+   "truth": "kinh phí; thực hiện nghiêm các quy định của Nhà nước về thu, chi tài chính,",
+   "paddle": "kinh phí; thc hin nghiêm các quy đinh cùa Nhànuc vè thu, chi tài chính,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0068.png",
+   "truth": "thực hiện hạch toán chi phí khám bệnh, chữa bệnh theo quy định của pháp luật;",
+   "paddle": "thc hin hch toán chi phí khám bnh, cha bnh theo quy đinh cùa pháp lut;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0069.png",
+   "truth": "b) Tạo thêm nguồn kinh phí từ các dịch vụ y tế: Viện phí, bảo hiểm y tế,",
+   "paddle": "b) To thêm ngun kinh phí t các dch v y t: Vin phí, bào him y t,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0070.png",
+   "truth": "đầu tư của nước ngoài và các tổ chức kinh tế khác theo quy định của pháp luật.",
+   "paddle": "đu tư ca nưc ngoài và các t chc kinh t khác theo quy đnh ca pháp lut."
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0071.png",
+   "truth": "8. Thực hiện các nhiệm vụ, quyền hạn khác khi được Ủy ban nhân dân tỉnh,",
+   "paddle": "8. Thc hin các nhim v, quyn hn khác khi đưc Uy ban nhân dân tinh,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0072.png",
+   "truth": "Sở Y tế và các cơ quan nhà nước có thẩm quyền giao.",
+   "paddle": "S Y t và các co quan nhà nưóc có thm quyn giao."
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0073.png",
+   "truth": "Điều 5. Cơ cấu tổ chức",
+   "paddle": "Điu 5. Co câu t chúre"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0074.png",
+   "truth": "1. Lãnh đạo Bệnh viện gồm Giám đốc và các Phó Giám đốc (số lượng",
+   "paddle": "1. Lānh đo Bnh vin gồm Giám đôc và các Phó Giám đc (só lưng"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0075.png",
+   "truth": "Phó Giám đốc thực hiện theo quy định của pháp luật):",
+   "paddle": "Phó Giám đc thc hin theo quy đnh cùa pháp lut):"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0076.png",
+   "truth": "a) Giám đốc là người đứng đầu Bệnh viện, phụ trách, điều hành chung",
+   "paddle": "a) Giám đc là ngưòi đúng đu Bnh vin, ph trách, điu hành chung"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0077.png",
+   "truth": "hoạt động của Bệnh viện, chịu trách nhiệm trước Giám đốc Sở Y tế và trước",
+   "paddle": "hot đng cùa Bnh vin, chu trách nhim trưc Giám đc S Y t và trưc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0078.png",
+   "truth": "pháp luật về toàn bộ hoạt động và kết quả công tác của Bệnh viện;",
+   "paddle": "pháp lut v toàn b hot đng và kt quà công tác ca Bnh vin;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0079.png",
+   "truth": "b) Phó Giám đốc Bệnh viện giúp Giám đốc Bệnh viện thực hiện một hoặc",
+   "paddle": "b) Phó Giám đc Bnh vin giúp Giám đc Bnh vin thc hin mt hoc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0080.png",
+   "truth": "một số nhiệm vụ cụ thể do Giám đốc Bệnh viện phân công và chịu trách nhiệm",
+   "paddle": "mt s nhim v c th do Giám đc Bnh vin phân công và chu trách nhim"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0081.png",
+   "truth": "trước Giám đốc Bệnh viện và trước pháp luật về thực hiện nhiệm vụ được phân",
+   "paddle": "trưc Giám đc Bnh vin và trưc pháp lut v thc hin nhim v đưc phân"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0082.png",
+   "truth": "công; khi Giám đốc Bệnh viện vắng mặt, một Phó Giám đốc Bệnh viện được",
+   "paddle": "công; khi Giám đc Bnh vin vng mt, mt Phó Giám đc Bnh vin đưc"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0083.png",
+   "truth": "Giám đốc Bệnh viện ủy quyền thay Giám đốc Bệnh viện điều hành các hoạt",
+   "paddle": "Giám đc Bnh vin y quyn thay Giám đc Bnh vin diu hành các hot"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0084.png",
+   "truth": "động của Bệnh viện;",
+   "paddle": "dng cua Bênh vin;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0085.png",
+   "truth": "c) Việc bổ nhiệm, bổ nhiệm lại, miễn nhiệm, luân chuyển, điều động,",
+   "paddle": "c) Vic b nhim, b nhim lai, min nhim, luân chuyn, dièu đng,"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0086.png",
+   "truth": "khen thưởng, kỷ luật, cho từ chức, nghỉ hưu và thực hiện các chế độ chính sách",
+   "paddle": "khen thưng, ký lut, cho t chc, nghi hưu và thc hin các ch đ chính sách"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0087.png",
+   "truth": "đối với Giám đốc Bệnh viện và Phó Giám đốc Bệnh viện theo quy định của",
+   "paddle": "đôi vi Giám đc Bnh vin và Phó Giám đc Bnh vin theo quy đnh cùa"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0088.png",
+   "truth": "pháp luật và phân cấp quản lý cán bộ của tỉnh.",
+   "paddle": "pháp lut và phân cp qun lý cán b ca tinh."
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0089.png",
+   "truth": "2. Các phòng chức năng:",
+   "paddle": "2. Các phòng chúc năng:"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0090.png",
+   "truth": "a) Phòng Kế hoạch - Nghiệp vụ;",
+   "paddle": "a) Phòng K hoch - Nghiêp vu;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0091.png",
+   "truth": "b) Phòng Tài chính - Kế toán;",
+   "paddle": "b) Phòng Tài chính -K toán;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0092.png",
+   "truth": "c) Phòng Điều dưỡng - Công tác xã hội;",
+   "paddle": "c) Phòng Điu dưõng - Công tác xã hi;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0093.png",
+   "truth": "d) Phòng Tổ chức - Hành chính",
+   "paddle": "d) Phòng T chc - Hành chinh."
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0095.png",
+   "truth": "a) Khoa Khám bệnh;",
+   "paddle": "a) Khoa Khám bnh;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0096.png",
+   "truth": "b) Khoa Nội tổng hợp;",
+   "paddle": "b) Khoa Nôi tông hop;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_2_0097.png",
+   "truth": "c) Khoa Ngoại tổng hợp;",
+   "paddle": "c) Khoa Ngoi tông hop;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0098.png",
+   "truth": "d) Khoa Cấp cứu - Hồi sức tích cực và Chống độc;",
+   "paddle": "d) Khoa Cp cu - Hi se tich cc và Chng dc;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0099.png",
+   "truth": "đ) Khoa Nhi;",
+   "paddle": "d) Khoa Nhi;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0100.png",
+   "truth": "e) Khoa Phụ sản;",
+   "paddle": "e) Khoa Phu sán;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0101.png",
+   "truth": "g) Khoa Truyền nhiễm;",
+   "paddle": "g) Khoa Truyèn nhim;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0102.png",
+   "truth": "h) Khoa Y học cổ truyền và Phục hồi chức năng;",
+   "paddle": "h) Khoa Y hoc c truyn và Phuc hi chc nāng;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0103.png",
+   "truth": "i) Khoa Dược - Vật tư, thiết bị y tế;",
+   "paddle": "i) Khoa Duc - Vât tu, thit bi y té;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0104.png",
+   "truth": "k) Khoa Xét nghiệm - Chẩn đoán hình ảnh;",
+   "paddle": "k) Khoa Xét nghim - Chn doán hinh ành;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0105.png",
+   "truth": "l) Khoa Kiểm soát nhiễm khuẩn;",
+   "paddle": "1) Khoa Kim soát nhim khun;"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0106.png",
+   "truth": "m) Khoa Răng hàm mặt - Mắt - Tai mũi họng",
+   "paddle": "m) Khoa Răng hàm mt - Mát - Tai mùi hong"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0107.png",
+   "truth": "Điều 6. Số lượng người làm việc",
+   "paddle": "Dièu 6. Sô lưęng ngưòi làm vięe"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0108.png",
+   "truth": "1. Số lượng người làm việc của Bệnh viện được xác định trên cơ sở Đề án",
+   "paddle": "1. S lương ngưi làm vic cùa Bnh vin dưc xác dinh trên co s Đè án"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0109.png",
+   "truth": "vị trí việc làm hoặc Đề án điều chỉnh vị trí việc làm (nếu có) đã được phê duyệt",
+   "paddle": "vi tri vic làm hoc Đè án diu chinh vi tri vic làm (nu có) dā dưc phê duyt"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0110.png",
+   "truth": "gắn với chức năng, nhiệm vụ, phạm vi hoạt động của Bệnh viện.",
+   "paddle": "gn vi chc nǎng, nhim vų, pham vi hot đng cùa Bnh vin."
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0111.png",
+   "truth": "2. Việc tuyển dụng, sử dụng, quản lý, nâng bậc lương, chuyển ngạch, thay",
+   "paddle": "2. Vic tuyn dung, s dung, quán lý, nâng bc lưong, chuyn ngach, thay"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0112.png",
+   "truth": "đổi chức danh nghề nghiệp, bổ nhiệm chức danh nghề nghiệp, điều động, đánh",
+   "paddle": "đi chc danh nghè nghip, b nhim chc danh nghè nghip, diu dng, dánh"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0113.png",
+   "truth": "giá, khen thưởng, kỷ luật, cho nghỉ hưu và thực hiện các chế độ, chính sách khác",
+   "paddle": "giá, khen thưòng, ký lut, cho nghi hưu và thc hin các ch đ, chinh sách khác"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0114.png",
+   "truth": "đối với viên chức, hợp đồng lao động thuộc Bệnh viện phải căn cứ yêu cầu",
+   "paddle": "di vi viên chc, hop dồng lao dng thuc Bnh vin phai cǎn c yêu càu"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0115.png",
+   "truth": "nhiệm vụ, vị trí việc làm, cơ cấu chức danh nghề nghiệp viên chức, tiêu chuẩn",
+   "paddle": "nhim vu, vi tri vic làm, co cu chc danh nghè nghip viên chc, tiêu chun"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0116.png",
+   "truth": "chức danh nghề nghiệp viên chức; quy định về quản lý tổ chức bộ máy, biên",
+   "paddle": "chc danh ngh nghip viên chưc; quy dinh vè quan lý t chúc b máy, biên"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0117.png",
+   "truth": "chế, cán bộ, công chức, viên chức, lao động hợp đồng của Ủy ban nhân dân tỉnh",
+   "paddle": "ch, cán b, công chúc, viên chúc, lao dông hop dồng cùa Uy ban nhân dân tinh"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0118.png",
+   "truth": "và theo quy định của pháp luật.",
+   "paddle": "và theo quy dinh cùa pháp lut."
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0119.png",
+   "truth": "Chương III",
+   "paddle": "Chuong III"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0120.png",
+   "truth": "TỔ CHỨC THỰC HIỆN",
+   "paddle": "TÓ CHÚC THUC HIÈN"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0121.png",
+   "truth": "Điều 7. Trách nhiệm của Bệnh viện",
+   "paddle": "Điu 7. Trách nhiêm cùa Bênh viên"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0122.png",
+   "truth": "1. Tổ chức thực hiện Quy định này và các quy định khác có liên quan.",
+   "paddle": "1. Tồ chc thc hin Quy dnh này và các quy đjnh khác có liên quan."
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0123.png",
+   "truth": "2. Xây dựng Đề án vị trí việc làm hoặc Đề án điều chỉnh vị trí việc làm",
+   "paddle": "2. Xây dưng Đ án vi tri vic làm hoc Đ án diu chinh vi trí vic làm"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0124.png",
+   "truth": "(nếu có), cơ cấu chức danh nghề nghiệp viên chức và số lượng người làm việc",
+   "paddle": "(nu có), co cu chc danh ngh nghiêp viên chc và s lưong ngưòi làm vic"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0125.png",
+   "truth": "phù hợp với chức năng, nhiệm vụ của Bệnh viện, ban hành theo thẩm quyền",
+   "paddle": "phù hơp vi chc nǎng, nhim vų cùa Bnh vin, ban hành theo thm quyèn"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0126.png",
+   "truth": "hoặc trình cấp có thẩm quyền xem xét, phê duyệt.",
+   "paddle": "hoc trinh cp có thm quyn xem xét, phê duyêt."
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0127.png",
+   "truth": "3. Bảo đảm chất lượng dịch vụ sự nghiệp công theo các tiêu chí, tiêu",
+   "paddle": "3. Báo dâm cht lương dich vu s nghiêp công theo các tiêu chí, tiêu"
+  },
+  {
+   "image": "real/119-nb-kem/scan_3_0128.png",
+   "truth": "chuẩn do cơ quan nhà nước có thẩm quyền quy định.",
+   "paddle": "chun do co quan nhà nuóc có thm quyèn quy djnh."
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0129.png",
+   "truth": "4. Thực hiện quy định công khai, trách nhiệm giải trình hoạt động của đơn",
+   "paddle": "4. Thc hin quy dinh công khai, trách nhim giai trinh hot dng cùa don"
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0130.png",
+   "truth": "vị theo quy định của pháp luật.",
+   "paddle": "vi theo quy dinh cùa pháp lut."
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0131.png",
+   "truth": "Điều 8. Sửa đổi, bổ sung Quy định",
+   "paddle": "Đièu 8. Sra dôi, b sung Quy dnh"
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0132.png",
+   "truth": "Bệnh viện có trách nhiệm thường xuyên rà soát các quy định của pháp",
+   "paddle": "Bnhvin có trách nhim thưòng xuyên rà soát các quy đinh cùa pháp"
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0133.png",
+   "truth": "luật có liên quan đến hướng dẫn chức năng, nhiệm vụ, quyền hạn của Bệnh viện",
+   "paddle": "lut có liên quan đn hưóng dn chc năng, nhim vų, quyn han ca Bnh vin"
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0134.png",
+   "truth": "để kịp thời báo cáo cấp có thẩm quyền xem xét, quyết định sửa đổi, bổ sung",
+   "paddle": "d kip thi báo cáo cp có thm quyn xem xét, quyt dinh sa di, b sung"
+  },
+  {
+   "image": "real/119-nb-kem/scan_4_0135.png",
+   "truth": "Quy định cho phù hợp với quy định của pháp luật hiện hành./.",
+   "paddle": "Quy đnh cho phù hop vói quy đnh cùa pháp lut hin hành./."
+  },
+  {
+   "image": "real/119-nb/scan_0_0000.png",
+   "truth": "ỦY BAN NHÂN DÂN",
+   "paddle": "ÜYBANNHÂNDÂN"
+  },
+  {
+   "image": "real/119-nb/scan_0_0001.png",
+   "truth": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CNG HÒA XÃ HQI CHU NGHIA VIT NAM"
+  },
+  {
+   "image": "real/119-nb/scan_0_0002.png",
+   "truth": "TỈNH NINH BÌNH",
+   "paddle": "TINHNINH BINH"
+  },
+  {
+   "image": "real/119-nb/scan_0_0003.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đc lâp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/119-nb/scan_0_0004.png",
+   "truth": "Số:",
+   "paddle": "Só:"
+  },
+  {
+   "image": "real/119-nb/scan_0_0005.png",
+   "truth": "/2025/QĐ-UBND",
+   "paddle": "/2025/QD-UBND"
+  },
+  {
+   "image": "real/119-nb/scan_0_0006.png",
+   "truth": "Ninh Bình, ngày",
+   "paddle": "Ninh Binh, ngày"
+  },
+  {
+   "image": "real/119-nb/scan_0_0008.png",
+   "truth": "QUYẾT ĐỊNH",
+   "paddle": "QUYÉT DINH"
+  },
+  {
+   "image": "real/119-nb/scan_0_0009.png",
+   "truth": "Ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức",
+   "paddle": "Ban hành Quy đnh che năng, nhim v, quyn hąn và co cu t che"
+  },
+  {
+   "image": "real/119-nb/scan_0_0010.png",
+   "truth": "của Bệnh viện Đa khoa Nho Quan thuộc Sở Y tế tỉnh Ninh Bình",
+   "paddle": "cua Bnh vin Đa khoa Nho Quan thuc S Y t tinh Ninh Binh"
+  },
+  {
+   "image": "real/119-nb/scan_0_0011.png",
+   "truth": "Căn cứ Luật Tổ chức chính quyền địa phương số 72/2025/QH15;",
+   "paddle": "Căn c Lut T chic chinh quyn đa phưong s 72/2025/QH15;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0012.png",
+   "truth": "Căn cứ Luật Khám bệnh, chữa bệnh số 15/2023/QH15;",
+   "paddle": "Căn c Lut Khám bnh, chūa bnh s 15/2023/QH15;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0013.png",
+   "truth": "Căn cứ Nghị định số 96/2023/NĐ-CP ngày 30 tháng 12 năm 2023 của",
+   "paddle": "Căn c Ngh đnh s 96/2023/ND-CP ngày 30 tháng 12 năm 2023 cúa"
+  },
+  {
+   "image": "real/119-nb/scan_0_0014.png",
+   "truth": "Chính phủ quy định chi tiết thi hành một số điều của Luật Khám bệnh, chữa bệnh;",
+   "paddle": "Chinh ph quy đnh chi tit thi hành mt s điu cua Lut Khám bnh, cha bnh;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0015.png",
+   "truth": "Căn cứ Nghị định số 120/2020/NĐ-CP ngày 07 tháng 10 năm 2020 của",
+   "paddle": "Căn c Ngh đinh s 120/2020/ND-CP ngày 07 tháng 10 nǎm 2020 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0016.png",
+   "truth": "Chính phủ quy định về thành lập, tổ chức lại, giải thể đơn vị sự nghiệp công lập;",
+   "paddle": "Chinh ph quy đnh v thành lp, t chic li, gii th đơn vi sư nghip công lp;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0017.png",
+   "truth": "Căn cứ Nghị định số 83/2024/NĐ-CP ngày 10 tháng 7 năm 2024 của",
+   "paddle": "Cǎn cú Nghi đinh s 83/2024/ND-CP ngày 10 tháng 7 nǎm 2024 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0018.png",
+   "truth": "Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 123/2016/NĐ-CP",
+   "paddle": "Chinh phú sa đi, b sung mt s điu cúa Ngh đnh s 123/2016/NĐ-CP"
+  },
+  {
+   "image": "real/119-nb/scan_0_0019.png",
+   "truth": "ngày 01 tháng 9 năm 2016 của Chính phủ quy định chức năng, nhiệm vụ, quyền",
+   "paddle": "ngày 01 tháng 9 năm 2016 cua Chinh phú quy đnh chíc năng, nhim v, quyn"
+  },
+  {
+   "image": "real/119-nb/scan_0_0020.png",
+   "truth": "hạn và cơ cấu tổ chức của Bộ, cơ quan ngang Bộ đã được sửa đổi, bổ sung một",
+   "paddle": "hn và cơ cu t chc ca B, co quan ngang B đā đưc sa đi, b sung mt"
+  },
+  {
+   "image": "real/119-nb/scan_0_0021.png",
+   "truth": "số điều theo Nghị định số 101/2020/NĐ-CP ngày 28 tháng 8 năm 2020 của",
+   "paddle": "s điu theo Nghi đnh s 101/2020/ND-CP ngày 28 tháng 8 năm 2020 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0022.png",
+   "truth": "Chính phủ; Nghị định số 10/2016/NĐ-CP ngày 01 tháng 02 năm 2016 của",
+   "paddle": "Chinh phu; Nghi đinh s 10/2016/ND-CP ngày 01 tháng 02 năm 2016 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0023.png",
+   "truth": "Chính phủ quy định về cơ quan thuộc Chính phủ đã được sửa đổi, bổ sung",
+   "paddle": "Chinh phú quy đnh v cơ quan thuc Chinh phù đā đưc sia đi, b sung"
+  },
+  {
+   "image": "real/119-nb/scan_0_0024.png",
+   "truth": "một số điều theo Nghị định số 47/2019/NĐ-CP ngày 05 tháng 6 năm 2019 của",
+   "paddle": "mt s điu theo Nghi đinh s 47/2019/NĐ-CP ngày 05 tháng 6 năm 2019 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0025.png",
+   "truth": "Chính phủ và Nghị định số 120/2020/NĐ-CP ngày 07 tháng 10 năm 2020 của",
+   "paddle": "Chinh phu và Nghi đnh s 120/2020/NĐ-CP ngày 07 tháng 10 năm 2020 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0026.png",
+   "truth": "Chính phủ quy định về thành lập, tổ chức lại, giải thể đơn vị sự nghiệp công lập;",
+   "paddle": "Chinh phú quy đnh v thành lp, t chc li, gii th đon vį s nghip công lp;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0027.png",
+   "truth": "Căn cứ Quyết định số 1895/1997/QĐ-BYT ngày 19 tháng 9 năm 1997 của",
+   "paddle": "Căn c Quyt đinh s 1895/1997/QĐ-BYT ngày 19 tháng 9 năm 1997 cua"
+  },
+  {
+   "image": "real/119-nb/scan_0_0028.png",
+   "truth": "Bộ trưởng Bộ Y tế về việc ban hành Quy chế bệnh viện;",
+   "paddle": "B trung B Y t vė vic ban hành Quy chė bnh vin;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0029.png",
+   "truth": "Theo đề nghị của Giám đốc Sở Nội vụ;",
+   "paddle": "Theo đ ngh cúa Giám đc S Ni v;"
+  },
+  {
+   "image": "real/119-nb/scan_0_0030.png",
+   "truth": "Ủy ban nhân dân ban hành Quyết định ban hành Quy định chức năng,",
+   "paddle": "Úy ban nhân dân ban hành Quyt đnh ban hành Quy đnh chc năng,"
+  },
+  {
+   "image": "real/119-nb/scan_0_0031.png",
+   "truth": "nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bệnh viện Đa khoa Nho Quan thuộc",
+   "paddle": "nhim v, quyn hn và co cu t chc cúa Bnh vin Đa khoa Nho Quan thuc"
+  },
+  {
+   "image": "real/119-nb/scan_0_0032.png",
+   "truth": "Sở Y tế tỉnh Ninh Bình.",
+   "paddle": "S Y t tinh Ninh Binh."
+  },
+  {
+   "image": "real/119-nb/scan_0_0033.png",
+   "truth": "Điều 1. Ban hành kèm theo Quyết định này Quy định chức năng, nhiệm vụ,",
+   "paddle": "Điu 1. Ban hành kèm theo Quyt đinh này Quy đinh chc năng, nhim vu,"
+  },
+  {
+   "image": "real/119-nb/scan_0_0034.png",
+   "truth": "quyền hạn và cơ cấu tổ chức của Bệnh viện Đa khoa Nho Quan thuộc Sở Y tế",
+   "paddle": "quyn han và co cu t chc cùa Bnh vin Đa khoa Nho Quan thuc S Y t"
+  },
+  {
+   "image": "real/119-nb/scan_0_0035.png",
+   "truth": "tỉnh Ninh Bình.",
+   "paddle": "tinh Ninh Binh."
+  },
+  {
+   "image": "real/119-nb/scan_0_0036.png",
+   "truth": "1. Quyết định này có hiệu lực thi hành kể từ ngày 29 tháng 9 năm 2025.",
+   "paddle": "1. Quyt đnh này có hiu lưc thi hành k t ngày 29 tháng 9 năm 2025."
+  },
+  {
+   "image": "real/119-nb/scan_1_0037.png",
+   "truth": "2. Bãi bỏ Quyết định số 19/2023/QĐ-UBND ngày 17 tháng 3 năm 2023",
+   "paddle": "2. Bāi bó Quyt dinh sô 19/2023/QD-UBND ngày 17 tháng 3 nǎm 2023"
+  },
+  {
+   "image": "real/119-nb/scan_1_0038.png",
+   "truth": "của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ,",
+   "paddle": "cùa Uy ban nhân dân tinh Ninh Binh ban hành Quy dinh chc nǎng, nhim vu,"
+  },
+  {
+   "image": "real/119-nb/scan_1_0039.png",
+   "truth": "quyền hạn và cơ cấu tổ chức của Bệnh viện Đa khoa huyện Nho Quan thuộc",
+   "paddle": "quyn hn và co cu t chc cùa Bnh vin Đa khoa huyn Nho Quan thuc"
+  },
+  {
+   "image": "real/119-nb/scan_1_0040.png",
+   "truth": "Sở Y tế tỉnh Ninh Bình.",
+   "paddle": "Sò Y t tinh Ninh Binh."
+  },
+  {
+   "image": "real/119-nb/scan_1_0041.png",
+   "truth": "Điều 3. Tổ chức thực hiện",
+   "paddle": "Đièu 3.Tô chúe thc hin"
+  },
+  {
+   "image": "real/119-nb/scan_1_0042.png",
+   "truth": "Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Giám đốc",
+   "paddle": "Chánh Văn phòng Úy ban nhân dân tinh, Giám đc S Ni vu, Giám đc"
+  },
+  {
+   "image": "real/119-nb/scan_1_0043.png",
+   "truth": "Sở Y tế, Giám đốc Bệnh viện Đa khoa Nho Quan, Thủ trưởng các cơ quan, đơn vị,",
+   "paddle": "S Y t, Giám dc Bnh vin Đa khoa Nho Quan, Thù trưng các co quan, don vi,"
+  },
+  {
+   "image": "real/119-nb/scan_1_0044.png",
+   "truth": "tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+   "paddle": "t chc và cá nhân có liên quan chju trách nhim thi hành Quyt đnh này./."
+  },
+  {
+   "image": "real/119-nb/scan_1_0045.png",
+   "truth": "Nơi nhận:",
+   "paddle": "Noinhân:"
+  },
+  {
+   "image": "real/119-nb/scan_1_0046.png",
+   "truth": "TM. ỦY BAN NHÂN DÂN",
+   "paddle": "TM. ÚY BAN NHÂN DÂN"
+  },
+  {
+   "image": "real/119-nb/scan_1_0047.png",
+   "truth": "- Cục Kiểm tra văn bản và Quản lý xử lý",
+   "paddle": "- Cuc Kim tra vān bán và Quán lý x lý"
+  },
+  {
+   "image": "real/119-nb/scan_1_0048.png",
+   "truth": "vi phạm hành chính, Bộ Tư pháp;",
+   "paddle": "vi phm hành chinh, B Tu pháp;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0049.png",
+   "truth": "- Thường trực Tỉnh ủy;",
+   "paddle": "- Thuòng trc Tinh ùy;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0050.png",
+   "truth": "- Thường trực HĐND tỉnh;",
+   "paddle": "- Thuòng truc HDND tinh;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0051.png",
+   "truth": "- Lãnh đạo UBND tỉnh;",
+   "paddle": "- Lānh dao UBND tinh;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0052.png",
+   "truth": "- Đoàn ĐBQH tỉnh;",
+   "paddle": "- Doàn DBQH tinh;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0053.png",
+   "truth": "- Ủy ban MTTQ Việt Nam tỉnh;",
+   "paddle": "- Uy ban MTTQ Viêt Nam tinh;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0054.png",
+   "truth": "- Bệnh viện Đa khoa Nho Quan;",
+   "paddle": "- Bênh viên Đa khoa Nho Quan;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0055.png",
+   "truth": "Phạm Quang Ngọc",
+   "paddle": "Pham QuangNgoc"
+  },
+  {
+   "image": "real/119-nb/scan_1_0056.png",
+   "truth": "- Cổng thông tin điện tử Chính phủ;",
+   "paddle": "- Cong thông tin din t Chinh phù;"
+  },
+  {
+   "image": "real/119-nb/scan_1_0058.png",
+   "truth": "- Lưu: VT, VP2,6,7",
+   "paddle": "-Luu: VT,VP2,6,7"
+  },
+  {
+   "image": "real/119-nb/scan_1_0059.png",
+   "truth": "TC_VP7_Q_168",
+   "paddle": "TCVP70.168"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0000.png",
+   "truth": "THỦ TƯỚNG CHÍNH PHỦ CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "THÚ TUÓNG CHÍNH PHÙ CNG HÒA XÃ HI CHÚ NGHÎA VIT NAM"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0001.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đc lâp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0002.png",
+   "truth": "Số: 2317/QĐ-TTg",
+   "paddle": "Sô:2317/QD-TTg"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0003.png",
+   "truth": "Hà Nội, ngày 25 tháng 11 năm 2026",
+   "paddle": "Hà Ni, ngày 25 tháng 11 năm 2026"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0004.png",
+   "truth": "QUYẾT ĐỊNH",
+   "paddle": "QUYÉTDINH"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0005.png",
+   "truth": "Phê duyệt Đề án phục hồi các nguồn nước bị suy thoái, cạn kiệt và ô",
+   "paddle": "Phê duyt Đ án phc hi các ngun nưóc b suy thoái, cąn kit và ô"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0006.png",
+   "truth": "nhiễm các sông Bắc Hưng Hải, Nhuệ - Đáy, Ngũ Huyện Khê",
+   "paddle": "nhim các sông Bc Hung Hāi, Nhu - Đáy, Ngū Huyên Khê"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0007.png",
+   "truth": "THỦ TƯỚNG CHÍNH PHỦ",
+   "paddle": "THÚTUÓNGCHÍNH PHÚ"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0008.png",
+   "truth": "Căn cứ Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025;",
+   "paddle": "Căn c Lut T chic Chinh phú ngày 18 tháng 02 năm2025;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0009.png",
+   "truth": "Căn cứ Luật Bảo vệ môi trường ngày 17 tháng 11 năm 2020;",
+   "paddle": "Căn c Lut Bào v môi truòng ngày 17 tháng11 năm 2020;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0010.png",
+   "truth": "Căn cứ Luật Tài nguyên nước ngày 27 tháng 11 năm 2023;",
+   "paddle": "Căn c Lut Tài nguyên nuc ngày 27 tháng 11 năm 2023;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0011.png",
+   "truth": "Căn cứ Luật sửa đổi, bổ sung một số điều của 15 Luật trong lĩnh vực nông",
+   "paddle": "Căn c Lut sa đi, b sung mt s điu cúa 15 Lut trong līnh vc nông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0012.png",
+   "truth": "nghiệp và môi trường ngày 11 tháng 12 năm 2025;",
+   "paddle": "nghip và môi truòng ngày 11 tháng 12 năm 2025;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0013.png",
+   "truth": "Căn cứ Luật Đầu tư theo phương thức đối tác công tư ngày 18 tháng 6 năm 2020;",
+   "paddle": "Căn c Lut Đu tư theo phưong thc đi tác công tư ngày 18 tháng 6 năm 2020;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0014.png",
+   "truth": "Căn cứ Luật sửa đổi, bổ sung một số điều của Luật Đầu tư công, Luật Đầu",
+   "paddle": "Căn c Lut sa đi, b sung mt s điu ca Lut Đu tư công, Lut Đu"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0015.png",
+   "truth": "tư theo phương thức đối tác công tư, Luật Đầu tư, Luật Nhà ở, Luật Đấu thầu,",
+   "paddle": "tư theo phưong thc đi tc công tư, Lut Đu tư, Lut Nhà , Lut Đu thu,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0016.png",
+   "truth": "Luật Điện lực, Luật Doanh nghiệp, Luật Thuế tiêu thụ đặc biệt và Luật Thi",
+   "paddle": "Lut Đin lưc, Lut Doanh nghip, Lut Thu tiu th đc bit và Lut Thi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0017.png",
+   "truth": "hành án dân sự ngày 11 tháng 01 năm 2022;",
+   "paddle": "hành án dân s ngày 11 tháng 01 năm 2022;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0018.png",
+   "truth": "Căn cứ Luật sửa đổi, bổ sung một số điều của Luật Quy hoạch, Luật Đầu",
+   "paddle": "Căn c Lut sa đi, b sung mt s điu ca Lut Quy hoch, Lut Đu"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0019.png",
+   "truth": "tư, Luật Đầu tư theo phương thức đối tác công tư và Luật Đấu thầu ngày 29",
+   "paddle": "tư, Lut Đu tư theo phưong thc đi tác công tư và Lut Đu thu ngày 29"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0020.png",
+   "truth": "tháng 11 năm 2024;",
+   "paddle": "tháng11 năm 2024;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0021.png",
+   "truth": "Căn cứ Luật sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu",
+   "paddle": "Căn c Lut sa đi, b sung mt s điu ca Lut Đu thu, Lut Đu"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0022.png",
+   "truth": "tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng,",
+   "paddle": "tư theo phưong thic đi tác công tư, Lut Hái quan, Lut Thu giá tri gia tăng,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0023.png",
+   "truth": "Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật",
+   "paddle": "Lut Thu xut khu, thu nhp khu, Lut Đu tư, Lut Đu tư công, Lut"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0024.png",
+   "truth": "Quản lý, sử dụng tài sản công ngày 25 tháng 6 năm 2025;",
+   "paddle": "Quàn lý, si dng tài sán công ngày 25 tháng 6 năm 2025;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0025.png",
+   "truth": "Căn cứ Nghị quyết số 499/NQ-UBTVQH15 ngày 28 tháng 3 năm 2022",
+   "paddle": "Căn c Ngh quyt s499/NQ-UBTVQH15 ngày 28 tháng 3 năm 2022"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0026.png",
+   "truth": "của Ủy ban thường vụ Quốc hội Khóa XV về hoạt động chất vấn tại phiên họp",
+   "paddle": "ca Úy ban thưng v Quc hi Kha XV v hot đng cht vn ti phin hop"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0027.png",
+   "truth": "thứ 9;",
+   "paddle": "thú 9;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0028.png",
+   "truth": "Căn cứ Nghị định số 08/2022/NĐ-CP ngày 10 tháng 01 năm 2022 của",
+   "paddle": "Căn cú Ngh đinh s 08/2022/NĐ-CP ngày10tháng 01 năm 2022 cúa"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0029.png",
+   "truth": "Chính phủ quy định chi tiết thi hành một số điều của Luật Bảo vệ môi trường;",
+   "paddle": "Chinh ph quy đnh chi tit thi hành mt s điu cua Lut Bo v môi trưng;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0030.png",
+   "truth": "Nghị định số 05/2025/NĐ-CP ngày 06 tháng 01 năm 2025 của Chính phủ về sửa",
+   "paddle": "Nghi đnh s 05/2025/NĐ-CP ngày 06 tháng 01 năm 2025 cua Chinh ph v sira"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0031.png",
+   "truth": "đổi, bổ sung một số điều của Nghị định số 08/2022/NĐ-CP ngày 10 tháng 01",
+   "paddle": "đôi, b sung mt s điu cua Nghi đinh s 08/2022/NĐ-CP ngày 10 tháng 01"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_0_0032.png",
+   "truth": "năm 2022 của Chính phủ quy định chi tiết một số điều của Luật Bảo vệ môi",
+   "paddle": "năm 2022 cúa Chinh ph quy đnh chi tit mt s điu cúa Lut Bo v môi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0033.png",
+   "truth": "trường; Nghị định số 48/2026/NĐ-CP ngày 29 tháng 01 năm 2026 của Chính",
+   "paddle": "truòng; Nghi đinh s 48/2026/NĐ-CP ngày 29 tháng 01 năm 2026 cua Chinh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0034.png",
+   "truth": "phủ về sửa đổi, bổ sung một số điều của Nghị định số 08/2022/NĐ-CP ngày 10",
+   "paddle": "ph v sia đi, b sung mt s điu cua Ngh đnh s 08/2022/NĐ-CP ngày 10"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0035.png",
+   "truth": "tháng 01 năm 2022 của Chính phủ quy định chi tiết một số điều của Luật Bảo vệ",
+   "paddle": "tháng 01 năm 2022 cua Chinh phu quy đnh chi tit mt s điu ca Lut Bo v"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0036.png",
+   "truth": "môi trường được sửa đổi, bổ sung bởi Nghị định số 05/2025/NĐ-CP ngày 06",
+   "paddle": "môi trưòng đuc sia đôi, b sung bi Ngh đnh s 05/2025/NĐ-CP ngày 06"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0038.png",
+   "truth": "Căn cứ Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của",
+   "paddle": "Căn cú Ngh đinh s53/2024/NĐ-CP ngày 16 tháng 5 năm 2024cua"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0039.png",
+   "truth": "Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước;",
+   "paddle": "Chinh phú quy đnh chi tit thi hành mt s điu ca Lut Tài nguyên nưc;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0040.png",
+   "truth": "Nghị định số 23/2026/NĐ-CP ngày 17 tháng 01 năm 2026 của Chính phủ sửa",
+   "paddle": "Ngh đinh s 23/2026/ND-CP ngày 17 tháng 01 năm 2026 cua Chinh ph sia"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0041.png",
+   "truth": "đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước;",
+   "paddle": "đi, b sung mt s điu cúa các ngh đnh trong līnh vc tài nguyên nưc;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0042.png",
+   "truth": "Căn cứ Quyết định số 1622/QĐ-TTg ngày 27 tháng 12 năm 2022 của Thủ",
+   "paddle": "Căn c Quyt đnh s 1622/QD-TTg ngày 27 tháng 12 năm 2022 cua Thú"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0043.png",
+   "truth": "tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030,",
+   "paddle": "tưóng Chinh ph phê duyt Quy hoch tài nguyên nuc thòi k 2021 - 2030,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0044.png",
+   "truth": "tầm nhìn đến năm 2050;",
+   "paddle": "tàm nhin dên năm2050;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0045.png",
+   "truth": "Căn cứ Quyết định số 50/QĐ-TTg ngày 06 tháng 02 năm 2023 của Thủ",
+   "paddle": "Căn c Quyt đnh s 50/QĐ-TTg ngày 06 tháng 02 năm 2023 ca Thú"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0046.png",
+   "truth": "tướng Chính phủ về việc phê duyệt Quy hoạch tổng hợp lưu vực sông Hồng -",
+   "paddle": "tưng Chinh ph v vic phê duyt Quy hoch tóng hp lưu vc sông Hồng -"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0047.png",
+   "truth": "Thái Bình thời kỳ 2021 - 2030, tầm nhìn đến năm 2050;",
+   "paddle": "Thái Binh thi k 2021 - 2030, tm nhin đn năm 2050;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0048.png",
+   "truth": "Căn cứ Quyết định số 612/QĐ-TTg ngày 04 tháng 4 năm 2026 phê duyệt",
+   "paddle": "Căn c Quyt đnh s 612/QĐ-TTg ngày 04 tháng 4 năm 2026 phê duyt"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0049.png",
+   "truth": "điều chỉnh Quy hoạch vùng đồng bằng sông Hồng thời kỳ 2021 - 2030, tầm",
+   "paddle": "điu chinh Quy hoch vùng đồng bàng sông Hồng thòi k 2021 - 2030, tm"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0050.png",
+   "truth": "nhìn đến năm 2050;",
+   "paddle": "nhin đên năm 2050;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0051.png",
+   "truth": "Căn cứ Quyết định số 847/QĐ-TTg ngày 14 tháng 7 năm 2023 của Thủ",
+   "paddle": "Căn c Quyt đinh s 847/QĐ-TTg ngày 14 tháng 7 năm 2023 cúa Thú"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0052.png",
+   "truth": "tướng Chính phủ phê duyệt Quy hoạch Phòng, chống thiên tai và thủy lợi thời",
+   "paddle": "tưng Chinh phu phê duyt Quy hoch Phòng, chng thiên tai và thuy li thi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0053.png",
+   "truth": "kỳ 2021 - 2030, tầm nhìn đến năm 2050;",
+   "paddle": "k 2021 - 2030, tàm nhin dên năm 2050;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0054.png",
+   "truth": "Căn cứ Quyết định số 611/QĐ-TTg ngày 08 tháng 7 năm 2024 của Thủ",
+   "paddle": "Căn c Quyt đnh s 611/QĐ-TTg ngày 08 tháng 7 năm 2024 ca Thú"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0055.png",
+   "truth": "tướng Chính phủ về việc phê duyệt Quy hoạch bảo vệ môi trường quốc gia thời",
+   "paddle": "tưng Chinh ph v vic ph duyt Quy hoch bo v môi trưòng quc gia thi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0056.png",
+   "truth": "kỳ 2021 - 2030, tầm nhìn đến năm 2050;",
+   "paddle": "k 2021 - 2030, tàm nhin đên năm 2050;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0057.png",
+   "truth": "Căn cứ Quyết định số 768/QĐ-TTg ngày 15 tháng 4 năm 2025 của Thủ",
+   "paddle": "Căn c Quyt đnh s768/QĐ-TTg ngày 15 tháng 4 năm 2025 cúa Thú"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0058.png",
+   "truth": "tướng chính phủ phê duyệt điều chỉnh Quy hoạch phát triển điện lực quốc gia",
+   "paddle": "tưng chinh ph phê duyt điu chinh Quy hoch phát trin đin lc quc gia"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0059.png",
+   "truth": "thời kỳ 2021 - 2030, tầm nhìn đến năm 2050;",
+   "paddle": "thòi k 2021 - 2030, tm nhin đn năm 2050;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0060.png",
+   "truth": "Căn cứ Chỉ thị số 02/CT-TTg ngày 24 tháng 01 năm 2025 của Thủ tướng",
+   "paddle": "Căn c Chi th s 02/CT-TTg ngày 24 tháng 01 năm 2025 cúa Thú tưng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0061.png",
+   "truth": "Chính phủ về các giải pháp cấp bách tăng cường công tác kiểm soát và xử lý ô",
+   "paddle": "Chinh ph v các gii pháp cp bách tăng cuòng công tác kim sot và x lý ō"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0062.png",
+   "truth": "nhiễm môi trường nước một số lưu vực sông;",
+   "paddle": "nhim môi trưòng nưc mt s lưu vưc sông;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0063.png",
+   "truth": "Theo đề nghị của Bộ trưởng Bộ Nông nghiệp và Môi trường.",
+   "paddle": "Theo đ ngh ca B trưng B Nông nghip và Môi trưòng."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0064.png",
+   "truth": "QUYẾT ĐỊNH:",
+   "paddle": "QUYÉTDINH:"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0065.png",
+   "truth": "Điều 1. Phê duyệt Đề án phục hồi các nguồn nước bị suy thoái, cạn kiệt",
+   "paddle": "Điu 1. Phê duyt Đ án phc hi các ngun nưc b suy thoi, cn kit"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0066.png",
+   "truth": "và ô nhiễm các sông Bắc Hưng Hải, Nhuệ - Đáy, Ngũ Huyện Khê (sau đây gọi",
+   "paddle": "và ô nhim các sông Bc Hưng Hāi, Nhu - Đáy, Ngū Huyn Khê (sau đây goi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_1_0067.png",
+   "truth": "là Đề án) với những nội dung chủ yếu sau:",
+   "paddle": "là Đ án) vi nhng ni dung chú yu sau:"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0068.png",
+   "truth": "I. QUAN ĐIỂM",
+   "paddle": "I. QUAN DIÉM"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0069.png",
+   "truth": "1. Tiếp cận tổng hợp, liên ngành, đa mục tiêu, lấy quản lý tổng hợp tài",
+   "paddle": "1. Tiép cân tông hop, liên ngành, da muc tiêu, lây quán lý tông hop tài"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0070.png",
+   "truth": "nguyên nước theo lưu vực sông làm kim chỉ nam. Kế thừa, phát huy tối đa hiệu",
+   "paddle": "nguyên nuưc theo lưu vưc sông làm kim chi nam. Ké thra, phát huy ti da hiu"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0071.png",
+   "truth": "quả cơ sở hạ tầng tài nguyên nước, thủy lợi hiện có và mạng lưới sông suối tự",
+   "paddle": "quá co s ha tàng tài nguyên nuóc, thùy loi hin có và mang lưi sông sui t"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0072.png",
+   "truth": "nhiên. Định hướng các giải pháp kỹ thuật phải tuân thủ nguyên tắc thuận theo",
+   "paddle": "nhiên. Đinh hưóng các giāi pháp k thut phái tuân thù nguyên tc thun theo"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0073.png",
+   "truth": "tự nhiên, từng bước thiết lập cơ chế tự chảy thường xuyên, liên tục. Mọi vấn đề",
+   "paddle": "tư nhiēn, timng buc thit lâp co ché tư chày thưòng xuyên, liên tuc. Moi vn dè"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0074.png",
+   "truth": "liên quan đến tài nguyên nước, môi trường, thủy lợi, phát triển đô thị và nông",
+   "paddle": "liên quan dn tài nguyên nuc, môi trưòng, thuy li, phát trin dō thj và nông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0075.png",
+   "truth": "thôn trên lưu vực các sông Bắc Hưng Hải, Nhuệ - Đáy và Ngũ Huyện Khê phải",
+   "paddle": "thôn trên luu vưc các sông Bc Hung Hāi, Nhuê - Dáy và Ngū Huyên Khê phai"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0076.png",
+   "truth": "được đặt trong một thể thống nhất, xem xét một cách toàn diện để giải quyết",
+   "paddle": "dươc đāt trong môt th thông nht, xem xét mt cách toàn din dè giài quyt"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0077.png",
+   "truth": "đồng bộ, hài hòa các mục tiêu về phát triển kinh tế - xã hội, môi trường và biến",
+   "paddle": "dng b, hài hòa các muc tiêu vè phát trin kinh t - xā hi, môi trưòng và bin"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0078.png",
+   "truth": "đổi khí hậu, đảm bảo lợi ích chung của toàn vùng và cho các thế hệ tương lai.",
+   "paddle": "đi khí hu, đām báo loi ich chung ca toàn vùng và cho các th h tưong lai."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0079.png",
+   "truth": "2. Phục hồi các dòng sông kết hợp tiêu thoát nước, giảm ngập úng là động",
+   "paddle": "2. Phuc hi các dòng sông kt hop tiêu thoát nuc, giám ngâp úng là dông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0080.png",
+   "truth": "lực tái cấu trúc không gian phát triển, tạo trục cảnh quan đô thị, hành lang xanh,",
+   "paddle": "lưc tái cu trúc không gian phát trin, tao truc cánh quan đô thj, hành lang xanh,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0081.png",
+   "truth": "không gian công cộng, phát triển kinh tế ven sông, nâng cao chất lượng cuộc",
+   "paddle": "không gian công công, phát trin kinh t ven sông, nâng cao cht lương cuc"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0082.png",
+   "truth": "sống của người dân.",
+   "paddle": "sông cúa nguòi dân."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0083.png",
+   "truth": "3. Giải quyết tận gốc vấn đề ô nhiễm nguồn nước, biến các khu vực vốn",
+   "paddle": "3. Giai quyt tn gc vn dè ô nhim nguòn nưc, bin các khu vưe vón"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0084.png",
+   "truth": "bị ô nhiễm thành những khu vực đáng sống, có giá trị cao về kinh tế, văn hóa",
+   "paddle": "bj ô nhim thành nhūng khu vưc dáng sông, có giá tri cao vè kinh t, vān hóa"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0085.png",
+   "truth": "và cảnh quan.",
+   "paddle": "và cánh quan."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0086.png",
+   "truth": "4. Huy động sức mạnh tổng hợp của cả hệ thống chính trị, doanh nghiệp",
+   "paddle": "4. Huy dông súrc manh tông hop cùa cà h thông chinh tri, doanh nghiêp"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0087.png",
+   "truth": "và cộng đồng. Nhà nước đóng vai trò kiến tạo, dẫn dắt thông qua việc hoàn",
+   "paddle": "và công dong. Nhà nuc dóng vai trò kin tao, dn dt thông qua vic hoàn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0088.png",
+   "truth": "thiện thể chế, chính sách và đầu tư các công trình hạ tầng khung, thu hút mạnh",
+   "paddle": "thiên thė ch, chinh sách và du tu các công trinh hą tàng khung, thu hút manh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0089.png",
+   "truth": "mẽ các nguồn vốn để thực hiện Đề án, nhất là các nguồn vốn xã hội hóa, có sự",
+   "paddle": "mē các ngun vôn d thc hin Đ án, nht là các nguòn vn xã hi hóa, có su"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0090.png",
+   "truth": "tham gia của khu vực kinh tế tư nhân trong bảo vệ và phục hồi các dòng sông",
+   "paddle": "tham gia cùa khu vưe kinh t tư nhân trong bào vê và phuc hòi các dòng sông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0091.png",
+   "truth": "5. Hành động quyết liệt, khẩn trương với các giải pháp đột phá, có trọng",
+   "paddle": "5. Hành dng quyt liêt, khn trưong vi các giai pháp dt phá, có trong"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0092.png",
+   "truth": "tâm, trọng điểm, lấy khoa học, công nghệ và đổi mới sáng tạo làm động lực",
+   "paddle": "tâm, trong diêm, láy khoa hoc, công ngh và di mói sáng tao làm dông luc"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0093.png",
+   "truth": "then chốt, ưu tiên ứng dụng, làm chủ và chuyển giao các công nghệ mới, công",
+   "paddle": "then chôt, uu tiên úmg dung, làm chù và chuyn giao các công nghê mói, công"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0094.png",
+   "truth": "nghệ cao, giải pháp thông minh trong cải tạo, phục hồi nguồn nước. Nhận diện",
+   "paddle": "ngh cao, giài pháp thông minh trong cái to, phuc hòi nguòn nuóc. Nhân diên"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0095.png",
+   "truth": "đúng các vấn đề cấp bách nhất để ưu tiên tập trung giải quyết dứt điểm bảo đảm",
+   "paddle": "dúng các vn đè cp bách nht d uu tiên tâp trung giai quyt dút diêm bào dám"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0096.png",
+   "truth": "tuân thủ các quy định của pháp luật; hiệu quả, tiết kiệm, đặc biệt là tiết kiệm",
+   "paddle": "tuân thú các quy đinh cúa pháp lut; hiu quà, tit kim, đc bit là tit kim"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0097.png",
+   "truth": "năng lượng, chi phí vận hành thông qua các giải pháp thuận theo tự nhiên,",
+   "paddle": "năng lưong, chi phi vân hành thông qua các giài pháp thuân theo tư nhiên,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0098.png",
+   "truth": "chống thất thoát, lãng phí.",
+   "paddle": "chông tht thát, lāng phi."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0099.png",
+   "truth": "II. MỤC TIÊU",
+   "paddle": "II.MUC TIÊU"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0100.png",
+   "truth": "1. Mục tiêu tổng quát",
+   "paddle": "1. Muc tiêu tông quát"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0101.png",
+   "truth": "Phục hồi toàn diện, bền vững nguồn nước mặt các sông Bắc Hưng Hải,",
+   "paddle": "Phuc hi toàn diên, bn vng ngun nuc măt các sông Bc Hung Hai,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0102.png",
+   "truth": "Nhuệ - Đáy, Ngũ Huyện Khê trên cơ sở nguyên tắc thuận theo tự nhiên, phát",
+   "paddle": "Nhu - Đáy, Ngū Huyên Khê trên co s nguyên tc thun theo tư nhiên, phát"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0103.png",
+   "truth": "huy tối đa hiệu quả cơ sở hạ tầng tài nguyên nước, thủy lợi hiện có và mạng",
+   "paddle": "huy ti đa hiu quá co s ha tàng tài nguyên nuóc, thúy loi hin có và mang"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_2_0104.png",
+   "truth": "lưới sông suối tự nhiên; từng bước khôi phục, tạo dòng chảy thường xuyên",
+   "paddle": "luưi sông sui t nhiên; timng buóc khôi phuc, tao dòng chày thuòng xuyên"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0105.png",
+   "truth": "hướng tới thiết lập cơ chế tự chảy thường xuyên, liên tục và xử lý dứt điểm ô",
+   "paddle": "hưóng tói thit lâp co ch t chày thưng xuyên, liên tc và x lý dúrt đim ô"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0106.png",
+   "truth": "nhiễm nguồn nước; đảm bảo an ninh nguồn nước, đưa các dòng sông trở thành",
+   "paddle": "nhim ngun nuóc; đám bo an ninh ngun nưc, đua các dòng sông tr thành"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0107.png",
+   "truth": "các trục không gian xanh, sạch, đẹp, văn minh, hiện đại, hướng tới khai thác đa",
+   "paddle": "các truc không gian xanh, sch, đep, văn minh, hiên đai, hưóng tói khai thác đa"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0108.png",
+   "truth": "mục tiêu và đem lại giá trị gia tăng về kinh tế, sinh thái, văn hoá, lịch sử gắn",
+   "paddle": "muc tiêu và đem lai giá tri gia tăng vè kinh t, sinh thái, văn hoá, lich s gn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0109.png",
+   "truth": "2. Mục tiêu cụ thể",
+   "paddle": "2. Mc tiêu cų thê"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0110.png",
+   "truth": "a) Phấn đấu đến năm 2035, điều hòa, phân phối, phục hồi, phát triển nguồn",
+   "paddle": "a) Phn đu dn năm 2035, điu hòa, phân phi, phc hi, phát trin ngun"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0111.png",
+   "truth": "nước mặt bằng các giải pháp ưu tiên tự chảy từ sông Hồng vào Bắc Hưng Hải",
+   "paddle": "nuc mt bng các gii pháp ưu tiên tư chày t sông Hồng vào Bc Hưng Hai"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0112.png",
+   "truth": "với lưu lượng đến 120 m3/s, từ sông Đuống vào Ngũ Huyện Khê với lưu lượng",
+   "paddle": "vói lưu lung dn 120 m³/s, tù sông Đung vào Ngù Huyên Khê vói lưu luong"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0113.png",
+   "truth": "đến 28 m3/s, từ sông Đà vào Nhuệ - Đáy với lưu lượng đến 200 m3/s nhằm duy",
+   "paddle": "đn 28 m³/s, t sông Đà vào Nhu - Đáy vói lưu lưng đn 200 m³/s nhàm duy"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0114.png",
+   "truth": "trì dòng chảy thường xuyên, liên tục cho các sông, nâng cao năng lực lấy nước,",
+   "paddle": "tri dòng chày thưòng xuyên, liên tc cho các sông, nâng cao năng lưc ly nưc,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0115.png",
+   "truth": "tiêu úng giảm thiểu ngập lụt, tiết kiệm tối đa năng lượng và chi phí vận hành,",
+   "paddle": "tiêu úng giàm thiu ngâp lut, tit kim ti đa năng lưng và chi phi vn hành,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0116.png",
+   "truth": "góp phần bảo đảm an ninh nguồn nước, an ninh lương thực, an ninh năng lượng",
+   "paddle": "góp phn bào đam an ninh ngun nuóc, an ninh lưong thưc, an ninh năng lưong"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0117.png",
+   "truth": "b) Quản lý, kiểm soát chặt chẽ các nguồn gây ô nhiễm nước mặt trên các",
+   "paddle": "b) Qun lý, kim soát cht chē các nguòn gây ô nhim nưc mt trên các"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0118.png",
+   "truth": "sông Bắc Hưng Hải, Nhuệ - Đáy, Ngũ Huyện Khê; triển khai đồng bộ các giải",
+   "paddle": "sông Bc Hung Hai, Nhu - Đáy, Ngū Huyên Khê; trin khai đng b các giai"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0119.png",
+   "truth": "pháp thu gom, xử lý nước thải theo quy định trước khi xả thải vào nguồn nước",
+   "paddle": "pháp thu gom, x lý nưe thai theo quy đinh trưc khi xà thai vào nguòn nưóc"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0120.png",
+   "truth": "nhằm cải thiện chất lượng nước mặt, phục hồi các hệ sinh thái, phát triển cảnh",
+   "paddle": "nhm cài thin cht lưng nuc mt, phuc hi các h sinh thái, phát trin canh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0121.png",
+   "truth": "quan ven sông. Phấn đấu đến năm 2035, 100% các khu công nghiệp, cụm công",
+   "paddle": "quan ven sông. Phn du đn năm 2035, 100% các khu công nghiêp, cum công"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0122.png",
+   "truth": "nghiệp trên địa bàn có hạ tầng thu gom và xử lý nước thải tập trung đạt quy",
+   "paddle": "nghip trên đja bàn có h tàng thu gom và x lý nưc thài tâp trung đat quy"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0123.png",
+   "truth": "chuẩn kỹ thuật môi trường; 70% nước thải sinh hoạt đô thị được thu gom và xử",
+   "paddle": "chun k thut môi trưòng; 70% nưc thi sinh hot đô thj đưc thu gom và x"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0124.png",
+   "truth": "lý; trên 45% nước thải sinh hoạt nông thôn được xử lý bằng các biện pháp tập",
+   "paddle": "lý; trên 45% nuc thai sinh hot nông thôn đưc x lý bng các bin pháp tâp"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0125.png",
+   "truth": "trung hoặc phân tán phù hợp;",
+   "paddle": "trung hoc phân tán phù hop;"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0126.png",
+   "truth": "c) Áp dụng các cơ chế, chính sách để huy động tối đa nguồn lực xã hội",
+   "paddle": "c) Áp dng các co ch, chinh sách đ huy đng ti đa nguồn lc xă hi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0127.png",
+   "truth": "đặc biệt là sự tham gia của khu vực kinh tế tư nhân trong việc triển khai các",
+   "paddle": "đāc bit là s tham gia cùa khu vc kinh t tư nhân trong vic trin khai các"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0128.png",
+   "truth": "giải pháp cải tạo, phục hồi nguồn nước bảo đảm hiệu quả, tiết kiệm và bền",
+   "paddle": "giai pháp cai tao, phuc hi nguòn nuc bào dam hiu quà, tit kim và bèn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0129.png",
+   "truth": "vững, phấn đấu huy động nguồn vốn ngoài ngân sách nhà nước tối thiểu 70%",
+   "paddle": "vng, phn du huy đng nguòn vôn ngoài ngân sách nhà nuc ti thiu 70%"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0130.png",
+   "truth": "tổng kinh phí của Đề án; làm cơ sở sửa đổi, bổ sung và hoàn thiện hệ thống văn",
+   "paddle": "tồng kinh phi cua Đè án; làm co s sra đi, b sung và hoàn thin hê thng văn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0131.png",
+   "truth": "bản pháp luật, các thể chế, chính sách liên quan đến cải tạo, phục hồi nguồn nước.",
+   "paddle": "ban pháp lut, các th ch, chinh sách liên quan đn cài to, phuc hi ngun nuc."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0132.png",
+   "truth": "III. NHIỆM VỤ, GIẢI PHÁP THỰC HIỆN",
+   "paddle": "III. NHIÈM VU, GIÁI PHÁP THUC HIÈN"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0133.png",
+   "truth": "1. Thu gom, xử lý các nguồn thải gây ô nhiễm nước mặt nhằm từng bước",
+   "paddle": "1. Thu gom, x lý các nguòn thai gây ô nhim nuc mt nhàm tmg bưc"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0134.png",
+   "truth": "giảm thiểu tải lượng các chất ô nhiễm đổ vào hệ thống sông, cải thiện chất lượng",
+   "paddle": "giam thiu tài luơng các cht ô nhim đ vào h thông sông, cài thin cht lưng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0135.png",
+   "truth": "nguồn nước, phục hồi và duy trì hệ sinh thái thủy sinh",
+   "paddle": "ngun nuc, phc hồi và duy tri h sinh thái thùy sinh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0136.png",
+   "truth": "a) Đối với lưu vực sông Bắc Hưng Hải: đẩy nhanh thực hiện các nhiệm",
+   "paddle": "a) Đi vói lưu vc sông Bc Hưng Hāi: đy nhanh thc hin các nhim"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0137.png",
+   "truth": "vụ, giải pháp quản lý, thu gom, xử lý nước thải mà Bộ Nông nghiệp và Môi",
+   "paddle": "v, giài pháp quàn lý, thu gom, x lý nuóc thi mà B Nông nghip và Môi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0138.png",
+   "truth": "trường, Ủy ban nhân dân các tỉnh, thành phố trên lưu vực sông đang triển khai",
+   "paddle": "truòng, Uy ban nhân dân các tinh, thành ph trên lưu vc sông dang trin khai"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0139.png",
+   "truth": "thực hiện theo Chỉ thị số 02/CT-TTg ngày 24 tháng 01 năm 2025 của Thủ tướng",
+   "paddle": "thc hin theo Chi thi s 02/CT-TTg ngày 24 tháng 01 năm 2025 cùa Thù tưóng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0140.png",
+   "truth": "Chính phủ (sau đây gọi tắt là Chỉ thị số 02/CT-TTg) được chi tiết tại Quyết",
+   "paddle": "Chinh phù (sau đây goi tt là Chi thj s 02/CT-TTg) dưc chi tit tai Quyêt"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_3_0141.png",
+   "truth": "định số 4160/QĐ-BNNMT ngày 08 tháng 10 năm 2025 của Bộ trưởng Bộ Nông",
+   "paddle": "dinh sô 4160/QĐ-BNNMT ngày 08 tháng 10 năm 2025 cùa B trung B Nông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0142.png",
+   "truth": "nghiệp và Môi trường phê duyệt Đề án Phát triển tổng thể hệ thống thủy lợi",
+   "paddle": "nghip và Môi trưòng phê duyt Đè án Phát trin tông th h thông thy li"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0143.png",
+   "truth": "Bắc Hưng Hải, phục vụ đa mục tiêu và bảo vệ môi trường bền vững (sau đây",
+   "paddle": "Băc Hưng Hái, phc v đa mc tiêu và báo v môi trưòng bèn vng (sau đây"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0144.png",
+   "truth": "gọi tắt là Quyết định số 4160/QĐ-BNNMT).",
+   "paddle": "goi tt là Quyt dinh sô 4160/QD-BNNMT)."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0145.png",
+   "truth": "b) Đối với lưu vực sông Nhuệ - Đáy",
+   "paddle": "b) Đôi vói lưu vc sông Nhu - Đáy"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0146.png",
+   "truth": "- Đối với nước thải đô thị, khu dân cư tập trung: nâng cấp, cải tạo, hoàn",
+   "paddle": "- Đi vói nưóc thài đô thi, khu dân cư tâp trung: nâng cp, cài to, hoàn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0147.png",
+   "truth": "thiện 13 hệ thống thu gom, xử lý hiện có và đầu tư xây mới 47 hệ thống thu gom,",
+   "paddle": "thin 13 h thng thu gom, x lý hin có và đu tư xây mi 47 h thông thu gom,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0148.png",
+   "truth": "xử lý nước thải với tổng công suất xử lý khoảng 2 triệu m3/ngày đêm để đảm bảo",
+   "paddle": "x lý nuc thai vói tng công sut x lý khoang 2 triu m³/ngày đêm đ dam bào"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0149.png",
+   "truth": "thu gom, xử lý toàn bộ lượng nước thải đô thị, khu dân cư tập trung phát sinh",
+   "paddle": "thu gom, x lý toàn b lương nưóc thài đô thi, khu dân cư tâp trung phát sinh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0150.png",
+   "truth": "trên lưu vực đạt quy chuẩn kỹ thuật quốc gia hiện hành trước khi xả thải vào",
+   "paddle": "trên lưu vc đat quy chun k thut quc gia hin hành trưc khi xà thāi vào"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0151.png",
+   "truth": "nguồn nước.",
+   "paddle": "nguòn nuóc."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0152.png",
+   "truth": "- Đối với nước thải cụm công nghiệp: đầu tư, xây mới, nâng cấp, cải tạo",
+   "paddle": "- Đi vi nuc thi cm công nghip: đu tư, xây mi, nâng cp, ci tao"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0153.png",
+   "truth": "các hệ thống thu gom, xử lý nước thải đảm bảo xử lý toàn bộ lượng nước thải",
+   "paddle": "các h thông thu gom, x lý nưc thi đám bào x lý toàn b lưng nưc thài"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0154.png",
+   "truth": "phát sinh của 119 cụm công nghiệp hiện có trên lưu vực đạt quy chuẩn kỹ thuật",
+   "paddle": "phát sinh cua 119 cum công nghiêp hin có trên lưu vc đat quy chun k thut"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0155.png",
+   "truth": "quốc gia hiện hành trước khi xả thải vào nguồn nước hoặc có phương án tuần",
+   "paddle": "quc gia hin hành trưc khi xà thài vào nguồn nuc hoc có phưong án tun"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0156.png",
+   "truth": "hoàn, tái sử dụng, không làm phát sinh nước thải.",
+   "paddle": "hoàn, tái s dng, không làm phát sinhnuóc thài."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0157.png",
+   "truth": "- Đối với nước thải khu công nghiệp tập trung: nâng cấp, cải tạo 24 hệ",
+   "paddle": "- Đi vói nưc thài khu công nghiêp tâp trung: nâng cp, cài to24 h"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0158.png",
+   "truth": "thống thu gom, xử lý hiện có đảm bảo đạt công suất xử lý khoảng 217 nghìn",
+   "paddle": "thông thu gom, x lý hin có dam bào đat công sut x lý khoang 217 nghin"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0159.png",
+   "truth": "m3/ngày đêm và đầu tư xây dựng hệ thống thu gom, xử lý nước thải tập trung",
+   "paddle": "m³/ngày đêm và đu tư xây dng h thông thu gom, x lý nuc thài tâp trung"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0160.png",
+   "truth": "cho các khu công nghiệp mới đảm bảo thu gom, xử lý toàn bộ lượng nước thải",
+   "paddle": "cho các khu công nghip mi đám bào thu gom, x lý toàn b lưng nưc thái"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0161.png",
+   "truth": "khu công nghiệp tập trung trên lưu vực đạt quy chuẩn kỹ thuật quốc gia hiện",
+   "paddle": "khu công nghip tâp trung trên lưu vưc đat quy chun k thut quc gia hin"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0162.png",
+   "truth": "hành trước khi xả thải vào nguồn nước hoặc có phương án tuần hoàn, tái sử",
+   "paddle": "hành trưc khi xà thài vào nguồn nuc hoc có phưong án tuàn hoàn, tái s"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0163.png",
+   "truth": "dụng, không làm phát sinh nước thải.",
+   "paddle": "dung, không làm phát sinh nuóc thài."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0164.png",
+   "truth": "c) Đối với lưu vực sông Ngũ Huyện Khê",
+   "paddle": "c) Đi vói lưu vc sông Ngū Huyn Khê"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0165.png",
+   "truth": "- Đối với nước thải đô thị, khu dân cư tập trung: nâng cấp, cải tạo 03 hệ",
+   "paddle": "-Đi vi nưc thai đô thi, khu dân cư tâp trung: nâng cp, ci to 03 h"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0166.png",
+   "truth": "thống thu gom, xử lý hiện có và đầu tư xây mới 08 hệ thống thu gom, xử lý",
+   "paddle": "thông thu gom, x lý hin có và đu tư xây mi 08 h thng thu gom, x lý"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0167.png",
+   "truth": "nước thải với tổng công suất xử lý khoảng 425 nghìn m3/ngày đêm để đảm bảo",
+   "paddle": "nuc thai vi tông công sut x ly khoàng 425 nghin m³/ngày dêm đ đàm bào"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0168.png",
+   "truth": "thu gom, xử lý toàn bộ lượng nước thải đô thị, khu dân cư tập trung phát sinh",
+   "paddle": "thu gom, x lý toàn b lương nưc thài đô thj, khu dân cư tâp trung phát sinh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0169.png",
+   "truth": "trên lưu vực đạt quy chuẩn kỹ thuật quốc gia hiện hành trước khi xả thải vào",
+   "paddle": "trên lưu vc đt quy chun ký thut quc gia hin hành trưóc khi xà thái vào"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0170.png",
+   "truth": "nguồn nước.",
+   "paddle": "nguòn nuóc."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0171.png",
+   "truth": "- Đối với nước thải cụm công nghiệp: đầu tư, xây mới, nâng cấp, cải tạo",
+   "paddle": "- Đi vói nuc thi cm công nghip: đu tư, xây mói, nâng cp, ci tao"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0172.png",
+   "truth": "các hệ thống thu gom, xử lý nước thải đảm bảo xử lý toàn bộ lượng nước thải",
+   "paddle": "các h thông thu gom, x lý nuc thi đàm bào x lý toàn b lưng nưc thài"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0173.png",
+   "truth": "phát sinh của 13 cụm công nghiệp hiện có trên lưu vực đạt quy chuẩn kỹ thuật",
+   "paddle": "phát sinh cùa13 cm công nghip hin có trên lưu vc đt quy chun k thut"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0174.png",
+   "truth": "quốc gia hiện hành trước khi xả thải vào nguồn nước hoặc có phương án tuần",
+   "paddle": "quc gia hin hành trưóc khi xà thi vào nguồn nuc hoăc có phưong án tun"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0175.png",
+   "truth": "hoàn, tái sử dụng, không làm phát sinh nước thải.",
+   "paddle": "hoàn, tái s dng, không làm phát sinh nuóc thài."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0176.png",
+   "truth": "- Đối với nước thải khu công nghiệp tập trung: nâng cấp, cải tạo, hoàn",
+   "paddle": "- Đi vói nưóc thài khu công nghiêp tâp trung: nâng cp, cài tao, hoàn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0177.png",
+   "truth": "thiện 13 hệ thống thu gom, xử lý hiện có đảm bảo đạt công suất xử lý khoảng",
+   "paddle": "thin 13 h thông thu gom, x lý hin có đam bào đt công sut x lý khoang"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0178.png",
+   "truth": "113 nghìn m3/ngày đêm và đầu tư xây dựng hệ thống thu gom, xử lý nước thải",
+   "paddle": "113 nghin m³/ngày dêm và đu tư xây dng h thông thu gom, x lý nuc thi"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_4_0179.png",
+   "truth": "tập trung cho các khu công nghiệp mới đảm bảo thu gom, xử lý toàn bộ lượng",
+   "paddle": "tâp trung cho các khu công nghip mi đàm bào thu gom, x lý toàn b lưrng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0180.png",
+   "truth": "nước thải khu công nghiệp tập trung trên lưu vực đạt quy chuẩn kỹ thuật quốc",
+   "paddle": "nưc thài khu công nghip tp trung trên lưu vc đt quy chun k thut quc"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0181.png",
+   "truth": "gia hiện hành trước khi xả thải vào nguồn nước hoặc có phương án tuần hoàn,",
+   "paddle": "gia hin hành trưc khi xà thi vào nguồn nưc hoc có phưong án tuàn hoàn,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0182.png",
+   "truth": "tái sử dụng, không làm phát sinh nước thải.",
+   "paddle": "tái s dng, không làm phát sinh nưóc thài."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0183.png",
+   "truth": "d) Các địa phương căn cứ vào tình hình, nguồn lực thực tế để lựa chọn phạm",
+   "paddle": "d) Các đia phưong căn c vào tinh hinh, nguòn lc thc t đ la chon pham"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0184.png",
+   "truth": "vi, quy mô thu gom, xử lý nước thải và thời gian thực hiện cho phù hợp. Đồng",
+   "paddle": "vi, quy mô thu gom, x lý nuc thài và thòi gian the hin cho phù hơp. Đồng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0185.png",
+   "truth": "thời, triển khai các nhiệm vụ, giải pháp phù hợp để kiểm soát đối với các nguồn",
+   "paddle": "thi, trin khai các nhim vu, gii pháp phù hop đ kim soát đi vi các ngun"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0186.png",
+   "truth": "nước thải phân tán, nước thải làng nghề nằm ngoài các khu, cụm công nghiệp",
+   "paddle": "nưc thai phân tán, nưóc thai làng nghê nàm ngoài các khu, cm công nghip"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0187.png",
+   "truth": "được xử lý tại chỗ hoặc thu gom đấu nối vào hệ thống xử lý nước thải tập trung.",
+   "paddle": "đưc x lý tai ch hoc thu gom đu ni vào h thông x lý nưc thi tâp trung."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0188.png",
+   "truth": "Danh mục dự kiến hệ thống thu gom, xử lý nước thải thực hiện cải tạo,",
+   "paddle": "Danh mc d kin h thông thu gom, x lý nưc thai thc hin cāi tao,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0189.png",
+   "truth": "nâng cấp và xây mới tại Phụ lục IV kèm theo Quyết định này.",
+   "paddle": "nâng cp và xây mói ti Ph lc IV kèm theo Quyt đnh này."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0190.png",
+   "truth": "2. Điều hòa, phân phối nguồn nước nhằm duy trì dòng chảy thường xuyên,",
+   "paddle": "2. Đièu hòa, phân phi nguồn nưc nhàm duy tri dòng chày thưòng xuyên,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0191.png",
+   "truth": "liên tục cho các sông Bắc Hưng Hải, Nhuệ - Đáy, Ngũ Huyện Khê",
+   "paddle": "liên tuc cho các sông Bc Hưng Hai, Nhu - Đáy, Ngū Huyn Khê"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0192.png",
+   "truth": "a) Điều hòa, phân phối nguồn nước từ sông Hồng, sông Đuống vào sông",
+   "paddle": "a) Điu hòa, phân phi nguồn nưc t sông Hồng, sông Đuông vào sông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0193.png",
+   "truth": "Bắc Hưng Hải, Ngũ Huyện Khê, cho vùng hạ du sông Nhuệ - Đáy (hệ thống",
+   "paddle": "Bc Hưng Hai, Ngū Huyn Khê, cho vùng hą du sông Nhu - Đáy (h thông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0194.png",
+   "truth": "thủy lợi Bắc Nam Hà).",
+   "paddle": "thúy li Bác Nam Hà)."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0195.png",
+   "truth": "- Trước mắt, bổ sung nguồn nước, tăng cường khả năng lưu thông dòng",
+   "paddle": "- Trưc mt, b sung nguồn nưóc, tăng cưòng khà năng lưu thông dòng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0196.png",
+   "truth": "chảy bằng giải pháp động lực, bao gồm:",
+   "paddle": "chày bàng giài pháp đng lc, bao gòm:"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0197.png",
+   "truth": "+ Khẩn trương đưa vào vận hành trạm bơm dã chiến Xuân Quan bổ cập",
+   "paddle": "+ Khn trưong đưa vào vn hành trm bom dā chin Xuân Quan b câp"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0198.png",
+   "truth": "tạo nguồn cho sông Bắc Hưng Hải đạt 32 m3/s; cải tạo, nâng cấp các tuyến",
+   "paddle": "to nguồn cho sông Bc Hưng Hai đat 32 m³/s; cāi tao, nâng cp các tuyn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0199.png",
+   "truth": "sông, kênh, các công trình điều tiết và các nhiệm vụ, giải pháp khác mà Bộ",
+   "paddle": "sông, kênh, các công trinh diu tit và các nhim vu, giai pháp khác mà B"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0200.png",
+   "truth": "Nông nghiệp và Môi trường, Ủy ban nhân dân các tỉnh, thành phố trên lưu vực",
+   "paddle": "Nông nghiêp và Môi trưòng, Uy ban nhân dân các tinh, thành ph trên lưu vưe"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0201.png",
+   "truth": "đang triển khai thực hiện theo Chỉ thị số 02/CT-TTg được chi tiết tại Quyết",
+   "paddle": "dang triên khai thưc hin theo Chi thi s 02/CT-TTg đưc chi tit tai Quyt"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0202.png",
+   "truth": "định số 4160/QĐ-BNNMT. Kết hợp với giải pháp tổng thể, lâu dài hình thành",
+   "paddle": "dinh s 4160/QĐ-BNNMT. Kt hop vi giai pháp tng th, lâu dài hinh thành"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0203.png",
+   "truth": "các trục liên thông từ sông Hồng đến sông Thái Bình (Xuân Quan - Cầu Cất,",
+   "paddle": "các truc liên thông tr sông Hồng đn sông Thái Binh (Xuân Quan - Càu Ct,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0204.png",
+   "truth": "Nghi Xuyên - Cầu Xe) và từ sông Kim Sơn ra sông Luộc (Lực Điền - Triều",
+   "paddle": "Nghi Xuyên - Càu Xe) và t sông Kim Son ra sông Luc (Lc Đin - Trièu"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0205.png",
+   "truth": "Dương, Cống Tranh - Nam Kẻ Sặt, Bá Thủy - An Thổ)",
+   "paddle": "Duong, Công Tranh - Nam Kė Săt, Bá Thùy - An Thô)"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0206.png",
+   "truth": "+ Nâng cấp, cải tạo hệ thống kênh dẫn để đảm bảo dẫn nước, bổ sung nguồn",
+   "paddle": "+ Nâng cp, cai to h thng kênh dn đ đam bào dn nuc, b sung nguồn"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0207.png",
+   "truth": "nước cho sông Ngũ Huyện Khê từ sông Đuống qua trạm bơm Tri Phương II với",
+   "paddle": "nuc cho sông Ngū Huyên Khê ti sông Đung qua trm bom Tri Phưong II vói"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0208.png",
+   "truth": "lưu lượng tối đa 21,73 m3/s; cải tạo, nâng cấp, nạo vét lòng dẫn các sông, kênh",
+   "paddle": "lưu lương ti đa 21,73 m³/s; cai tao, nâng cp, nao vét lòng dn các sông, kênh"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0209.png",
+   "truth": "trục chính trên hệ thống đảm bảo lưu thông dòng chảy, tăng cường khả năng",
+   "paddle": "truc chinh trên h thông đam bào lưu thông dòng chày, tăng cuòng khà năng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0210.png",
+   "truth": "tiêu thoát nước, gồm sông Ngũ Huyện Khê (từ cống Long Tửu đến cống Đặng",
+   "paddle": "tiêu thoát nuc, gồm sông Ngū Huyên Khê (t công Long Tưu đn công Đng"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0211.png",
+   "truth": "Xá) và kênh trạm bơm Tri Phương II; cải tạo cụm đầu mối Trịnh Xá, Yên Hậu,",
+   "paddle": "Xá) và kênh tram bom Tri Phưong II; ci to cum đu mi Trinh Xá, Yên Hu,"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0212.png",
+   "truth": "Lương Tân.",
+   "paddle": "LuongTân."
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0213.png",
+   "truth": "- Về giải pháp tổng thể, lâu dài để đảm bảo khả năng phục hồi dòng chảy",
+   "paddle": "- Vè giai pháp tồng th, lâu dài de dam bo kha năng phc hi dòng chày"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0214.png",
+   "truth": "tự nhiên bằng hình thức tự chảy một cách bền vững, đầu tư xây dựng cụm công",
+   "paddle": "t nhiên bng hinh thc t chay mt cách bn vng, đu tư xây dng cm công"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0215.png",
+   "truth": "trình phục hồi mực nước, điều tiết đa mục tiêu trên sông Hồng và sông Đuống",
+   "paddle": "trinh phuc hi mc nuóc, dièu tit đa muc tiêu trên sông Hng và sông Đuông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0216.png",
+   "truth": "lấy nước vào hệ thống sông Bắc Hưng Hải với lưu lượng đến 120 m3/s, sông",
+   "paddle": "ly nưc vào h thông sông Bc Hung Hai vói lưu lưong đn 120 m³/s, sông"
+  },
+  {
+   "image": "real/2317_qdttg_25112026_2-si/scan_5_0217.png",
+   "truth": "Ngũ Huyện Khê lưu lượng đến 28 m3/s, tăng cường nguồn nước cho vùng hạ",
+   "paddle": "Ngǔ Huyn Khê lưu lương đn 28 m³/s, tăng cuòng ngun nuc cho vùng ha"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0000.png",
+   "truth": "BỘ Y TẾ",
+   "paddle": "BQY TÉ"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0001.png",
+   "truth": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CNG HÒA XÃ HQI CHÚ NGHÍA VIT NAM"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0002.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đc lp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0003.png",
+   "truth": "Số:",
+   "paddle": "Só:"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0005.png",
+   "truth": "Hà Nội, ngày",
+   "paddle": "Hà Nôi, ngày"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0008.png",
+   "truth": "THÔNG TƯ",
+   "paddle": "THÔNG TU"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0009.png",
+   "truth": "Sửa đổi, bổ sung một số điều của Thông tư số 07/2022/TT-BYT của Bộ",
+   "paddle": "Sra di, b sung mt s diu ca Thông tu s 07/2022/TT-BYT ca B"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0010.png",
+   "truth": "trưởng Bộ Y tế quy định thuốc phải thử tương đương sinh học và các yêu",
+   "paddle": "trung B Y t quy dnh thuc phi th trong dưong sinh hc và các yêu"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0011.png",
+   "truth": "cầu đối với hồ sơ báo cáo số liệu nghiên cứu tương đương sinh học trong",
+   "paddle": "cu di vói hò so báo cáo só liu nghiên cu turong duong sinh hąc trong"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0012.png",
+   "truth": "đăng ký lưu hành thuốc tại Việt Nam",
+   "paddle": "dăng ký lưu hành thuôc tąi Vit Nam"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0013.png",
+   "truth": "Căn cứ Luật Dược số 105/2016/QH13 được sửa đổi, bổ sung bởi Luật số",
+   "paddle": "Căn c Lut Dưc s 105/2016/QH13 đuc sa đi, b sung bi Lut s"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0015.png",
+   "truth": "Căn cứ Nghị định số 163/2025/NĐ-CP của Chính phủ quy định chi tiết một",
+   "paddle": "Căn c Ngh đnh s 163/2025/NĐ-CP cua Chinh ph quy đnh chi tit mt"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0016.png",
+   "truth": "số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Dược;",
+   "paddle": "s điu và bin pháp đ t chc, hưng dn thi hành Lut Dưc;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0017.png",
+   "truth": "Căn cứ Nghị định số 313/2026/NĐ-CP của Chính phủ quy định chức năng,",
+   "paddle": "Căn c Ngh đnh s 313/2026/NĐ-CP ca Chinh phú quy đinh chc năng."
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0018.png",
+   "truth": "nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế;",
+   "paddle": "nhim vų, quyn hn và cơ cu t chc ca B Y t;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0019.png",
+   "truth": "Theo đề nghị của Cục trưởng Cục Quản lý Dược;",
+   "paddle": "Theo đ nghį cúa Cc trung Cc Quán lý Dưc;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0020.png",
+   "truth": "Bộ trưởng Bộ Y tế ban hành Thông tư sửa đổi, bổ sung một số điều của Thông",
+   "paddle": "B trung B Y t ban hành Thông tuư sia đi, b sung mt s điu ca Thông"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0021.png",
+   "truth": "tư số 07/2022/TT-BYT của Bộ trưởng Bộ Y tế quy định thuốc phải thử tương",
+   "paddle": "tu s 07/2022/TT-BYT cua B trung B Y t quy đinh thuc phi th tưong"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0022.png",
+   "truth": "đương sinh học và các yêu cầu đối với hồ sơ báo cáo số liệu nghiên cứu tương",
+   "paddle": "dưong sinh hoc và các yu cu đi vi hồ so báo cáo s liu nghiên cru trong"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0023.png",
+   "truth": "đương sinh học trong đăng ký lưu hành thuốc tại Việt Nam.",
+   "paddle": "duong sinh hoc trong đăng ký lưu hành thuc ti Vit Nam."
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0024.png",
+   "truth": "Điều 1. Sửa đổi khoản 3 Điều 14",
+   "paddle": "Điu 1. Sa di khon 3 Điu 14"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0025.png",
+   "truth": "dạng bào chế phải thử tương đương sinh học theo quy định tại Thông tư này đã",
+   "paddle": "dng bào ch phài th tưong đưong sinh hoc theo quy dinh tai Thông tư này dā"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0026.png",
+   "truth": "được cấp giấy đăng ký lưu hành:",
+   "paddle": "duc câp giy dăng ký lưu hành:"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0027.png",
+   "truth": "a) Chỉ được tiếp tục sản xuất, nhập khẩu và đưa ra lưu hành khi đã được công",
+   "paddle": "a) Chi đưc tip tc sàn xut, nhp khu và đưa ra lưu hành khi đā đưc công"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0028.png",
+   "truth": "bố thuốc có tài liệu chứng minh tương đương sinh học; trừ các lô thuốc được sản",
+   "paddle": "b thuc có tài liu chng minh tưrong đưong sinh hoc; trù các lô thuc đưe sán"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0029.png",
+   "truth": "xuất trong nước và các lô thuốc nhập khẩu đã được giao hàng tại cảng đi của nước",
+   "paddle": "xut trong nuc và các lô thuc nhp khu đā đưc giao hàng tai cáng đi cùa nưc"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0030.png",
+   "truth": "xuất khẩu trước ngày 01 tháng 11 năm 2028 được tiếp tục lưu hành đến hết hạn",
+   "paddle": "xut khu trưc ngày 01 tháng 11 năm 2028 dưc tip tuc lưu hành đn ht han"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0031.png",
+   "truth": "dùng của thuốc;",
+   "paddle": "dùng cùa thuôc;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0032.png",
+   "truth": "b) Chỉ gia hạn giấy đăng ký lưu hành đối với thuốc đã có tài liệu chứng minh",
+   "paddle": "b) Chi gia han giy đāng ký lưu hành đi vói thuc đā có tài liu chng minh"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0033.png",
+   "truth": "tương đương sinh học đáp ứng yêu cầu. Đối với thuốc đã nộp hồ sơ đề nghị gia",
+   "paddle": "tưong đưong sinh hoc đáp ng yêu càu. Đi vói thuc dā np hò so đè nghi gia"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0034.png",
+   "truth": "hạn giấy đăng ký lưu hành và đã nộp hồ sơ đề nghị phân loại thuốc có chứng minh",
+   "paddle": "hn giy đāng ký lưu hành và đā np hò so đè nghi phân loai thuc có chng minh"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0035.png",
+   "truth": "tương đương sinh học theo quy định tại điểm c Khoản này, việc giải quyết hồ sơ",
+   "paddle": "tưong đưong sinh hoc theo quy đinh ti diêm c Khoán này, vic giai quyt hò so"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0036.png",
+   "truth": "đề nghị gia hạn giấy đăng ký lưu hành được thực hiện đồng thời với việc giải",
+   "paddle": "đ nghi gia han giy đāng ký lưu hành đưc thc hin đồng thòi vi vic giāi"
+  },
+  {
+   "image": "real/44-byt.signed/scan_0_0037.png",
+   "truth": "quyết hồ sơ đề nghị phân loại thuốc có chứng minh tương đương sinh học;",
+   "paddle": "quyt hò so đè nghi phân loi thuc có chg minh tưong dưong sinh hoc;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0038.png",
+   "truth": "c) Việc công bố thuốc có tài liệu chứng minh tương đương sinh học theo lộ",
+   "paddle": "c) Vic công b thuc có tài liu chng minh tưong dưong sinh hc theo l"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0039.png",
+   "truth": "trình quy định tại Khoản này được thực hiện theo quy định tại Điều 47 và Điều",
+   "paddle": "trinh quy đnh ti Khoán này đưc thc hin theo quy đnh ti Điu 47 và Đièu"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0040.png",
+   "truth": "55 Thông tư số 32/2026/TT-BYT của Bộ trưởng Bộ Y tế quy định việc đăng ký",
+   "paddle": "55 Thông tu s 32/2026/TT-BYT ca B trưng BY t quy đnh vic đăng ký"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0041.png",
+   "truth": "Điều 2. Sửa đổi, bổ sung Điều 17",
+   "paddle": "Đièu 2. Súra dôi, b sung Đièu 17"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0042.png",
+   "truth": "1. Bổ sung điểm d vào sau điểm c khoản 1 như sau:",
+   "paddle": "1. B sung diêm d vào sau diêm c khoàn1 như sau:"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0043.png",
+   "truth": "công bố thuốc có tài liệu chứng minh tương đương sinh học trên Trang thông tin",
+   "paddle": "công b thuc có tài liu chng minh tưong đưong sinh hoc trên Trang thông tin"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0044.png",
+   "truth": "nhiệm theo quy định tại khoản 2 Điều 98 Luật Dược và công khai trên Trang",
+   "paddle": "nhim theo quy đnh tai khoán 2 Điu 98 Lut Dưc và công khai trên Trang"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0045.png",
+   "truth": "thông tin điện tử của cơ sở về danh mục thuốc của cơ sở đã được công bố hoặc",
+   "paddle": "thông tin đin t ca cơ s vè danh mc thuc ca cơ s đā đưc công b hoc"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0046.png",
+   "truth": "chưa được công bố thuốc có tài liệu chứng minh tương đương sinh học theo lộ",
+   "paddle": "chưa đưc công b thuc có tài liu chng minh tưong dưong sinh hoc theo l"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0047.png",
+   "truth": "Điều 3. Hiệu lực thi hành",
+   "paddle": "Điu 3. Hiu le thi hành"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0048.png",
+   "truth": "Trong quá trình thực hiện, nếu có khó khăn, vướng mắc, đề nghị các cơ quan,",
+   "paddle": "Trong quá trinh thc hin, nu có khó khăn, vưóng mc, đ ngh các cơ quan,"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0049.png",
+   "truth": "tổ chức, cá nhân phản ánh về Bộ Y tế (Cục Quản lý Dược) xem xét, giải quyết./.",
+   "paddle": "t chc, cá nhân phán ánh v B Y t (Cc Quàn lý Dưc) xem xét, giài quyt./."
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0050.png",
+   "truth": "Nơi nhận:",
+   "paddle": "Noi nhân:"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0051.png",
+   "truth": "KT. BỘ TRƯỞNG",
+   "paddle": "KT. BQTRUONG"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0052.png",
+   "truth": "- Ban Bí thư Trung ương Đảng;",
+   "paddle": "- Ban Bi thu Trung uong Đàng;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0053.png",
+   "truth": "- Thủ tướng, các Phó Thủ tướng Chính phủ;",
+   "paddle": "- Thú tróng, các Phó Thù tuóng Chinh phù;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0054.png",
+   "truth": "- Các bộ, cơ quan ngang bộ;",
+   "paddle": "- Các bô, co quan ngang b;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0055.png",
+   "truth": "- HĐND, UBND các tỉnh, thành phố;",
+   "paddle": "- HDND, UBND các tinh, thành pho;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0056.png",
+   "truth": "- Văn phòng Trung ương và các Ban của Đảng;",
+   "paddle": "- Văn phòng Trung urong và các Ban cùa Đáng;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0057.png",
+   "truth": "- Văn phòng Tổng Bí thư;",
+   "paddle": "- Vān phòngTong Bi thur;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0058.png",
+   "truth": "- Văn phòng Chủ tịch nước;",
+   "paddle": "- Văn phòng Chù tich nuóc;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0059.png",
+   "truth": "- Hội đồng Dân tộc và các Ủy ban của Quốc hội;",
+   "paddle": "- Hi đng Dân tc và các Uy ban ca Quc hi;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0060.png",
+   "truth": "- Văn phòng Quốc hội;",
+   "paddle": "- Văn phòng Quôc hi;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0061.png",
+   "truth": "- Kiểm toán nhà nước;",
+   "paddle": "- Kiêm toán nhà nuóc;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0062.png",
+   "truth": "- Ngân hàng Chính sách xã hội;",
+   "paddle": "-Ngân hàng Chinh sách xã hi;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0063.png",
+   "truth": "- Ngân hàng Phát triển Việt Nam;",
+   "paddle": "-Ngân hàng Phát triènVit Nam;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0064.png",
+   "truth": "- Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam;",
+   "paddle": "- Úy ban Trung uong Măt trân T quc Vit Nam;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0065.png",
+   "truth": "- Cơ quan Trung ương của các tổ chức chính trị - xã hội;",
+   "paddle": "- Co quan Trung uong cua các t chc chinh trj - xā hi;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0066.png",
+   "truth": "- Bộ trưởng (để báo cáo);",
+   "paddle": "- B truong (đê báo cáo);"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0067.png",
+   "truth": "- Các đ/c Thứ trưởng Bộ Y tế (để phối hợp chỉ đạo);",
+   "paddle": "- Các d/c Th trưng B Y t (đ phi hop chi dao);"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0068.png",
+   "truth": "- Các Sở Y tế tỉnh, thành phố;",
+   "paddle": "- Các So Y té tinh, thành phô;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0069.png",
+   "truth": "- Công báo; Cổng thông tin điện tử Chính phủ;",
+   "paddle": "- Công báo; Công thông tin din t Chinh phù;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0070.png",
+   "truth": "- Các Vụ, Cục, Văn phòng Bộ - Bộ Y tế;",
+   "paddle": "- Các Vu, Cuc, Văn phòng B - B Y t;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0071.png",
+   "truth": "- Cổng thông tin điện tử Bộ Y tế;",
+   "paddle": "- Cong thông tin din t B Y té;"
+  },
+  {
+   "image": "real/44-byt.signed/scan_1_0072.png",
+   "truth": "- Lưu: VT, QLD, PC",
+   "paddle": "- Luru: VT,QLD, PC"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0000.png",
+   "truth": "CHÍNH PHỦ",
+   "paddle": "CHÍNH PHÚ"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0001.png",
+   "truth": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CQNG HÒA XÃ HQI CHÚ NGHÍAVIÊT NAM"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0002.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đclâp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0003.png",
+   "truth": "Số: 44/2026/NQ-CP",
+   "paddle": "Sô:44/2026/NQ-CP"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0004.png",
+   "truth": "Hà Nội, ngày 30 tháng 10 năm 2026",
+   "paddle": "Hà Ni, ngày 30 tháng 10 năm 2026"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0005.png",
+   "truth": "NGHỊ QUYẾT",
+   "paddle": "NGHIQUYÉT"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0006.png",
+   "truth": "Về giải pháp tháo gỡ khó khăn trong triển khai hợp đồng",
+   "paddle": "V giāi pháp tháo g khó khăn trong trin khai hp dồng"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0007.png",
+   "truth": "lao động điện tử theo quy định tại Nghị định số 337/2025/NĐ-CP",
+   "paddle": "lao dng din tr theo quy dnh tąi Ngh dnh s 337/2025/ND-CP"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0008.png",
+   "truth": "ngày 24 tháng 12 năm 2025 của Chính phủ",
+   "paddle": "ngày 24 tháng12 năm 2025 cua Chính phù"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0009.png",
+   "truth": "Căn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;",
+   "paddle": "Căn c Lut T chc Chinh phú s 63/2025/QH15;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0010.png",
+   "truth": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật số 64/2025/QH15",
+   "paddle": "Căn c Lut Ban hànhvăn bn quy phm pháp lut s 64/2025/QH15"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0011.png",
+   "truth": "được sửa đổi, bổ sung bởi Luật số 87/2025/QH15;",
+   "paddle": "đuc sia đi, b sung bi Lut s 87/2025/QH15;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0012.png",
+   "truth": "Căn cứ Luật Giao dịch điện tử số 20/2023/QH15;",
+   "paddle": "Căn cú Lut Giao dch đin ti s 20/2023/QH15;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0013.png",
+   "truth": "Căn cứ Bộ luật Lao động số 45/2019/QH14;",
+   "paddle": "Căn cú B lut Lao đng s45/2019/QH14;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0014.png",
+   "truth": "Theo đề nghị của Bộ trưởng Bộ Nội vụ;",
+   "paddle": "Theo đ ngh cua B trưng B Ni v;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0015.png",
+   "truth": "Chính phủ ban hành Nghị quyết về giải pháp tháo gỡ khó khăn trong triển",
+   "paddle": "Chinh ph ban hành Ngh quyt v gii pháp tháo g khó khăn trong trin"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0016.png",
+   "truth": "khai hợp đồng lao động điện tử theo quy định tại Nghị định số 337/2025/NĐ-CP",
+   "paddle": "khai hp đng lao đng đin t theo quy đinh ti Ngh đnh s 337/2025/NĐ-CP"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0017.png",
+   "truth": "ngày 24 tháng 12 năm 2025 của Chính phủ.",
+   "paddle": "ngày 24 tháng12 năm 2025 cúa Chinh phú."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0018.png",
+   "truth": "Điều 1. Giải pháp tháo gỡ khó khăn trong triển khai hợp đồng lao",
+   "paddle": "Điu1. Giãi pháp tháo gō khó khăn trong trin khai hp dồng lao"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0019.png",
+   "truth": "động điện tử theo quy định tại Nghị định số 337/2025/NĐ-CP ngày 24 tháng 12",
+   "paddle": "dng din t theo quy dinh ti Ngh dnh s 337/2025/ND-CP ngày 24 tháng 12"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0020.png",
+   "truth": "năm 2025 của Chính phủ",
+   "paddle": "năm 2025cuaChính phú"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0021.png",
+   "truth": "hiện cung cấp dịch vụ giao kết hợp đồng lao động điện tử nhưng đến ngày 01",
+   "paddle": "hin cung cp dich vu giao kt hop đng lao đông đin t nhung đn ngày 01"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0022.png",
+   "truth": "tháng 7 năm 2026 chưa hoàn thành việc kết nối eContract với Nền tảng hợp",
+   "paddle": "tháng7 năm 2026 chưa hoàn thành vic kt nôi eContract vói Nèn tàng hop"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0023.png",
+   "truth": "đồng lao động điện tử theo quy định tại Nghị định số 337/2025/NĐ-CP ngày 24",
+   "paddle": "đồng lao đng đin t theo quy đinh tai Ngh đnh s 337/2025/NĐ-CP ngày 24"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0024.png",
+   "truth": "tháng 12 năm 2025 của Chính phủ thì được áp dụng như sau:",
+   "paddle": "tháng 12 năm 2025 cùa Chính phù thi đuưc áp dng như sau:"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0025.png",
+   "truth": "a) Trong thời gian chờ kết nối eContract với Nền tảng hợp đồng lao động",
+   "paddle": "a) Trong thòi gian chò kt ni eContract vói Nn tàng hop đồng lao đng"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0026.png",
+   "truth": "điện tử, Nhà cung cấp eContract được tiếp tục cung cấp dịch vụ giao kết hợp",
+   "paddle": "din t, Nhà cung cp eContract đưc tip tc cung cp dich v giao kt hop"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0027.png",
+   "truth": "đồng lao động điện tử đến hết ngày 31 tháng 12 năm 2026.",
+   "paddle": "dòng lao đng đin t đn ht ngày 31 tháng 12 năm 2026."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0028.png",
+   "truth": "b) Hợp đồng lao động điện tử được giao kết trong thời gian chờ kết nối",
+   "paddle": "b) Hop đồng lao đng đin t đưc giao kt trong thòi gian chò kt ni"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0029.png",
+   "truth": "theo quy định tại điểm a khoản này có giá trị như hợp đồng lao động bằng văn",
+   "paddle": "theo quy đinh tai dim a khoan này có giá tri như hop dong lao đng bàng văn"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0030.png",
+   "truth": "bản giấy, được thực hiện theo quy định của pháp luật lao động và pháp luật",
+   "paddle": "bán giy, dưc thưc hin theo quy đinh cúa pháp lut lao đngvà pháp luât"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_0_0031.png",
+   "truth": "giao dịch điện tử đến hết thời hạn của hợp đồng lao động điện tử.",
+   "paddle": "giao dich đin t đn ht thòi han cùa hop đòng lao đng đin t."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0032.png",
+   "truth": "c) Việc cấp mã định danh hợp đồng lao động điện tử (ID) đối với hợp đồng",
+   "paddle": "c) Vic cp mã đnh danh hop đng lao đng đin t (ID) đi vi hop đng"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0033.png",
+   "truth": "lao động điện tử quy định tại điểm b khoản này được thực hiện như đối với hợp",
+   "paddle": "lao đng đin t quy đinh tai đim b khon này đưc the hin như đi vói hop"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0034.png",
+   "truth": "đồng lao động điện tử giao kết trước ngày 01 tháng 7 năm 2026 theo hướng dẫn",
+   "paddle": "đồng lao đng din t giao kt trưc ngày 01 tháng 7 năm 2026 theo hưóng dn"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0035.png",
+   "truth": "của Bộ Nội vụ.",
+   "paddle": "cùa B Ni v."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0036.png",
+   "truth": "d) Từ ngày 01 tháng 01 năm 2027, việc giao kết hợp đồng lao động điện",
+   "paddle": "d) T ngày 01 tháng 01 năm 2027, vic giao kt hop đồng lao đng đin"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0037.png",
+   "truth": "tử phải đảm bảo điều kiện, phương thức quy định tại Điều 6 Nghị định số",
+   "paddle": "t phāi đám bào dièu kin, phưong thc quy đinh tai Đièu 6 Nghi đinh só"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0038.png",
+   "truth": "337/2025/NĐ-CP ngày 24 tháng 12 năm 2025 của Chính phủ.",
+   "paddle": "337/2025/ND-CP ngày 24 tháng12 năm 2025 cùa Chính phù."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0039.png",
+   "truth": "2. Tạm dừng việc vận hành chính thức Nền tảng hợp đồng lao động điện",
+   "paddle": "2. Tam dng vic vn hành chinh thc Nn tàng hơp đồng lao đng đin"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0040.png",
+   "truth": "tử cho đến khi có Nhà cung cấp eContract bảo đảm các điều kiện quy định tại",
+   "paddle": "t cho đn khi có Nhà cung cp eContract bào dàm các đièu kin quy đnh tai"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0041.png",
+   "truth": "khoản 3 Điều 6 Nghị định số 337/2025/NĐ-CP ngày 24 tháng 12 năm 2025 của",
+   "paddle": "khoan 3 Dièu 6 Nghi dinh s 337/2025/NĐ-CP ngày 24 tháng 12 năm 2025 cùa"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0042.png",
+   "truth": "Chính phủ và hoàn thành thủ tục kết nối với Nền tảng hợp đồng lao động điện",
+   "paddle": "Chinh phù và hoàn thành thú tc kt ni vói Nn tāng hop đng lao đng đin"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0043.png",
+   "truth": "tử theo quy định của pháp luật nhưng chậm nhất đến ngày 15 tháng 12 năm",
+   "paddle": "t theo quy đinh cùa pháp lut nhưng chm nht đn ngày 15 tháng 12 năm"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0044.png",
+   "truth": "2026 Nền tảng hợp đồng lao động điện tử phải được vận hành chính thức.",
+   "paddle": "2026 Nn tàng hop đng lao đng đin t phi đưc vn hành chinh thc."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0045.png",
+   "truth": "Điều 2. Hiệu lực thi hành và trách nhiệm tổ chức thực hiện",
+   "paddle": "Điu 2. Hiu le thi hành và trách nhim t che the hin"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0046.png",
+   "truth": "1. Nghị quyết này có hiệu lực thi hành kể từ ngày ký ban hành. Các nội",
+   "paddle": "1. Nghi quyt này có hiu lc thi hành k t ngày ký ban hành. Các ni"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0047.png",
+   "truth": "dung quy định tại khoản 1 Điều 1 Nghị quyết này được áp dụng từ ngày 01",
+   "paddle": "dung quy đinh tai khoàn 1 Đièu 1 Nghi quyt này duc áp dng t ngày 01"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0048.png",
+   "truth": "tháng 7 năm 2026.",
+   "paddle": "tháng7 nǎm 2026."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0049.png",
+   "truth": "2. Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Chủ tịch Ủy ban nhân dân",
+   "paddle": "2. B trưng, Thù trưng co quan ngang b, Chù tich Úy ban nhân dân"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0050.png",
+   "truth": "tỉnh, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành",
+   "paddle": "tinh, thành ph và các t chc, cá nhân có liên quan chju trách nhim thi hành"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0051.png",
+   "truth": "Nghị quyết này.",
+   "paddle": "Nghi quyêt này."
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0052.png",
+   "truth": "Nơi nhận:",
+   "paddle": "Noinhân:"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0053.png",
+   "truth": "TM. CHÍNH PHỦ",
+   "paddle": "TM. CHÍNH PHU"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0054.png",
+   "truth": "- Ban Bí thư Trung ương Đảng;",
+   "paddle": "- Ban Bi thu Trung urong Dang;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0055.png",
+   "truth": "- Thủ tướng, các Phó Thủ tướng Chính phủ;",
+   "paddle": "- Thù tưóng, các Phó Thù tưóng Chinh phú;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0056.png",
+   "truth": "PHÓ THỦ TƯỚNG",
+   "paddle": "PHÓ THÚTUÓNG"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0057.png",
+   "truth": "- Các bộ, cơ quan ngang bộ;",
+   "paddle": "- Các bô, co quan ngang bô;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0058.png",
+   "truth": "- Văn phòng Trung ương và các Ban của Đảng;",
+   "paddle": "- Vān phòng Trung ưong và các Ban cùa Đáng;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0059.png",
+   "truth": "- Văn phòng Tổng Bí thư;",
+   "paddle": "- Vǎn phòng Tong Bi thu;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0060.png",
+   "truth": "- Văn phòng Chủ tịch nước;",
+   "paddle": "- Vān phòng Chù tich nuóc;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0061.png",
+   "truth": "- Hội đồng Dân tộc và các Ủy ban của Quốc hội;",
+   "paddle": "- Hi đng Dân tc và các Uy ban ca Quc hi;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0062.png",
+   "truth": "- Văn phòng Quốc hội;",
+   "paddle": "- Vān phòng Quôc hôi;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0063.png",
+   "truth": "- Tòa án nhân dân tối cao;",
+   "paddle": "- Tòa án nhân dân tôi cao;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0064.png",
+   "truth": "- Viện kiểm sát nhân dân tối cao;",
+   "paddle": "- Vin kim sát nhân dân ti cao;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0065.png",
+   "truth": "- Kiểm toán nhà nước;",
+   "paddle": "- Kiêm toán nhà nuóc;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0066.png",
+   "truth": "Phạm Thị Thanh Trà",
+   "paddle": "Phąm Thi Thanh Trà"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0067.png",
+   "truth": "- Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam;",
+   "paddle": "- Úy ban Trung ưong Măt trân T quc Vit Nam;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0068.png",
+   "truth": "- Cơ quan trung ương của các tổ chức chính trị - xã hội;",
+   "paddle": "- Co quan trung ưong cúa các t chc chinh trj - xā hi;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0069.png",
+   "truth": "- VPCP: BTCN, các PCN, Trợ lý TTg,",
+   "paddle": "- VPCP: BTCN, các PCN, Tro lý TTg,"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0070.png",
+   "truth": "các Vụ, Cục, Công báo;",
+   "paddle": "các Vu, Cuc, Công báo;"
+  },
+  {
+   "image": "real/44_2026_nq-cp_30102026_1/scan_1_0071.png",
+   "truth": "- Lưu: VT, CĐS (2b)",
+   "paddle": "- Luu: VT, CDS (2b)"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0000.png",
+   "truth": "BỘ XÂY DỰNG",
+   "paddle": "BQ XÂY DUNG"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0001.png",
+   "truth": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CQNG HÒA XÃ HQI CHÚ NGHIA VIT NAM"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0002.png",
+   "truth": "Số:",
+   "paddle": "Só:"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0004.png",
+   "truth": "Hà Nội, ngày",
+   "paddle": "Hà Nôi, ngày"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0007.png",
+   "truth": "THÔNG TƯ",
+   "paddle": "THÔNG TU"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0008.png",
+   "truth": "Ban hành tiêu chí đánh giá khả năng chống chịu với biến đổi khí hậu",
+   "paddle": "Ban hành tiêu chí dánh giá kh năng chông chju vói bin di khí hu"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0009.png",
+   "truth": "và việc tổ chức thực hiện tại các đô thị",
+   "paddle": "và vie t chúre the hin tąi các dô thj"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0010.png",
+   "truth": "Căn cứ Nghị định số 33/2025/NĐ-CP của Chính phủ quy định chức năng,",
+   "paddle": "Căn c Nghi đinh s 33/2025/NĐ-CP cua Chinh phú quy đnh chirc năng,"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0011.png",
+   "truth": "nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Xây dựng được sửa đổi, bổ sung",
+   "paddle": "nhim vu, quyn hn và co cu t chc cúa B Xây dưng đuc sa đi, b sung"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0012.png",
+   "truth": "một số điều bởi Nghị định số 354/2026/NĐ-CP của Chính phủ;",
+   "paddle": "mt s điu bi Nghi đinh s 354/2026/NĐ-CP cúa Chinh phu;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0013.png",
+   "truth": "Căn cứ Nghị định số 35/2026/NĐ-CP của Chính phủ quy định chi tiết một",
+   "paddle": "Căn c Nghi đinh s 35/2026/ND-CP cua Chinh phú quy đnh chi tit mt"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0014.png",
+   "truth": "số điều của Nghị quyết về phân loại đô thị;",
+   "paddle": "s điu cua Nghi quyt vè phân loąi đô thi;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0015.png",
+   "truth": "Theo đề nghị của Cục trưởng Cục Phát triển đô thị;",
+   "paddle": "Theo đ ngh cúa Cc trưng Cc Phát trin đô thi;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0016.png",
+   "truth": "Bộ trưởng Bộ Xây dựng ban hành Thông tư ban hành tiêu chí đánh giá khả",
+   "paddle": "B trung B Xy dưng ban hành Thông tư ban hành tiêu chi đánh giá khá"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0017.png",
+   "truth": "năng chống chịu với biến đổi khí hậu và việc tổ chức thực hiện tại các đô thị.",
+   "paddle": "năng chng chju vi bin đi khi hu và vic t chc thưc hin ti cc đô th."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0018.png",
+   "truth": "Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng",
+   "paddle": "Đièu 1. Phąm vi dièu chinh và di tương áp dng"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0019.png",
+   "truth": "1. Thông tư này quy định các tiêu chí, phương pháp đánh giá khả năng",
+   "paddle": "1. Thông tuư này quy dinh các tiêu chí, phưong pháp dánh giá khá năng"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0020.png",
+   "truth": "chống chịu với biến đổi khí hậu và việc tổ chức thực hiện tại các đô thị trên cả nước.",
+   "paddle": "chng chju vi bin đi khi hu và vic t chc thc hin ti các đô thj trên cà nuc."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0021.png",
+   "truth": "2. Thông tư này áp dụng đối với cơ quan, tổ chức, cá nhân có liên quan đến",
+   "paddle": "2. Thông tu này áp dung đi vi co quan, t che, cá nhân có liên quan dn"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0022.png",
+   "truth": "việc đánh giá khả năng chống chịu với biến đổi khí hậu của các đô thị.",
+   "paddle": "vic đánh giá khà năng chng chju vi bin đi khi hu cùa các đô thj."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0023.png",
+   "truth": "Điều 2. Yêu cầu chung đối với việc đánh giá khả năng chống chịu với",
+   "paddle": "Đièu 2. Yêu cu chung di vói vic dánh giá khă năng chông chju vói"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0024.png",
+   "truth": "biến đổi khí hậu của các đô thị",
+   "paddle": "bin di khí hu cúa các dô thj"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0025.png",
+   "truth": "1. Công khai, minh bạch, phản ánh đúng thực trạng.",
+   "paddle": "1. Công khai, minh bach, phàn ánh dúng thc trang."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0026.png",
+   "truth": "2. Dữ liệu phục vụ việc đánh giá phải được cơ quan, tổ chức theo phân công",
+   "paddle": "2. D liu phc vų vic dánh giá phi đưc co quan, t chc theo phân công"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0027.png",
+   "truth": "của Ủy ban nhân dân cấp tỉnh cung cấp và đảm bảo khả năng kiểm chứng.",
+   "paddle": "ca Uy ban nhân dân cp tinh cung cp và đám bào khà năng kim chng."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0028.png",
+   "truth": "3. Việc sử dụng dữ liệu để đánh giá phải ưu tiên dữ liệu sẵn có của cơ sở",
+   "paddle": "3. Vic s dng d liu đ dánhgiá phi uu tiên d liu sn có cúa co s"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0029.png",
+   "truth": "dữ liệu quốc gia, cơ sở dữ liệu chuyên ngành, cơ sở dữ liệu địa phương.",
+   "paddle": "dū liu quc gia, co s d liu chuyên ngành, co s d liu đja phưong."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0030.png",
+   "truth": "4. Việc tổ chức thực hiện đánh giá phải tiết kiệm, hiệu quả, phù hợp với",
+   "paddle": "4. Vic t chc thưc hin dánh giá phai tit kim, hiu quà, phù hop vi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0031.png",
+   "truth": "điều kiện thực tế, đặc điểm vùng miền của đô thị.",
+   "paddle": "dièu kin thưc t, đc dim vùng min cúa đô thj."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0032.png",
+   "truth": "5. Kết quả đánh giá phải được công khai theo các hình thức phù hợp,",
+   "paddle": "5. Kt quà dánhgiá phài dưc công khai theo các hinh thc phù hop,"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0033.png",
+   "truth": "đảm bảo quy định của pháp luật về bảo vệ bí mật nhà nước; thể hiện bằng các",
+   "paddle": "dam bào quy đinh cua pháp lut vè bão vê bi mt nhà nưc; th hiên bàng các"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0034.png",
+   "truth": "hình thức dễ hiểu, dễ nhớ, trực quan bằng các sơ đồ, biểu đồ, bản đồ và các",
+   "paddle": "hinh thc d hiu, d nh, trưc quan bàng các so đ, biu đ, bán đ và các"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_0_0035.png",
+   "truth": "hình thức khác.",
+   "paddle": "hinh thúc khác."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0036.png",
+   "truth": "Điều 3. Tiêu chí và phương pháp đánh giá",
+   "paddle": "Đièu 3. Tiêu chí và phurong pháp dánh giá"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0037.png",
+   "truth": "1. Đánh giá khả năng chống chịu với biến đổi khí hậu của đô thị là việc",
+   "paddle": "1. Đánh giá khà năng chông chju vi bin đi khi hu cùa đô thi là vic"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0038.png",
+   "truth": "đánh giá mức độ của đô thị trong việc nhận diện, dự báo, chuẩn bị, duy trì, thích",
+   "paddle": "đánh giá mc đ ca đô thi trong vic nhn din, d báo, chun bi, duy tri, thich"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0039.png",
+   "truth": "nghi, phục hồi và chuyển đổi tích cực trước các tác động của biến đổi khí hậu và",
+   "paddle": "nghi, phuc hi và chuyn đi tich ce trưe các tác đng ca bin đi khi hu và"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0040.png",
+   "truth": "các hiện tượng thời tiết cực đoan, theo 05 tiêu chí sau:",
+   "paddle": "các hin tuơng thi tit cc doan, theo 05 tiêu chí sau:"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0041.png",
+   "truth": "a) Chính sách quản lý phát triển đô thị chống chịu với biến đổi khí hậu;",
+   "paddle": "a) Chính sách qun lý phát trin đô thj chông chju vói bin đi khí hu;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0042.png",
+   "truth": "b) Cơ sở hạ tầng đô thị thiết yếu chống chịu với biến đổi khí hậu;",
+   "paddle": "b) Co s h tàng đô thi thit yu chông chju vi bin đi khi hu;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0043.png",
+   "truth": "c) Môi trường sinh thái chống chịu với biến đổi khí hậu;",
+   "paddle": "c) Môi trưòng sinh thái chông chju vói bin đi khi hu;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0044.png",
+   "truth": "d) Năng lực xã hội chống chịu với biến đổi khí hậu;",
+   "paddle": "d) Năng lưc xā hi chng chju vói bin đi khi hu;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0045.png",
+   "truth": "đ) Năng lực kinh tế, tài chính chống chịu với biến đổi khí hậu.",
+   "paddle": "đ) Năng lưc kinh t, tài chinh chng chju vói bin đi khi hu."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0046.png",
+   "truth": "2. Việc đánh giá các tiêu chí quy định tại khoản 1 Điều này được thực hiện",
+   "paddle": "2. Vic đánh giá các tiêu chí quy đinh ti khon 1 Điu này đưc thc hin"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0047.png",
+   "truth": "bằng cách tính điểm các chỉ số theo quy định cụ thể tại Phụ lục I ban hành kèm",
+   "paddle": "bàng cách tinh đim các chi s theo quy đinh cu th ti Ph luc I ban hành kèm"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0048.png",
+   "truth": "theo Thông tư này. Điểm của mỗi chỉ số bao gồm cả điểm cộng (nếu có) được xác",
+   "paddle": "theo Thông tu này. Đim cua mi chi s bao gồm cà đim cng (nu có) đuc xác"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0049.png",
+   "truth": "định bằng cách đối chiếu thực trạng tình hình của đô thị với các mức đánh giá của",
+   "paddle": "đinh bng cách đi chiu thc trang tinh hinh ca đô thi vói các mc đánh giá cùa"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0050.png",
+   "truth": "từng chỉ số. Điểm của mỗi tiêu chí là tổng số điểm đạt được của các chỉ số của",
+   "paddle": "timng chi s. Đim cùa mi tiêu chi là tông s diêm đat dưe cùa các chi s cùa"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0051.png",
+   "truth": "tiêu chí đó và điểm cộng (nếu có). Điểm của đô thị là tổng số điểm đạt được của",
+   "paddle": "tiêu chi đó và đim cng (nu có). Đim cua đô thi là tng s đim đat dưc cùa"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0052.png",
+   "truth": "05 tiêu chí. Điểm tối đa của đô thị loại đặc biệt, loại I, loại II là 69 điểm; điểm tối",
+   "paddle": "05 tiêu chí. Đim ti đa cùa đô thi loai đăc bit, loi I, loi II là 69 dim; dim ti"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0053.png",
+   "truth": "đa của đô thị loại III là 54 điểm.",
+   "paddle": "đa cùa dô th loi III là 54 dim."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0054.png",
+   "truth": "3. Phương pháp thu thập, tính toán các chỉ số được quy định cụ thể tại Phụ",
+   "paddle": "3. Phưong pháp thu thp, tinh toán các chi s đưc quy đnh c th ti Phu"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0055.png",
+   "truth": "lục II ban hành kèm theo Thông tư này.",
+   "paddle": "luc II ban hành kèm theo Thông tu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0056.png",
+   "truth": "4. Số liệu đánh giá là số liệu của đô thị trong giai đoạn từ ngày 01 tháng 01",
+   "paddle": "4. S liu đánh giá là s liu cùa đô thi trong giai đon t ngày 01 tháng 01"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0057.png",
+   "truth": "đến ngày 31 tháng 12 của năm được đánh giá và do cơ quan nhà nước có thẩm",
+   "paddle": "đn ngày 31 tháng 12 ca năm đdưc đánh giá và do co quan nhà nưc có thm"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0058.png",
+   "truth": "quyền, doanh nghiệp cung cấp dịch vụ hoặc tổ chức có liên quan cung cấp, công",
+   "paddle": "quyn, doanh nghip cung cp dch vu hoc t chc có liên quan cung cp, công"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0059.png",
+   "truth": "bố theo quy định pháp luật về thống kê, pháp luật về dữ liệu và pháp luật khác có",
+   "paddle": "b theo quy đinh php lut v thng kê, pháp lut v d liu và pháp lut khác có"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0061.png",
+   "truth": "5. Mức độ đánh giá khả năng chống chịu với biến đổi khí hậu của đô thị",
+   "paddle": "5. Mc đ đánh giá khà năng chng chju vói bin đi khi hu ca đô thi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0062.png",
+   "truth": "Điều 4. Mức độ đánh giá khả năng chống chịu với biến đổi khí hậu của",
+   "paddle": "Điu 4. Me đ dánh giá kh năng chng chju vi bin đi khí hu cua"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0063.png",
+   "truth": "đô thị loại đặc biệt, loại I",
+   "paddle": "dô thi loąi đc bit, loi I"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0064.png",
+   "truth": "Khả năng chống chịu với biến đổi khí hậu của đô thị loại đặc biệt, loại I",
+   "paddle": "Khà nāng chông chju vói bin đi khí hu cúa đô th loi đc bit, loi I"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0065.png",
+   "truth": "được đánh giá theo 04 mức độ thứ tự từ thấp đến cao như sau:",
+   "paddle": "dưc đánh giá theo 04 me đ th t t thp dn cao như sau:"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0066.png",
+   "truth": "1. Đô thị ở mức độ hạn chế khi tổng số điểm của 05 tiêu chí đạt dưới 30%",
+   "paddle": "1. Đô thi  mc đ han ch khi tng s đim cùa 05 tiêu chi đt dưi 30%"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0067.png",
+   "truth": "điểm tối đa của đô thị.",
+   "paddle": "dim tôi da cùa dô thi."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0068.png",
+   "truth": "2. Đô thị đạt mức độ trung bình khi tổng số điểm của 05 tiêu chí đạt từ",
+   "paddle": "2. Đô thi đat mc đ trung binh khi tng s đim cùa 05 tiêu chi đt tù"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0069.png",
+   "truth": "30% trở lên điểm tối đa của đô thị và chưa đạt mức quy định tại khoản 3, khoản",
+   "paddle": "30% trò lên dim ti đa cùa đô thi và chưa đt mc quy đnh ti khon 3, khon"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0070.png",
+   "truth": "4 Điều này.",
+   "paddle": "4 Dièu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0071.png",
+   "truth": "3. Đô thị đạt mức độ khá khi tổng số điểm của 05 tiêu chí đạt từ 50% trở",
+   "paddle": "3. Đô thi đt mc đ khá khi tng s đim ca 05 tiêu chi đt t 50% tr"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_1_0072.png",
+   "truth": "lên điểm tối đa của đô thị, 30% trở lên số lượng đô thị loại II trực thuộc được đánh",
+   "paddle": "lên đim ti đa ca đô thi, 30% tr lên s lương đô thi loi II trc thuc đưc đánh"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0073.png",
+   "truth": "giá có kết quả đánh giá đạt mức độ trung bình trở lên và chưa đạt mức quy định",
+   "paddle": "giá có kt quá đánh giá đt mc đ trung binh tr lên và chưa đt mc quy đnh"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0074.png",
+   "truth": "tại khoản 4 Điều này.",
+   "paddle": "tai khoàn 4Dièu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0075.png",
+   "truth": "4. Đô thị đạt mức độ tốt khi tổng số điểm của 05 tiêu chí đạt từ 70% trở lên",
+   "paddle": "4. Đô th đt mc đ tôt khi tng s đim ca 05 tiêu chí đt t 70% tr lên"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0076.png",
+   "truth": "điểm tối đa của đô thị, 50% trở lên số lượng đô thị loại II và 50% trở lên số lượng",
+   "paddle": "đim ti đa cùa đô thi, 50% tr lên s lưng đô th loi II và 50% trò lên s lưng"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0077.png",
+   "truth": "đô thị loại III trực thuộc được đánh giá có kết quả đánh giá đạt mức độ khá trở lên.",
+   "paddle": "đô th loi III tre thuc đưc đánh giá có kt quá đánh giá đt mc đ khá tr lên."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0078.png",
+   "truth": "Điều 5. Mức độ đánh giá khả năng chống chịu với biến đổi khí hậu của",
+   "paddle": "Điu 5. Mrc đ đánh giá khă năng chng chu vói bin đi khí hu ca"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0079.png",
+   "truth": "đô thị loại II",
+   "paddle": "dô thi loi II"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0080.png",
+   "truth": "Khả năng chống chịu với biến đổi khí hậu của đô thị loại II được đánh giá",
+   "paddle": "Khà năng chng chu vói bin đi khí hu ca đ th loi II đưc đánh giá"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0081.png",
+   "truth": "theo 04 mức độ thứ tự từ thấp đến cao như sau:",
+   "paddle": "theo 04 mc đ th t t thp đn cao như sau:"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0082.png",
+   "truth": "1. Đô thị ở mức độ hạn chế khi tổng số điểm của 05 tiêu chí đạt dưới 30%",
+   "paddle": "1. Đô th  mc đ hn ch khi tng s đim ca 05 tiêu chí đt dưói 30%"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0083.png",
+   "truth": "điểm tối đa của đô thị hoặc có tiêu chí đạt 0 điểm.",
+   "paddle": "dim ti đa cua đô th hoc có tiêu chi đt 0 đim."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0084.png",
+   "truth": "2. Đô thị đạt mức độ trung bình khi tổng số điểm của 05 tiêu chí đạt từ 30%",
+   "paddle": "2. Đô thj đt mc đ trung binh khi tng s đim ca 05 tiêu chí đt t 30%"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0085.png",
+   "truth": "trở lên điểm tối đa của đô thị, không có tiêu chí nào đạt 0 điểm và chưa đạt mức",
+   "paddle": "tr lên đim ti đa ca đô thi, không có tiêu chí nào đt 0 đim và chưa đt mc"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0086.png",
+   "truth": "quy định tại khoản 3, khoản 4 Điều này.",
+   "paddle": "quy đnh ti khoàn 3, khoàn4 Điu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0087.png",
+   "truth": "3. Đô thị đạt mức độ khá khi tổng số điểm của 05 tiêu chí đạt từ 50% trở",
+   "paddle": "3. Đ th đt mc đ khá khi tng s đim ca 05 tiêu chí đt t 50% tr"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0088.png",
+   "truth": "lên điểm tối đa của đô thị, không có tiêu chí nào đạt dưới 30% điểm tối đa của",
+   "paddle": "lên dim ti đa ca đô thi, không có tiêu chí nào đt dưói 30% dim ti đa cùa"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0089.png",
+   "truth": "tiêu chí đó và chưa đạt mức quy định tại khoản 4 Điều này.",
+   "paddle": "tiêu chí đó và chưa đt mc quy đnh tai khoan 4 Điu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0090.png",
+   "truth": "4. Đô thị đạt mức độ tốt khi tổng số điểm của 05 tiêu chí đạt từ 70% trở lên",
+   "paddle": "4. Đô th đt mc đ tt khi tng s đim ca 05 tiêu chí đat t 70% tr lên"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0091.png",
+   "truth": "điểm tối đa của đô thị và không có tiêu chí nào đạt dưới 50% điểm tối đa của tiêu",
+   "paddle": "đim ti đa cùa đô th và không có tiêu chí nào đt dưi 50% đim ti đa ca tiêu"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0092.png",
+   "truth": "chí đó.",
+   "paddle": "chí dó."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0093.png",
+   "truth": "Điều 6. Mức độ đánh giá khả năng chống chịu với biến đổi khí hậu của",
+   "paddle": "Điu 6. Me đ dánh giá kh năng chng chu vói bin đi khí hu ca"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0094.png",
+   "truth": "đô thị loại III",
+   "paddle": "dô th loi III"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0095.png",
+   "truth": "Khả năng chống chịu với biến đổi khí hậu của đô thị loại III được đánh giá",
+   "paddle": "Khà năng chng chu vi bin đi khi hu ca đô th loi III đưc đánhgiá"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0096.png",
+   "truth": "theo 04 mức độ thứ tự từ thấp đến cao như sau:",
+   "paddle": "theo 04 mc đ th t t thp đn cao như sau:"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0097.png",
+   "truth": "1. Đô thị ở mức độ hạn chế khi tổng số điểm của 05 tiêu chí đạt dưới 30%",
+   "paddle": "1. Đô th  mc đ hn ch khi tồng s đim ca 05 tiêu chi đt dưi 30%"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0098.png",
+   "truth": "điểm tối đa của đô thị.",
+   "paddle": "dim tôi da cùa dô thi."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0099.png",
+   "truth": "2. Đô thị đạt mức độ trung bình khi tổng số điểm của 05 tiêu chí đạt từ 30%",
+   "paddle": "2. Đô th đt mc đ trung binh khi tng s đim ca 05 tiêu chi đt t 30%"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0100.png",
+   "truth": "đến dưới 50% điểm tối đa của đô thị.",
+   "paddle": "đn duói 50% dim ti đa ca đô thi."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0101.png",
+   "truth": "3. Đô thị đạt mức độ khá khi tổng số điểm của 05 tiêu chí đạt từ 50% đến",
+   "paddle": "3. Đô th đt mc đ khá khi tng s đim ca 05 tiêu chi đt t 50% đn"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0102.png",
+   "truth": "dưới 70% điểm tối đa của đô thị.",
+   "paddle": "duói 70% dim ti đa cùa đô thi."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0103.png",
+   "truth": "4. Đô thị đạt mức độ tốt khi tổng số điểm của 05 tiêu chí đạt từ 70% trở lên",
+   "paddle": "4. Đô th đt mc đ tt khi tng s đim ca 05 tiêu chí đt t 70% tr lên"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0104.png",
+   "truth": "điểm tối đa của đô thị.",
+   "paddle": "dim ti đa cúa đô thi."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0105.png",
+   "truth": "Điều 7. Phạm vi đánh giá khả năng chống chịu với biến đổi khí hậu của",
+   "paddle": "Điu7. Phąm vi đánh giá kh năng chng chu vói bin đi khí hu ca"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0106.png",
+   "truth": "đô thị",
+   "paddle": "dô thj"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0107.png",
+   "truth": "1. Phạm vi đánh giá khả năng chống chịu với biến đổi khí hậu của đô thị",
+   "paddle": "1. Phm vi đánh giá kh năng chng chu vi bin đi khí hu ca đô thi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0108.png",
+   "truth": "loại đặc biệt, loại I là toàn bộ địa giới đơn vị hành chính của đô thị.",
+   "paddle": "loi đc bit, loi I là toàn b đia giói đon vi hành chinh ca đô thi."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0109.png",
+   "truth": "2. Phạm vi đánh giá khả năng chống chịu với biến đổi khí hậu của đô thị",
+   "paddle": "2. Phm vi đánh giá khà năng chng chu vi bin đi khí hu ca đô thi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_2_0110.png",
+   "truth": "loại II, loại III là phạm vi đô thị được phân loại đô thị.",
+   "paddle": "loi II, loi III là phm vi đô th đưc phân loi đô th."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0111.png",
+   "truth": "Điều 8. Báo cáo tổng hợp kết quả đánh giá khả năng chống chịu với",
+   "paddle": "Đièu 8. Báo cáo tng hop kt qu dánh giá kh năng chông chju vói"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0112.png",
+   "truth": "biến đổi khí hậu của đô thị",
+   "paddle": "bin di khí hu cúa dô thj"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0113.png",
+   "truth": "1. Báo cáo tổng hợp kết quả đánh giá khả năng chống chịu với biến đổi khí",
+   "paddle": "1. Báo cáo tồng hop kt quà đánh giá khà năng chng chju vói bin đi khí"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0114.png",
+   "truth": "hậu của đô thị được lập theo các tiêu chí, phương pháp đánh giá quy định tại Điều",
+   "paddle": "hu cùa dô thi đưc lâp theo các tiêu chí, phưong pháp đánh giá quy đinh tai Đièu"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0115.png",
+   "truth": "3 của Thông tư này và các nội dung chính quy định tại khoản 2, khoản 3 Điều này.",
+   "paddle": "3 cùa Thông tu này và các ni dung chinh quy đinh tai khoan 2, khoàn 3 Đièu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0116.png",
+   "truth": "2. Nội dung chính của Báo cáo tổng hợp kết quả đánh giá khả năng chống",
+   "paddle": "2.Ni dung chính cùa Báo cáo tông hop kt qua đánh giá khà năng chông"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0117.png",
+   "truth": "chịu với biến đổi khí hậu của đô thị bao gồm: mô tả tổng quan về hiện trạng đô",
+   "paddle": "chju vi bin đi khí hu ca đô thi bao gòm: mô tà tông quan vè hin trang đô"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0118.png",
+   "truth": "thị liên quan đến các tiêu chí, chỉ số đánh giá khả năng chống chịu với biến đổi",
+   "paddle": "thi liên quan đn các tiêu chí, chi s dánh giá khà năng chng chju yi bin đi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0119.png",
+   "truth": "khí hậu; đánh giá việc thực hiện các mục tiêu, nhiệm vụ, giải pháp khắc phục, duy",
+   "paddle": "khi hu; đánh giá vic thc hin các muc tiêu, nhim vu, giāi pháp khc phc, duy"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0120.png",
+   "truth": "trì và nâng cao khả năng chống chịu với biến đổi khí hậu của đô thị tại kỳ đánh",
+   "paddle": "tri và nâng cao khà năng chng chju vi bin đi khí hu ca đô thi tai k đánh"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0121.png",
+   "truth": "giá trước (nếu có); thuyết minh việc xác định, tính toán các tiêu chí, chỉ số và đánh",
+   "paddle": "giá trưc (nu có); thuyt minh vic xác đinh, tinh toán các tiêu chi, chi s và dánh"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0122.png",
+   "truth": "giá mức độ khả năng chống chịu với biến đổi khí hậu của đô thị tại kỳ đánh giá;",
+   "paddle": "giá mc đ khà nāng chng chju vi bin đi khí hu cùa đ thi tai k đánh giá;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0123.png",
+   "truth": "đề xuất các mục tiêu, nhiệm vụ, giải pháp nhằm khắc phục, duy trì và nâng cao",
+   "paddle": "đè xut các muc tiêu, nhim vu, gii pháp nhm khc phuc, duy tri và nâng cao"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0124.png",
+   "truth": "khả năng chống chịu với biến đổi khí hậu của đô thị.",
+   "paddle": "khà năng chông chju vói bin đôi khi hu cùa đô thj."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0125.png",
+   "truth": "3. Báo cáo tổng hợp kết quả đánh giá khả năng chống chịu với biến đổi khí",
+   "paddle": "3. Báo cáo tng hop kt quà đánh giá khá năng chng chju vói bin đi khí"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0126.png",
+   "truth": "hậu của đô thị áp dụng theo mẫu quy định cụ thể tại Phụ lục III ban hành kèm theo",
+   "paddle": "hu ca đô thi áp dung theo mu quy đinh cu th ti Ph luc III ban hành kèm theo"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0127.png",
+   "truth": "Thông tư này.",
+   "paddle": "Thông tu này."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0128.png",
+   "truth": "Điều 9. Tổ chức đánh giá khả năng chống chịu với biến đổi khí hậu của",
+   "paddle": "Điu 9. T chc dánh giá kh năng chông chju vói bin di khí hu ca"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0129.png",
+   "truth": "đô thị",
+   "paddle": "dô thj"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0130.png",
+   "truth": "1. Các đô thị được tổ chức đánh giá khả năng chống chịu với biến đổi khí",
+   "paddle": "1. Các đô th đưc t chc đánh giá khà năng chng chju vi bin đi khí"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0131.png",
+   "truth": "hậu định kỳ hằng năm hoặc theo yêu cầu đột xuất của Ủy ban nhân dân cấp tỉnh.",
+   "paddle": "hu đinh k hàng năm hoc theo yêu càu đt xut ca Úy ban nhân dân cp tinh."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0132.png",
+   "truth": "2. Công bố kết quả đánh giá",
+   "paddle": "2. Công bô kt quà dánh giá"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0133.png",
+   "truth": "a) Ủy ban nhân dân cấp tỉnh quyết định hình thức, nội dung, cơ quan có",
+   "paddle": "a)y ban nhân dân cp tinh quyt đinh hinh thc, ni dung, co quan có"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0134.png",
+   "truth": "thẩm quyền công bố công khai kết quả đánh giá trên Cổng thông tin điện tử của",
+   "paddle": "thm quyèn công b công khai kt qua đánh giá trên Cng thông tin din t cùa"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0135.png",
+   "truth": "Ủy ban nhân dân cấp tỉnh, Sở Xây dựng, các cơ quan khác và theo các hình thức",
+   "paddle": "Uy ban nhân dân cp tinh, S Xây dng, các co quan khác và theo các hinh thc"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0136.png",
+   "truth": "khác, đáp ứng quy định tại Điều 2 của Thông tư này;",
+   "paddle": "khác, đáp úmng quy đinh tai Điu 2 cùa Thông tu này;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0137.png",
+   "truth": "b) Kết quả đánh giá được công bố lần đầu trước ngày 01 tháng 6 năm 2027,",
+   "paddle": "b) Kt quà dánh giá đưc công b ln đu trưc ngày 01 tháng 6 năm 2027,"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0138.png",
+   "truth": "định kỳ trước ngày 31 tháng 3 các năm tiếp theo. Nội dung công bố không ít hơn",
+   "paddle": "đinh k trưc ngày 31 tháng 3 các năm tip theo. Ni dung công b không it hon"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0139.png",
+   "truth": "các nội dung sau: tên, loại đô thị, năm đánh giá, kết quả đánh giá các tiêu chí, chỉ",
+   "paddle": "các ni dung sau: tên, loai đô thi, năm đánh giá, kt qua dánh giá các tiêu chí, chi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0140.png",
+   "truth": "số, mức độ chống chịu với biến đổi khí hậu đối với trường hợp đánh giá định kỳ",
+   "paddle": "s, mc đ chng chju vi bin đi khí hu đi vói trưòng hop đánh giá đinh k"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0141.png",
+   "truth": "hằng năm;",
+   "paddle": "hàng năm;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0142.png",
+   "truth": "c) Kết quả đánh giá có thể được công bố riêng với từng đô thị hoặc công",
+   "paddle": "c) Kt quà đánh giá có th đưc công b riêng vi tmg đô th hoc công"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0143.png",
+   "truth": "bố chung cho nhiều đô thị hoặc theo từng đợt, từng nhóm đô thị.",
+   "paddle": "b chung cho nhiu đô thi hoc theo tmng đot, timng nhóm đô thj."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0144.png",
+   "truth": "3. Trách nhiệm của Ủy ban nhân dân cấp tỉnh",
+   "paddle": "3. Trách nhim ca Uy ban nhân dân cp tinh"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0145.png",
+   "truth": "a) Tổ chức thực hiện việc đánh giá khả năng chống chịu với biến đổi khí",
+   "paddle": "a) T chc thc hin vic dánh giá khà năng chông chju vi bin đi khí"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0146.png",
+   "truth": "hậu của đô thị; thực hiện phân công, phân cấp cơ quan chủ trì, cơ quan phối hợp",
+   "paddle": "hu ca đô thi; thc hin phân công, phân cp co quan chù tri, co quan phi hop"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0147.png",
+   "truth": "lập Báo cáo tổng hợp kết quả đánh giá theo quy định tại khoản 3 Điều 16 của Nghị",
+   "paddle": "lâp Báo cáo tng hop kt qua đánh giá theo quy đinh tai khoàn 3 Điu 16 cua Nghi"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0148.png",
+   "truth": "định số 35/2026/NĐ-CP;",
+   "paddle": "dinh s 35/2026/ND-CP;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0149.png",
+   "truth": "b) Phân công các sở, ban, ngành, doanh nghiệp cung cấp dịch vụ, tổ chức",
+   "paddle": "b) Phân công các s, ban, ngành, doanh nghip cung cp dich vu, t chc"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_3_0150.png",
+   "truth": "có liên quan chủ trì hoặc phối hợp theo dõi, cập nhật, cung cấp thông tin, số liệu,",
+   "paddle": "có liên quan chù tri hoc phi hop theo dōi, câp nht, cung cp thông tin, s liu,"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0151.png",
+   "truth": "dữ liệu chuyên ngành theo yêu cầu đánh giá; từng bước áp dụng theo lộ trình phù",
+   "paddle": "dū liu chuyên ngành theo yêu cu đánhgiá; tng bưc áp dng theo l trinh phù"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0152.png",
+   "truth": "hợp các giải pháp khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số, quản",
+   "paddle": "hop các giai pháp khoa hoc, công ngh, đi mói sáng tao và chuyn đi s, quán"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0153.png",
+   "truth": "trị dựa trên cơ sở dữ liệu trong việc đánh giá, công bố kết quả đánh giá;",
+   "paddle": "tri da trên co s dū liu trong vic đánh giá, công b kt quà đánh giá;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0154.png",
+   "truth": "c) Chỉ đạo công bố kết quả đánh giá theo các hình thức phù hợp và đảm",
+   "paddle": "c) Chi đo công b kt quà đánh giá theo các hinh thc phù hp và đám"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0155.png",
+   "truth": "bảo tiết kiệm, hiệu quả;",
+   "paddle": "bào tit kim, hiu quà;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0156.png",
+   "truth": "d) Chỉ đạo thực hiện các nhiệm vụ, giải pháp ưu tiên nhằm khắc phục, duy",
+   "paddle": "d) Chi đo thc hin các nhim v, gii pháp ưu tiên nhm khc phc, duy"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0157.png",
+   "truth": "trì và nâng cao khả năng chống chịu với biến đổi khí hậu của đô thị;",
+   "paddle": "trì và nâng cao kh năng chông chju vói bin đi khí hu ca đô thi;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0158.png",
+   "truth": "đ) Tổ chức kiểm tra, giám sát, đôn đốc việc thực hiện đánh giá, công bố",
+   "paddle": "đ) T chc kim tra, giám sát, đôn đc, vic thc hin đánh giá, công b"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0159.png",
+   "truth": "kết quả đánh giá khả năng chống chịu với biến đổi khí hậu của các đô thị theo",
+   "paddle": "kt quà đánh giá khà năng chng chju vi bin đi khí hu ca các đô th theo"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0160.png",
+   "truth": "thẩm quyền.",
+   "paddle": "tham quyèn."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0161.png",
+   "truth": "Điều 10. Điều khoản thi hành",
+   "paddle": "Điu 10. Điu khon thi hành"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0162.png",
+   "truth": "Thông tư này có hiệu lực thi hành kể từ ngày 15 tháng 01 năm 2027./.",
+   "paddle": "Thông tư này có hiu lc thi hành k t ngày 15 tháng 01 năm 2027./."
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0163.png",
+   "truth": "Nơi nhận:",
+   "paddle": "Noinhn:"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0164.png",
+   "truth": "KT. BỘ TRƯỞNG",
+   "paddle": "KT. BQ TRUONG"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0165.png",
+   "truth": "- Ban Bí thư Trung ương Đảng;",
+   "paddle": "- Ban Bi thu Trung uongĐang;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0166.png",
+   "truth": "THỨ TRƯỞNG",
+   "paddle": "THÚTRUONG"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0167.png",
+   "truth": "- Thủ tướng, các Phó Thủ tướng Chính phủ;",
+   "paddle": "- Thú tuóng, các Phó Thú tuóng Chinh phù;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0168.png",
+   "truth": "- Bộ trưởng Bộ Xây dựng;",
+   "paddle": "- B truong B Xây dng;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0169.png",
+   "truth": "- Văn phòng Trung ương và các Ban của Đảng;",
+   "paddle": "- Văn phòng Trung uong và các Ban cùa Đàng;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0170.png",
+   "truth": "- Văn phòng Quốc hội;",
+   "paddle": "- Vān phòng Quóc hi;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0171.png",
+   "truth": "- Văn phòng Chủ tịch nước;",
+   "paddle": "- Văn phong Chú tich nuóc;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0172.png",
+   "truth": "- Văn phòng Chính phủ;",
+   "paddle": "- Vān phong Chinh phù;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0173.png",
+   "truth": "- Các Bộ, cơ quan ngang Bộ;",
+   "paddle": "- Các Bô, co quan ngang B;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0174.png",
+   "truth": "- Tòa án nhân dân tối cao;",
+   "paddle": "- Tòa án nhân dân tôi cao;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0175.png",
+   "truth": "- Viện Kiểm sát nhân dân tối cao;",
+   "paddle": "- Vin Kiêm sát nhân dân tôi cao;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0176.png",
+   "truth": "- Cơ quan Trung ương của các đoàn thể;",
+   "paddle": "- Co quan Trung rong cua các doàn thé;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0177.png",
+   "truth": "- UBND tỉnh, thành phố;",
+   "paddle": "-UBND tinh, thanh pho;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0178.png",
+   "truth": "- Sở Xây dựng các tỉnh, thành phố;",
+   "paddle": "- Sò Xây dmg các tinh, thành phô;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0179.png",
+   "truth": "- Sở Quy hoạch - Kiến trúc Thành phố Hồ Chí Minh;",
+   "paddle": "- S Quy hoach - Kin trúc Thành ph H Chi Minh;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0180.png",
+   "truth": "- Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật(BTP);",
+   "paddle": "- Cc Kim tra văn bàn và T chưe thi hành pháp lut (BTP);"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0181.png",
+   "truth": "- Công báo; Cổng TTĐT của Chính phủ;",
+   "paddle": "- Công báo; Cong TTDT cùa Chinh phù;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0182.png",
+   "truth": "- Cơ sở dữ liệu quốc gia về văn bản pháp luật;",
+   "paddle": "- Co s d liu quc gia v văn bn pháp lut;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0183.png",
+   "truth": "- BXD: Các đ/c Thứ trưởng; Cổng TTĐT, Báo Xây dựng, Tạp chí",
+   "paddle": "- BXD: Các d/c Th truong; Cong TTĐT, Báo Xây dmg, Tap chí"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0184.png",
+   "truth": "Xây dựng, các đơn vị trực thuộc;",
+   "paddle": "Xây dmng, các đon vi trrc thuc;"
+  },
+  {
+   "image": "real/84-bxd.signed/scan_4_0185.png",
+   "truth": "- Lưu: VT, PTĐT (03 bản)",
+   "paddle": "-Lur: VT, PTDT (03 ban)"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0000.png",
+   "truth": "CHỦ TỊCH ỦY BAN NHÂN DÂN CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CHÚ TICH ÚY BAN NHÂN DÂN CONG HÒA XÃ HQI CHÚ NGHÍA VIT NAM"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0001.png",
+   "truth": "TỈNH PHÚ THỌ",
+   "paddle": "TINHPHÚTHQ"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0002.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đôc lâp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0003.png",
+   "truth": "Số:",
+   "paddle": "Só:"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0004.png",
+   "truth": "/2025/QĐ-CTUBND",
+   "paddle": "/2025/QD-CTUBND"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0005.png",
+   "truth": "Phú Thọ, ngày 17 tháng 10 năm 2025",
+   "paddle": "Phú Tho, ngày 17 tháng 10 năm 2025"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0006.png",
+   "truth": "QUYẾT ĐỊNH",
+   "paddle": "QUYÉTDINH"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0007.png",
+   "truth": "Ban hành Quy chế phối hợp trong quản lý",
+   "paddle": "Ban hành Quy chê phôi høp trong quan lý"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0008.png",
+   "truth": "người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ",
+   "paddle": "nguòi nưóc ngoài cu trú, hoąt dng trên dja bàn tinh Phú Tho"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0009.png",
+   "truth": "Căn cứ Luật Tổ chức Chính quyền địa phương số 72/2025/QH15;",
+   "paddle": "Căn c Lut T chc Chinh quyn đia phuong s 72/2025/QH15;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0010.png",
+   "truth": "Căn cứ Bộ luật Lao động số 45/2019/QH14;",
+   "paddle": "Căn c B lut Lao đng s 45/2019/QH14;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0011.png",
+   "truth": "Căn cứ Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài",
+   "paddle": "Căn c Lut Nhp cánh, xut cnh, quá cành, cu trú cua ngưi nuưc ngoài"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0012.png",
+   "truth": "tại Việt Nam số 47/2014/QH13; Luật số 51/2019/QH14 sửa đổi, bổ sung một số",
+   "paddle": "tąi Vit Nam s 47/2014/QH13; Lut s 51/2019/QH14 sa di, b sung mt só"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0013.png",
+   "truth": "điều của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại",
+   "paddle": "điu cúa Lut Nhp cành, xut cành, quá cánh, cu trú cúa ngui mưc ngoài tąi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0014.png",
+   "truth": "Việt Nam; Luật số 23/2023/QH15 sửa đổi, bổ sung một số điều của Luật xuất",
+   "paddle": "Vit Nam; Lut s 23/2023/QH15 sa đi, b sung mt s điu cúa Lut xut"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0015.png",
+   "truth": "cảnh, nhập cảnh của công dân Việt Nam và Luật Nhập cảnh, xuất cảnh, quá cảnh,",
+   "paddle": "cnh, nhp cnh cua công dn Vit Nam và Lut Nhp cnh, xut cnh, qu cánh,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0016.png",
+   "truth": "cư trú của người nước ngoài tại Việt Nam;",
+   "paddle": "cu trú cúa nguòi nuc ngoài ti Vit Nam;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0017.png",
+   "truth": "Căn cứ Luật Ban hành văn bản Quy phạm pháp luật số 64/2025/QH15 được",
+   "paddle": "Căn c Lut Ban hành văn bn Quy phm pháp lut s 64/2025/QH15 đuc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0018.png",
+   "truth": "sửa đổi, bổ sung bởi Luật số 87/2025/QH15;",
+   "paddle": "sa đi, b sung bi Lut só 87/2025/QH15;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0019.png",
+   "truth": "Căn cứ Nghị định số 219/2025/NĐ-CP của Chính phủ quy định về người",
+   "paddle": "Căn c Nghi đinh s 219/2025/ND-CP cua Chinh phú quy đinh v nguòi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0020.png",
+   "truth": "lao động nước ngoài làm việc tại Việt Nam;",
+   "paddle": "lao đng nuc ngoài làm vic tąi Vit Nam;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0021.png",
+   "truth": "Căn cứ Nghị định số 64/2015/NĐ-CP của Chính phủ quy định cơ chế phối",
+   "paddle": "Căn c Nghi đnh s 64/2015/NĐ-CP cua Chinh phú quy đnh co ch phi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0022.png",
+   "truth": "hợp giữa các Bộ, Cơ quan ngang Bộ, Ủy ban nhân dân tỉnh, thành phố trực thuộc",
+   "paddle": "hop gia các B, Cσ quan ngang B, Úy ban nhân dn tinh, thành ph trưc thuc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0023.png",
+   "truth": "Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trú của",
+   "paddle": "Trung uong trong cóng tác quàn lý nhp cánh, xut cânh, quá cành, cu trú cúa"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0024.png",
+   "truth": "người nước ngoài tại Việt Nam;",
+   "paddle": "nguòi nuc ngoài tąi Vit Nam;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0025.png",
+   "truth": "Theo đề nghị của Giám đốc Công an tỉnh;",
+   "paddle": "Theo dè nghi cúa Giám đôc Công an tinh;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0026.png",
+   "truth": "Chủ tịch Ủy ban nhân dân Quyết định Ban hành Quy chế phối hợp trong",
+   "paddle": "Chú tich Úy ban nhân dân Quyt đnh Ban hành Quy ch phi hơp trong"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0027.png",
+   "truth": "quản lý người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.",
+   "paddle": "quán lý ngui nưc ngoài cu trú, hot đng trên đa bàn tinh Phú Tho."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0028.png",
+   "truth": "Điều 1. Ban hành kèm theo Quyết định này Quy chế phối hợp quản lý người",
+   "paddle": "Điu 1. Ban hành kèm theo Quyt dinh này Quy ch phôi hop quán lý nguòi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0029.png",
+   "truth": "nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.",
+   "paddle": "nuóc ngoài cu trú, hot dng trên đia bàn tinh Phú Tho."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0030.png",
+   "truth": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 28 tháng 10 năm",
+   "paddle": "Đièu 2. Quyt đinh này có hiu lc thi hành k tù ngày 28 tháng 10 năm"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0031.png",
+   "truth": "2025 và bãi bỏ các Quyết định: Quyết định số 31/2021/QĐ-UBND ngày",
+   "paddle": "2025 và bāi bó các Quyt dinh: Quyt djnh só 31/2021/QD-UBND ngày"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0032.png",
+   "truth": "29/12/2021 của UBND tỉnh Phú Thọ ban hành Quy chế phối hợp trong công tác",
+   "paddle": "29/12/2021 cùa UBND tinh Phú Tho ban hành Quy ché phi hop trong công tác"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0033.png",
+   "truth": "quản lý Nhà nước đối với người nước ngoài cư trú, hoạt động trên địa bàn tỉnh",
+   "paddle": "quàn lý Nhà nưc đi vói nguòi nuc ngoài cu trú, hoat đng trên dja bàn tinh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0034.png",
+   "truth": "Phú Thọ; Quyết định số 04/2024/QĐ-UBND ngày 27/02/2024 của UBND tỉnh",
+   "paddle": "Phú Tho; Quyt dinh s 04/2024/QD-UBND ngày 27/02/2024 cùa UBND tinh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0035.png",
+   "truth": "Phú Thọ về Sửa đổi, bổ sung một số điều của Quy chế phối hợp trong công tác",
+   "paddle": "Phú Tho vè Sa đi, b sung môt s diu cùa Quy ch phi hop trong công tác"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0036.png",
+   "truth": "quản lý Nhà nước đối với người nước ngoài cư trú, hoạt động trên địa bàn tỉnh",
+   "paddle": "quán lý Nhà nưc đi vói nguòi nưóc ngoài cu trú, hot dng trên đja bàn tinh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0037.png",
+   "truth": "Phú Thọ; Quyết định số 03/2022/QĐ-UBND ngày 15/3/2022 Ban hành Quy chế",
+   "paddle": "Phú Tho; Quyêt dinh só 03/2022/QD-UBND ngày 15/3/2022 Ban hành Quy ché"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0038.png",
+   "truth": "phối hợp quản lý cư trú, hoạt động của người nước ngoài trên địa bàn tỉnh Vĩnh",
+   "paddle": "phi hop quàn lý cư trú, hot dng cùa nguòi nuc ngoài trên đja bàn tinh Vīnh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_0_0039.png",
+   "truth": "Phúc; Quyết định số 23/2019/QĐ-UBND ngày 27/6/2019 của UBND tỉnh Hòa",
+   "paddle": "Phúc; Quyt dinh só 23/2019/QD-UBND ngày 27/6/2019 cúa UBND tinh Hòa"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0040.png",
+   "truth": "Bình ban hành Quy chế phối hợp phối hợp giữa các Sở, Ban, Ngành và UBND",
+   "paddle": "Binh ban hành Quy ch phi hp phi hp gia các S, Ban, Ngành và UBND"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0041.png",
+   "truth": "các huyện, thành phố trong công tác quản lý xuất cảnh, nhập cảnh, quá cảnh, cư",
+   "paddle": "các huyn, thành ph trong công tác qun lý xut cánh, nhp cnh, quá cánh, cu"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0042.png",
+   "truth": "UBND ngày 14/11/2022 của UBND tỉnh Hoà Bình sửa đổi, bổ sung một số điều",
+   "paddle": "UBND ngày 14/11/2022 cùa UBND tinh Hoà Binh sa đi, b sung mt s điu"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0043.png",
+   "truth": "của Quy chế phối hợp giữa các Sở, Ban, ngành và Ủy ban nhân dân các huyện,",
+   "paddle": "ca Quy ch phi hp gia các S, Ban, ngành và Úy ban nhân dân các huyn,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0044.png",
+   "truth": "thành phố trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trú của người",
+   "paddle": "thành ph trong công tác quàn lý nhp cành, xut cnh, quá cánh, cư trú ca ngưòi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0045.png",
+   "truth": "nước ngoài trên địa bàn tỉnh Hòa Bình.",
+   "paddle": "nuóc ngoài trên đa bàn tinh Hòa Binh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0046.png",
+   "truth": "Điều 3. Chánh Văn phòng UBND tỉnh; Giám đốc các Sở, Thủ trưởng các",
+   "paddle": "Điu 3. Chánh Văn phòng UBND tinh; Giám đc các S, Thú trưng các"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0047.png",
+   "truth": "ban, ngành của tỉnh; Chủ tịch UBND các xã, phường; các tổ chức, cá nhân có liên",
+   "paddle": "ban, ngành ca tinh; Chú tich UBND các xã, phưng; các t chc, cá nhân có liên"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0048.png",
+   "truth": "quan chịu trách nhiệm thi hành Quyết định này./.",
+   "paddle": "quan chu trách nhim thi hành Quyt đnh này./."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0049.png",
+   "truth": "Nơi nhận:",
+   "paddle": "Noi nhân:"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0050.png",
+   "truth": "CHỦ TỊCH",
+   "paddle": "CHÚTICH"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0051.png",
+   "truth": "- Văn phòng Chính phủ;",
+   "paddle": "- Vǎn phòngChinh phù;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0052.png",
+   "truth": "- Website Chính phủ;",
+   "paddle": "- Website Chinh phù;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0053.png",
+   "truth": "- Cục KTVB & QLXLVPHC- Bộ Tư pháp;",
+   "paddle": "- Cμc KTVB & QLXLVPHC- B Tu pháp;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0054.png",
+   "truth": "- Cục Pháp chế và CCHC, tư pháp - Bộ Công an;",
+   "paddle": "- Cuc Pháp ch và CCHC, tr pháp - B Công an;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0055.png",
+   "truth": "- TT Tỉnh ủy, TT HĐND tỉnh;",
+   "paddle": "- TT Tinh ùy, TT HDND tinh;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0056.png",
+   "truth": "- Chủ tịch, các PCT UBND tỉnh;",
+   "paddle": "- Chùtich, các PCT UBND tinh;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0057.png",
+   "truth": "- Ủy ban MTTQVN tỉnh;",
+   "paddle": "- Uy ban MTTQVN tinh;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0058.png",
+   "truth": "- Các sở, ban, ngành của tỉnh;",
+   "paddle": "- Các só, ban, ngành cúa tinh;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0059.png",
+   "truth": "- VP UBND tỉnh: các PCVP; HCTC; CVNCTH;",
+   "paddle": "- VP UBND tinh: các PCVP; HCTC; CVNCTH;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0060.png",
+   "truth": "- UBND xã, phường;",
+   "paddle": "- UBND xà, phuong;"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_1_0062.png",
+   "truth": "- Lưu: VT, NC5",
+   "paddle": "- Luru:VT, NC5"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0063.png",
+   "truth": "CHỦ TỊCH ỦY BAN NHÂN DÂN",
+   "paddle": "CHÚ TICH ÚY BAN NHÂN DÂN"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0064.png",
+   "truth": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+   "paddle": "CQNG HÒA XÃ HI CHÚ NGHÍA VIT NAM"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0065.png",
+   "truth": "TỈNH PHÚ THỌ",
+   "paddle": "TINH PHÚ THQ"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0066.png",
+   "truth": "Độc lập - Tự do - Hạnh phúc",
+   "paddle": "Đôc lâp - T do - Hąnh phúc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0067.png",
+   "truth": "QUY CHẾ",
+   "paddle": "QUY CHÉ"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0068.png",
+   "truth": "Phối hợp trong quản lý người nước ngoài cư trú, hoạt động",
+   "paddle": "Phi hơp trong quān lý nguòi nuóc ngoài cu trú, hot dng"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0069.png",
+   "truth": "trên địa bàn tỉnh Phú Thọ",
+   "paddle": "trên da bàn tinh Phú Thę"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0070.png",
+   "truth": "(Ban hành kèm theo Quyết định số",
+   "paddle": "(Ban hành kèm theo Quyt đinh s"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0071.png",
+   "truth": "/2025/QĐ-CTUBND ngày 17/10/2025",
+   "paddle": "/2025/QD-CTUBND ngày 17/10/2025"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0072.png",
+   "truth": "của Chủ tịch Ủy ban nhân dân tỉnh Phú Thọ)",
+   "paddle": "cua Chú tich Üy ban nhân dân tinh Phú Tho)"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0073.png",
+   "truth": "Chương I",
+   "paddle": "ChuongI"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0074.png",
+   "truth": "QUY ĐỊNH CHUNG",
+   "paddle": "QUYDINHCHUNG"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0075.png",
+   "truth": "Điều 1. Phạm vi điều chỉnh",
+   "paddle": "Dièu 1. Phąm vi dièu chinh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0076.png",
+   "truth": "1. Quy chế này quy định nguyên tắc, hình thức, nội dung và trách nhiệm",
+   "paddle": "1. Quy ch này quy đinh nguyên tc, hinh thc, ni dung và trách nhim"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0077.png",
+   "truth": "phối hợp của các sở, ban, ngành và UBND các xã, phường (sau đây gọi chung là",
+   "paddle": "phi hop cùa các s, ban, ngành và UBND các xà, phưng (sau dây goi chung là"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0078.png",
+   "truth": "UBND cấp xã), các tổ chức, cá nhân trong công tác quản lý người nước ngoài cư",
+   "paddle": "UBND cp xã), các t che, cá nhân trong công tác quàn lý ngưòi nuc ngoài cư"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0079.png",
+   "truth": "trú, hoạt động trên địa bàn tỉnh Phú Thọ theo quy định tại khoản 4,",
+   "paddle": "trú, hot dng trên dia bàn tinh Phú Tho theo quy dinh tai khoán 4,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0080.png",
+   "truth": "Điều 6 của Nghị định số 64/2015/NDD-CP ngày 06 tháng 8 năm 2025 của Chính",
+   "paddle": "Đièu 6 cùa Nghi đjnh s 64/2015/NDD-CP ngày 06 tháng 8 năm 2025 cùa Chính"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0081.png",
+   "truth": "phủ.",
+   "paddle": "phù."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0082.png",
+   "truth": "2. Các hoạt động khác có liên quan đến công tác quản lý Nhà nước đối với",
+   "paddle": "2. Các hot đng khác có liên quan đn công tác quàn lý Nhà nưc đi vi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0083.png",
+   "truth": "cư trú, hoạt động của người nước ngoài tại địa bàn tỉnh Phú Thọ không quy định",
+   "paddle": "cư trú, hot đng cùa ngưòi nuóc ngoài ti đa bàn tinh Phú Tho không quy đinh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0084.png",
+   "truth": "trong Quy chế này được áp dụng thực hiện theo các quy định của pháp luật hiện",
+   "paddle": "trong Quy ch này đưc áp dng thc hin theo các quy đinh cùa pháp lut hin"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0086.png",
+   "truth": "Điều 2. Đối tượng áp dụng",
+   "paddle": "Đièu 2. Đôi tuøng áp dng"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0087.png",
+   "truth": "Quy chế này áp dụng với các sở, ban, ngành, UBND cấp xã; các cơ quan, tổ",
+   "paddle": "Quy ch này áp dng vói các s, ban, ngành, UBND cp xã; các co quan, t"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0088.png",
+   "truth": "chức, cá nhân, doanh nghiệp trên địa bàn tỉnh mời, bảo lãnh hoặc đón tiếp người nước",
+   "paddle": "chc, cá nhân, doanh nghip trên đja bàn tinh mòi, bào lānh hoc đón tip nguòi nưc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0089.png",
+   "truth": "ngoài, sử dụng người lao động nước ngoài; các cơ sở lưu trú, hộ gia đình có người",
+   "paddle": "ngoài, sr dng ngưòi lao đng nưóc ngoài; các co s lưru trú, h gia đinh có ngưòi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0090.png",
+   "truth": "nước ngoài cư trú; người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.",
+   "paddle": "nuc ngoài cu trú; nguòi nuóc ngoài cu trú, hot đng trên đa bàn tinh Phú Th."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0091.png",
+   "truth": "Điều 3. Nguyên tắc phối hợp",
+   "paddle": "Đièu 3. Nguyên tc phôi hop"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0092.png",
+   "truth": "1. Tuân thủ quy định của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của",
+   "paddle": "1. Tuân thú quy đinh cùa Lut Nhp cánh, xut cành, quá cành, cư trú cùa"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0093.png",
+   "truth": "người nước ngoài tại Việt Nam; Luật sửa đổi, bổ sung một số điều của Luật Nhập",
+   "paddle": "ngưòi nưc ngoài taiVit Nam; Lut sa đi, b sung mt s dièu cùa Lut Nhâp"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0094.png",
+   "truth": "cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam; Luật sửa",
+   "paddle": "cánh, xut cánh, quá cành, cư trú cùa ngưòi nưc ngoài tai Vit Nam; Lut sa"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0095.png",
+   "truth": "đổi, bổ sung một số điều của Luật xuất cảnh, nhập cảnh của công dân Việt Nam",
+   "paddle": "đi, b sung mt s điu ca Lut xut cánh, nhâp cành ca công dân Vit Nam"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0096.png",
+   "truth": "và Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt",
+   "paddle": "và Lut Nhp cành, xut cành, quá cánh, cư trú cúa ngưòi nưc ngoài ti Vit"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0097.png",
+   "truth": "Nam; Bộ luật Lao động năm 2019 và văn bản pháp luật có liên quan.",
+   "paddle": "Nam; B lut Lao đng năm 2019 và văn bàn pháp lut có liên quan."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0098.png",
+   "truth": "2. Hoạt động phối hợp phải đảm bảo chủ động, thường xuyên, chặt chẽ, kịp",
+   "paddle": "2. Hot đng phi hơp phai đám bào chù đng, thưòng xuyên, cht chē, kip"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0099.png",
+   "truth": "thời; tạo điều kiện thuận lợi cho người nước ngoài nhập cảnh, xuất cảnh, cư trú",
+   "paddle": "thòi; to điu kin thun loi cho ngưòi nưc ngoài nhâp cành, xut cành, cu trú"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0100.png",
+   "truth": "trên địa bàn tỉnh.",
+   "paddle": "trên dia bàn tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0101.png",
+   "truth": "3. Công tác phối hợp phải trên cơ sở chức năng, nhiệm vụ, quyền hạn của",
+   "paddle": "3. Công tác phi hơp phài trên co s chc năng, nhim v, quyn hn cùa"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0102.png",
+   "truth": "mỗi cơ quan đã được Nhà nước quy định. Các cơ quan quản lý nhà nước có trách",
+   "paddle": "mi co quan đā đưc Nhà nưc quy đinh. Các co quan quàn lý nhà nưc có trách"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_2_0103.png",
+   "truth": "nhiệm chủ động phối hợp với các cơ quan, tổ chức có liên quan để đảm bảo sự",
+   "paddle": "nhim chù đng phi hơp vói các co quan, t che có liên quan đ đâm bào s"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0104.png",
+   "truth": "thống nhất, đồng bộ trong thực hiện nhiệm vụ, chỉ đạo, điều hành. Khi một cơ",
+   "paddle": "thng nht, đng b trong thc hin nhim vu, chi đo, diu hành. Khi mt co"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0105.png",
+   "truth": "quan có đề nghị phối hợp thì cơ quan được đề nghị phải khẩn trương, kịp thời",
+   "paddle": "quan có đ nghi phi hop thi co quan đưc đè nghi phái khn trưong, kip thi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0106.png",
+   "truth": "thực hiện đúng nội dung đề nghị phối hợp. Trường hợp không thể đáp ứng nội",
+   "paddle": "thc hin đúng ni dung đè nghi phi hơp. Trưng hop không th đáp ng ni"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0107.png",
+   "truth": "dung đề nghị phải có văn bản thông báo, nêu rõ lý do không thực hiện được.",
+   "paddle": "dung đ nghi phái có văn bàn thông báo, nêu rō lý do không thc hindưc."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0108.png",
+   "truth": "4. Bảo đảm chỉ đạo, điều hành tập trung, thống nhất, tránh chồng chéo, thực",
+   "paddle": "4. Bào dám chi đao, điu hành tâp trung, thông nht, tránh chng chéo, the"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0109.png",
+   "truth": "hiện theo nguyên tắc: Công an tỉnh Phú Thọ chủ trì quản lý nhà nước về nhập",
+   "paddle": "hin theo nguyêntc: Công an tinh Phú Tho chú tri quàn lý nhà nuc vè nhp"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0110.png",
+   "truth": "cảnh, xuất cảnh, cư trú và hoạt động của người nước ngoài; Sở Nội vụ chủ trì quản",
+   "paddle": "cành, xut cành, cu trú và hoąt đng cùa ngưi nưc ngoài; S Ni v chù tri quàn"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0111.png",
+   "truth": "lý nhà nước đối với người lao động nước ngoài làm việc trên địa bàn tỉnh; Sở",
+   "paddle": "lý nhà nưóc đi vi ngưòi lao đng nưc ngoài làm vic trên đa bàn tinh; S"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0112.png",
+   "truth": "Ngoại vụ chủ trì quản lý nhà nước đối với các cá nhân, đoàn khách nước ngoài",
+   "paddle": "Ngoi v chú tri quán lý nhà nưc đi vói các cá nhân, doàn khách nuc ngoài"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0113.png",
+   "truth": "đến thăm và làm việc, học tập tại tỉnh Phú Thọ; các sở, ban, ngành, UBND cấp xã",
+   "paddle": "đn thăm và làm vic, hoc tp ti tinh Phú Tho; các s, ban, ngành, UBND cp xā"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0114.png",
+   "truth": "căn cứ chức năng, nhiệm vụ có trách nhiệm phối hợp, tổ chức thực hiện thống",
+   "paddle": "căn c chc năng, nhim v có trách nhim phi hp, t chc thc hin thông"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0115.png",
+   "truth": "nhất ở cơ quan, đơn vị, địa phương của mình. Việc thực hiện phải tuân theo quy",
+   "paddle": "nht  co quan, đon vi, đja phưong cùa minh. Vic thc hin phi tuân theo quy"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0116.png",
+   "truth": "định của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại",
+   "paddle": "đnh cùa Lut Nhâp cánh, xut cánh, quá cành, cu trú cúa ngưòi nưc ngoài ti"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0117.png",
+   "truth": "Việt Nam, Bộ luật Lao động năm 2019 và hướng dẫn của Công an tỉnh, Sở Ngoại",
+   "paddle": "Vit Nam, B lut Lao đng năm 2019 và hưóng dn cùa Công an tinh, S Ngoi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0118.png",
+   "truth": "vụ tỉnh.",
+   "paddle": "vu tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0119.png",
+   "truth": "Điều 4. Hình thức phối hợp",
+   "paddle": "Dièu 4. Hinh thúc phôi hop"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0120.png",
+   "truth": "1. Trao đổi ý kiến, cung cấp thông tin bằng văn bản theo yêu cầu của cơ",
+   "paddle": "1. Trao đi ý kin, cung cáp thông tin bàng văn bàn theo yêu càu cúa co"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0121.png",
+   "truth": "2. Thông qua các cuộc họp liên ngành định kỳ, đột xuất.",
+   "paddle": "2. Thông qua các cuc hop liên ngành đjnh k, đt xut."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0122.png",
+   "truth": "3. Thông qua các hội nghị sơ kết, tổng kết.",
+   "paddle": "3. Thông qua các hi nghj so kêt, tông kt."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0123.png",
+   "truth": "4. Thông qua việc thanh tra, kiểm tra của các đoàn công tác liên ngành do",
+   "paddle": "4. Thông qua vic thanh tra, kim tra cùa các đoàn công tác liên ngành do"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0124.png",
+   "truth": "Công an tỉnh chủ trì hoặc do các sở, ban, ngành chủ trì theo chức năng nhiệm vụ.",
+   "paddle": "Công an tinh chù trì hoc do các s, ban, ngành chù tri theo chúrc năng nhim v."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0125.png",
+   "truth": "quy định của UBND tỉnh.",
+   "paddle": "quy dinh cùa UBND tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0126.png",
+   "truth": "6. Các hình thức khác phù hợp với quy định hiện hành.",
+   "paddle": "6. Các hinh thúc khác phù hp vói quy dnh hin hành."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0127.png",
+   "truth": "Điều 5. Nội dung phối hợp",
+   "paddle": "Đièu 5. Nρi dung phôi hφp"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0128.png",
+   "truth": "1. Phối hợp trong xây dựng, ban hành văn bản có nội dung liên quan đến",
+   "paddle": "1. Phôi hop trong xây dng, ban hành văn bn có ni dung liên quan đn"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0129.png",
+   "truth": "xuất cảnh, nhập cảnh, cư trú và hoạt động của người nước ngoài và tham mưu, đề",
+   "paddle": "xut cành, nhp cánh, cư trú và hot đng ca ngưòi nưc ngoài và tham mưu, đè"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0130.png",
+   "truth": "xuất UBND tỉnh chỉ đạo các hoạt động quản lý nhà nước về xuất nhập cảnh, giải",
+   "paddle": "xut UBND tinh chi đo các hot đng quán lý nhà nưc vè xut nhp cành, giāi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0131.png",
+   "truth": "quyết các vấn đề liên quan người nước ngoài trong quá trình cư trú, hoạt động tại",
+   "paddle": "quyt các vn đ liên quan ngui nuc ngoài trong quá trinh cư trú, hot đng ti"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0132.png",
+   "truth": "địa phương.",
+   "paddle": "dia phuong."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0133.png",
+   "truth": "2. Phối hợp trong xây dựng chương trình, kế hoạch và tổ chức tập huấn,",
+   "paddle": "2. Phi hop trong xây dng chưong trinh, k hoch và t chúc tâp hun,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0134.png",
+   "truth": "tuyên truyền, phổ biến giáo dục pháp luật về xuất cảnh, nhập cảnh, cư trú và hoạt",
+   "paddle": "tuyên truyn, ph bin giáo duc pháp lut vè xut cành, nhâp cnh, cu trú và hot"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0135.png",
+   "truth": "động của người nước ngoài và các lĩnh vực khác có liên quan trên địa bàn tỉnh.",
+   "paddle": "đng ca ngưi nưc ngoài và các līnh vc khác có liên quan trên đa bàn tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0136.png",
+   "truth": "3. Phối hợp trong công tác quản lý cư trú, hoạt động của người nước ngoài",
+   "paddle": "3. Phi hop trong công tác quán lý cu trú, hot đng cùa ngưòi nưc ngoài"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0137.png",
+   "truth": "tại địa phương.",
+   "paddle": "tai dia phuong."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0138.png",
+   "truth": "4. Phối hợp trong cung cấp, trao đổi thông tin giữa các cơ quan quản lý nhà",
+   "paddle": "4. Phi hop trong cung cp, trao đi thông tin gia các co quan quàn lý nhà"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_3_0139.png",
+   "truth": "nước về tình hình cư trú, hoạt động của người nước ngoài trên địa bàn tỉnh; tạo",
+   "paddle": "nuc vè tinh hinh cu trú, hot đng cùa ngưòi nưc ngoài trên đja bàn tinh; to"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0140.png",
+   "truth": "điều kiện thuận lợi trong thống kê, theo dõi, quản lý, kiểm tra, hướng dẫn, xử lý",
+   "paddle": "dièu kin thun li trong thông kê, theo dōi, quán lý, kim tra, hưóng dn, x lý"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0141.png",
+   "truth": "theo thẩm quyền của từng cơ quan, đơn vị tham gia phối hợp.",
+   "paddle": "theo thm quyèn cùa tirng co quan, đon vi tham gia phi hop."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0142.png",
+   "truth": "5. Phối hợp thanh tra, kiểm tra, giải quyết khiếu nại, tố cáo và xử lý các",
+   "paddle": "5. Phi hop thanh tra, kim tra, gii quyt khiu ni, t cáo và x lý các"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0143.png",
+   "truth": "hành vi vi phạm pháp luật liên quan đến xuất cảnh, nhập cảnh, cư trú, hoạt động",
+   "paddle": "hành vi vi phm pháp lut liên quan đn xut cành, nhp cnh, cu trú, hot đng"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0144.png",
+   "truth": "của người nước ngoài và giải quyết các vụ việc liên quan người nước ngoài; vi",
+   "paddle": "ca ngưòi nưóc ngoài và giài quyt các v vic liên quan ngưi nuc ngoài; vi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0146.png",
+   "truth": "6. Phối hợp thống kê nhà nước tình hình cư trú, hoạt động của người nước",
+   "paddle": "6. Phi hơp thông kê nhà nưc tinh hinh cu trú, hot đng cùa ngưòi nuc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0147.png",
+   "truth": "ngoài tại địa phương.",
+   "paddle": "ngoài tai dia phuong."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0148.png",
+   "truth": "Chương II",
+   "paddle": "ChuongII"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0149.png",
+   "truth": "TRÁCH NHIỆM CỤ THỂ CỦA CÁC CƠ QUAN, ĐƠN VỊ",
+   "paddle": "TRÁCH NHIÈM CUTHÉ CUA CÁC CO QUAN, DON VI"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0150.png",
+   "truth": "1. Thực hiện công tác quản lý nhà nước về nhập cảnh, xuất cảnh, cư trú và",
+   "paddle": "1. The hin công tác quán lý nhà nưc vè nhâp cành, xut cành, cu trú và"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0151.png",
+   "truth": "hoạt động của người nước ngoài trên địa bàn tỉnh theo quy định của pháp luật hiện",
+   "paddle": "hot đng ca ngưòi nưc ngoài trên đia bàn tinh theo quy đinh cùa pháp lut hin"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0152.png",
+   "truth": "hành. Chủ trì, phối hợp với các sở, ban, ngành liên quan trong xây dựng và trình",
+   "paddle": "hành. Chù tri, phi hop vói các s, ban, ngành liên quan trong xây dng và trinh"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0153.png",
+   "truth": "UBND tỉnh ký, ban hành văn bản theo thẩm quyền liên quan đến công tác quản",
+   "paddle": "UBND tinh ký, ban hành văn bán theo thm quyèn liên quan đn công tác quàn"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0154.png",
+   "truth": "lý nhập cảnh, xuất cảnh, cư trú và hoạt động của người nước ngoài trên địa bàn",
+   "paddle": "lý nhp cành, xut cnh, cu trú và hot đng ca ngui nưc ngoài trên đja bàn"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0155.png",
+   "truth": "tỉnh sau khi trao đổi, báo cáo và thống nhất với Bộ Công an.",
+   "paddle": "tinh sau khi trao đi, báo cáo và thông nht vói B Công an."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0156.png",
+   "truth": "2. Chủ trì, phối hợp với Sở Ngoại vụ, Sở Tư pháp, Sở Văn hóa, Thể thao",
+   "paddle": "2. Chù tri, phi hop vói S Ngoi v, S Tư pháp, Sò Văn hóa, Th thao"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0157.png",
+   "truth": "và Du lịch, Báo và Phát thanh, Truyền hình Phú Thọ, các cơ quan liên quan tổ",
+   "paddle": "và Du lich, Báo và Phát thanh, Truyèn hinh Phú Tho, các co quan liên quan t"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0158.png",
+   "truth": "chức tuyên truyền, phổ biến, tập huấn pháp luật liên quan đến nhập cảnh, xuất",
+   "paddle": "chc tuyên truyèn, ph bin, tâp hun pháp lut liên quan đn nhp cánh, xut"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0159.png",
+   "truth": "cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam cho các cơ quan, tổ",
+   "paddle": "cánh, quá cánh, cu trú cùa ngui nưc ngoài ti Vit Nam cho các co quan, t"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0160.png",
+   "truth": "chức, doanh nghiệp, cơ sở lưu trú, cá nhân liên quan trên địa bàn tỉnh.",
+   "paddle": "chúc, doanh nghiêp, co s lưu trú, cá nhân liên quan trên đja bàn tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0161.png",
+   "truth": "3. Chỉ đạo đơn vị quản lý xuất nhập cảnh Công an tỉnh phối hợp với đơn vị",
+   "paddle": "3. Chi đo đon vi quàn lý xut nhp cành Công an tinh phi hop vi đon vi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0162.png",
+   "truth": "chức năng của các sở, ban, ngành, UBND cấp xã tổ chức tập huấn nghiệp vụ về",
+   "paddle": "chc năng cúa các s, ban, ngành, UBND cp xā t chc tâp hun nghip v vè"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0163.png",
+   "truth": "công tác quản lý nhập cảnh, xuất cảnh, cư trú của người nước ngoài tại Việt Nam",
+   "paddle": "công tác quàn lý nhâp canh, xut cành, cu trú cùa ngưòi nưc ngoài tai Vit Nam"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0164.png",
+   "truth": "cho các cơ quan, tổ chức, cá nhân liên quan đến việc giải quyết thủ tục nhập cảnh,",
+   "paddle": "cho các co quan, t chc, cá nhân liên quan đn vic giái quyt thú tuc nhp cành,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0165.png",
+   "truth": "xuất cảnh, cư trú của người nước ngoài tại địa phương. Tăng cường kiểm tra, xử",
+   "paddle": "xut cành, cu trú cùa ngưòi nuc ngoài tai dja phưong. Tāng cuòng kim tra, x"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0166.png",
+   "truth": "lý vi phạm pháp luật về xuất nhập cảnh.",
+   "paddle": "lý vi pham pháp lut vè xut nhâp cành."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0167.png",
+   "truth": "thức, thủ đoạn hoạt động vi phạm pháp luật của người nước ngoài; các chủ trương,",
+   "paddle": "thc, thù don hot đng vi phm pháp lut cùa ngưòi nưóc ngoài; các chù truong,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0168.png",
+   "truth": "biện pháp thực hiện công tác quản lý cư trú, hoạt động của người nước ngoài trên",
+   "paddle": "bin pháp thc hin công tác quàn lý cu trú, hot đng cua ngưòi nuóc ngoài trên"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0169.png",
+   "truth": "địa bàn tỉnh.",
+   "paddle": "dia bàn tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0170.png",
+   "truth": "5. Chủ trì tổ chức tiếp nhận, giải quyết việc cấp, hủy bỏ thị thực, thẻ tạm",
+   "paddle": "5. Chù tri t chc tip nhn, gii quyt vic cp, hy bò th thc, thė tm"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0171.png",
+   "truth": "trú và gia hạn tạm trú, định danh điện tử cho người nước ngoài tạm trú, làm việc,",
+   "paddle": "trú và gia hn tm trú, đjnh danh din t cho ngưòi nưóc ngoài tm trú, làm vic,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_4_0172.png",
+   "truth": "nhân mời, bảo lãnh có trụ sở, địa chỉ tại địa bàn theo đúng quy định. Trao đổi",
+   "paddle": "nhân mòi, bào lānh có tru s, dja chi tąi dja bàn theo dúng quy dinh. Trao đi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0173.png",
+   "truth": "thông tin cấp thị thực, gia hạn tạm trú, cấp thẻ tạm trú, cấp định danh cho người",
+   "paddle": "thông tin cp th thc, gia hn tm trú, cp thė tam trú, cp đnh danh cho ngưi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0174.png",
+   "truth": "nước ngoài; kết quả xử lý các trường hợp vi phạm quy định về quản lý người lao",
+   "paddle": "nưc ngoài; kt quà x lý các trưòng hp vi phm quy đinh vè qun lý ngưòi lao"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0175.png",
+   "truth": "động nước ngoài đến Sở Nội vụ, Ban Quản lý các Khu công nghiệp, UBND cấp",
+   "paddle": "đng nuc ngoài đn S Ni vu, Ban Quàn lý các Khu công nghip, UBND cp"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0176.png",
+   "truth": "xã (khi có yêu cầu) để phối hợp trong quản lý cư trú, hoạt động của người nước",
+   "paddle": "xā (khi có yêu cu) đ phi hp trong quàn lý cư trú, hot đng cùa ngưi nuc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0177.png",
+   "truth": "ngoài tại địa phương.",
+   "paddle": "ngoài tai dia phuong."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0178.png",
+   "truth": "6. Hướng dẫn trình tự, thủ tục và thực hiện cấp phiếu lý lịch tư pháp đối với",
+   "paddle": "6. Hưóng dn trinh t, thù tc và thc hin cp phiu lý lch tư pháp đi vi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0179.png",
+   "truth": "người nước ngoài làm việc tại các doanh nghiệp, cơ quan, tổ chức trên địa bàn",
+   "paddle": "ngưòi nuc ngoài làm vic ti các doanh nghip, co quan, t chc trên đja bàn"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0180.png",
+   "truth": "tỉnh theo quy định của pháp luật.",
+   "paddle": "tinh theo quy đnh cùa pháp lut."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0181.png",
+   "truth": "7. Phối hợp với Sở Ngoại vụ thông tin về tình hình, kết quả, điều tra xử lý",
+   "paddle": "7. Phi hp vói S Ngoi v thông tin v tinh hinh, kt quà, điu tra x lý"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0182.png",
+   "truth": "đối với người nước ngoài vi phạm pháp luật hình sự, tai nạn, tử vong, mất tích",
+   "paddle": "đi vói ngưi nưc ngoài vi phm pháp lut hinh s, tai nn, t vong, mt tích"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0183.png",
+   "truth": "theo quy định của pháp luật báo cáo UBND tỉnh, Bộ Ngoại giao để thông báo cho",
+   "paddle": "theo quy dinh cùa pháp lut báo cáo UBND tinh, B Ngoi giao d thông báo cho"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0184.png",
+   "truth": "cơ quan đại diện ngoại giao của người nước ngoài đặt trụ sở tại Việt Nam.",
+   "paddle": "co quan đi din ngoi giao cùa ngưòi nuóc ngoài đt tr s ti Vit Nam."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0185.png",
+   "truth": "8. Chủ trì công tác quản lý nhà nước về cư trú, hoạt động của người nước",
+   "paddle": "8. Chù tri công tác qun lý nhà nưc vè cư trú, hot đng cùa ngưòi nưc"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0186.png",
+   "truth": "ngoài trên địa bàn tỉnh. Kiểm tra, xử lý các hành vi vi phạm pháp luật về nhập",
+   "paddle": "ngoài trên đja bàn tinh. Kim tra, x lý các hành vi vi phm pháp lut v nhâp"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0187.png",
+   "truth": "cảnh, xuất cảnh, cư trú và hoạt động của người nước ngoài tại địa bàn theo quy",
+   "paddle": "cành, xut cành, cu trú và hot đng cùa ngưòi nưc ngoài tai đa bàn theo quy"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0188.png",
+   "truth": "định của pháp luật, chủ động phát hiện và kịp thời ngăn chăn chặn các hành vi",
+   "paddle": "đnh cùa pháp lut, chù đng phát hin và kip thòi ngăn chăn chn các hành vi"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0189.png",
+   "truth": "phạm, đảm bảo an ninh trật tự trên địa bàn. Trường hợp người nước ngoài vi phạm",
+   "paddle": "pham, đam bào an ninh trt t trên đia bàn. Trưòng hop ngưi nưóc ngoài vi phm"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0190.png",
+   "truth": "pháp luật về nhập cảnh, xuất cảnh, cư trú trên địa bàn tỉnh nhưng thuộc diện ưu",
+   "paddle": "pháp lut vè nhâp cành, xut cành, cư trú trên đja bàn tinh nhưng thuc din ưu"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0191.png",
+   "truth": "đãi, miễn trừ thì Công an tỉnh trao đổi Sở Ngoại vụ chủ trì, tiếp nhận và đề xuất",
+   "paddle": "đãi, min tr thi Công an tinh trao đi S Ngoi v chú tri, tip nhn và đ xut"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0192.png",
+   "truth": "UBND tỉnh chỉ đạo thực hiện theo quy định của pháp luật về quyền ưu đãi, miễn",
+   "paddle": "UBND tinh chi đo the hin theo quy đinh cùa pháp lut vè quyn ưu đãi, min"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0193.png",
+   "truth": "trừ dành cho cơ quan đại diện ngoại giao, cơ quan lãnh sự và cơ quan đại diện của",
+   "paddle": "trù dành cho co quan đi din ngoi giao, co quan lãnh s và co quan đi din cùa"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0194.png",
+   "truth": "tổ chức quốc tế tại Việt Nam.",
+   "paddle": "t chc quôc t ti Vit Nam."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0195.png",
+   "truth": "9. Phối hợp với Sở Tài chính, Sở Nội vụ, Ban Quản lý các Khu công",
+   "paddle": "9. Phi hop vói S Tài chính, Sò Ni v, Ban Quàn lý các Khu công"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0196.png",
+   "truth": "ngoài, doanh nghiệp nước ngoài trên địa bàn tỉnh.",
+   "paddle": "ngoài, doanh nghip nưóc ngoài trên đia bàn tinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0197.png",
+   "truth": "10. Chủ trì, phối hợp với các sở, ban, ngành liên quan và UBND cấp xã",
+   "paddle": "10. Chù tri, phi hop vi các s, ban, ngành liên quan và UBND cp xã"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0198.png",
+   "truth": "thống nhất kế hoạch thanh tra, kiểm tra định kỳ hoặc đột xuất công tác quản lý",
+   "paddle": "thông nht k hoch thanh tra, kim tra đinh k hoc đt xut công tác quán lý"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0199.png",
+   "truth": "Nhà nước của các cơ quan, đơn vị, tổ chức, doanh nghiệp, cá nhân trong việc thực",
+   "paddle": "Nhà nưc cùa các co quan, đon vi, t chc, doanh nghip, cá nhân trong vic the"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0200.png",
+   "truth": "hiện và chấp hành các quy định của pháp luật về nhập cảnh, xuất cảnh, cư trú,",
+   "paddle": "hin và chp hành các quy đnh cùa pháp lut vè nhp cnh, xut canh, cư trú,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0201.png",
+   "truth": "hoạt động của người nước ngoài tại đơn vị, địa phương.",
+   "paddle": "hot đng cùa ngưòi nuóc ngoài ti đon vi, đia phưong."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0202.png",
+   "truth": "quan, UBND cấp xã tổ chức thực hiện việc trục xuất, buộc xuất cảnh đối với các",
+   "paddle": "quan, UBND cp x t chc thc hin vic trc xut, buc xut cnh đi vói các"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0203.png",
+   "truth": "trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú",
+   "paddle": "trưòng hp ngưòi nưc ngoài vi phm pháp lut v nhp cành, xut cành, cư trú,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0204.png",
+   "truth": "hoạt động theo quy định.",
+   "paddle": "hot dng theo quy dinh."
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0205.png",
+   "truth": "12. Thực hiện công tác quản lý khai báo tạm trú đối với người nước ngoài",
+   "paddle": "12. Thc hin công tác quàn lý khai báo tm trú đi vói ngưi nưc ngoài"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0206.png",
+   "truth": "qua trang thông tin điện tử theo quy định tại Thông tư số 53/2016/TT-BCA ngày",
+   "paddle": "qua trang thông tin din t theo quy đinh tai Thông tu s 53/2016/TT-BCA ngày"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0207.png",
+   "truth": "28/12/2016 của Bộ trưởng Bộ Công an quy định cách thức thực hiện khai báo,",
+   "paddle": "28/12/2016 ca B truòng B Công an quy đnh cách thc thc hin khai báo,"
+  },
+  {
+   "image": "real/signed-2025-63-pt/scan_5_0208.png",
+   "truth": "tiếp nhận thông tin tạm trú của người nước ngoài tại Việt Nam. Phân công, hướng",
+   "paddle": "tip nhn thông tin tm trú cùa ngưòi nưóc ngoài ti Vit Nam. Phân công, hưóng"
+  }
+ ]
+}

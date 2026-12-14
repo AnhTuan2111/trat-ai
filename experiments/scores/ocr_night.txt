@@ -1,0 +1,10 @@
+model/vietocr/mixgov1500lr3.pth datasets/govdocs/test_sample.txt CER 0.08% (90/109268 chữ), sai 70/2000 dòng, 85 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgov1500lr3.pth datasets/govdocs/test_sample_scan.txt CER 0.28% (301/109268 chữ), sai 231/2000 dòng, 85 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgov1500lr3.pth datasets/gov/gov_test.txt CER 0.05% (28/53239 chữ), sai 24/954 dòng, 87 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgov1500lr3.pth datasets/gov/gov_test_scan.txt CER 0.15% (78/53239 chữ), sai 66/954 dòng, 88 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgov1500lr3.pth syn_test CER 0.45% (24/5338 chữ), sai 19/200 dòng, 51 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgovdocs6000lr3.pth datasets/govdocs/test_sample.txt CER 0.03% (33/109268 chữ), sai 23/2000 dòng, 73 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgovdocs6000lr3.pth datasets/govdocs/test_sample_scan.txt CER 0.09% (96/109268 chữ), sai 84/2000 dòng, 72 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgovdocs6000lr3.pth datasets/gov/gov_test.txt CER 0.02% (8/53239 chữ), sai 6/954 dòng, 74 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgovdocs6000lr3.pth datasets/gov/gov_test_scan.txt CER 0.09% (48/53239 chữ), sai 39/954 dòng, 74 ms mỗi dòng trên CUDA:0
+model/vietocr/mixgovdocs6000lr3.pth syn_test CER 0.37% (20/5338 chữ), sai 16/200 dòng, 37 ms mỗi dòng trên CUDA:0

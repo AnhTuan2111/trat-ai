@@ -1,0 +1,119 @@
+real/119-nb-kem/scan_1_0054.png
+    label: phác đồ chẩn đoán và điều trị;
+    model: phác đồ chấn đoán và điều trị;
+real/119-nb-kem/scan_1_0056.png
+    label: chữa bệnh, ký hợp đồng với cơ quan bảo hiểm xã hội để tổ chức khám bệnh,
+    model: chữa bệnh, ký hợp đồng với cơ quan báo hiểm xã hội để tổ chức khám bệnh,
+real/119-nb-kem/scan_2_0066.png
+    label: a) Có kế hoạch sử dụng hiệu quả Ngân sách Nhà nước cấp và các nguồn
+    model: a) Có kế hoạch sử dụng hiệu quá Ngân sách Nhà nước cấp và các nguồn
+real/119-nb-kem/scan_2_0093.png
+    label: d) Phòng Tổ chức - Hành chính
+    model: d) Phòng Tổ chức - Hành chính.
+real/119-nb/scan_0_0026.png
+    label: Chính phủ quy định về thành lập, tổ chức lại, giải thể đơn vị sự nghiệp công lập;
+    model: Chính phủ quy định về thành lập, tổ chức lại, giái thể đơn vị sự nghiệp công lập;
+real/119-nb/scan_1_0059.png
+    label: TC_VP7_Q_168
+    model: TC. VP7.Q. 66
+real/2317_qdttg_25112026_2-si/scan_0_0023.png
+    label: Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật
+    model: Luật Thuế xuất khấu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật
+real/2317_qdttg_25112026_2-si/scan_1_0043.png
+    label: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030,
+    model: tướng Chính phủ phê duyệt Quy hoạch tài nguyên nước thời kỳ 2021 - 2030;
+real/2317_qdttg_25112026_2-si/scan_1_0060.png
+    label: Căn cứ Chỉ thị số 02/CT-TTg ngày 24 tháng 01 năm 2025 của Thủ tướng
+    model: Căn cứ Chí thị số 02/CT-TTg ngày 24 tháng 01 năm 2025 của Thủ tướng
+real/2317_qdttg_25112026_2-si/scan_3_0112.png
+    label: với lưu lượng đến 120 m3/s, từ sông Đuống vào Ngũ Huyện Khê với lưu lượng
+    model: với lưu lượng đến 120 m2/s, từ sông Đuống vào Ngũ Huyện Khê với lưu lượng
+real/2317_qdttg_25112026_2-si/scan_3_0113.png
+    label: đến 28 m3/s, từ sông Đà vào Nhuệ - Đáy với lưu lượng đến 200 m3/s nhằm duy
+    model: đến 28 m2/s, từ sông Đà vào Nhuệ - Đáy với lưu lượng đến 200 m2/s nhằm duy
+real/2317_qdttg_25112026_2-si/scan_3_0126.png
+    label: c) Áp dụng các cơ chế, chính sách để huy động tối đa nguồn lực xã hội
+    model: c) Áp dụng các cơ chế, chính sách để huy động tối đa nguồn lực xã hội;
+real/2317_qdttg_25112026_2-si/scan_4_0148.png
+    label: xử lý nước thải với tổng công suất xử lý khoảng 2 triệu m3/ngày đêm để đảm bảo
+    model: xử lý nước thải với tổng công suất xử lý khoảng 2 triệu m2/ngày đêm để đảm bảo
+real/2317_qdttg_25112026_2-si/scan_4_0159.png
+    label: m3/ngày đêm và đầu tư xây dựng hệ thống thu gom, xử lý nước thải tập trung
+    model: m2/ngày đêm và đầu tư xây dựng hệ thống thu gom, xử lý nước thải tập trung
+real/2317_qdttg_25112026_2-si/scan_4_0178.png
+    label: 113 nghìn m3/ngày đêm và đầu tư xây dựng hệ thống thu gom, xử lý nước thải
+    model: 113 nghìn m2/ngày đêm và đầu tư xây dựng hệ thống thu gom, xử lý nước thải
+real/2317_qdttg_25112026_2-si/scan_5_0198.png
+    label: tạo nguồn cho sông Bắc Hưng Hải đạt 32 m3/s; cải tạo, nâng cấp các tuyến
+    model: tạo nguồn cho sông Bắc Hưng Hải đạt 32 m7/s; cải tạo, nâng cấp các tuyến
+real/2317_qdttg_25112026_2-si/scan_5_0208.png
+    label: lưu lượng tối đa 21,73 m3/s; cải tạo, nâng cấp, nạo vét lòng dẫn các sông, kênh
+    model: lưu lượng tối đa 21,73 m2/s; cải tạo, nâng cấp, nạo vét lòng dẫn các sông, kênh
+real/44-byt.signed/scan_1_0070.png
+    label: - Các Vụ, Cục, Văn phòng Bộ - Bộ Y tế;
+    model: - Các Vụ, Cục, Văn phỏng Bộ - Bộ Y tế;
+real/44_2026_nq-cp_30102026_1/scan_1_0054.png
+    label: - Ban Bí thư Trung ương Đảng;
+    model: - Ban Bi thư Trung ương Đảng;
+real/84-bxd.signed/scan_0_0017.png
+    label: năng chống chịu với biến đổi khí hậu và việc tổ chức thực hiện tại các đô thị.
+    model: năng chống chịu với biến đổi khí hậu và việc tổ chức thực hiện tại các đô thị,
+real/84-bxd.signed/scan_0_0035.png
+    label: hình thức khác.
+    model: hình thức khác,
+real/84-bxd.signed/scan_3_0116.png
+    label: 2. Nội dung chính của Báo cáo tổng hợp kết quả đánh giá khả năng chống
+    model: 2. Nội dung chính của Báo cáo tổng hợp kết quả đánh giá khà năng chống
+real/84-bxd.signed/scan_3_0139.png
+    label: các nội dung sau: tên, loại đô thị, năm đánh giá, kết quả đánh giá các tiêu chí, chỉ
+    model: các nội dung sau: tên, loại đô thị, năm đánh giá, kết quả đánh giá các tiêu chí, chi
+real/84-bxd.signed/scan_3_0142.png
+    label: c) Kết quả đánh giá có thể được công bố riêng với từng đô thị hoặc công
+    model: c) Kết quả đánh giá có thế được công bố riêng với từng đô thị hoặc công
+real/84-bxd.signed/scan_4_0180.png
+    label: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật(BTP);
+    model: - Cục Kiểm tra văn bản và Tổ chức thi hành pháp luật (BTP);
+real/84-bxd.signed/scan_4_0185.png
+    label: - Lưu: VT, PTĐT (03 bản)
+    model: - Lưu: VT, PTĐT (03 bản).
+real/signed-2025-63-pt/scan_0_0001.png
+    label: TỈNH PHÚ THỌ
+    model: TỈNH PHỦ THỌ
+real/signed-2025-63-pt/scan_0_0011.png
+    label: Căn cứ Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài
+    model: Căn cứ Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trủ của người nước ngoài
+real/signed-2025-63-pt/scan_0_0013.png
+    label: điều của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại
+    model: điều của Luật Nhập cảnh, xuất cảnh, quá cánh, cư trủ của người nước ngoài tại
+real/signed-2025-63-pt/scan_0_0015.png
+    label: cảnh, nhập cảnh của công dân Việt Nam và Luật Nhập cảnh, xuất cảnh, quá cảnh,
+    model: cảnh, nhập cảnh của công dân Việt Nam và Luật Nhập cảnh, xuất cánh, quá cảnh,
+real/signed-2025-63-pt/scan_0_0016.png
+    label: cư trú của người nước ngoài tại Việt Nam;
+    model: cư trủ của người nước ngoài tại Việt Nam;
+real/signed-2025-63-pt/scan_0_0023.png
+    label: Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trú của
+    model: Trung ương trong công tác quản lý nhập cảnh, xuất cảnh, quá cảnh, cư trủ của
+real/signed-2025-63-pt/scan_0_0027.png
+    label: quản lý người nước ngoài cư trú, hoạt động trên địa bàn tỉnh Phú Thọ.
+    model: quán lý người nước ngoài cư trủ, hoạt động trên địa bàn tỉnh Phú Thọ,
+real/signed-2025-63-pt/scan_2_0065.png
+    label: TỈNH PHÚ THỌ
+    model: TỈNH PHỦ THỌ
+real/signed-2025-63-pt/scan_2_0072.png
+    label: của Chủ tịch Ủy ban nhân dân tỉnh Phú Thọ)
+    model: của Chủ tịch Ủy ban nhân dân tỉnh Phủ Thọ)
+real/signed-2025-63-pt/scan_3_0116.png
+    label: định của Luật Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại
+    model: định của Luật Nhập cảnh, xuất cảnh, quá cành, cư trú của người nước ngoài tại
+real/signed-2025-63-pt/scan_3_0133.png
+    label: 2. Phối hợp trong xây dựng chương trình, kế hoạch và tổ chức tập huấn,
+    model: 2. Phối hợp trong xây dựng chương trình, kế hoạch và tố chức tập huấn,
+real/signed-2025-63-pt/scan_5_0203.png
+    label: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú
+    model: trường hợp người nước ngoài vi phạm pháp luật về nhập cảnh, xuất cảnh, cư trú,
+real/signed-2025-63-pt/scan_5_0207.png
+    label: 28/12/2016 của Bộ trưởng Bộ Công an quy định cách thức thực hiện khai báo,
+    model: 28/12/2016 của Bộ trường Bộ Công an quy định cách thức thực hiện khai báo,
+
+CER 0.09% (48/53239 chữ), sai 39/954 dòng, 111 ms mỗi dòng trên CUDA:0
