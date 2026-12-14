@@ -13,9 +13,13 @@ COPY web/ ./
 RUN npm run build
 
 FROM python:3.12-slim
+# PIP_DEFAULT_TIMEOUT, PIP_RETRIES: máy build có lúc tải PyPI dưới 100 kB/s, nên pip chờ mỗi lần đọc tới 120 giây
+# và thử lại tới 10 lần
 ENV PYTHONUTF8=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_DEFAULT_TIMEOUT=120 \
+    PIP_RETRIES=10 \
     TRAT_HOST=0.0.0.0 \
     TRAT_PORT=8000
 # libgomp1 cho paddlepaddle; libglib2.0-0 và libgl1 cho opencv, vì paddlex kéo theo bản opencv-python cần libGL
