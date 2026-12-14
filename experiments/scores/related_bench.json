@@ -1,0 +1,45 @@
+{
+ "cases": 215,
+ "mentions": 1660,
+ "qlvb_regex_miss": 246,
+ "trigram": {
+  "n": 215,
+  "hit@1": 0.4326,
+  "hit@3": 0.7023,
+  "mrr": 0.6038
+ },
+ "models": {
+  "AITeamVN/Vietnamese_Embedding": {
+   "n": 215,
+   "hit@1": 0.5535,
+   "hit@3": 0.8,
+   "mrr": 0.7003,
+   "cpu_ms_per_text": 851,
+   "params_m": 568
+  },
+  "BAAI/bge-m3": {
+   "n": 215,
+   "hit@1": 0.6233,
+   "hit@3": 0.8279,
+   "mrr": 0.7508,
+   "cpu_ms_per_text": 785,
+   "params_m": 568
+  },
+  "intfloat/multilingual-e5-base": {
+   "n": 215,
+   "hit@1": 0.6047,
+   "hit@3": 0.8791,
+   "mrr": 0.7507,
+   "cpu_ms_per_text": 248,
+   "params_m": 278
+  },
+  "intfloat/multilingual-e5-small": {
+   "n": 215,
+   "hit@1": 0.6512,
+   "hit@3": 0.8698,
+   "mrr": 0.7742,
+   "cpu_ms_per_text": 84,
+   "params_m": 118
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "pairs": 1569,
+ "held_docs": 363,
+ "args": {
+  "out": "experiments/scores/related_train_v4.json",
+  "save": "model/embed/related-e5-small-v4",
+  "base": "model/embed/intfloat__multilingual-e5-small",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch": 16,
+  "cases": "experiments\\scores\\related_cases.json",
+  "heads": "datasets\\docs\\heads-v7.jsonl",
+  "held": "loose"
+ },
+ "history": {
+  "before": {
+   "n": 215,
+   "hit@1": 0.6512,
+   "hit@3": 0.8698,
+   "mrr": 0.7742
+  },
+  "epoch 1": {
+   "n": 215,
+   "hit@1": 0.7814,
+   "hit@3": 0.9395,
+   "mrr": 0.8618,
+   "loss": 1.9579
+  },
+  "epoch 2": {
+   "n": 215,
+   "hit@1": 0.7674,
+   "hit@3": 0.9209,
+   "mrr": 0.8531,
+   "loss": 1.2151
+  },
+  "epoch 3": {
+   "n": 215,
+   "hit@1": 0.7814,
+   "hit@3": 0.9349,
+   "mrr": 0.8631,
+   "loss": 1.0227
+  }
+ }
+}

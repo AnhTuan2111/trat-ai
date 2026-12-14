@@ -1,0 +1,33 @@
+{
+ "pairs": 1335,
+ "note": "lấy lại từ .worker/related_more.log; script lỗi lúc ghi JSON nên model v3 không được lưu",
+ "history": {
+  "before": {
+   "n": 215,
+   "hit@1": 0.6512,
+   "hit@3": 0.8698,
+   "mrr": 0.7742
+  },
+  "epoch 1": {
+   "n": 215,
+   "hit@1": 0.7767,
+   "hit@3": 0.9349,
+   "mrr": 0.8581,
+   "loss": 1.9411
+  },
+  "epoch 2": {
+   "n": 215,
+   "hit@1": 0.7907,
+   "hit@3": 0.9209,
+   "mrr": 0.8658,
+   "loss": 1.1582
+  },
+  "epoch 3": {
+   "n": 215,
+   "hit@1": 0.786,
+   "hit@3": 0.9256,
+   "mrr": 0.8644,
+   "loss": 0.9842
+  }
+ }
+}

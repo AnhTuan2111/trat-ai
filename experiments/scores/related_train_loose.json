@@ -1,0 +1,42 @@
+{
+ "pairs": 870,
+ "held_docs": 363,
+ "args": {
+  "out": "experiments/scores/related_train_loose.json",
+  "save": "model/embed/related-e5-small-v2",
+  "base": "model/embed/intfloat__multilingual-e5-small",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch": 16,
+  "held": "loose"
+ },
+ "history": {
+  "before": {
+   "n": 215,
+   "hit@1": 0.6512,
+   "hit@3": 0.8698,
+   "mrr": 0.7742
+  },
+  "epoch 1": {
+   "n": 215,
+   "hit@1": 0.7349,
+   "hit@3": 0.8837,
+   "mrr": 0.8241,
+   "loss": 2.1514
+  },
+  "epoch 2": {
+   "n": 215,
+   "hit@1": 0.7442,
+   "hit@3": 0.9116,
+   "mrr": 0.8373,
+   "loss": 1.3962
+  },
+  "epoch 3": {
+   "n": 215,
+   "hit@1": 0.7442,
+   "hit@3": 0.9116,
+   "mrr": 0.8367,
+   "loss": 1.2201
+  }
+ }
+}
