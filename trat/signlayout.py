@@ -12,12 +12,11 @@ import threading
 from pathlib import Path
 
 import numpy as np
-import torch
 from PIL import Image
 
 from trat import pdf_text
 from trat.initial import clean, line_features, place
-from trat.signnet import SignNet, predict
+from trat.signnet import SignNet, load, predict
 from trat.signzone import MM
 
 # tên loại khung của trat.signzone ứng với tên loại ô của hệ thống
@@ -25,7 +24,6 @@ KINDS = {"sign": "SIGN", "seal": "STAMP", "number": "NUMBER", "date": "DATE", "i
 SCANNED_KINDS = ("NUMBER", "DATE", "SIGN", "STAMP")  # loại ô hệ thống nhận trong trường scanned
 A4 = (210.0, 297.0)
 HOST_DPI = 100  # hệ thống gửi ảnh trang JPEG 100 dpi
-THRESHOLD = 0.5  # khung của model tìm vùng ký có score thấp hơn thì bỏ, như lúc chấm ở scripts.bench_signzone
 
 
 class ZoneModels:
@@ -41,11 +39,7 @@ class ZoneModels:
             return None
         with self._lock:
             if self._net is None or self._net[0] != path:
-                saved = torch.load(path, map_location="cpu", weights_only=True)
-                model = SignNet(saved["dim"], saved["layers"], levels=saved.get("levels", 1),
-                                size=tuple(saved.get("size", (640, 896))))
-                model.load_state_dict(saved["state"])
-                self._net = (path, model.eval())
+                self._net = (path, load(path).eval())
             return self._net[1]
 
     def scorer(self, path: Path | None) -> dict | None:
@@ -100,11 +94,13 @@ def percent(box: list[float], size: tuple[float, float]) -> list[float]:
 
 
 def net_zones(model: SignNet, image: Image.Image, page: int, text: bool) -> list[dict]:
-    """Khung model tìm vùng ký đoán trên một ảnh trang. Trang có lớp text bỏ khung ký nháy, vì bộ chấm dòng đoán loại đó
-    tốt hơn nhiều (issue #30)."""
+    """Khung model tìm vùng ký đoán trên một ảnh trang, mỗi loại cắt theo ngưỡng chọn trên val ghi trong model (model cũ
+    không ghi thì 0,5). Trang có lớp text bỏ khung ký nháy, vì bộ chấm dòng đoán loại đó tốt hơn nhiều (issue #30)."""
     zones = []
-    for box in predict(model, image, threshold=THRESHOLD):
+    for box in predict(model, image, threshold=None):
         if text and box["label"] == "initial":
+            continue
+        if box["label"] not in KINDS:  # dấu giáp lai, dấu khẩn: hệ thống chưa có loại vùng tương ứng
             continue
         zones.append({"page": page, "kind": KINDS[box["label"]], "box": percent(box["box"], image.size),
                       "confidence": box["score"]})

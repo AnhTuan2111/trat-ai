@@ -221,17 +221,13 @@ def cmd_variants(args):
 def cmd_predict(args):
     """Chạy model nhìn ảnh của trat-sign-layout trên mọi ảnh của tệp nhãn như provider làm với trang không có lớp text,
     ghi dự đoán theo dạng --pred của scripts.bench_signzone (khung pixel trên ảnh của tệp nhãn)."""
-    from trat.signlayout import THRESHOLD
-    from trat.signnet import SignNet, predict
-    import torch
-    ck = torch.load(args.model, map_location="cpu", weights_only=False)
-    net = SignNet(dim=ck["dim"], layers=ck["layers"], levels=ck["levels"], size=tuple(ck["size"]))
-    net.load_state_dict(ck["state"])
+    from trat.signnet import load, predict
+    net = load(args.model)
     rows = [json.loads(l) for l in args.labels.read_text(encoding="utf-8").splitlines() if l.strip()]
     with open(args.out, "w", encoding="utf-8") as f:
         for row in rows:
             image = Image.open(args.labels.parent / row["image"]).convert("RGB")
-            boxes = predict(net, image, threshold=min(THRESHOLD, args.threshold))
+            boxes = predict(net, image, threshold=min(0.5, args.threshold))
             f.write(json.dumps({"image": row["image"], "boxes": boxes}, ensure_ascii=False) + "\n")
     print("đã đoán", len(rows), "ảnh")
 

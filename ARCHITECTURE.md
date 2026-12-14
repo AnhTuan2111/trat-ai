@@ -47,8 +47,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
-| `signzone.py` | nhãn vùng ký của trat-sign-layout v2 (sign, seal, number, date, initial, ref) dựng từ ô form của PDF đã ký số, và luật đặt vùng ký của hệ thống quản lý văn bản để làm mốc so |
-| `signnet.py` | model tìm vùng ký trên ảnh trang chưa ký: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng |
+| `signzone.py` | nhãn vùng ký của trat-sign-layout (sign, seal, number, date, initial, ref, seam, mark); seam là dấu giáp lai, mark là dấu mức độ khẩn, mật; sáu loại đầu có trong model trước v5 |
+| `signnet.py` | model tìm vùng ký trên ảnh trang: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng (số query và ngưỡng từng loại ghi trong model), bỏ khung trùng cùng loại |
 | `signlayout.py` | vùng ký của `trat-sign-layout` theo phần trăm trang: chạy `signnet.py` trên ảnh từng trang, bộ chấm dòng của `initial.py` trên dòng chữ hệ thống gửi |
 | `checkpoint.py` | lưu và nạp checkpoint train (optimizer, scheduler, bước, trạng thái random), đẩy lên và tải về từ repo private trên Hugging Face để chạy tiếp ở nền tảng khác |
 | `initial.py` | đoán ký nháy theo dòng chữ của lớp text: đặc trưng mỗi dòng, ghép ký nháy với dòng mang nó, đặt khung ngay cuối dòng |
@@ -76,10 +76,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_number_ocr` | so các bản trat-ocr trên dòng số ký hiệu của bản scan trong tập test, trang vẽ kèm lớp form; `--jobs` chia cho nhiều tiến trình |
 | `sign_labels`, `sign_negatives` | dựng nhãn vùng ký từ PDF đã ký số của `datasets/docs`; thêm trang giữa văn bản không có vùng ký |
 | `sign_review`, `sign_gold` | vẽ nhãn lên trang để soát bằng mắt; áp kết quả soát (`experiments/signzone_gold_review.json`) để dựng golden dataset |
-| `sign_forms` | label vùng ký cho trang mẫu biểu chưa ký: chọn trang, dựng khung đề xuất bằng luật, áp kết quả soát bằng mắt thành thư mục train |
-| `sign_signed` | nhãn trang đã ký: trang có lớp text vẽ kèm ô ký số và ảnh chữ ký, trang scan có con dấu dò theo vết mực đỏ và chữ ký đè nửa phải con dấu |
+| `sign_forms` | label vùng ký cho trang mẫu biểu chưa ký: chọn trang, dựng khung đề xuất bằng luật, áp kết quả soát bằng mắt thành thư mục train; ô số, ô ngày theo quy ước golden dataset, bỏ trang gần trùng golden |
+| `sign_signed` | nhãn trang đã ký: trang có lớp text vẽ kèm ô ký số và ảnh chữ ký; trang scan xét mọi trang tới trang 30, tìm con dấu, dấu treo, dấu giáp lai, dấu mức độ khẩn theo vết mực đỏ, và chữ ký đè nửa phải con dấu |
 | `sign_real` | bộ test trang chưa ký (mẫu biểu, dự thảo) và bốn dạng ảnh của chúng: scan, ảnh chụp, ảnh xem trước, JPEG nén |
-| `train_signzone`, `predict_signzone` | train `trat/signnet.py` trên một hay nhiều thư mục nhãn (cùng trang ở nhiều thư mục thì lấy dòng của thư mục sau), train tiếp từ model cũ (`--init`), chọn epoch theo tỉ lệ khung trúng trên val; chạy model trên một tệp nhãn |
+| `train_signzone`, `predict_signzone` | train `trat/signnet.py` trên một hay nhiều thư mục nhãn (cùng trang ở nhiều thư mục thì lấy dòng của thư mục sau), train tiếp từ model cũ (`--init`, `--queries` thêm query), chọn epoch theo tỉ lệ khung trúng trên val, chọn ngưỡng từng loại khung trên val; chạy model trên một tệp nhãn |
 | `kaggle_signzone` | chạy trên Kaggle: `train_signzone` trên một GPU T4 rồi chạy model gốc và model mới trên các bộ test; code, cấu hình, model khởi đầu lấy từ dataset có `config.json` mới nhất; không chạy ở máy |
 | `signzone_coco`, `predict_signzone_paddle` | đổi nhãn vùng ký sang dạng COCO để fine-tune PP-DocLayout-M bằng PaddleX; chạy model đó |
 | `train_initial`, `predict_initial` | train bộ chấm dòng cho ký nháy (HistGradientBoosting của scikit-learn, ngưỡng chọn bằng chấm chéo 5 phần theo văn bản); đoán ký nháy ở trang có lớp text, `--base` ghép với dự đoán của model nhìn ảnh |

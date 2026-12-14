@@ -3,10 +3,16 @@
     python -m scripts.sign_forms pick <out> <thư mục pdf>... --exclude <docid test.json> --per-doc 2 --max 900
     python -m scripts.sign_forms propose <out>                 # dựng lại khung từ pages.jsonl sau khi sửa luật
     python -m scripts.sign_forms apply <out> --review <review.json> --dest <thư mục train>
+    python -m scripts.sign_forms apply <out> --review <review.json> --dest <thư mục train> --max-signs 4 --gold-fields \
+        --gold datasets/signlayout/gold.jsonl --docs datasets/docs          # nhãn của v5 (issue #49)
 
 pick chọn trang có lời dặn ký hay Nơi nhận kèm số, ngày còn để trống, không có ô ký số, rồi dựng khung đề xuất; người soát
 xem ảnh vẽ khung từng trang và ghi trang sai vào review.json ({"drop": ["<docid>-p<trang>", ...]}). apply bỏ các trang đó,
-bỏ trang không có hay có hơn hai ô ký, ghi <dest>/labels.jsonl theo dạng của scripts.train_signzone.
+bỏ trang không có hay có hơn --max-signs ô ký (mặc định 2), ghi <dest>/labels.jsonl theo dạng của
+scripts.train_signzone. --per-doc 0 lấy mọi trang ứng viên của mỗi văn bản. --gold-fields đặt ô số, ô ngày theo quy ước
+của golden dataset (scripts.sign_layout_gold.form_boxes: ô số là chỗ trống trước "/", ô ngày phủ chỗ trống của ngày và
+tháng) thay cho ô 12 mm, 8 mm ở dưới. --gold bỏ trang có chữ gần trùng một trang mẫu biểu của golden dataset (mẫu biểu
+hay được ban hành lại ở thông tư khác), để golden không chấm trên mẫu model đã thấy.
 
 Khung đề xuất (pixel ở 150 dpi):
 - sign: mỗi khối ký ở nửa dưới trang: mốc là lời dặn "(Ký ...)", "(Chữ ký ...)", "... ký, đóng dấu"; không có lời dặn thì
@@ -325,7 +331,7 @@ def cmd_pick(a):
                     text = nfc(pdf[i].get_textpage().get_text_range())
                     if wanted(text) and not has_widgets(pdf[i]):
                         hits.append(i)
-                for i in sorted(rng.sample(hits, min(a.per_doc, len(hits)))):
+                for i in sorted(rng.sample(hits, min(a.per_doc, len(hits))) if a.per_doc else hits):
                     page = pdf[i]
                     image = page.render(scale=pdf_text.DPI / 72).to_pil().convert("RGB")
                     w, h = image.size
@@ -363,19 +369,55 @@ def cmd_propose(a):
     print("dựng lại", len(rows_))
 
 
+def shingles(text: str) -> set:
+    words = fold(text).split()
+    return {" ".join(words[i:i + 5]) for i in range(max(len(words) - 4, 0))}
+
+
+def gold_pages(gold: Path, docs: Path) -> list[set]:
+    """Tập 5-gram chữ của các trang mẫu biểu trong golden dataset (mục có đuôi -p<trang>), lấy từ PDF gốc."""
+    out = []
+    for line in gold.read_text(encoding="utf-8").splitlines():
+        x = json.loads(line) if line.strip() else None
+        m = re.search(r"-p(\d+)$", x["id"]) if x else None
+        if not m or not (docs / "pdf" / f"{x['docid']}.pdf").exists():
+            continue
+        pdf = pdf_text.open_pdf(docs / "pdf" / f"{x['docid']}.pdf")
+        try:
+            out.append(shingles(pdf[int(m.group(1)) - 1].get_textpage().get_text_range()))
+        finally:
+            pdf.close()
+    return [g for g in out if g]
+
+
 def cmd_apply(a):
     out = Path(a.out)
     drop = set(json.loads(Path(a.review).read_text(encoding="utf-8"))["drop"])
     dest = Path(a.dest)
     (dest / "img").mkdir(parents=True, exist_ok=True)
+    golds = gold_pages(Path(a.gold), Path(a.docs)) if a.gold else []
     kept, why = [], Counter()
     for line in (out / "proposed.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        signs = sum(b["label"] == "sign" for b in r["boxes"])
         if f'{r["docid"]}-p{r["page"]}' in drop:
             why["drop"] += 1
             continue
-        if not 1 <= signs <= 2:
+        if a.gold_fields or golds:
+            from scripts.sign_layout_gold import form_boxes
+            pdf = pdf_text.open_pdf(r["pdf"])
+            try:
+                page = pdf[r["page"] - 1]
+                text = page.get_textpage().get_text_range()
+                if a.gold_fields:
+                    r["boxes"] = form_boxes(page, *r["size"])
+            finally:
+                pdf.close()
+            mine = shingles(text)
+            if golds and mine and max(len(mine & g) / len(mine | g) for g in golds) > 0.5:
+                why["gần trùng golden"] += 1
+                continue
+        signs = sum(b["label"] == "sign" for b in r["boxes"])
+        if not 1 <= signs <= a.max_signs:
             why[f"signs={signs}"] += 1
             continue
         r = {k: v for k, v in r.items() if k not in ("lines", "pdf")}
@@ -383,7 +425,8 @@ def cmd_apply(a):
         shutil.copy2(out / r["image"], dest / r["image"])
         kept.append(r)
     (dest / "labels.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept), encoding="utf-8")
-    print(len(kept), dict(why), Counter(r["split"] for r in kept), Counter(b["label"] for r in kept for b in r["boxes"]))
+    print(len(kept), dict(why), Counter(r["split"] for r in kept), Counter(b["label"] for r in kept for b in r["boxes"]),
+          Counter(sum(b["label"] == "sign" for b in r["boxes"]) for r in kept))
 
 
 def main():
@@ -397,6 +440,10 @@ def main():
     p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--review")
     p.add_argument("--dest")
+    p.add_argument("--max-signs", type=int, default=2)
+    p.add_argument("--gold-fields", action="store_true")
+    p.add_argument("--gold")
+    p.add_argument("--docs", default="datasets/docs")
     a = p.parse_args()
     {"pick": cmd_pick, "propose": cmd_propose, "apply": cmd_apply}[a.cmd](a)
 

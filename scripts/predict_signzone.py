@@ -11,10 +11,9 @@ import statistics
 import time
 from pathlib import Path
 
-import torch
 from PIL import Image
 
-from trat.signnet import SignNet, predict
+from trat.signnet import load, predict
 
 
 def main() -> None:
@@ -24,11 +23,7 @@ def main() -> None:
     parser.add_argument("out", type=Path)
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args()
-    saved = torch.load(args.model, map_location="cpu", weights_only=True)
-    model = SignNet(saved["dim"], saved["layers"], levels=saved.get("levels", 1),
-                    size=tuple(saved.get("size", (640, 896))))
-    model.load_state_dict(saved["state"])
-    model.to(args.device).eval()
+    model = load(args.model, args.device).eval()
     root = args.labels.parent
     rows = [json.loads(l) for l in args.labels.read_text(encoding="utf-8").splitlines() if l.strip()]
     seconds = []

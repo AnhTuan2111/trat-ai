@@ -51,11 +51,8 @@ def predict_all(model: Path, tag: str) -> None:
     sys.path.insert(0, str(CODE))
     import torch
     from PIL import Image
-    from trat.signnet import SignNet, predict
-    saved = torch.load(model, map_location="cpu", weights_only=False)
-    net = SignNet(saved["dim"], saved["layers"], levels=saved.get("levels", 1), size=tuple(saved["size"]))
-    net.load_state_dict(saved["state"])
-    net.to("cuda:0").eval()
+    from trat.signnet import load, predict
+    net = load(model, "cuda:0").eval()
     for test in CONFIG.get("tests", []):
         labels = next(root / test for root in ROOTS if (root / test).exists())
         name = labels.parent.name
