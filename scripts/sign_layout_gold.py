@@ -21,7 +21,7 @@ Quy ước đặt khung, áp cho mọi nhóm:
   ký thì là chỗ chữ ký đang nằm;
 - seal: con dấu, hình tròn đè lên phần trái chữ ký; mẫu biểu chỉ có khi lời dặn nhắc tới dấu;
 - number: chỗ trống sau "Số:" tới trước dấu "/" đầu tiên (không có "/" thì hết dãy chấm, hay 15 mm);
-- date: chỗ trống sau "ngày", tới trước "năm" khi tháng còn trống, tới trước "tháng" khi tháng đã có;
+- date: từ sau "ngày" tới trước "năm", phủ cả chỗ ghi ngày và tháng, dù đã điền hay còn trống;
 - initial, ref: ô ký nháy, ô ghi số văn bản kèm theo, chỉ có ở văn bản ký số (lấy từ ô ký số).
 Đáp án đề xuất lấy từ ô ký số (scripts.sign_labels.label_doc), luật mẫu biểu (scripts.sign_forms.propose) hay vết mực
 đỏ của con dấu trên bản scan, rồi người soát sửa từng mục trong review.json:
@@ -108,8 +108,7 @@ def blank_date(row) -> list[float] | None:
     if not day or not month:
         return None
     x0 = row.xs[day.end() - 1][1] + 0.5 * MM
-    between = row.text[month.end(): month.end() + year.start()] if year else row.text[month.end():]
-    if year and not re.search(r"\d", between):
+    if year:
         x1 = row.xs[month.end() + year.start()][0] - 0.5 * MM
     else:
         x1 = row.xs[month.start()][0] - 0.5 * MM
@@ -118,14 +117,25 @@ def blank_date(row) -> list[float] | None:
     return [x0, row.box[1], x1, row.box[3]]
 
 
+def place_date(text: str) -> bool:
+    """Dòng ngày của văn bản ("..., ngày ... tháng ... năm", "Ngày ... tháng ... năm" đầu dòng), không phải ngày trong câu
+    ("cấp ngày ... tháng ...") hay ngày sinh. text đã bỏ dấu, viết thường."""
+    at = text.find("ngay")
+    before = text[:at].rstrip()
+    return at >= 0 and (not before or before[-1] in ",.…_") and not re.search(r"nam\s*sinh", text)
+
+
 def form_boxes(page, width, height) -> list[dict]:
-    """Khung của trang mẫu biểu: chữ ký, con dấu theo scripts.sign_forms; ô số, ô ngày đặt lại theo quy ước chung."""
+    """Khung của trang mẫu biểu: chữ ký, con dấu theo scripts.sign_forms; ô số, ô ngày đặt lại theo quy ước chung. Ô ngày
+    chỉ lấy ở dòng ngày của văn bản (place_date)."""
     boxes, _ = form_propose(page, width, height)
     rows_ = text_rows(pdf_text.pieces(page), width)
     out = []
     for b in boxes:
         if b["label"] in ("number", "date"):
             row = row_of(b["box"], rows_)
+            if row and b["label"] == "date" and not place_date(row.text):
+                continue
             fixed = (blank_number if b["label"] == "number" else blank_date)(row) if row else None
             if fixed is None:
                 continue
@@ -137,6 +147,8 @@ def form_boxes(page, width, height) -> list[dict]:
     for row in rows_:
         # "ngày" đi liền "tháng" (cách bằng chấm, gạch chân), để "Ngày, tháng, năm sinh:" không thành ô ngày
         if not re.search(r"ngay[\s.…_\d]+thang", row.text) or re.search(r"(?:tu|den)\s*ngay", row.text):
+            continue
+        if not place_date(row.text):
             continue
         if not date_row_ok(left_chain(row, pieces) + " " + " ".join(p.text for p in row.pieces)):
             continue
