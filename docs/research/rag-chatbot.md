@@ -162,6 +162,49 @@ cần sửa tiếp nằm ở bước Gemma đọc. Chatbot giữ e5-small gốc.
 Điểm từng câu ở `experiments/scores/rag_grades_gemma4e2b_e5kaggle_bm25_k3.txt`, đoạn tìm được ở
 `experiments/scores/rag_retrieve_e5kaggle*.json`.
 
+## Sửa bước Gemma đọc
+
+Lượt oracle ở trên còn 40 câu Gemma trả sai hay thiếu dù đoạn có đáp án, nên lượt này sửa cách đưa đoạn cho Gemma (issue
+#43). Đọc từng câu sai thì thấy ba nguyên nhân chính. Đoạn cắt giữa văn bản không còn số, ngày, tên văn bản, nên câu hỏi
+gọi văn bản bằng số hay ngày thì Gemma không nối được. Prompt cũ đẩy Gemma về "không tìm thấy" cả khi câu trả lời nằm
+nguyên văn trong đoạn. Câu so sánh hai văn bản thì Gemma chỉ đọc một bên.
+
+`scripts/bench_rag.py` có thêm hai option. Option `--header` ghi một dòng loại, số, ngày, cơ quan, người ký, trích yếu
+ở đầu mỗi đoạn, lấy từ đáp án của cổng. Option `--prompt v2` bắt Gemma trích câu trong đoạn trước rồi mới trả lời, chỉ
+từ chối khi không đoạn nào nói tới, và đặt câu hỏi cả trước lẫn sau các đoạn. Prompt v2 viết sau khi đọc lỗi trên chính
+golden set, nên điểm của nó có thể lạc quan.
+
+Gemma 4 E2B Q4_K_M, e5-small ghép BM25, 3 đoạn, chấm tay đủ 129 câu:
+
+| Cấu hình | Lượt rag | Lượt oracle |
+|---|---|---|
+| prompt v1, như mục trên | +0,562 | +0,686 |
+| prompt v1, có dòng đầu văn bản | +0,605 | +0,721 |
+| prompt v2, có dòng đầu văn bản | +0,624 | +0,783 |
+| như trên, tìm đoạn cũng có dòng đầu văn bản, 1.024 token | +0,667 | chưa chạy |
+
+Gắn dòng đầu văn bản vào đoạn trước khi tính vector e5 và trước khi chấm BM25 đưa recall@3 trên 115 câu có đáp án từ
+95 lên 104, recall@5 từ 106 lên 110. Lượt tìm đoạn này chạy bằng script tạm trên Kaggle, chưa có option trong
+`bench_rag.py`. Prompt v2 viết dòng Trích trước nên 512 token hay hết trước dòng Trả lời, vì vậy dòng cuối bảng dùng
+`--max-tokens 1024`.
+
+Fine-tune Gemma 4 E2B theo RAFT (LoRA, Unsloth, `scripts/rag_sft.py` dựng mẫu, `scripts/kaggle_rag_gemma.py` train trên
+Kaggle) chưa lần nào hơn bản gốc:
+
+| Bản | Dữ liệu | Lượt rag | Lượt oracle | So với bản gốc cùng prompt |
+|---|---|---|---|---|
+| RAFT v2 | 60 tờ câu hỏi Claude tự viết đáp án, prompt v1 | +0,543 | | +0,562 |
+| RAFT na10 | như v2, mẫu không có đoạn nguồn giảm còn 10% | +0,570 | | +0,562 |
+| RAFT v3 | mẫu theo prompt v2 và dòng đầu văn bản | +0,601 | +0,663 | +0,667, +0,783 |
+
+RAFT v3 thua vì từ chối nhiều hơn: 31 câu lượt rag trả "không tìm thấy". Suy ra từ dữ liệu train: 10% mẫu không có
+đoạn nguồn cộng 188 đáp án mẫu kiểu "đoạn bị cắt nên không thấy" đã dạy model từ chối. Gemma 4 E4B gốc thử trên 22 câu
+đầu cũng từ chối nhiều và chậm gấp mấy lần E2B, nên dừng ở đó.
+
+Cấu hình nên dùng: E2B gốc, prompt v2, dòng đầu văn bản ở cả bước tìm đoạn lẫn bước đọc. Câu trả lời và điểm từng câu ở
+`experiments/scores/rag_answers_gemma4e2b_*.json` và `rag_grades_gemma4e2b_*.txt`; tên tệp có `header` là dòng 2 bảng
+đầu, `v2h_e5small` là dòng 3, `v2h_e5h_bm25h` là dòng 4, `raftv2`, `raftna10`, `raftv3` là các bản RAFT.
+
 ## Bẫy dữ liệu
 
 - Vài PDF trộn chữ có dấu dựng sẵn với chữ dùng dấu tổ hợp (văn bản 218681). Hai kiểu chữ ấy nhìn giống hệt nhau nhưng

@@ -1,10 +1,11 @@
-"""Chạy trên Kaggle (2 GPU T4): bật llama-server với từng model rồi gọi scripts/rag_pairs.py generate (issue #36).
+"""Chạy trên Kaggle (2 GPU T4): bật llama-server với từng model rồi gọi lệnh generate của rag_pairs.py hay rag_sft.py.
 
 Không chạy ở máy. Kaggle CLI đẩy tệp này thành một kernel kèm dataset chứa passages.jsonl và rag_pairs.py:
 
     kaggle kernels push -p <thư mục có tệp này và kernel-metadata.json>
 
-Tệp config.json trong dataset chọn model và số đoạn (mặc định thử ba model trên 20 đoạn). Mỗi model tải về /tmp, chạy xong thì xoá để đỡ chỗ đĩa; câu hỏi ghi ra
+Tệp config.json trong dataset chọn model, số đoạn (mặc định thử ba model trên 20 đoạn) và script: "rag_pairs.py" sinh câu
+hỏi (issue #36), "rag_sft.py" sinh câu trả lời mẫu từ tasks.jsonl (issue #43). Mỗi model tải về /tmp, chạy xong thì xoá để đỡ chỗ đĩa; câu hỏi ghi ra
 /kaggle/working/q_<tên>.jsonl. llama.cpp lấy bản build sẵn b13097 cho CUDA 12.8, cùng bản đang chạy ở máy.
 """
 import json
@@ -26,7 +27,7 @@ CANDIDATES = {
 }
 INPUT = next(Path("/kaggle/input").rglob("passages.jsonl")).parent
 # config.json đặt cạnh passages.jsonl trong dataset chọn model, số đoạn và số request cùng lúc; không có thì chạy thử ba model.
-CONFIG = {"models": ["gemma4-26b-a4b", "gemma4-31b", "qwen36-35b-a3b"], "limit": 20, "jobs": 4}
+CONFIG = {"models": ["gemma4-26b-a4b", "gemma4-31b", "qwen36-35b-a3b"], "limit": 20, "jobs": 4, "script": "rag_pairs.py"}
 if (INPUT / "config.json").exists():
     CONFIG.update(json.loads((INPUT / "config.json").read_text()))
 WORK = Path("/kaggle/working")
@@ -90,8 +91,15 @@ def main() -> None:
         proc = serve(server, gguf, CONFIG["jobs"])
         try:
             t = time.time()
-            sh(f"{sys.executable} {INPUT / 'rag_pairs.py'} generate --passages {INPUT / 'passages.jsonl'} "
-               f"--out {WORK / f'q_{name}.jsonl'} --limit {CONFIG['limit']} --jobs {CONFIG['jobs']}")
+            script = CONFIG["script"]
+            extra, prefix = (f"--tasks {INPUT / 'tasks.jsonl'}", "a") if script == "rag_sft.py" else ("", "q")
+            out = WORK / f"{prefix}_{name}.jsonl"
+            # Phiên trước của kernel (gắn làm input) đã sinh dở thì chép sang để generate chạy tiếp, không sinh lại.
+            prev = [f for f in Path("/kaggle/input").rglob(out.name) if f.parent != INPUT]
+            if prev and not out.exists():
+                shutil.copy(prev[0], out)
+            sh(f"{sys.executable} {INPUT / script} generate --passages {INPUT / 'passages.jsonl'} {extra} "
+               f"--out {out} --limit {CONFIG['limit']} --jobs {CONFIG['jobs']}")
             print(name, "sinh xong", round(time.time() - t), "giây", flush=True)
         finally:
             print("".join(open(WORK / f"server_{gguf.stem}.log").readlines()[-15:]), flush=True)

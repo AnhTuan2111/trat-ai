@@ -1,0 +1,1550 @@
+[
+ {
+  "id": "q001",
+  "rag": {
+   "chunks": [
+    6136,
+    6137,
+    6138
+   ],
+   "answer": "Trích: Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc có ý kiến như sau:\nTrả lời: Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc có ý kiến chỉ đạo trong công văn về Dự án đầu tư xây dựng đường Vành đai 5 - Vùng Thủ đô Hà Nội (văn bản 218924).",
+   "sec": 24.09
+  }
+ },
+ {
+  "id": "q002",
+  "rag": {
+   "chunks": [
+    6136,
+    6138,
+    6137
+   ],
+   "answer": "Trích: Bộ trưởng Bộ Xây dựng được giao chỉ đạo tiếp thu đầy đủ ý kiến thẩm tra của Ủy ban Kinh tế và Tài chính của Quốc hội và kết luận của Ủy ban Thường vụ Quốc hội, hoàn thiện hồ sơ Báo cáo nghiên cứu tiền khả thi Dự án; phối hợp chặt chẽ với Bộ Tài chính đánh giá kỹ hiệu quả đầu tư Dự án trên cơ sở phương án huy động và bố trí nguồn vốn, khả năng cân đối vốn; thay mặt Chính phủ trình Quốc hội theo phân công của Chính phủ tại Nghị quyết số 184/NQ-CP, bảo đảm tiến độ trình Quốc hội theo yêu cầu.\nTrả lời: Bộ trưởng Bộ Xây dựng được giao chỉ đạo tiếp thu đầy đủ ý kiến thẩm tra của Ủy ban Kinh tế và Tài chính của Quốc hội và kết luận của Ủy ban Thường vụ Quốc hội, hoàn thiện hồ sơ Báo cáo nghiên cứu tiền khả thi Dự án; phối hợp chặt chẽ với Bộ Tài chính đánh giá kỹ hiệu quả đầu tư Dự án trên cơ sở phương án huy động và bố trí nguồn vốn, khả năng cân đối vốn; thay mặt Chính phủ trình Quốc hội theo phân công của Chính phủ tại Nghị quyết số 184/NQ-CP, bảo đảm tiến độ trình Quốc hội theo yêu cầu (văn bản 218924, ngày 17/07/2026).",
+   "sec": 29.52
+  }
+ },
+ {
+  "id": "q003",
+  "rag": {
+   "chunks": [
+    6136,
+    6137,
+    6138
+   ],
+   "answer": "Trích: Bộ trưởng Bộ Xây dựng đã thừa ủy quyền của Thủ tướng Chính phủ, thay mặt Chính phủ ký Tờ trình số 400/TTr-CP ngày 13 tháng 7 năm 2026 gửi Quốc hội về chủ trương đầu tư Dự án.\nTrả lời: Thủ tướng Chính phủ ký Tờ trình gửi Quốc hội về chủ trương đầu tư đường Vành đai 5 - Vùng Thủ đô Hà Nội vào ngày 13 tháng 7 năm 2026 (theo Tờ trình số 400/TTr-CP).",
+   "sec": 26.97
+  }
+ },
+ {
+  "id": "q004",
+  "rag": {
+   "chunks": [
+    6160,
+    6159,
+    9030
+   ],
+   "answer": "Trích: hoàn thành cấu hình, cung cấp trên Hệ thống thông tin giải quyết TTHC tập trung trước ngày 25 tháng 7 năm 2026 và báo cáo kết quả thực hiện trong Báo cáo tình hình, kết quả cải cách TTHC tháng 7 năm 2026.\nTrả lời: Các bộ phải hoàn thành cấu hình, cung cấp trên Hệ thống thông tin giải quyết TTHC tập trung trước ngày 25 tháng 7 năm 2026 theo văn bản 218935, ngày 20/07/2026 của Văn phòng Chính phủ.",
+   "sec": 18.23
+  }
+ },
+ {
+  "id": "q005",
+  "rag": {
+   "chunks": [
+    6160,
+    6159,
+    12604
+   ],
+   "answer": "Trích: Các bộ: Công Thương, Nông nghiệp và Môi trường, Nội vụ, Xây dựng, Y tế thực hiện phương án phân cấp triệt để đối với các TTHC theo Báo cáo số 521/BC-BTP; báo cáo kết quả thực hiện trong Báo cáo tình hình, kết quả cải cách TTHC định kỳ hằng tháng.\nTrả lời: Các bộ Công Thương, Nông nghiệp và Môi trường, Nội vụ, Xây dựng, Y tế phải thực hiện phương án phân cấp triệt để đối với các TTHC theo Báo cáo số 521/BC-BTP.",
+   "sec": 29.47
+  }
+ },
+ {
+  "id": "q006",
+  "rag": {
+   "chunks": [
+    6159,
+    6160,
+    6519
+   ],
+   "answer": "Trích: Các bộ, cơ quan ngang bộ khẩn trương rà soát các TTHC chưa được cấu hình để cung cấp dịch vụ công trực tuyến trên Hệ thống thông tin giải quyết TTHC tập trung, nhất là 111 TTHC chưa cấu hình đầy đủ tại Phụ lục VI kèm theo Báo cáo số 521/BC-BTP; hoàn thành cấu hình, cung cấp trên Hệ thống thông tin giải quyết TTHC tập trung trước ngày 25 tháng 7 năm 2026 và báo cáo kết quả thực hiện trong Báo cáo tình hình, kết quả cải cách TTHC tháng 7 năm 2026.\nTrả lời: Phụ lục VI của Báo cáo số 521/BC-BTP liệt kê 111 TTHC chưa cấu hình đầy đủ.",
+   "sec": 21.48
+  }
+ },
+ {
+  "id": "q007",
+  "rag": {
+   "chunks": [
+    13125,
+    6158,
+    13126
+   ],
+   "answer": "Trích: 1. Các bộ, cơ quan ngang bộ, Ủy ban nhân dân các tỉnh, thành phố a) Thực hiện nghiêm 11 Nghị quyết phân quyền, phân cấp, cắt giảm, đơn giản hóa TTHC, ĐKKD đã được Chính phủ ban hành và các nhiệm vụ theo yêu cầu của Thủ tướng\nTrả lời: Ủy ban nhân dân các tỉnh, thành phố phải thực hiện nghiêm 11 Nghị quyết phân quyền, phân cấp, cắt giảm, đơn giản hóa thủ tục hành chính (TTHC), điều kiện kinh doanh (ĐKKD) đã được Chính phủ ban hành và các nhiệm vụ theo yêu cầu của Thủ tướng theo Công văn số 7066/VPCP-CĐS ngày 20/07/2026.",
+   "sec": 32.61
+  }
+ },
+ {
+  "id": "q008",
+  "rag": {
+   "chunks": [
+    6346,
+    6347,
+    6348
+   ],
+   "answer": "Trích: V/v kết quả thực hiện Chỉ thị số 17/CT-TTg ngày 19/6/2018 của Thủ tướng Chính phủ năm 2025 về tăng cường đấu tranh chống buôn lậu, gian lận thương mại, sản xuất, kinh doanh hàng giả, hàng kém chất lượng thuộc nhóm hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền\nTrả lời: Chỉ thị số 17/CT-TTg ngày 19/6/2018 của Thủ tướng Chính phủ tăng cường đấu tranh chống buôn lậu đối với nhóm hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền.",
+   "sec": 20.51
+  }
+ },
+ {
+  "id": "q009",
+  "rag": {
+   "chunks": [
+    6348,
+    6347,
+    6346
+   ],
+   "answer": "Trích: Ban Chỉ đạo quốc gia chống buôn lậu, gian lận thương mại và hàng giả (Văn phòng Thường trực) tiếp tục theo dõi, kiểm tra, đôn đốc; tổng hợp, báo cáo kết quả thực hiện công tác chống buôn lậu, gian lận thương mại và hàng giả đối với các mặt hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền thành mục riêng trong báo cáo kết quả công tác hàng năm, báo cáo đột xuất khi cần.\nTrả lời: Kết quả thực hiện công tác chống buôn lậu, gian lận thương mại và hàng giả đối với các mặt hàng dược phẩm, mỹ phẩm, thực phẩm chức năng, dược liệu và vị thuốc y học cổ truyền thành mục riêng trong báo cáo kết quả công tác hàng năm, báo cáo đột xuất khi cần. (văn bản 219054, ngày 30/07/2026)",
+   "sec": 37.97
+  }
+ },
+ {
+  "id": "q010",
+  "rag": {
+   "chunks": [
+    6561,
+    6560,
+    6562
+   ],
+   "answer": "Trích: - Giao Bộ Công an, Ban Chỉ đạo chống buôn lậu, gian lận thương mại và hàng giả Thành phố Hải Phòng chỉ đạo Cục Cảnh sát phòng chống tội phạm về môi trường và Công an Thành phố Hải Phòng tiếp tục phối hợp chặt chẽ với các lực lượng chức năng điều tra, làm rõ trách nhiệm của các tổ chức, cá nhân có liên quan để xử lý theo quy định của pháp luật; xem xét, đề xuất việc khen thưởng đối với tập thể, cá nhân có thành tích xuất sắc đột xuất trong vụ án trên.\nTrả lời: Bộ Công an, Ban Chỉ đạo chống buôn lậu, gian lận thương mại và hàng giả Thành phố Hải Phòng chỉ đạo Cục Cảnh sát phòng chống tội phạm về môi trường và Công an Thành phố Hải Phòng tiếp tục phối hợp chặt chẽ với các lực lượng chức năng điều tra, làm rõ trách nhiệm của các tổ chức, cá nhân có liên quan để xử lý theo quy định của pháp luật (văn bản 219146).",
+   "sec": 23.78
+  }
+ },
+ {
+  "id": "q011",
+  "rag": {
+   "chunks": [
+    6560,
+    6561,
+    6562
+   ],
+   "answer": "Trích: Công văn số 7874/VPCP-V.I ngày 07/08/2026 của Văn phòng Chính phủ, người ký Nguyễn Văn Thắng. Trích yếu: V/v kết quả đấu tranh, triệt phá đường dây buôn lậu, vận chuyển trái phép hàng hóa qua biên giới; trốn thuế, đưa, nhận hối lộ, in trái phép hóa đơn tại Thành phố Hải Phòng\nTrả lời: Không tìm thấy trong văn bản.",
+   "sec": 25.34
+  }
+ },
+ {
+  "id": "q012",
+  "rag": {
+   "chunks": [
+    6346,
+    6561,
+    6562
+   ],
+   "answer": "Trích: Công văn số 7499/VPCP-V.I ngày 30/07/2026 của Văn phòng Chính phủ, người ký Nguyễn Văn Thắng.\nTrả lời: Người ký hai công văn này là Nguyễn Văn Thắng.",
+   "sec": 13.45
+  }
+ },
+ {
+  "id": "q013",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Trích: Bộ Tài chính có trách nhiệm công bố kết quả Tổng kiểm kê tại thời điểm ngày 01 tháng 01 năm 2026 theo quy định chậm nhất tháng 10 năm 2026, chịu trách nhiệm về số liệu công bố.\nTrả lời: Bộ Tài chính phải công bố kết quả Tổng kiểm kê chậm nhất tháng 10 năm 2026 (văn bản 219653).",
+   "sec": 25.13
+  }
+ },
+ {
+  "id": "q014",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8179
+   ],
+   "answer": "Trích: thời điểm 0h00 ngày 01 tháng 01 năm 2026 (Tổng kiểm kê tài sản công năm 2026) tại Báo cáo số 708/BC-BTC ngày 26 tháng 8 năm 2026\nTrả lời: Tổng kiểm kê tài sản công năm 2026 lấy số liệu tại thời điểm 0h00 ngày 01 tháng 01 năm 2026 theo Báo cáo số 708/BC-BTC ngày 26 tháng 8 năm 2026.",
+   "sec": 18.37
+  }
+ },
+ {
+  "id": "q015",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Trích: báo cáo Thủ tướng Chính phủ trước ngày 10 tháng 10 năm 2026, lưu ý các nội dung sau: a) Rà soát yêu cầu cấp bách các nhiệm vụ cần triển khai, hoàn thành để đề xuất hình thức văn bản phù hợp (công điện hay chỉ thị, văn bản chỉ đạo của Thủ tướng Chính phủ...), bảo đảm kỷ luật, kỷ cương hành chính và hiệu quả các chỉ đạo điều hành của Thủ tướng Chính phủ; b) Kiến nghị rõ các biện pháp qu\nTrả lời: Phó Thủ tướng Chính phủ giao Bộ Tài chính báo cáo Thủ tướng Chính phủ trước ngày 10 tháng 10 năm 2026 (về kết quả Tổng kiểm kê tài sản công).",
+   "sec": 31.71
+  }
+ },
+ {
+  "id": "q016",
+  "rag": {
+   "chunks": [
+    8177,
+    8176,
+    8178
+   ],
+   "answer": "Trích: tại Báo cáo số 708/BC-BTC ngày 26 tháng 8 năm 2026, Phó Thủ tướng Chính phủ Nguyễn Văn Thắng giao Bộ Tài chính: 1. Chủ trì, phối hợp với các Bộ, cơ quan trung ương, địa phương liên quan rà soát kỹ, cập nhật, hoàn thiện kết quả Tổng kiểm kê, bảo đảm đúng, đầy đủ các yêu cầu về phạm vi, đối tượng, nguyên tắc kiểm kê tại Quyết định số 213/QĐ-TTg ngày 01 tháng 3 năm 2024 và thời điểm kiểm kê tại Chỉ thị số 23/CT-TTg ngày 26 tháng 8 năm 2025 của Thủ tướng Chính phủ; trên cơ sở đó, Bộ Tài chính có trách nhiệm công bố kết quả Tổng kiểm kê tại thời điểm ngày 01 tháng 01 năm 2026 theo quy định chậm nhất tháng 10 năm 2026, chịu trách nhiệm về số liệu công bố.\nTrả lời: Văn bản không cung cấp thông tin về tổng giá trị tài sản công kiểm kê được tại thời điểm 01/01/2026.",
+   "sec": 26.81
+  }
+ },
+ {
+  "id": "q017",
+  "rag": {
+   "chunks": [
+    8226,
+    8238,
+    8227
+   ],
+   "answer": "Trích: 2. Về 04 dự án Luật chưa được đưa vào Chương trình lập pháp năm 20271 , giao các Bộ: Tài chính, Công an, Xây dựng theo chức năng, nhiệm vụ được giao nghiên cứu kỹ ý kiến kết luận của Ủy ban Thường vụ Quốc hội về từng dự án Luật, 1 Gồm: (1) Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp; (2) Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng; (3) Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV); (4) Dự án Luật Quản lý, phát triển đô thị.\nTrả lời: Bốn dự án Luật chưa được đưa vào Chương trình lập pháp năm 2027 là: Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp; Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng; Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV); và Dự án Luật Quản lý, phát triển đô thị. (văn bản 219686, 219690)",
+   "sec": 41.47
+  }
+ },
+ {
+  "id": "q018",
+  "rag": {
+   "chunks": [
+    8227,
+    8238,
+    12607
+   ],
+   "answer": "Trích: Bộ Tư pháp: a) Chủ trì, phối hợp với các Bộ, cơ quan liên quan xây dựng Quyết định của Thủ tướng Chính phủ phân công cơ quan chủ trì soạn thảo và thời hạn trình các dự án luật, pháp lệnh, nghị quyết trong Chương trình lập pháp năm 2027; trình Thủ tướng Chính phủ trước ngày 20 tháng 10 năm 2026.\nTrả lời: Bộ Tư pháp phải trình Thủ tướng Chính phủ trước ngày 20 tháng 10 năm 2026 theo văn bản 9934/VPCP-PL.",
+   "sec": 17.02
+  }
+ },
+ {
+  "id": "q019",
+  "rag": {
+   "chunks": [
+    8236,
+    8225,
+    8235
+   ],
+   "answer": "Trích: Các đề xuất xây dựng luật, pháp lệnh, nghị quyết phải rõ vấn đề cần giải quyết, phạm vi điều chỉnh, các chính sách chủ yếu, nguồn lực và khả năng tổ chức thực hiện; các vấn đề chính trị, nhạy cảm, chưa có chủ trương cần phải xin ý kiến cơ quan có thẩm qu\nTrả lời: Một đề xuất xây dựng luật, pháp lệnh, nghị quyết phải rõ vấn đề cần giải quyết, phạm vi điều chỉnh, các chính sách chủ yếu, nguồn lực và khả năng tổ chức thực hiện; các vấn đề chính trị, nhạy cảm, chưa có chủ trương cần phải xin ý kiến cơ quan có thẩm qu (văn bản 219690, ngày 21/09/2026)",
+   "sec": 30.56
+  }
+ },
+ {
+  "id": "q020",
+  "rag": {
+   "chunks": [
+    13259,
+    13252,
+    13262
+   ],
+   "answer": "Trích: Công văn số 11231/VPCP-CN ngày 04/11/2026 của Văn phòng Chính phủ, người ký Nguyễn Danh Huy. Trích yếu: V/v tháo gỡ khó khăn, vướng mắc tại Dự án Cảng hàng không quốc tế Long Thành giai đoạn 1 Xét đề nghị của Tổng Công ty Cảng hàng không Việt Nam (ACV) tại Công văn số 4085/TCTCHKVN-LT ngày 28 tháng 10 năm 2026 về việc đề xuất thành lập Hội đồng kiểm định chất lượng vật tư, vật liệu, trang thiết bị do điều chỉnh thông số so với hợp đồng tại Dự án thành phần 3 thuộc Dự án Cảng hàng không quốc tế Long Thành giai đoạn 1 (sao gửi kèm theo)\nTrả lời: Tổng Công ty Cảng hàng không Việt Nam đề xuất thành lập Hội đồng kiểm định chất lượng vật tư, vật liệu, trang thiết bị do điều chỉnh thông số so với hợp đồng tại Dự án thành phần 3 thuộc Dự án Cảng hàng không quốc tế Long Thành giai đoạn 1 (Công văn số 4085/TCTCHKVN-LT ngày 28 tháng 10 năm 2026).",
+   "sec": 27.54
+  }
+ },
+ {
+  "id": "q021",
+  "rag": {
+   "chunks": [
+    13261,
+    13260,
+    13259
+   ],
+   "answer": "Trích: Bộ Xây dựng chỉ đạo ACV xây dựng phương án tổ chức khai thác bảo đảm tuyệt đối an ninh, an toàn, khả thi, hiệu quả; chủ trì, phối hợp với Bộ Công an, Bộ Quốc phòng, Bộ Tài chính, ACV và các cơ quan có liên quan rà soát, đánh giá các phương án, điều kiện cần thiết để đưa Cảng hàng không quốc tế Long Thành giai đoạn 1 vào vận hành, khai thác trước ngày 31 tháng 12 năm 2026 theo thẩm quyền, quy định pháp luật; kịp thời báo cáo cấp có thẩm quyền các vấn đề vượt thẩm quyền.\nTrả lời: Cảng hàng không quốc tế Long Thành giai đoạn 1 phải được đưa vào vận hành, khai thác trước ngày 31 tháng 12 năm 2026 theo thẩm quyền, quy định pháp luật (Công văn số 11272/VPCP-CN ngày 05/11/2026).",
+   "sec": 37.87
+  }
+ },
+ {
+  "id": "q022",
+  "rag": {
+   "chunks": [
+    13263,
+    13266,
+    13264
+   ],
+   "answer": "Trích: Rà soát kỹ khối lượng còn lại của các gói thầu, đặc biệt tại các gói thầu có nguy cơ không hoàn thành đúng tiến độ ; xác định rõ tiến độ hoàn thành đối với các hạng mục còn lại, tiến độ hoàn thành công tác xây dựng, công tác lắp đặt thiết bị, công tác hoàn thiện.\nTrả lời: Các gói thầu có nguy cơ không hoàn thành đúng tiến độ được rà soát kỹ khối lượng còn lại của các gói thầu, đặc biệt tại các gói thầu có nguy cơ không hoàn thành đúng tiến độ (văn bản 220210, ngày 05/11/2026).",
+   "sec": 17.62
+  }
+ },
+ {
+  "id": "q023",
+  "rag": {
+   "chunks": [
+    13267,
+    13263,
+    13259
+   ],
+   "answer": "Trích: Tổng Công ty hàng không Việt Nam khẩn trương hoàn thành các thủ tục chuẩn bị đầu tư xây dựng các công trình đã được giao, bao gồm: Hangar số 2, ga hàng hoá số 2, ga hàng hoá chuyển phát nhanh và 04 kho hàng (từ số 5 đến số 8); đặc biệt tiến độ triển khai nhà ga hàng hóa số 2, nhà ga hàng hóa chuyển phát nhanh cần được ưu tiên triển khai đáp ứng nhu cầu các hãng hàng không, các doanh nghiệp logistics trong nước và quốc tế.\nTrả lời: Tổng Công ty hàng không Việt Nam phải hoàn thành thủ tục chuẩn bị đầu tư các công trình đã được giao, bao gồm: Hangar số 2, ga hàng hoá số 2, ga hàng hoá chuyển phát nhanh và 04 kho hàng (từ số 5 đến số 8); đặc biệt tiến độ triển khai nhà ga hàng hóa số 2, nhà ga hàng hóa chuyển phát nhanh cần được ưu tiên triển khai đáp ứng nhu cầu các hãng hàng không, các doanh nghiệp logistics trong nước và quốc tế (văn bản 220210, ngày 05/11/2026).",
+   "sec": 41.97
+  }
+ },
+ {
+  "id": "q024",
+  "rag": {
+   "chunks": [
+    13260,
+    13253,
+    13261
+   ],
+   "answer": "Trích: Các Bộ, ngành, địa phương và các cơ quan liên quan căn cứ chức năng, nhiệm vụ, thẩm quyền thực hiện nghiêm chỉ đạo của Lãnh đạo Chính phủ tại Thông báo số 516/TB-VPCP ngày 07 tháng 10 năm 2026, các văn bản số 8871/VPCP-CN ngày 28 tháng 8 năm 2026, số 9083/VPCP-CN ngày 07 tháng 9 năm 2026, số 10504/VPCP-CN ngày 14 tháng 10 năm 2026 và số 10768/VPCP-CN ngày 22 tháng 10 năm 2026; chịu trách nhiệm trước Chính phủ, Thủ tướng Chính phủ nếu để xảy ra chậm trễ trong quá trình thực hiện nhiệm vụ làm ảnh hưởng tới tiến độ triển khai, hoàn thành Dự án.\nTrích: Các Bộ: Công an, Xây dựng, Tài chính, Khoa học và Công nghệ nghiên cứu, hỗ trợ, xử lý đề xuất của ACV tại Công văn số 4085/TCTCHKVN-LT nêu trên theo thẩm quyền và quy định pháp luật.\nTrả lời: Hai công văn yêu cầu các Bộ, ngành, địa phương và các cơ quan liên quan thực hiện nghiêm chỉ đạo của Lãnh đạo Chính phủ tại Thông báo số 516/TB-VPCP ngày 07 tháng 10 năm 2026, các văn bản số 8871/VPCP-CN ngày 28 tháng 8 năm 2026, số 9083/VPCP-CN ngày 07 tháng 9 năm 2026, số 10504/VPCP-CN ngày 14 tháng 10 năm 2026 và số 10768/VPCP-CN ngày 22 tháng 10 năm 2026.",
+   "sec": 39.19
+  }
+ },
+ {
+  "id": "q025",
+  "rag": {
+   "chunks": [
+    13252,
+    13259,
+    13254
+   ],
+   "answer": "Trích: Công văn số 11272/VPCP-CN ngày 05/11/2026 của Văn phòng Chính phủ, người ký Nguyễn Danh Huy. Trích yếu: V/v đẩy nhanh tiến độ triển khai Dự án Cảng hàng không quốc tế Long Thành giai đoạn 1 Kính gửi: - Các Bộ: Công an, Xây dựng, Tài chính, Quốc phòng, Khoa học và Công nghệ; - Ủy ban nhân dân các thành phố: Hồ Chí Minh, Đồng Nai; - Tổng Công ty Cảng hàng không Việt Nam (ACV); - Tổng Công ty hàng không Việt Nam (VNA); - Tổng Công ty Đầu tư phát triển đường cao tốc Việt Nam (VEC).\nTrả lời: Các Bộ được gửi Công văn 11272/VPCP-CN về Long Thành là Công an, Xây dựng, Tài chính, Quốc phòng, Khoa học và Công nghệ; trong khi Công văn 11231/VPCP-CN không liệt kê các Bộ này.",
+   "sec": 38.49
+  }
+ },
+ {
+  "id": "q026",
+  "rag": {
+   "chunks": [
+    13259,
+    13260,
+    13261
+   ],
+   "answer": "Trích: Không tìm thấy trong văn bản.\nTrả lời: Không tìm thấy trong văn bản.",
+   "sec": 10.74
+  }
+ },
+ {
+  "id": "q027",
+  "rag": {
+   "chunks": [
+    13478,
+    13479,
+    13476
+   ],
+   "answer": "Trích: trước mắt tập trung hoàn thành tại Viện Pháp y Quân đội trước ngày 15 tháng 12 năm 2026.\nTrả lời: Hệ thống giám định ADN công nghệ mới trước mắt tập trung hoàn thành tại Viện Pháp y Quân đội trước ngày 15 tháng 12 năm 2026 (văn bản 220361).",
+   "sec": 21.61
+  }
+ },
+ {
+  "id": "q028",
+  "rag": {
+   "chunks": [
+    13475,
+    13477,
+    13481
+   ],
+   "answer": "Trích: ...đặc biệt đánh giá cao tinh thần trách nhiệm, sự đồng hành thiết thực của Tập đoàn Vingroup trong quá trình tài trợ, cải tạo hạ tầng phòng sạch và cung ứng trang thiết bị giám định ADN công nghệ mới.\nTrả lời: Tập đoàn Vingroup đã tài trợ phòng sạch và trang thiết bị giám định ADN công nghệ mới để xác định danh tính hài cốt liệt sĩ (văn bản số 5109/C09-TT3 ngày 21 tháng 11 năm 2026).",
+   "sec": 16.46
+  }
+ },
+ {
+  "id": "q029",
+  "rag": {
+   "chunks": [
+    13481,
+    13475,
+    13482
+   ],
+   "answer": "Trích: \"1. Ghi nhận, biểu dương sự vào cuộc tích cực, khẩn trương của các Bộ, cơ quan: Quốc phòng, Công an, Y tế, Viện Hàn lâm Khoa học và Công nghệ Việt Nam, 04 đơn vị giám định ADN và đặc biệt đánh giá cao tinh thần trách nhiệm, sự đồng hành thiết thực của Tập đoàn Vingroup trong quá trình tài trợ, cải tạo hạ tầng phòng sạch và cung ứng trang thiết bị giám định ADN công nghệ mới. Đến nay, tại 04 cơ sở\"\nTrả lời: Bốn đơn vị giám định ADN được đề cập trong văn bản là: Quốc phòng, Công an, Y tế, Viện Hàn lâm Khoa học và Công nghệ Việt Nam và 04 đơn vị giám định ADN.",
+   "sec": 32.02
+  }
+ },
+ {
+  "id": "q030",
+  "rag": {
+   "chunks": [
+    13475,
+    13482,
+    13481
+   ],
+   "answer": "Trích: \"Viện trưởng các Viện: Pháp y Quân đội (Bộ Quốc phòng), Khoa học hình sự (Bộ Công an), Pháp y Quốc gia (Bộ Y tế) và Sinh học (Viện Hàn lâm Khoa học và Công nghệ Việt Nam) trực tiếp chỉ đạo tổ chức thực hiện, kiểm điểm tiến độ hằng ngày và chịu trách nhiệ\"\nTrả lời: Văn bản không đề cập cụ thể Bộ Quốc phòng phải ban hành thông tư nào về giám định ADN hài cốt liệt sĩ và thời hạn hoàn thành.",
+   "sec": 16.2
+  }
+ },
+ {
+  "id": "q031",
+  "rag": {
+   "chunks": [
+    13481,
+    10683,
+    10686
+   ],
+   "answer": "Trích: b) Bộ Công an chỉ đạo Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06) phối hợp với Bộ Nội vụ, Viện Hàn lâm Khoa học và Công nghệ Việt Nam và các cơ sở giám định khẩn trương thiết lập cơ chế kết nối, chia sẻ, đồng bộ dữ liệu ADN; cung cấp đầy đủ dữ liệu ADN gốc và thông tin thân nhân liệt sĩ kèm 3 thông báo kết quả đối khớp cho các cơ sở giám định để trực tiếp đối chiếu, thẩm định chuyên môn và ban hành kết luận giám định cuối cùng; hoàn thành trong tháng 12 năm 2026.\nTrả lời: Bộ Công an giao Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06) phối hợp với Bộ Nội vụ, Viện Hàn lâm Khoa học và Công nghệ Việt Nam và các cơ sở giám định khẩn trương thiết lập cơ chế kết nối, chia sẻ, đồng bộ dữ liệu ADN; hoàn thành trong tháng 12 năm 2026 (Công văn số 12126/VPCP-KGVX ngày 24/11/2026).",
+   "sec": 41.52
+  }
+ },
+ {
+  "id": "q032",
+  "rag": {
+   "chunks": [
+    13477,
+    13475,
+    6441
+   ],
+   "answer": "Trích: \"Để hoàn thành mục tiêu, chỉ tiêu của “Chiến dịch 500 ngày đêm đẩy mạnh thực hiện tìm kiếm, quy tập và xác định danh tính hài cốt liệt sĩ” (Chiến dịch 500 ngày đêm), yêu cầu các Bộ, cơ quan, đơn vị liên quan tập trung nguồn lực, phối hợp chặt chẽ với Tập đoàn Vingroup sớm hoàn thiện đồng bộ 01 hệ thống hoàn 2 chỉnh tại từng cơ sở giám định gồm phòng sạch đạt chuẩn, hệ thống trang thiết bị giải trình tự gen thế hệ mới (NGS), phần mềm phân tích tin sinh học đến thiết bị, chip vi mảng (Microarray chip) để phục vụ phân tích mẫu ADN thân nhân và đối khớp dữ liệu ADN với mẫu hài cốt liệt sĩ.\"\nTrả lời: Chiến dịch 500 ngày đêm không quy định cụ thể chỉ tiêu xác định danh tính bao nhiêu hài cốt liệt sĩ.",
+   "sec": 21.09
+  }
+ },
+ {
+  "id": "q033",
+  "rag": {
+   "chunks": [
+    8240,
+    8232,
+    8227
+   ],
+   "answer": "Trích: STT Tên dự án Cơ quan trình Cơ quan chủ trì thẩm tra Cơ quan tham gia thẩm tra Tiến độ trình UBTVQH I Trình Quốc hội xem xét, thông qua tại Kỳ họp thứ 3, Quốc hội khóa XVI (dự kiến tháng 5/2027) 1. Luật Cấp, thoát nước Chính phủ Ủy ban Khoa học, Công nghệ và Môi trường của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội Tháng 02/2027 2. Luật Dân quân tự vệ (sửa đổi) Chính phủ Ủy ban Quốc phòng, An ninh và Đối ngoại của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội\nTrả lời: Chương trình lập pháp năm 2027 trình Quốc hội thông qua 2 dự án luật tại Kỳ họp thứ 3. (Nghị quyết số 20/2026/UBTVQH16 ngày 21/09/2026)",
+   "sec": 38.36
+  }
+ },
+ {
+  "id": "q034",
+  "rag": {
+   "chunks": [
+    8232,
+    8245,
+    11800
+   ],
+   "answer": "Trích: Luật sửa đổi, bổ sung một số điều của Luật Đê điều; g) Tổ chức kiểm tra việc thực hiện pháp luật về đê điều; giải quyết theo thẩm quyền khiếu nại, tố cáo, phản ánh, kiến nghị về đê điều tại địa phương theo quy định của pháp luật; h) Ngăn chặn các hành vi vi phạm pháp luật về đê điều; i) Xử lý hành vi vi phạm pháp luật về đê điều theo thẩm quyền, trường hợp vượt quá thẩm quyền phải báo cáo với cơ quan nhà nước có thẩm quyền để xử lý.\nTrả lời: Cơ quan chủ trì thẩm tra dự án Luật Đê điều (sửa đổi) là Chính phủ Ủy ban Quốc phòng, An ninh và Đối ngoại của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội.",
+   "sec": 20.65
+  }
+ },
+ {
+  "id": "q035",
+  "rag": {
+   "chunks": [
+    8231,
+    8242,
+    8232
+   ],
+   "answer": "Trích: Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Viện kiểm sát nhân dân Viện kiểm sát nhân dân tối cao Ủy ban Pháp luật và Tư pháp của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội Tháng 3/2027\nTrả lời: Dự án Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Viện kiểm sát nhân dân do Viện kiểm sát nhân dân tối cao trình.",
+   "sec": 25.74
+  }
+ },
+ {
+  "id": "q036",
+  "rag": {
+   "chunks": [
+    8232,
+    8240,
+    8231
+   ],
+   "answer": "Trích: Phụ lục Phân công cơ quan trình, cơ quan thẩm tra, dự kiến tiến độ trình các dự án luật, pháp lệnh, nghị quyết trong Chương trình lập pháp năm 2027 (Ban hành kèm theo Nghị quyết số: 20/2026/UBTVQH16 về Chương trình lập pháp năm 2027) STT Tên dự án Cơ quan trình Cơ quan chủ trì thẩm tra Cơ quan tham gia thẩm tra Tiến độ trình UBTVQH I Trình Quốc hội xem xét, thông qua tại Kỳ họp thứ 3, Quốc hội khóa XVI (dự kiến tháng 5/2027) 1. Luật Cấp, thoát nước Chính phủ Ủy ban Khoa học, Công nghệ và Môi trường của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội Tháng 02/2027 2. Luật Dân quân tự vệ (sửa đổi) Chính phủ Ủy ban Quốc phòng, An ninh và Đối ngoại của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội Thá\nTrả lời: Cơ quan chủ trì thẩm tra dự án Luật Cấp, thoát nước là Ủy ban Khoa học, Công nghệ và Môi trường của Quốc hội Hội đồng Dân tộc, các Ủy ban khác của Quốc hội.",
+   "sec": 28.5
+  }
+ },
+ {
+  "id": "q037",
+  "rag": {
+   "chunks": [
+    8226,
+    8227,
+    8238
+   ],
+   "answer": "Trích: 2. Về 04 dự án Luật chưa được đưa vào Chương trình lập pháp năm 20271 , giao các Bộ: Tài chính, Công an, Xây dựng theo chức năng, nhiệm vụ được giao nghiên cứu kỹ ý kiến kết luận của Ủy ban Thường vụ Quốc hội về từng dự án Luật, 1 Gồm: (1) Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp; (2) Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng; (3) Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV); (4) Dự án Luật Quản lý, phát triển đô thị.\nTrả lời: Chương trình lập pháp năm 2027 có 4 dự án Luật chưa được đưa vào, bao gồm: (1) Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập doanh nghiệp; (2) Dự án Luật Bảo vệ chủ quyền quốc gia trên không gian mạng; (3) Dự án Luật về Phát triển và quản lý thiết bị bay không người lái (UAV); và (4) Dự án Luật Quản lý, phát triển đô thị. (văn bản 219686)",
+   "sec": 42.87
+  }
+ },
+ {
+  "id": "q038",
+  "rag": {
+   "chunks": [
+    6088,
+    6086,
+    6091
+   ],
+   "answer": "Trích: Thứ nhất, đà tăng trưởng đang chậm lại và thấp hơn so với kịch bản của năm. Mặc dù GRDP Quý I tăng 9,40%, GRDP Quý II chỉ tăng 7,46%, dẫn đến GRDP 6 tháng đầu năm của Thành phố chỉ đạt 8,33% (thấp hơn 1,3 điểm % so với kịch bản là 9,62%).\nTrả lời: GRDP 6 tháng đầu năm của Thành phố chỉ đạt 8,33% (thấp hơn 1,3 điểm % so với kịch bản là 9,62%) (văn bản 218914, ngày 18/07/2026).",
+   "sec": 19.45
+  }
+ },
+ {
+  "id": "q039",
+  "rag": {
+   "chunks": [
+    6087,
+    6096,
+    6097
+   ],
+   "answer": "Trích: Trong 6 tháng Thành phố đã đón 4,3 triệu lượt khách, tăng 30% so với cùng kỳ; doanh thu du lịch đạt 10.300 tỷ đồng, tăng 56,2% so với cùng kỳ.\nTrả lời: Trong 6 tháng đầu năm 2026, Thành phố Huế đã đón 4,3 triệu lượt khách và thu được 10.300 tỷ đồng từ du lịch (theo văn bản 218914, ngày 18/07/2026).",
+   "sec": 27.85
+  }
+ },
+ {
+  "id": "q040",
+  "rag": {
+   "chunks": [
+    6088,
+    6086,
+    6089
+   ],
+   "answer": "Trích: Thứ ba, còn 4 điểm nghẽn cần tập trung xử lý: (i) giải ngân vốn đầu tư công mới đạt 30,3% kế hoạch; (ii) các dự án công nghiệp động lực chậm tiến độ; sản xuất điện giảm 21,1%; tỷ lệ lấp đầy Khu kinh tế, Khu Công nghiệp còn thấp; (iii) hạ tầng phục vụ du lịch chưa được đầu tư đồng bộ; (iv) hoạt động sản xuất kinh doanh của người dân, doanh nghiệp tiềm ẩn nhiều rủi ro về giá nguyên vật liệu, nhân công, giải phóng mặt bằng, tiếp cận tín dụng.\nTrả lời: Bốn điểm nghẽn cần tập trung xử lý là: (i) giải ngân vốn đầu tư công mới đạt 30,3% kế hoạch; (ii) các dự án công nghiệp động lực chậm tiến độ, sản xuất điện giảm 21,1%; tỷ lệ lấp đầy Khu kinh tế, Khu Công nghiệp còn thấp; (iii) hạ tầng phục vụ du lịch chưa được đầu tư đồng bộ; (iv) hoạt động sản xuất kinh doanh của người dân, doanh nghiệp tiềm ẩn nhiều rủi ro về giá nguyên vật liệu, nhân công, giải phóng mặt bằng, tiếp cận tín dụng. (Thông báo số 383/TB-VPCP ngày 18/07/2026 của Văn phòng Chính phủ)",
+   "sec": 28.35
+  }
+ },
+ {
+  "id": "q041",
+  "rag": {
+   "chunks": [
+    6098,
+    6089,
+    6091
+   ],
+   "answer": "Trích: khởi công Khu công nghiệp VSIP trong tháng 9 năm 2026.\nTrả lời: Thành phố Huế phải khởi công Khu công nghiệp VSIP trong tháng 9 năm 2026 (văn bản 218914).",
+   "sec": 19.09
+  }
+ },
+ {
+  "id": "q042",
+  "rag": {
+   "chunks": [
+    6100,
+    6085,
+    6101
+   ],
+   "answer": "Trích: Hoàn thành xây dựng 2 Trường Phổ thông nội trú trên địa bàn trước ngày 30 tháng 8 năm 2026, đồng thời bố trí nguồn lực tương xứng để duy trì, vận hành sau này.\nTrả lời: Thành phố Huế phải hoàn thành xây dựng các trường phổ thông nội trú trước ngày 30 tháng 8 năm 2026 (văn bản 218914).",
+   "sec": 14.95
+  }
+ },
+ {
+  "id": "q043",
+  "rag": {
+   "chunks": [
+    6107,
+    13107,
+    6108
+   ],
+   "answer": "Trích: (1) Về đề nghị tiếp nhận, quản lý Vườn Quốc gia Bạch Mã: Bộ Nông nghiệp và Môi trường nghiên cứu, xử lý kiến nghị của Thành phố theo chỉ đạo của Lãnh đạo Chính phủ tại Công văn số 6921/VPCP-NN ngày 16 tháng 7 năm 2026, thống nhất với Ủy ban nhân dân thành phố Huế và thành phố Đà Nẵng, các cơ quan liên quan phương án xử lý, báo cáo cấp có thẩm quyền\nTrả lời: Bộ Nông nghiệp và Môi trường nghiên cứu, xử lý kiến nghị của Thành phố theo chỉ đạo của Lãnh đạo Chính phủ tại Công văn số 6921/VPCP-NN ngày 16 tháng 7 năm 2026, thống nhất với Ủy ban nhân dân thành phố Huế và thành phố Đà Nẵng, các cơ quan liên quan phương án xử lý, báo cáo cấp có thẩm quyền.",
+   "sec": 36.51
+  }
+ },
+ {
+  "id": "q044",
+  "rag": {
+   "chunks": [
+    6096,
+    6097,
+    6087
+   ],
+   "answer": "Trích: (i) tranh thủ mùa cao điểm hè và chuỗi sự kiện Festival Huế 2026, phấn đấu cả năm đón 7,3 đến 7,5 triệu lượt khách, doanh thu 20.000 tỷ đồng;\nTrả lời: Huế phải phấn đấu cả năm đón 7,3 đến 7,5 triệu lượt khách cả năm 2026 theo kết luận của Phó Thủ tướng Chính phủ Lê Tiến Châu tại buổi làm việc với Lãnh đạo thành phố Huế (Thông báo số 383/TB-VPCP ngày 18/07/2026).",
+   "sec": 18.03
+  }
+ },
+ {
+  "id": "q045",
+  "rag": {
+   "chunks": [
+    6100,
+    6088,
+    6108
+   ],
+   "answer": "Trích: khẩn trương xử lý, sắp xếp 542 cơ sở nhà, đất dôi dư theo đúng kế hoạch, không để thất thoát, lãng phí và giải phóng nguồn lực.\nTrả lời: Thành phố Huế phải khẩn trương xử lý, sắp xếp 542 cơ sở nhà, đất dôi dư theo đúng kế hoạch (văn bản 218914, ngày 18/07/2026).",
+   "sec": 24.83
+  }
+ },
+ {
+  "id": "q046",
+  "rag": {
+   "chunks": [
+    6100,
+    6085,
+    13129
+   ],
+   "answer": "Trích: Hoàn thành xây dựng 2 Trường Phổ thông nội trú trên địa bàn trước ngày 30 tháng 8 năm 2026, đồng thời bố trí nguồn lực tương xứng để duy trì, vận hành sau này.\nTrả lời: Văn bản không đề cập đến kinh phí xây dựng 2 trường phổ thông nội trú ở Huế là bao nhiêu.",
+   "sec": 13.78
+  }
+ },
+ {
+  "id": "q047",
+  "rag": {
+   "chunks": [
+    6341,
+    6342,
+    6343
+   ],
+   "answer": "Trích: Về việc quy định mức hỗ trợ tối đa 300% mức lương theo hệ số lương hiện hưởng (không bao gồm phụ cấp) cho người trực tiếp tham gia giải quyết vụ việc tranh chấp đầu tư quốc tế tại Cơ quan đại diện pháp lý và Cơ quan chủ trì đối với thời gian tham gia trực tiếp giải quyết vụ việc tranh chấp đầu tư quốc tế:\nTrả lời: Người trực tiếp tham gia giải quyết vụ việc tranh chấp đầu tư quốc tế tại Cơ quan đại diện pháp lý và Cơ quan chủ trì được hỗ trợ tối đa 300% mức lương theo hệ số lương hiện hưởng (không bao gồm phụ cấp) (văn bản 551/BC-BTP ngày 15 tháng 7 năm 2026).",
+   "sec": 33.31
+  }
+ },
+ {
+  "id": "q048",
+  "rag": {
+   "chunks": [
+    6340,
+    6344,
+    6341
+   ],
+   "answer": "Trích: \"Bộ Tư pháp khẩn trương phối hợp chặt chẽ với Bộ Tài chính, Văn phòng Chính phủ rà soát kỹ thuật, hoàn thiện dự thảo Nghị định; trình Thủ tướng Chính phủ trước ngày 03 tháng 8 năm 2026 để ký ban hành.\"\nTrả lời: Bộ Tư pháp phải trình Thủ tướng Chính phủ trước ngày 03 tháng 8 năm 2026 để ký ban hành (văn bản 219053, ngày 30/07/2026).",
+   "sec": 18.29
+  }
+ },
+ {
+  "id": "q049",
+  "rag": {
+   "chunks": [
+    6340,
+    6343,
+    6341
+   ],
+   "answer": "Trích: c) Tiếp thu ý kiến của Bộ Tài chính: (i) Bỏ điểm c và điểm d khoản 2 Điều 24 dự thảo Nghị định về việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí ngân sách nhà nước cho công tác phòng ngừa, giải quyết tranh chấp đầu tư quốc tế;\nTrả lời: Bộ Tài chính được tiếp thu bằng việc bỏ điểm c và điểm d khoản 2 Điều 24 dự thảo Nghị định về việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí ngân sách nhà nước cho công tác phòng ngừa, giải quyết tranh chấp đầu tư quốc tế (văn bản 219053, ngày 30/07/2026).",
+   "sec": 33.05
+  }
+ },
+ {
+  "id": "q050",
+  "rag": {
+   "chunks": [
+    8230,
+    8234,
+    6339
+   ],
+   "answer": "Trích: Nghị quyết số 20/2026/UBTVQH16 ngày 21/09/2026 của ỦY BAN THƯỜNG VỤ QUỐC HỘI, người ký Trần Thanh Mẫn. Trích yếu: Chương trình lập pháp năm 2027\nTrả lời: Nghị quyết số 20/2026/UBTVQH16 nói về Chương trình lập pháp năm 2027.",
+   "sec": 17.65
+  }
+ },
+ {
+  "id": "q051",
+  "rag": {
+   "chunks": [
+    6565,
+    6564,
+    6566
+   ],
+   "answer": "Trích: tại Kết luận số 18-KL/TW ngày 04 tháng 4 năm 2026, Ban chấp hành Trung ương Đảng xác định “đến năm 2030 đưa vào sử dụng trên 5.000km đường bộ cao tốc”\nTrả lời: Kết luận số 18-KL/TW đặt mục tiêu đưa vào sử dụng trên 5.000km đường bộ cao tốc đến năm 2030.",
+   "sec": 25.72
+  }
+ },
+ {
+  "id": "q052",
+  "rag": {
+   "chunks": [
+    6565,
+    6566,
+    6568
+   ],
+   "answer": "Trích: Các nội dung khác - Bộ Xây dựng chủ trì, phối hợp với các địa phương liên quan nghiên cứu, tổ chức Hội nghị xúc tiến đầu tư nhằm giới thiệu, kêu gọi các nhà đầu tư trong nước và quốc tế tham gia đầu tư các dự án đường bộ cao tốc theo các phương thức đầu tư phù hợp, góp phần huy động tối đa nguồn lực xã hội để thực hiện mục tiêu phát triển kết cấu hạ tầng giao thông đồng bộ, hiện đại; thời gian tổ chức vào đầu tháng 10 năm 2026.\nTrả lời: Hội nghị xúc tiến đầu tư các dự án đường bộ cao tốc được tổ chức vào đầu tháng 10 năm 2026 (văn bản 219167, ngày 12/08/2026).",
+   "sec": 20.49
+  }
+ },
+ {
+  "id": "q053",
+  "rag": {
+   "chunks": [
+    6566,
+    6567,
+    6565
+   ],
+   "answer": "Trích: \"Đối với các tuyến cao tốc có quy mô 4 làn xe: Bộ Xây dựng, các địa phương là cơ quan chủ quản dự án chủ trì, phối hợp với các bộ, cơ quan liên quan căn cứ nhu cầu vận tải, nghiên cứu phương án đầu tư mở rộng, nâng cấp một số đoạn tuyến bảo đảm quy chuẩn, quy hoạch để quyết định theo thẩm quyền hoặc báo cáo cấp có thẩm quyền quyết định đầu tư nếu huy động được nguồn vốn tư nhân; không bố trí toàn bộ vốn đầu tư công cho các dự án có khả năng huy động được nguồn vốn tư nhân.\"\nTrả lời: Việc bố trí vốn đầu tư công cho các tuyến cao tốc quy mô 4 làn xe không bố trí toàn bộ vốn đầu tư công cho các dự án có khả năng huy động được nguồn vốn tư nhân. (Thông báo số 422/TB-VPCP ngày 12/08/2026)",
+   "sec": 36.51
+  }
+ },
+ {
+  "id": "q054",
+  "rag": {
+   "chunks": [
+    6468,
+    6569,
+    6467
+   ],
+   "answer": "Trích: Ngoại giao và các cơ quan liên quan đẩy mạnh đàm phán với các cơ quan có thẩm quyền của Trung Quốc thúc đẩy việc thu xếp nguồn vốn vay với lãi suất ưu đãi để triển khai Dự án tuyến đường sắt Lào Cai - Hà Nội - Hải Phòng bảo đảm tiến độ, hiệu quả, phù hợp quy định pháp luật.\nTrả lời: Bộ Xây dựng và các cơ quan, đơn vị liên quan được thông báo về việc đàm phán với các cơ quan có thẩm quyền của Trung Quốc thúc đẩy việc thu xếp nguồn vốn vay với lãi suất ưu đãi để triển khai Dự án tuyến đường sắt Lào Cai - Hà Nội - Hải Phòng (Thông báo số 422/TB-VPCP ngày 12/08/2026 của Văn phòng Chính phủ).",
+   "sec": 19.08
+  }
+ },
+ {
+  "id": "q055",
+  "rag": {
+   "chunks": [
+    6565,
+    6092,
+    6100
+   ],
+   "answer": "Trích: Kết luận số 18-KL/TW ngày 02 tháng 4 năm 2026 Hội nghị Trung ương 2.\nTrả lời: Kết luận số 18-KL/TW của Ban Chấp hành Trung ương được ban hành ngày 02 tháng 4 năm 2026.",
+   "sec": 21.24
+  }
+ },
+ {
+  "id": "q056",
+  "rag": {
+   "chunks": [
+    6578,
+    6577,
+    6579
+   ],
+   "answer": "Trích: Quyết định số 1658/QĐ-TTg ngày 26/08/2026 của Thủ tướng Chính phủ, người ký Lê Minh Hưng. Trích yếu: Về việc giải thể Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo. Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày ký ban hành.\nTrả lời: Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo bị giải thể theo Quyết định số 1658/QĐ-TTg ngày 26/08/2026 và có hiệu lực thi hành kể từ ngày ký ban hành.",
+   "sec": 19.25
+  }
+ },
+ {
+  "id": "q057",
+  "rag": {
+   "chunks": [
+    6578,
+    6577,
+    6579
+   ],
+   "answer": "Trích: Quyết định số 1658/QĐ-TTg ngày 26/08/2026 của Thủ tướng Chính phủ, người ký Lê Minh Hưng. Trích yếu: Về việc giải thể Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo\nTrả lời: Bộ trưởng Bộ Khoa học và Công nghệ ký quyết định giải thể Hội đồng Quốc gia về Khoa học, Công nghệ và Đổi mới sáng tạo ngày 26/08/2026 theo Quyết định số 1658/QĐ-TTg.",
+   "sec": 28.78
+  }
+ },
+ {
+  "id": "q058",
+  "rag": {
+   "chunks": [
+    13106,
+    13105,
+    13107
+   ],
+   "answer": "Trích: Về việc chuyển giao Vườn quốc gia Cát Tiên - đơn vị sự nghiệp công lập thuộc Cục Lâm nghiệp và Kiểm lâm, Bộ Nông nghiệp và Môi trường về Ủy ban nhân dân thành phố Đồng Nai quản lý.\nTrả lời: Vườn quốc gia Cát Tiên được chuyển giao từ Cục Lâm nghiệp và Kiểm lâm, Bộ Nông nghiệp và Môi trường về Ủy ban nhân dân thành phố Đồng Nai quản lý (Quyết định số 2058/QĐ-TTg ngày 27/10/2026).",
+   "sec": 17.96
+  }
+ },
+ {
+  "id": "q059",
+  "rag": {
+   "chunks": [
+    13107,
+    13108,
+    13106
+   ],
+   "answer": "Trích: Giao Ủy ban nhân dân thành phố Đồng Nai a) Tổ chức tiếp nhận nguyên trạng Vườn quốc gia Cát Tiên và thực hiện quản lý theo đúng quy định. b) Chủ trì, phối hợp với Ủy ban nhân dân tỉnh Lâm Đồng quản lý thống nhất toàn bộ diện tích, ranh giới Vườn quốc gia Cát Tiên, bao gồm phần diện tích thuộc địa giới hành chính tỉnh Lâm Đồng, bảo đảm tuân thủ quy định của pháp luật về lâm nghiệp, đất đai, tài nguyên, tài sản công, đầu tư, ngân sách nhà nước và pháp luật khác có liên quan trong thời gian chưa có quyết định của cấp có thẩm quyền về điều chỉnh địa giới hành chính giữa thành phố Đồng Nai và tỉnh Lâm Đồng.\nTrả lời: Ủy ban nhân dân thành phố Đồng Nai và Ủy ban nhân dân tỉnh Lâm Đồng quản lý thống nhất toàn bộ diện tích, ranh giới Vườn quốc gia Cát Tiên, bao gồm phần diện tích thuộc địa giới hành chính tỉnh Lâm Đồng, trong thời gian chưa có quyết định của cấp có thẩm quyền về điều chỉnh địa giới hành chính giữa thành phố Đồng Nai và tỉnh Lâm Đồng (Quyết định số 2058/QĐ-TTg ngày 27/10/2026).",
+   "sec": 44.11
+  }
+ },
+ {
+  "id": "q060",
+  "rag": {
+   "chunks": [
+    13107,
+    13106,
+    13109
+   ],
+   "answer": "Trích: Không tìm thấy trong văn bản.\nTrả lời: Không tìm thấy trong văn bản.",
+   "sec": 9.79
+  }
+ },
+ {
+  "id": "q061",
+  "rag": {
+   "chunks": [
+    13107,
+    13106,
+    13105
+   ],
+   "answer": "Trích: Quyết định số 2058/QĐ-TTg ngày 27/10/2026 của Thủ tướng Chính phủ, người ký Hồ Quốc Dũng. Trích yếu: Về việc chuyển giao Vườn quốc gia Cát Tiên - đơn vị sự nghiệp công lập thuộc Cục Lâm nghiệp và Kiểm lâm, Bộ Nông nghiệp và Môi trường về Ủy ban nhân dân thành phố Đồng Nai quản lý\nTrả lời: Vườn quốc gia Cát Tiên đã có quyết định chuyển giao về địa phương quản lý.",
+   "sec": 28.64
+  }
+ },
+ {
+  "id": "q062",
+  "rag": {
+   "chunks": [
+    217,
+    221,
+    218
+   ],
+   "answer": "Trích: Quyết định số 45/2026/QĐ-UBND ngày 14/04/2026 của UBND Tỉnh Ninh Bình, người ký Nguyễn Thanh Bình. Trích yếu: Bãi bỏ các quyết định của Ủy ban nhân dân tỉnh Ninh Bình.\nTrả lời: Văn bản không quy định rõ ngày có hiệu lực của quyết định bãi bỏ các quyết định về tổ chức Sở Tài chính.",
+   "sec": 14.76
+  }
+ },
+ {
+  "id": "q063",
+  "rag": {
+   "chunks": [
+    584,
+    217,
+    12725
+   ],
+   "answer": "Trích: UBND Tỉnh Ninh Bình ban hành Quyết định số 45/2026/QĐ-UBND ngày 14/04/2026 của UBND Tỉnh Ninh Bình, người ký Nguyễn Thanh Bình. Trích yếu: Bãi bỏ các quyết định của Ủy ban nhân dân tỉnh Ninh Bình\nTrả lời: UBND tỉnh Ninh Bình đã ban hành quyết định bãi bỏ các quyết định của Ủy ban nhân dân tỉnh Ninh Bình (theo Quyết định số 45/2026/QĐ-UBND).",
+   "sec": 29.46
+  }
+ },
+ {
+  "id": "q064",
+  "rag": {
+   "chunks": [
+    217,
+    218,
+    219
+   ],
+   "answer": "Trích: Quyết định số 45/2026/QĐ-UBND ngày 14/04/2026 của UBND Tỉnh Ninh Bình, người ký Nguyễn Thanh Bình. Trích yếu: Bãi bỏ các quyết định của Ủy ban nhân dân tỉnh Ninh Bình. Điều 1. Bãi bỏ toàn bộ các quyết định sau đây 1. Quyết định số 01/2025/QĐ-UBND ngày 01 tháng 7 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Sở Tài chính tỉnh Ninh. 2. Quyết định số 36/2025/QĐ-UBND ngày 04 tháng 8 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Xúc tiến đầu tư và Hỗ trợ phát triển doanh nghiệp trực thuộc Sở Tài chính tỉnh Ninh Bình. 3. Quyết định số 38/2025/QĐ-UBND ngày 04 tháng 8 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Tư vấn và Dịch vụ Tài chính công Ninh Bình trực thuộc Sở Tài chính tỉnh Ninh Bình. 4. Quyết định số 78/2025/QĐ-UBND ngày 19 tháng 8 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Ban Quản lý đầu tư, phát triển đô thị và quỹ đất khu vực 2. 5. Quyết định số 86/2025/QĐ-UBND ngày 29 tháng 8 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Khuyến công và Xúc tiến thương mại trực thuộc Sở Công Thương tỉnh Ninh Bình. 6. Quyết định số 97/2025/QĐ-UBND ngày 09 tháng 9 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Ban Quản lý đầu tư, phát triển đô thị và quỹ đất khu vực 1. 7. Quyết định số 138/2025/QĐ-UBND ngày 30 tháng 9 năm 2025 của Ủy ban nhân dân tỉnh Ninh Bình ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Ban Quản lý",
+   "sec": 50.0
+  }
+ },
+ {
+  "id": "q065",
+  "rag": {
+   "chunks": [
+    6351,
+    6355,
+    6350
+   ],
+   "answer": "Trích: Điều 1. Thông qua hồ sơ Đề án thành lập các phường thuộc tỉnh Bắc Ninh theo đề nghị của Bộ Nội vụ tại Tờ trình số 8182/TTr-BNV ngày 30 tháng 7 năm 2026. Bộ Nội vụ chủ trì, phối hợp với các bộ, cơ quan liên quan tiếp thu đầy đủ ý kiến của các Thành viên Chính phủ để hoàn thiện Tờ trình, Đề án, Dự thảo Nghị quyết của Ủy ban Thường vụ Quốc hội về thành lập các phường thuộc tỉnh Bắc Ninh theo quy định.\nTrích: Điều 1. Thông qua hồ sơ Đề án thành lập thành phố Bắc Ninh trực thuộc Trung ương theo đề nghị của Bộ Nội vụ tại Tờ trình số 8159/TTr-BNV ngày 30 tháng 7 năm 2026. Bộ Nội vụ chủ trì, phối hợp với các Bộ, cơ quan liên quan tiếp thu đầy đủ ý kiến của các Thành viên Chính phủ để hoàn thiện Tờ trình, Đề án, Dự thảo Nghị quyết của Quốc hội về thành lập thành phố Bắc Ninh trực thuộc Trung ương theo quy định.\nTrả lời: Hồ sơ thành lập các phường thuộc tỉnh Bắc Ninh và hồ sơ thành lập thành phố Bắc Ninh trực thuộc Trung ương được trình để Bộ Nội vụ chủ trì, phối hợp với các bộ, cơ quan liên quan tiếp thu đầy đủ ý kiến của các Thành viên Chính phủ để hoàn thiện Tờ trình, Đề án, Dự thảo Nghị quyết của Ủy ban Thường vụ Quốc hội và Quốc hội.",
+   "sec": 51.22
+  }
+ },
+ {
+  "id": "q066",
+  "rag": {
+   "chunks": [
+    6355,
+    6354,
+    6357
+   ],
+   "answer": "Trích: Theo đề nghị của Bộ trưởng Bộ Nội vụ tại Tờ trình số 8159/TTr-BNV ngày 30 tháng 7 năm 2026 về việc thành lập thành phố Bắc Ninh trực thuộc Trung ương;\nTrả lời: Tờ trình của Bộ Nội vụ về thành lập thành phố Bắc Ninh trực thuộc Trung ương có số hiệu là 8159/TTr-BNV và ngày 30 tháng 7 năm 2026.",
+   "sec": 14.87
+  }
+ },
+ {
+  "id": "q067",
+  "rag": {
+   "chunks": [
+    6353,
+    6351,
+    6350
+   ],
+   "answer": "Trích: Nghị quyết số 207/NQ-CP ngày 02/08/2026 của Chính phủ, người ký Phạm Thị Thanh Trà.\nTrả lời: Phạm Thị Thanh Trà (219066)",
+   "sec": 17.87
+  }
+ },
+ {
+  "id": "q068",
+  "rag": {
+   "chunks": [
+    13312,
+    13313,
+    13315
+   ],
+   "answer": "Trích: Theo thông tin của Cục Cảnh sát giao thông Bộ Công an, vào lúc 23 giờ 15 phút ngày 12 tháng 11 năm 2026 đã xảy ra vụ tai nạn giao thông đặc biệt nghiêm trọng tại Km39+800 ĐT.785, thuộc địa bàn ấp Hội Thạnh, xã Tân Hội, tỉnh Tây Ninh do xe mô tô mang biển kiểm soát 70K1-530.11 va chạm với xe mô tô mang biển kiểm soát 70K1-690.77, hậu quả làm chết 03 người, 02 phương tiện hư hỏng nặng. Nguyên nhân ban đầu là do lái xe mô tô biển kiểm soát 70K1-530.11 đi không đúng phần đường, không làm chủ tốc độ theo\nTrả lời: Vụ tai nạn làm chết 03 người, nguyên nhân ban đầu là do lái xe mô tô biển kiểm soát 70K1-530.11 đi không đúng phần đường, không làm chủ tốc độ theo. (văn bản 220271, ngày 13/11/2026)",
+   "sec": 26.11
+  }
+ },
+ {
+  "id": "q069",
+  "rag": {
+   "chunks": [
+    13315,
+    13453,
+    13314
+   ],
+   "answer": "Trích: Khẩn trương trình Thủ tướng Chính phủ về bảo đảm trật tự, an toàn giao thông trong dịp nghỉ Tết Dương lịch 2027, Tết Nguyên đán Đinh Mùi và Lễ hội Xuân, trình Thủ tướng Chính phủ trước ngày 30 tháng 11 năm 2026.\nTrả lời: Bộ Công an phải trình dự thảo Công điện bảo đảm trật tự an toàn giao thông dịp Tết Dương lịch 2027 và Tết Nguyên đán Đinh Mùi trước ngày 30 tháng 11 năm 2026 theo văn bản 220271.",
+   "sec": 27.6
+  }
+ },
+ {
+  "id": "q070",
+  "rag": {
+   "chunks": [
+    13312,
+    13316,
+    13315
+   ],
+   "answer": "Trích: Theo thông tin của Cục Cảnh sát giao thông Bộ Công an, vào lúc 23 giờ 15 phút ngày 12 tháng 11 năm 2026 đã xảy ra vụ tai nạn giao thông đặc biệt nghiêm trọng tại Km39+800 ĐT.785, thuộc địa bàn ấp Hội Thạnh, xã Tân Hội, tỉnh Tây Ninh do xe mô tô mang biển kiểm soát 70K1-530.11 va chạm với xe mô tô mang biển kiểm soát 70K1-690.77, hậu quả làm chết 03 người, 02 phương tiện hư hỏng nặng.\nTrả lời: Vụ tai nạn xảy ra tại Km39+800 ĐT.785, thuộc địa bàn ấp Hội Thạnh, xã Tân Hội, tỉnh Tây Ninh. (văn bản 220271)",
+   "sec": 21.63
+  }
+ },
+ {
+  "id": "q071",
+  "rag": {
+   "chunks": [
+    13312,
+    13314,
+    13313
+   ],
+   "answer": "Trích: Theo thông tin của Cục Cảnh sát giao thông Bộ Công an, vào lúc 23 giờ 15 phút ngày 12 tháng 11 năm 2026 đã xảy ra vụ tai nạn giao thông đặc biệt nghiêm trọng tại Km39+800 ĐT.785, thuộc địa bàn ấp Hội Thạnh, xã Tân Hội, tỉnh Tây Ninh do xe mô tô mang biển kiểm soát 70K1-530.11 va chạm với xe mô tô mang biển kiểm soát 70K1-690.77, hậu quả làm chết 03 người, 02 phương tiện hư hỏng nặng.\nTrả lời: Văn bản không cung cấp tên của các nạn nhân tử vong trong vụ tai nạn.",
+   "sec": 32.16
+  }
+ },
+ {
+  "id": "q072",
+  "rag": {
+   "chunks": [
+    6141,
+    6143,
+    6142
+   ],
+   "answer": "Trích: GRDP 6 tháng đầu năm 2026 tăng 6,6%; tốc độ tăng trưởng khu vực nông nghiệp và công nghiệp - xây dựng của Quý II cao hơn Quý I; thu ngân sách nhà nước tăng 15,8% so với cùng kỳ; thu hút được một số dự án công nghiệp có quy mô lớn, ứng dụng công nghệ, dây chuyền sản xuất hiện đại; kim ngạch xuất khẩu thủy sản đạt hơn 1,1 tỷ USD; công tác cải cách hành chính, chuyển đổi số trong tổ chức, vận hành mộ máy chính quyền địa phương 02 cấp được chú trọng thực hiện, cơ bản đảm bảo ổn định, thông suốt; quốc phòng, an ninh, chủ quyền biên giới, biển, đảo được giữ vững; trật tự an toàn xã hội được đảm bảo.\nTrả lời: GRDP 6 tháng đầu năm 2026 của tỉnh Cà Mau tăng 6,6% và xếp thứ 32/34 tỉnh, thành phố cả nước.",
+   "sec": 22.84
+  }
+ },
+ {
+  "id": "q073",
+  "rag": {
+   "chunks": [
+    6141,
+    6142,
+    6143
+   ],
+   "answer": "Trích: kim ngạch xuất khẩu thủy sản đạt hơn 1,1 tỷ USD;\nTrả lời: Kim ngạch xuất khẩu thủy sản của Cà Mau 6 tháng đầu năm 2026 đạt hơn 1,1 tỷ USD (văn bản 218932, ngày 20/07/2026).",
+   "sec": 21.63
+  }
+ },
+ {
+  "id": "q074",
+  "rag": {
+   "chunks": [
+    6152,
+    6151,
+    6146
+   ],
+   "answer": "Trích: Giao Bộ Quốc phòng chủ trì, phối hợp với Bộ Tài chính, Ủy ban nhân dân tỉnh Cà Mau và các cơ quan liên quan nghiên cứu, đề xuất phương án đầu tư đồng bộ cụm đảo Hòn Khoai và các công trình kết nối, hạ tầng thiết yếu có liên quan theo hướng lưỡng dụng, tạo điều kiện để Cà M\nTrả lời: Bộ Quốc phòng được giao đề xuất phương án đầu tư cụm đảo Hòn Khoai và các công trình kết nối, hạ tầng thiết yếu có liên quan, báo cáo cấp có thẩm quyền theo quy định của pháp luật hiện hành (không nêu rõ thời hạn cụ thể trong đoạn trích).",
+   "sec": 18.15
+  }
+ },
+ {
+  "id": "q075",
+  "rag": {
+   "chunks": [
+    6154,
+    6155,
+    6153
+   ],
+   "answer": "Trích: Giao các Bộ: Ngoại giao, Văn hóa, Thể thao và Du lịch, Khoa học và Công nghệ, Giáo dục và Đào tạo, Y tế, Thanh tra Chính phủ khẩn trương ban hành Khung Kiến trúc dữ liệu, Khung quản trị, quản lý dữ liệu của ngành trước ngày 31 tháng 7 năm 2026 theo đúng ý kiến chỉ đạo của Thủ tướng Chính phủ tại Thông báo số 353/TB-VPCP ngày 06 tháng 7 năm 2026 của Văn phòng Chính phủ.\nTrả lời: Các Bộ Ngoại giao, Văn hóa, Thể thao và Du lịch, Khoa học và Công nghệ, Giáo dục và Đào tạo, Y tế, Thanh tra Chính phủ phải khẩn trương ban hành Khung Kiến trúc dữ liệu, Khung quản trị, quản lý dữ liệu của ngành trước ngày 31 tháng 7 năm 2026 theo đúng ý kiến chỉ đạo của Thủ tướng Chính phủ tại Thông báo số 353/TB-VPCP ngày 06 tháng 7 năm 2026 của Văn phòng Chính phủ.",
+   "sec": 41.65
+  }
+ },
+ {
+  "id": "q076",
+  "rag": {
+   "chunks": [
+    6151,
+    1086,
+    1138
+   ],
+   "answer": "Trích: trường hợp khẩn cấp, cấp bách phải thực hiện ngay và vượt 4 quá khả năng của địa phương, giao Ủy ban nhân dân tỉnh Cà Mau rà soát, lập danh mục theo thứ tự ưu tiên và đề xuất cụ thể nguồn vốn, gửi Bộ Tài chính để tổng hợp, báo cáo cấp có thẩm quyền theo quy định.\nTrả lời: Trường hợp khẩn cấp, cấp bách phải thực hiện ngay và vượt 4 quá khả năng của địa phương, giao Ủy ban nhân dân tỉnh Cà Mau rà soát, lập danh mục theo thứ tự ưu tiên và đề xuất cụ thể nguồn vốn, gửi Bộ Tài chính để tổng hợp, báo cáo cấp có thẩm quyền theo quy định (Thông báo số 386/TB-VPCP ngày 20/07/2026).",
+   "sec": 19.73
+  }
+ },
+ {
+  "id": "q077",
+  "rag": {
+   "chunks": [
+    6140,
+    6153,
+    6085
+   ],
+   "answer": "Trích: Thông báo số 386/TB-VPCP ngày 20/07/2026 của Văn phòng Chính phủ, người ký Đôn Tuấn Phong. Trích yếu: Kết luận của Phó Thủ tướng Chính phủ Hồ Quốc Dũng tại buổi làm việc với lãnh đạo tỉnh Cà Mau về việc thực hiện mục tiêu tăng trưởng năm 2026. Trước đó tại địa phương, Phó Thủ tướng đã khảo sát Dự án Kè chống sạt lở bờ sông Gành Hào và kiểm tra tình hình sạt lở tại cửa biển Gành Hào; thăm nhà máy chế biến thủy sản Minh Phú Khánh An; thăm, tặng quà Mẹ Việt Nam Anh hùng Nguyễn Kim Mai.\nTrả lời: Phó Thủ tướng đã khảo sát Dự án Kè chống sạt lở bờ sông Gành Hào và kiểm tra tình hình sạt lở tại cửa biển Gành Hào; thăm nhà máy chế biến thủy sản Minh Phú Khánh An; thăm, tặng quà Mẹ Việt Nam Anh hùng Nguyễn Kim Mai (văn bản 218932, ngày 20/07/2026).",
+   "sec": 41.21
+  }
+ },
+ {
+  "id": "q078",
+  "rag": {
+   "chunks": [
+    6147,
+    6153,
+    6146
+   ],
+   "answer": "Trích: quyết tâm giải ngân 100% kế hoạch vốn đầu tư công năm 2026, kiên quyết điều chuyển vốn từ các dự án chậm giải ngân sang các dự án có khả năng giải ngân tốt và có nhu cầu bổ sung vốn, đặc biệt là đẩy 3 nhanh tiến độ các dự án hạ tầng phòng, chống thiên tai, giao thông kết nối nội tỉnh và liên vùng\nTrả lời: Văn bản không đề cập đến số tiền cụ thể mà Tỉnh Cà Mau được giao vốn đầu tư công năm 2026.",
+   "sec": 16.55
+  }
+ },
+ {
+  "id": "q079",
+  "rag": {
+   "chunks": [
+    6141,
+    6088,
+    6086
+   ],
+   "answer": "Trích: [Đoạn 1, văn bản 218932: Thông báo số 386/TB-VPCP ngày 20/07/2026 của Văn phòng Chính phủ, người ký Đôn Tuấn Phong. Trích yếu: Kết luận của Phó Thủ tướng Chính phủ Hồ Quốc Dũng tại buổi làm việc với lãnh đạo tỉnh Cà Mau về việc thực hiện mục tiêu tăng trưởng năm 2026]GRDP 6 tháng đầu năm 2026 tăng 6,6%;\n\nTrích: [Đoạn 2, văn bản 218914: Thông báo số 383/TB-VPCP ngày 18/07/2026 của Văn phòng Chính phủ, người ký Nguyễn Văn Thắng. Trích yếu: Kết luận của Phó Thủ tướng Chính phủ Lê Tiến Châu tại buổi làm việc với Lãnh đạo thành phố Huế]GRDP 6 tháng đầu năm của Thành phố chỉ đạt 8,33% (thấp hơn 1,3 điểm % so với kịch bản là 9,62%).\n\nTrích: [Đoạn 3, văn bản 218914: Thông báo số 383/TB-VPCP ngày 18/07/2026 của Văn phòng Chính phủ, người ký Nguyễn Văn Thắng. Trích yếu: Kết luận của Phó Thủ tướng Chính phủ Lê Tiến Châu tại buổi làm việc với Lãnh đạo thành phố Huế]Trong 6 tháng đầu năm 2026, với sự nỗ lực, vào cuộc của cả hệ thống chính trị, người dân và doanh nghiệp, thành phố Huế đã đạt nhiều kết quả tích cực. Trong đó nổi bật 4 điểm sáng cụ thể sau: Thứ nhất, kinh tế có sự chuyển biến bước đầu, duy trì đà tăng trưởng khá, GRDP tăng 8,33% so với cùn\n\nTrả lời: Trong 6 tháng đầu năm 2026, GRDP của Cà Mau tăng 6,6%; GRDP của thành phố Huế tăng 8,33%, nên thành phố Huế tăng cao hơn.",
+   "sec": 65.98
+  }
+ },
+ {
+  "id": "q080",
+  "rag": {
+   "chunks": [
+    12624,
+    12636,
+    12621
+   ],
+   "answer": "Trích: Bộ Tài chính đã cùng các cơ quan hoàn thành khối lượng công việc rất lớn, hoàn thiện, trình Chính phủ ban hành Nghị định số 387/2026/NĐ-CP ngày 12 tháng 10 năm 2026 quy định nội dung, cơ chế, chính sách thực hiện Chương trình mục tiêu quốc gia, tích hợp hầu hết các nội dung cần quy định, hướng dẫn triển khai thực hiện, bảo đảm Chương trình có thể triển khai thực hiện được ngay, không cần phải chờ ban hành thêm văn bản hướng dẫn, trừ một số trường hợp đặc thù, giải quyết các phát sinh trong thực tiễn.\nTrả lời: Nghị định quy định nội dung, cơ chế, chính sách thực hiện Chương trình mục tiêu quốc gia là Nghị định số 387/2026/NĐ-CP ngày 12 tháng 10 năm 2026.",
+   "sec": 22.83
+  }
+ },
+ {
+  "id": "q081",
+  "rag": {
+   "chunks": [
+    12625,
+    12627,
+    12626
+   ],
+   "answer": "Trích: (1) Đây là Chương trình tích hợp có phạm vi rộng, nội dung liên quan đến nhiều ngành, lĩnh vực, có nhiều điểm mới về cơ chế quản lý, lồng ghép nguồn lực, phân cấp theo hướng tăng quyền chủ động của địa phương. (2) Ban Chỉ đạo, cơ quan tham mưu, bộ phận giúp việc ở địa phương chưa được kiện toàn, có nơi chưa thống nhất có thể ảnh hưởng đến công tác điều phối, phối hợp và tổ chức thực hiện Chương trình. (3) Năng lực tổ chức thực hiện ở cấp cơ sở chưa đồng đều; một bộ phận công chức cấp cơ sở mới tiếp cận nhiệm vụ, phải kiêm nhiệm nhiều việc trong khi yêu cầu điều phối, lồng ghép nguồn lực của Chương trình cao hơn. (4) Ứng dụng công nghệ thông tin, chuyển đổi số trong theo dõi, tổng hợp, báo cáo, giám sát Chương trình có mặt còn hạn chế, nhất là ở vùng sâu, vùng xa, vùng núi có thể sẽ gặp khó khăn trong cập nhật cơ sở dữ liệu, theo dõi, giám sát, đánh giá việc thực hiện Chương trình. (5) Khả năng cân đối nguồn vốn đối ứng, huy động nguồn lực xã hội, tín dụng chính sách, tín dụng thương mại của một số địa phương còn khó khăn.\nTrả lời: Năm nhóm vấn đề cần được các bộ, ngành, địa phương bám sát, xử lý, hướng dẫn kịp thời trong quá trình thực hiện là: (1) Chương trình tích hợp có phạm vi rộng, nội dung liên quan đến nhiều ngành, lĩnh vực, có nhiều điểm mới về cơ chế quản lý, lồng ghép nguồn lực, phân cấp theo hướng tăng quyền chủ động của địa phương; (2) Ban Chỉ đạo, cơ quan tham mưu, bộ phận giúp việc ở địa phương chưa được kiện toàn, có nơi chưa thống nhất có thể ảnh hưởng đến công tác điều phối, phối hợp và tổ chức thực hiện Chương trình; (3) Năng lực tổ chức thực hiện ở cấp cơ sở chưa đồng đều; một bộ phận công chức cấp cơ sở mới tiếp cận nhiệm vụ, phải kiêm nhiệm nhiều việc trong khi yêu cầu điều phối, lồng ghép nguồn lực của Chương trình cao hơn; (4) Ứng dụng công nghệ thông tin, chuyển đổi số trong theo dõi, tổng hợp, báo cáo, giám sát Chương trình có mặt còn hạn chế, nhất là ở vùng sâu, vùng xa, vùng núi có thể sẽ gặp khó khăn trong cập nhật cơ sở dữ liệu, theo dõi, giám sát, đánh giá việc thực hiện Chương trình; (5) Khả năng cân đối nguồn vốn đối ứng, huy động nguồn lực xã hội, tín dụng chính sách, tín dụng thương mại của một số địa phương còn khó khăn. (văn bản 220022, Thông báo số 530/TB-VPCP ngày 16/10/2026)",
+   "sec": 82.19
+  }
+ },
+ {
+  "id": "q082",
+  "rag": {
+   "chunks": [
+    12636,
+    12625,
+    12638
+   ],
+   "answer": "Trích: Khẩn trương kiện toàn Ban Chỉ đạo cấp tỉnh theo Quyết định số 1966/QĐ-TTg ngày 12 tháng 10 năm 2026 của Thủ tướng Chính phủ, hoàn thành trước ngày 25 tháng 10 năm 2026;\nTrả lời: UBND các tỉnh phải kiện toàn Ban Chỉ đạo cấp tỉnh về Chương trình mục tiêu quốc gia giai đoạn 2026-2035 trước ngày 25 tháng 10 năm 2026, theo Quyết định số 1966/QĐ-TTg ngày 12 tháng 10 năm 2026 của Thủ tướng Chính phủ.",
+   "sec": 19.54
+  }
+ },
+ {
+  "id": "q083",
+  "rag": {
+   "chunks": [
+    12632,
+    12631,
+    12622
+   ],
+   "answer": "Trích: - Thực hiện trách nhiệm cơ quan thường trực của Ban chỉ đạo, đồng thời chịu trách nhiệm bộ quản lý ngành đối với các mục tiêu, nhiệm vụ được giao, chủ động hướng dẫn, hỗ trợ địa phương tháo gỡ khó khăn, vướng mắc theo thẩm quyền; chủ trì, phối hợp với các cơ quan liên quan xây dựng phần mềm hỏi đáp, xử lý kịp thời các vướng mắc phát sinh trong triển khai thực hiện Chương trình; - Chủ trì, phối hợp với các bộ, cơ quan khẩn trương hoàn thiện, trình Trưởng Ban Chỉ đạo Trung ương ban hành Quy chế hoạt động, phân công nhiệm vụ các thành viên Ban Chỉ đạo, Chương trình công tác năm 2026, hoàn thành trước ngày 20 tháng 10 năm 2026;\nTrả lời: Bộ Nông nghiệp và Môi trường là cơ quan thường trực của Ban chỉ đạo, và phải hoàn thành Quy chế hoạt động trước ngày 20 tháng 10 năm 2026 theo văn bản 220022.",
+   "sec": 39.21
+  }
+ },
+ {
+  "id": "q084",
+  "rag": {
+   "chunks": [
+    12637,
+    12633,
+    12638
+   ],
+   "answer": "Trích: Chỉ đạo Sở Tài chính phân bổ, giao vốn đầu tư công từ ngân sách trung ương của Chương trình trực tiếp cho các sở, ngành có liên quan và cấp xã, bảo đảm kịp thời, cắt giảm trung gian, tránh kéo dài, phân tán nguồn lực, tham nhũng, tiêu cực, lãng phí; kiểm tra, giám sát chặt chẽ việc phân bổ, quản lý, sử dụng vốn đầu tư công thực hiện Chương trình theo quy định.\nTrả lời: Vốn đầu tư công từ ngân sách trung ương của Chương trình được phân bổ xuống địa phương theo cách trực tiếp cho các sở, ngành có liên quan và cấp xã, bảo đảm kịp thời, cắt giảm trung gian, tránh kéo dài, phân tán nguồn lực, tham nhũng, tiêu cực, lãng phí; kiểm tra, giám sát chặt chẽ việc phân bổ, quản lý, sử dụng vốn đầu tư công thực hiện Chương trình theo quy định (Đ-CP ngày 12 tháng 10 năm 2026).",
+   "sec": 23.05
+  }
+ },
+ {
+  "id": "q085",
+  "rag": {
+   "chunks": [
+    12621,
+    12622,
+    12623
+   ],
+   "answer": "Trích: \"Sau khi nghe báo cáo của Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Nông nghiệp và Môi trường, ý kiến phát biểu của một số địa phương, các Bộ trưởng, lãnh đạo một số Bộ, cơ quan là thành viên Ban Chỉ đạo Trung ương và ý kiến của Phó Thủ tướng Chính phủ Hồ Quốc Dũng, Thủ tướng Chính phủ kết luận như sau: 1. Đánh giá cao, biểu dương tinh thần làm việc nghiêm túc, khẩn trương, trách nhiệm của Bộ Tài chính, Bộ Nông nghiệp và Môi trường, Văn phòng Chính phủ và các bộ, ngành có liên quan đã kịp thời chuẩn bị chu đáo tài liệu để kịp triển khai Hội nghị. Đây là nỗ lực đáng ghi nhận, thể hiện tinh thần trách nhiệm cao, đổi mới cách nghĩ, cách làm, tập trung vào công tác tổ chức thực hiện.\"\nTrả lời: Phó Thủ tướng Chính phủ Hồ Quốc Dũng đã đánh giá cao, biểu dương tinh thần làm việc nghiêm túc, khẩn trương, trách nhiệm của Bộ Tài chính, Bộ Nông nghiệp và Môi trường, Văn phòng Chính phủ và các bộ, ngành có liên quan đã kịp thời chuẩn bị chu đáo tài liệu để kịp triển khai Hội nghị.",
+   "sec": 43.44
+  }
+ },
+ {
+  "id": "q086",
+  "rag": {
+   "chunks": [
+    12621,
+    12627,
+    12636
+   ],
+   "answer": "Trích: \"iến độ thực hiện, giải ngân nguồn vốn ngân sách trung ương của các mục tiêu quốc gia giai đoạn 2021-2025 được chuyển sang thực hiện năm 2026; - Xây dựng, ban hành kế hoạch thực hiện Chương trình giai đoạn 05 năm và hàng năm; cụ thể hóa mục tiêu, chỉ tiêu được giao; xác định rõ nhiệm vụ, dự án ưu tiên; phân cấp, phân công nhiệm vụ phù hợp với năng lực của cấp xã; bố trí nguồn lực và các điều kiện cần thiết để tổ chức thực hiện.\"\nTrả lời: Văn bản không đề cập đến tổng vốn ngân sách trung ương bố trí cho Chương trình mục tiêu quốc gia phát triển văn hóa - xã hội, nông thôn, dân tộc miền núi giai đoạn 2026-2035 là bao nhiêu.",
+   "sec": 21.71
+  }
+ },
+ {
+  "id": "q087",
+  "rag": {
+   "chunks": [
+    3,
+    2,
+    16
+   ],
+   "answer": "Trích: Quyết định số 118/2025/QĐ-UBND ngày 26/09/2025 của UBND Tỉnh Ninh Bình, người ký Phạm Quang Ngọc. Trích yếu: Ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Y tế Nam Trực thuộc Sở Y tế tỉnh Ninh Bình. Điều 2. Hiệu lực thi hành 1. Quyết định này có hiệu lực thi hành kể từ ngày 26 tháng 9 năm 2025. 2. Bãi bỏ Quyết định số 546/QĐ-UBND ngày 22 tháng 3 năm 2024 của Chủ tịch Ủy ban nhân dân tỉnh Nam Định về việc ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm\n\nTrả lời: Quyết định về chức năng, nhiệm vụ của Trung tâm Y tế Nam Trực có hiệu lực thi hành kể từ ngày 26 tháng 9 năm 2025 và bãi bỏ Quyết định số 546/QĐ-UBND ngày 22 tháng 3 năm 2024 của Chủ tịch Ủy ban nhân dân tỉnh Nam Định về việc ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm.",
+   "sec": 47.76
+  }
+ },
+ {
+  "id": "q088",
+  "rag": {
+   "chunks": [
+    3,
+    4,
+    2
+   ],
+   "answer": "Trích: Quyết định số 118/2025/QĐ-UBND ngày 26/09/2025 của UBND Tỉnh Ninh Bình, người ký Phạm Quang Ngọc. Trích yếu: Ban hành Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trung tâm Y tế Nam Trực thuộc Sở Y tế tỉnh Ninh Bình\nTrả lời: Không đúng. Trung tâm Y tế Nam Trực thuộc Sở Y tế tỉnh Ninh Bình theo Quyết định số 118/2025/QĐ-UBND ngày 26/09/2025 của UBND Tỉnh Ninh Bình.",
+   "sec": 17.55
+  }
+ },
+ {
+  "id": "q089",
+  "rag": {
+   "chunks": [
+    13302,
+    13298,
+    13299
+   ],
+   "answer": "Trích: \"Thời gian phản ứng trong trường hợp nhiễu có hại đối với đài sử dụng tần số cấp cứu, an toàn, tìm kiếm, cứu nạn hoặc phục vụ mục đích quốc phòng, an ninh; hệ thống thông tin liên lạc đặc biệt phục vụ cơ quan Đảng, Nhà nước; hệ thống phát thanh, truyền hình quốc gia là không quá 24 giờ. Các trường hợp khác là không quá 72 giờ.\" (Điều 15, văn bản 220236)\nTrả lời: Thời gian phản ứng đối với đài sử dụng tần số cấp cứu, an toàn, tìm kiếm, cứu nạn hoặc phục vụ mục đích quốc phòng, an ninh; hệ thống thông tin liên lạc đặc biệt phục vụ cơ quan Đảng, Nhà nước; hệ thống phát thanh, truyền hình quốc gia là không quá 24 giờ, còn các trường hợp khác là không quá 72 giờ (Điều 15, văn bản 220236).",
+   "sec": 37.39
+  }
+ },
+ {
+  "id": "q090",
+  "rag": {
+   "chunks": [
+    13310,
+    13298,
+    13304
+   ],
+   "answer": "Trích: Điều 20. Hiệu lực thi hành 1. Quyết định này có hiệu lực kể từ ngày 01 tháng 01 năm 2027. 2. Đối với các đề nghị xử lý nhiễu có hại đã được tiếp nhận trước ngày Quyết định này có hiệu lực thi hành nhưng chưa hoàn thành việc xử lý, việc phối hợp xử lý tiếp theo được thực hiện theo quy định tại Quyết định này. 11 3. Thông tư liên tịch số 10/2013/TTLT-BTTTT-BQP-BCA ngày 09 tháng 5 năm 2013 của Bộ trưởng Bộ Thông tin và Truyền thông, Bộ trưởng Bộ Quốc phòng và Bộ trưởng Bộ Công an hướng dẫn cơ chế phối hợp xử lý nhiễu có hại giữa các đài vô tuyến điện phục vụ mục đích quốc phòng, an ninh và mục đích kinh tế - xã hội hết hiệu lực kể từ ngày Quyết định này có hiệu lực thi hành.\nTrả lời: Quyết định 52/2026/QĐ-TTg có hiệu lực kể từ ngày 01 tháng 01 năm 2027 và thay thế Thông tư liên tịch số 10/2013/TTLT-BTTTT-BQP-BCA ngày 09 tháng 5 năm 2013.",
+   "sec": 29.32
+  }
+ },
+ {
+  "id": "q091",
+  "rag": {
+   "chunks": [
+    13295,
+    13294,
+    13301
+   ],
+   "answer": "Trích: \"1. Cơ quan đầu mối của các bộ có trách nhiệm tiếp nhận thông báo nhiễu có hại, chủ trì tổ chức kiểm soát, xác minh nguyên nhân gây nhiễu, nguồn gây nhiễu, cụ thể như sau: a) Cơ quan đầu mối của Bộ Khoa học và Công nghệ thực hiện đối với đài dân sự và đài vô tuyến điện sử dụng tần số để phát triển kinh tế kết hợp với nhiệm vụ quốc phòng, an ninh được cấp phép theo điểm d khoản 4 Điều 18 Luật Tần số vô tuyến điện; b) Cơ quan đầu mối của Bộ Quốc phòng thực hiện đối với đài quân sự; c) Cơ quan đầu mối của Bộ Công an thực hiện đối với đài an ninh.\"\nTrả lời: Cơ quan đầu mối của Bộ Khoa học và Công nghệ thực hiện đối với đài dân sự và đài vô tuyến điện sử dụng tần số để phát triển kinh tế kết hợp với nhiệm vụ quốc phòng, an ninh được cấp phép; Cơ quan đầu mối của Bộ Quốc phòng thực hiện đối với đài quân sự; Cơ quan đầu mối của Bộ Công an thực hiện đối với đài an ninh (Quyết định số 52/2026/QĐ-TTg, ngày 10/11/2026).",
+   "sec": 45.48
+  }
+ },
+ {
+  "id": "q092",
+  "rag": {
+   "chunks": [
+    13299,
+    13293,
+    13298
+   ],
+   "answer": "Trích: \"Trường hợp đài vô tuyến điện phục vụ mục đích quốc phòng, an ninh bị nhiễu có hại có dấu hiệu do đài vô tuyến điện từ quốc gia khác gây ra: a) Cơ quan đầu mối của Bộ Quốc phòng, Bộ Công an gửi đề nghị phối hợp xử lý nhiễu có hại đến cơ quan đầu mối của Bộ Khoa học và Công nghệ, kèm theo thông tin, tài liệu, dữ liệu kỹ thuật cần thiết về đài vô tuyến điện bị nhiễu, đặc điểm của nhiễu và thông tin về nguồn gây nhiễu (nếu có).\"\nTrả lời: Cơ quan đầu mối của Bộ Quốc phòng, Bộ Công an gửi đề nghị phối hợp xử lý nhiễu có hại đến cơ quan đầu mối của Bộ Khoa học và Công nghệ, kèm theo thông tin, tài liệu, dữ liệu kỹ thuật cần thiết về đài vô tuyến điện bị nhiễu, đặc điểm của nhiễu và thông tin về nguồn gây nhiễu (nếu có) (văn bản 220236, ngày 10/11/2026).",
+   "sec": 24.75
+  }
+ },
+ {
+  "id": "q093",
+  "rag": {
+   "chunks": [
+    13303,
+    13296,
+    13293
+   ],
+   "answer": "Trích: Trường hợp quá 40 ngày kể từ ngày cơ quan có thẩm quyền yêu cầu đơn vị, tổ chức, cá nhân sử dụng đài vô tuyến điện gây nhiễu có hại thực hiện các biện pháp khắc phục nhiễu theo quy định của pháp luật nhưng nhiễu có hại chưa được xử lý, khắc phục, cơ quan đầu mối chủ trì xử lý nhiễu có hại tập hợp 9 hồ sơ báo cáo Ủy ban Tần số vô tuyến điện xem xét, chỉ đạo phối hợp xử lý nhiễu có hại.\nTrả lời: Nhiễu có hại chưa được xử lý, khắc phục quá 40 ngày kể từ ngày cơ quan có thẩm quyền yêu cầu thì cơ quan đầu mối chủ trì xử lý nhiễu có hại tập hợp 9 hồ sơ báo cáo Ủy ban Tần số vô tuyến điện xem xét, chỉ đạo phối hợp xử lý nhiễu có hại. (Quyết định số 52/2026/QĐ-TTg ngày 10/11/2026)",
+   "sec": 39.46
+  }
+ },
+ {
+  "id": "q094",
+  "rag": {
+   "chunks": [
+    13304,
+    13281,
+    13305
+   ],
+   "answer": "Trích: Sự kiện của đất nước là sự kiện, hội nghị được tổ chức tại Việt Nam, có yêu cầu đặc biệt về bảo đảm an toàn thông tin vô tuyến điện, kiểm soát việc sử dụng thiết bị vô tuyến điện và xử lý kịp thời nhiễu có hại, bao gồm: sự kiện chính trị, đối ngoại cấp quốc gia; hội nghị quốc tế do lãnh đạo Đảng, Nhà nước chủ trì; hội nghị cấp thượng đỉnh hoặc hội nghị, sự kiện khác cần phối hợp kiểm\nTrả lời: Sự kiện của đất nước bao gồm: sự kiện chính trị, đối ngoại cấp quốc gia; hội nghị quốc tế do lãnh đạo Đảng, Nhà nước chủ trì; hội nghị cấp thượng đỉnh hoặc hội nghị, sự kiện khác cần phối hợp kiểm (Quyết định số 52/2026/QĐ-TTg).",
+   "sec": 20.66
+  }
+ },
+ {
+  "id": "q095",
+  "rag": {
+   "chunks": [
+    13298,
+    13299,
+    13297
+   ],
+   "answer": "Trích: Quyết định số 52/2026/QĐ-TTg ngày 10/11/2026 của Thủ tướng Chính phủ, người ký Hồ Quốc Dũng.\nTrả lời: Quyết định 52/2026/QĐ-TTg được ký ngày 10/11/2026.",
+   "sec": 23.55
+  }
+ },
+ {
+  "id": "q096",
+  "rag": {
+   "chunks": [
+    13293,
+    13281,
+    13307
+   ],
+   "answer": "Trích: \"Trong băng tần dùng chung hoặc băng tần chưa được phân bổ riêng, cơ quan đầu mối xử lý nhiễu có hại có trách nhiệm bảo vệ đài quân sự, đài an ninh sử dụng tần số đã được Bộ Khoa học và Công nghệ chấp thuận và đài dân sự đã được cấp phép.\"\nTrả lời: Không tìm thấy trong văn bản.",
+   "sec": 14.25
+  }
+ },
+ {
+  "id": "q097",
+  "rag": {
+   "chunks": [
+    13443,
+    8660,
+    13444
+   ],
+   "answer": "Trích: Chỉ thị số 40/CT-TTg ngày 21/11/2026 của Thủ tướng Chính phủ, người ký Phạm Gia Túc. Trích yếu: Về việc thực hiện các giải pháp kích cầu tiêu dùng, phát triển thị trường trong nước những tháng cuối năm 2026 và dịp Tết Nguyên đán 2027\nTrả lời: Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 10 tháng 2026 ước đạt 6.618,9 nghìn tỷ đồng, tăng 13,5% so với cùng kỳ năm 2025 (văn bản 220332, ngày 21/11/2026).",
+   "sec": 31.54
+  }
+ },
+ {
+  "id": "q098",
+  "rag": {
+   "chunks": [
+    13443,
+    13444,
+    13442
+   ],
+   "answer": "Trích: việc đẩy mạnh thực hiện các biện pháp hỗ trợ tăng trưởng kinh tế, tuy nhiên, với sự kiên định mục tiêu từ Trung ương đến địa phương, sự linh hoạt, thận trọng trong việc điều hành nền kinh tế nói chung và thị trường hàng hóa nói riêng, cùng với sự nỗ lực thực hiện các giải pháp phát triển của các ngành, GDP 9 tháng đầu năm đã tăng 9,01% so với cùng kỳ năm 2025. CPI bình quân 10 tháng đầu năm đã tăng 4,57% so với cùng kỳ năm 2025.\nTrả lời: GDP 9 tháng đầu năm đã tăng 9,01% so với cùng kỳ năm 2025 và CPI bình quân 10 tháng đầu năm đã tăng 4,57% so với cùng kỳ năm 2025 theo Chỉ thị số 40/CT-TTg ngày 21/11/2026.",
+   "sec": 22.79
+  }
+ },
+ {
+  "id": "q099",
+  "rag": {
+   "chunks": [
+    13447,
+    13448,
+    13455
+   ],
+   "answer": "Trích: Quyết định số 2069/QĐ-TTg ngày 29 tháng 10 năm 2026 của Thủ tướng Chính phủ phê duyệt Chương trình “Hàng Việt vì người Việt” giai đoạn 2026-2030.\nTrả lời: Chương trình “Hàng Việt vì người Việt” giai đoạn 2026-2030 được phê duyệt theo Quyết định số 2069/QĐ-TTg ngày 29 tháng 10 năm 2026 của Thủ tướng Chính phủ.",
+   "sec": 27.36
+  }
+ },
+ {
+  "id": "q100",
+  "rag": {
+   "chunks": [
+    13447,
+    13449,
+    13448
+   ],
+   "answer": "Trích: Khẩn trương xây dựng, ban hành các cơ chế, chính sách, hướng dẫn triển khai nhằm mở rộng không gian, đối tượng tiêu thụ hàng hóa từ những loại hình, lĩnh vực kinh doanh mới như phát triển hệ thống outlet, phát triển thị trường giao dịch hàng hóa phái sinh, khai thác sức mua từ kinh tế bạc, kinh tế ban đêm. (văn bản 220332)\nTrả lời: Bộ Công Thương được giao xây dựng cơ chế để mở rộng tiêu thụ hàng hóa từ những loại hình, lĩnh vực kinh doanh mới như phát triển hệ thống outlet, phát triển thị trường giao dịch hàng hóa phái sinh, khai thác sức mua từ kinh tế bạc, kinh tế ban đêm (văn bản 220332).",
+   "sec": 19.16
+  }
+ },
+ {
+  "id": "q101",
+  "rag": {
+   "chunks": [
+    13453,
+    13457,
+    13454
+   ],
+   "answer": "Trích: \"khuyến khích phát triển đa dạng các sản phẩm tín dụng tiêu dùng phù hợp, đáp ứng nhu cầu vốn hợp pháp của người dân để hỗ trợ mua sắm các hàng hóa tiêu dùng dịp cuối năm và Tết Nguyên đán; đồng thời tiếp tục kiểm soát chặt chẽ rủi ro tín dụng.\"\nTrả lời: Ngân hàng Nhà nước được giao khuyến khích phát triển đa dạng các sản phẩm tín dụng tiêu dùng phù hợp để hỗ trợ người dân mua sắm các hàng hóa tiêu dùng dịp cuối năm và Tết Nguyên đán, đồng thời tiếp tục kiểm soát chặt chẽ rủi ro tín dụng (văn bản 220332, ngày 21/11/2026).",
+   "sec": 29.82
+  }
+ },
+ {
+  "id": "q102",
+  "rag": {
+   "chunks": [
+    13443,
+    13444,
+    13447
+   ],
+   "answer": "Trích: Chỉ thị số 40/CT-TTg ngày 21/11/2026 của Thủ tướng Chính phủ, người ký Phạm Gia Túc. Trích yếu: Về việc thực hiện các giải pháp kích cầu tiêu dùng, phát triển thị trường trong nước những tháng cuối năm 2026 và dịp Tết Nguyên đán 2027.\nTrả lời: Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 10 tháng 2026 ước đạt 6.618,9 nghìn tỷ đồng.",
+   "sec": 17.0
+  }
+ },
+ {
+  "id": "q103",
+  "rag": {
+   "chunks": [
+    13445,
+    6143,
+    6147
+   ],
+   "answer": "Trích: [Đoạn 1, văn bản 220332: Chỉ thị số 40/CT-TTg ngày 21/11/2026 của Thủ tướng Chính phủ, người ký Phạm Gia Túc. Trích yếu: Về việc thực hiện các giải pháp kích cầu tiêu dùng, phát triển thị trường trong nước những tháng cuối năm 2026 và dịp Tết Nguyên đán 2027]\nTrích: [Đoạn 1, văn bản 220332: 1. Các Bộ, cơ quan, địa phương a) Kịp thời tháo gỡ các khó khăn, vướng mắc, bảo đảm giải ngân vốn đầu tư công thực chất gắn với khối lượng hoàn thành, phấn đấu đạt 100% kế hoạch vốn đầu tư công năm 2026; kiên quyết điều chuyển vốn từ dự án giải ngân chậm sang dự án giải ngân tốt; đẩy nhanh giải ngân vốn các chương trình mục tiêu quốc gia; đẩy nhanh nghiệm thu, thanh toán để thu hồi tạm ứng.]\nTrích: [Đoạn 2, văn bản 218932: Kết luận của Phó Thủ tướng Chính phủ Hồ Quốc Dũng tại buổi làm việc với lãnh đạo tỉnh Cà Mau về việc thực hiện mục tiêu tăng trưởng năm 2026]\nTrích: [Đoạn 3, văn bản 218932: quyết tâm giải ngân 100% kế hoạch vốn đầu tư công năm 2026, kiên quyết điều chuyển vốn từ các dự án chậm giải ngân sang các dự án có khả năng giải ngân tốt và có nhu cầu bổ sung vốn, đặc biệt là đẩy 3 nhanh tiến độ các dự án hạ tầng phòng, chống thiên tai, giao thông kết nối nội tỉnh và liên vùng]\nTrả lời: Chỉ thị số 40/CT-TTg yêu cầu phấn đấu đạt 100% kế hoạch vốn đầu tư công năm 2026 và kiên quyết điều chuyển vốn từ dự án giải ngân chậm sang dự án giải ngân tốt; kết luận làm việc với tỉnh Cà Mau quyết tâm giải ngân 100% kế hoạch vốn đầu tư công năm 2026, kiên quyết điều chuyển vốn từ các dự án chậm giải ngân sang các dự án có khả năng giải ngân tốt và có nhu cầu bổ sung vốn, đặc biệt là đẩy nhanh tiến độ các dự án hạ tầng phòng, chống thiên tai, giao thông kết nối nội tỉnh và liên vùng.",
+   "sec": 75.28
+  }
+ },
+ {
+  "id": "q104",
+  "rag": {
+   "chunks": [
+    1892,
+    1889,
+    1890
+   ],
+   "answer": "Trích: Quy định danh mục các lĩnh vực và thời hạn người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp tư nhân, công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ\nTrả lời: Các lĩnh vực liên quan đến viễn thông và công nghệ số bao gồm: Bưu chính, Viễn thông, Tần số vô tuyến điện, Công nghiệp công nghệ số, Ứng dụng công nghệ thông tin, chuyển đổi số, Giao dịch điện tử, và Trí tuệ nhân tạo. (Thông tư số 32/2026/TT-BKHCN ngày 11/06/2026)",
+   "sec": 22.51
+  }
+ },
+ {
+  "id": "q105",
+  "rag": {
+   "chunks": [
+    6621,
+    6626,
+    6587
+   ],
+   "answer": "Trích: Không tìm thấy trong văn bản.\nTrả lời: Không tìm thấy trong văn bản.",
+   "sec": 17.21
+  }
+ },
+ {
+  "id": "q106",
+  "rag": {
+   "chunks": [
+    7453,
+    7451,
+    1893
+   ],
+   "answer": "Trích: \"Đối với người không giữ chức vụ lãnh đạo, quản lý, thời hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã trong các lĩnh vực quy định tại các khoản 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 Điều 4 Thông tư này là đủ 06 tháng kể từ ngày thôi quyền hạn theo quyết định của cấp có thẩm quyền;\"\nTrả lời: Công chức không giữ chức vụ lãnh đạo, làm về sở hữu trí tuệ, thôi việc thì phải chờ đủ 06 tháng kể từ ngày thôi quyền hạn theo quyết định của cấp có thẩm quyền (Thông tư số 32/2026/TT-BKHCN ngày 11/06/2026 của Bộ Khoa học và Công nghệ).",
+   "sec": 24.2
+  }
+ },
+ {
+  "id": "q107",
+  "rag": {
+   "chunks": [
+    1895,
+    1893,
+    7454
+   ],
+   "answer": "Trích: Bãi bỏ Thông tư số 09/2024/TT-BTTTT ngày 30 tháng 8 năm 2024 của Bộ trưởng Bộ Thông tin và Truyền thông quy định danh mục các lĩnh vực và thời hạn người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp tư nhân, công ty trách nhiệm hữu hạn, công ty cổ phần\nTrả lời: Thông tư số 09/2024/TT-BTTTT ngày 30 tháng 8 năm 2024 của Bộ trưởng Bộ Thông tin và Truyền thông.",
+   "sec": 32.22
+  }
+ },
+ {
+  "id": "q108",
+  "rag": {
+   "chunks": [
+    7448,
+    1890,
+    1894
+   ],
+   "answer": "Trích: \"Đối với người giữ chức vụ lãnh đạo, quản lý a) Thời hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã trong các lĩnh vực quy định tại các khoản 1, 2, 3, 4, 5, 6 Điều 4 Thông tư này là đủ 12 tháng kể từ ngày thôi chức vụ theo quyết định của cấp có thẩm quyền;\"\nTrả lời: Không tìm thấy trong văn bản.",
+   "sec": 17.65
+  }
+ },
+ {
+  "id": "q109",
+  "rag": {
+   "chunks": [
+    7450,
+    1894,
+    1890
+   ],
+   "answer": "Trích: Thông tư số 32/2026/TT-BKHCN ngày 11/06/2026 của Bộ Khoa học và Công nghệ, người ký Vũ Hải Quân. Trích yếu: Quy định danh mục các lĩnh vực và thời hạn người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp tư nhân, công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ\nTrả lời: Văn bản không quy định về hình thức xử phạt đối với người thôi chức vụ vi phạm quy định về thời hạn không được lập doanh nghiệp.",
+   "sec": 34.49
+  }
+ },
+ {
+  "id": "q110",
+  "rag": {
+   "chunks": [
+    13113,
+    13116,
+    6648
+   ],
+   "answer": "Trích: Điều 2. Tiếp nhận, xử lý thông tin và điều động cấp cứu ngoại viện 1. Mọi thông tin đề nghị hỗ trợ về y tế đến đầu số 113 phải được phân nhánh đến nhân viên y tế trực Tổng đài 113 tại Trung tâm Thông tin chỉ huy Công an tỉnh, thành phố. 2. Khi tiếp nhận thông tin, nhân viên y tế trực Tổng đài 113 trao đổi về nội dung cần hỗ trợ với người đề nghị được hỗ trợ cấp cứu: a) Trường hợp cần hỗ trợ cấp cứu thì thực hiện việc phân loại tình trạng người bệnh, người bị nạn, yêu cầu cấp cứu; b) Trường hợp cần điều động cấp cứu thì thực hiện việc ra lệnh điều động cơ sở cấp cứu ngoại viện, ưu tiên cơ sở cấp cứu ngoại viện phù hợp, có khả năng tiếp cận nhanh và theo dõi để phối hợp với kíp cấp cứu trong việc lựa chọn cơ sở tiếp nhận phù hợp với tình trạng người bệnh, yêu cầu chuyên môn, khả năng tiếp nhận, điều kiện vận chuyển; 2 c) Trường hợp cần hỗ trợ, nhân viên y tế t\nTrả lời: Khi tiếp nhận thông tin, nhân viên y tế trực Tổng đài 113 trao đổi về nội dung cần hỗ trợ với người đề nghị được hỗ trợ cấp cứu, bao gồm phân loại tình trạng người bệnh, người bị nạn, yêu cầu cấp cứu hoặc ra lệnh điều động cơ sở cấp cứu ngoại viện tùy theo trường hợp. (Thông tư số 42/2026/TT-BYT ngày 31/10/2026 của Bộ Y tế)",
+   "sec": 32.25
+  }
+ },
+ {
+  "id": "q111",
+  "rag": {
+   "chunks": [
+    13115,
+    13113,
+    13118
+   ],
+   "answer": "Trích: Lệnh điều động cấp cứu ngoại viện có thể được thực hiện bằng lời nói, chữ viết hoặc các dạng thông tin khác theo quy định của pháp luật.\nTrả lời: Lệnh điều động cấp cứu ngoại viện có thể được thực hiện bằng lời nói, chữ viết hoặc các dạng thông tin khác theo quy định của pháp luật (Thông tư số 42/2026/TT-BYT ngày 31/10/2026 của Bộ Y tế).",
+   "sec": 23.28
+  }
+ },
+ {
+  "id": "q112",
+  "rag": {
+   "chunks": [
+    13121,
+    13122,
+    13118
+   ],
+   "answer": "Trích: b) Rà soát, lập danh sách các cơ sở cấp cứu ngoại viện và phương tiện đủ điều kiện tham gia hệ thống cấp cứu ngoại viện trên địa bàn, hoàn thành trước ngày 01 tháng 01 năm 2027; đồng thời định kỳ, thường xuyên cập nhật danh sách; c) Rà soát, lập danh sách nhân viên y tế trực Tổng đài 113 và phối hợp với công an tỉnh, thành phố thực hiện việc thẩm tra, xác minh, kết luận tiêu chuẩn chính trị đối với nhân lực theo quy định, hoàn thành trước ngày 01 tháng 7 năm 2027; d) Công bố công khai danh sách các cơ sở cấp cứu ngoại viện tại địa bàn trên cổng thông tin điện tử của tỉnh, thành phố. 3. Bố trí nguồn lực, đầu tư, nâng cấp cơ sở hạ tầng, phương tiện, thiết bị y tế và các điều kiện cần thiết khác để các cơ sở cấp cứu ngoại viện tham gia hệ thống điều phối cấp cứu ngoại viện, hoàn thành trước ngày 01 tháng 7 năm 2027.\nTrả lời: UBND cấp tỉnh phải thực hiện các việc sau với các mốc thời gian cụ thể theo Thông tư số 42/2026/TT-BYT ngày 31/10/2026: Rà soát, lập danh sách các cơ sở cấp cứu ngoại viện và phương tiện đủ điều kiện tham gia hệ thống cấp cứu ngoại viện trên địa bàn, hoàn thành trước ngày 01 tháng 01 năm 2027; rà soát, lập danh sách nhân viên y tế trực Tổng đài 113 và phối hợp với công an tỉnh, thành phố thực hiện việc thẩm tra, xác minh, kết luận tiêu chuẩn chính trị đối với nhân lực theo quy định, hoàn thành trước ngày 01 tháng 7 năm 2027; và bố trí nguồn lực, đầu tư, nâng cấp cơ sở hạ tầng, phương tiện, thiết bị y tế và các điều kiện cần thiết khác để các cơ sở cấp cứu ngoại viện tham gia hệ thống điều phối cấp cứu ngoại viện, hoàn thành trước ngày 01 tháng 7 năm 2027. (Thông tư số 42/2026/TT-BYT ngày 31/10/2026)",
+   "sec": 40.98
+  }
+ },
+ {
+  "id": "q113",
+  "rag": {
+   "chunks": [
+    13118,
+    13115,
+    13119
+   ],
+   "answer": "Trích: Tổ chức kíp cấp cứu phù hợp với phạm vi hoạt động chuyên môn đã được cấp có thẩm quyền phê duyệt và bảo đảm nhân lực, phương tiện, thuốc, thiết bị y tế và hệ thống thông tin phục vụ cấp cứu ngoại viện, bao gồm lắp đặt thiết bị định vị trên xe cứu thương và kết nối dữ liệu với Trung tâm Thông tin chỉ huy Công an tỉnh, thành phố.\nTrả lời: Xe cứu thương của cơ sở cấp cứu ngoại viện phải lắp đặt thiết bị định vị trên xe cứu thương và kết nối dữ liệu với Trung tâm Thông tin chỉ huy Công an tỉnh, thành phố (Thông tư số 42/2026/TT-BYT ngày 31/10/2026).",
+   "sec": 29.04
+  }
+ },
+ {
+  "id": "q114",
+  "rag": {
+   "chunks": [
+    13115,
+    13117,
+    13118
+   ],
+   "answer": "Trích: Kíp cấp cứu ngoại viện sau khi nhận được lệnh điều động có trách nhiệm khẩn trương di chuyển đến hiện trường và thực hiện các nhiệm vụ sau: a) Sơ cứu, cấp cứu và thực hiện các biện pháp chuyên môn phù hợp với tình trạng người bệnh, người bị nạn, điều kiện hi\nTrả lời: Văn bản không quy định thời gian tối đa để xe cấp cứu ngoại viện có mặt tại hiện trường sau khi nhận lệnh.",
+   "sec": 13.98
+  }
+ },
+ {
+  "id": "q115",
+  "rag": {
+   "chunks": [
+    13485,
+    13486,
+    13495
+   ],
+   "answer": "Trích: Điều 1. Bãi bỏ toàn bộ 27 văn bản quy phạm pháp luật trong lĩnh vực y tế. Điều 2. Bãi bỏ một phần 07 văn bản quy phạm pháp luật trong lĩnh vực y tế.\nTrả lời: Thông tư số 48/2026/TT-BYT bãi bỏ toàn bộ 27 văn bản quy phạm pháp luật trong lĩnh vực y tế và bãi bỏ một phần 07 văn bản quy phạm pháp luật trong lĩnh vực y tế.",
+   "sec": 28.03
+  }
+ },
+ {
+  "id": "q116",
+  "rag": {
+   "chunks": [
+    13495,
+    13487,
+    13486
+   ],
+   "answer": "Trích: Bãi bỏ 6 quy trình ban hành kèm theo Quyết định số 26/2008/QĐ-BYT ngày 22 tháng 7 năm 2008 của Bộ trưởng Bộ Y tế về việc ban hành quy trình kỹ thuật y học cổ truyền gồm: Quy trình số 1 - Quy trình khám bệnh y học cổ truyền; Quy trình số 63 - Điều trị tăng huyết áp; Quy trình số 66 - Điều trị hội chứng ruột kích thích; Quy trình số 79 - Điều trị cảm cúm; Quy trình số 87 - Quy trình chườm ngải cứu; Quy trình số 94 - Điều trị liệt thần kinh VII ngoại b\nTrả lời: Các quy trình kỹ thuật y học cổ truyền bị bãi bỏ trong Quyết định số 26/2008/QĐ-BYT là: Quy trình số 1 - Quy trình khám bệnh y học cổ truyền; Quy trình số 63 - Điều trị tăng huyết áp; Quy trình số 66 - Điều trị hội chứng ruột kích thích; Quy trình số 79 - Điều trị cảm cúm; Quy trình số 87 - Quy trình chườm ngải cứu; Quy trình số 94 - Điều trị liệt thần kinh VII ngoại b (Quyết định số 26/2008/QĐ-BYT).",
+   "sec": 29.8
+  }
+ },
+ {
+  "id": "q117",
+  "rag": {
+   "chunks": [
+    13499,
+    13500,
+    13494
+   ],
+   "answer": "Trích: Đối với Đội công tác xã hội tình nguyện đã được thành lập theo quy định tại Thông tư liên tịch số 24/2012/TTLT-BLĐTBXH-BNV-BTC, Ủy ban nhân dân cấp tỉnh chỉ đạo việc rà soát, chấm dứt hoạt động của Đội công tác xã hội tình nguyện trong vòng 60 ngày kể từ ngày Thông tư này có hiệu lực\nTrả lời: Ủy ban nhân dân cấp tỉnh chỉ đạo việc rà soát, chấm dứt hoạt động của Đội công tác xã hội tình nguyện trong vòng 60 ngày kể từ ngày Thông tư này có hiệu lực (Thông tư liên tịch số 24/2012/TTLT-BLĐTBXH-BNV-BTC).",
+   "sec": 32.51
+  }
+ },
+ {
+  "id": "q118",
+  "rag": {
+   "chunks": [
+    13498,
+    13491,
+    13495
+   ],
+   "answer": "Trích: Điều 3. Điều khoản chuyển tiếp 1. Nội dung báo cáo về công tác y tế trường học tại Thông tư số 33/2021/TT￾BYT ngày 31 tháng 12 năm 2021 của Bộ trưởng Bộ Y tế Quy định công tác y tế trong cơ sở giáo dục đại học và giáo dục nghề nghiệp tiếp tục thực hiện cho đến khi Bộ Giáo dục và Đào tạo ban hành văn bản quy định nội dung báo cáo mới.\nTrả lời: Không, nội dung báo cáo về công tác y tế trường học tại Thông tư 33/2021/TT-BYT tiếp tục thực hiện cho đến khi Bộ Giáo dục và Đào tạo ban hành văn bản quy định nội dung báo cáo mới.",
+   "sec": 20.66
+  }
+ },
+ {
+  "id": "q119",
+  "rag": {
+   "chunks": [
+    13121,
+    13122,
+    13485
+   ],
+   "answer": "Trích: Thông tư số 42/2026/TT-BYT ngày 31/10/2026 của Bộ Y tế, người ký Vũ Mạnh Hà. Trích yếu: Quy định tiếp nhận thông tin và quy trình cấp cứu ngoại viện; Thông tư số 48/2026/TT-BYT ngày 25/11/2026 của Bộ Y tế, người ký Vũ Mạnh Hà. Trích yếu: Bãi bỏ một số văn bản quy phạm pháp luật trong lĩnh vực y tế. Căn cứ Nghị định số 313/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế.\nTrả lời: Hai dự thảo thông tư của Bộ Y tế năm 2026 đều do Vũ Mạnh Hà ký và cùng dựa vào Nghị định số 313/2026/NĐ-CP về chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế.",
+   "sec": 39.89
+  }
+ },
+ {
+  "id": "q120",
+  "rag": {
+   "chunks": [
+    4603,
+    4602,
+    7069
+   ],
+   "answer": "Trích: \"a) Từ ngày 01 tháng 01 năm 2030, người hành nghề có chức danh chuyên môn là điều dưỡng chỉ được thực hiện các kỹ thuật khi có văn bằng chuyên khoa đó hoặc điều dưỡng trình độ đại học trở lên được đào tạo bổ sung kỹ thuật chuyên môn đó.\"\nTrả lời: Từ ngày 01 tháng 01 năm 2030, điều dưỡng chỉ được làm các kỹ thuật đánh dấu \"*\" khi có văn bằng chuyên khoa hoặc trình độ đại học được đào tạo bổ sung. (Thông tư số 25/2026/TT-BYT ngày 30/06/2026 của Bộ Y tế)",
+   "sec": 20.3
+  }
+ },
+ {
+  "id": "q121",
+  "rag": {
+   "chunks": [
+    4605,
+    4604,
+    4606
+   ],
+   "answer": "Trích: \"2. Hồ sơ khám sức khỏe và khám sức khỏe định kỳ cho trẻ em dưới 06 tuổi thực hiện theo quy định tại Mẫu số 01 Phụ lục số XXIV ban hành kèm theo Thông tư này. 2. Hồ sơ khám sức khỏe và khám sức khỏe định kỳ cho người từ đủ 06 tuổi đến dưới 18 tuổi thực hiện theo quy định tại Mẫu số 02 Phụ lục số XXIV ban hành kèm theo Thông tư này. 3. Hồ sơ khám sức khỏe và khám sức khỏe định kỳ cho người từ đủ 18 tuổi trở lên thực hiện theo quy định tại Mẫu số 03 Phụ lục số XXIV ban hành kèm theo Thông tư này, trong đó: a) Khám phân loại sức khỏe để đi học, đi làm thực hiện khám cận lâm sàng theo quy định tại mục 1 phần III Mẫu số 03 Phụ lục số XXIV; b) Khám sức khỏe định kỳ: khám cận lâm sàng thực hiện khi có chỉ định của bác sỹ. 4. Khám sức khỏe tâm thần theo nội dung quy định tại Mẫu số 04 Phụ lục số XXIV ban hành kèm theo Thông tư này.\"\nTrả lời: Hồ sơ khám sức khỏe cho trẻ em dưới 06 tuổi thực hiện theo Mẫu số 01 Phụ lục số XXIV; cho người từ đủ 06 tuổi đến dưới 18 tuổi thực hiện theo Mẫu số 02 Phụ lục số XXIV; cho người từ đủ 18 tuổi trở lên thực hiện theo Mẫu số 03 Phụ lục số XXIV.",
+   "sec": 56.7
+  }
+ },
+ {
+  "id": "q122",
+  "rag": {
+   "chunks": [
+    4609,
+    4613,
+    4603
+   ],
+   "answer": "Trích: “3. Cơ sở khám bệnh, chữa bệnh đã được cơ quan nhà nước có thẩm quyền cấp giấy phép hoạt động trước ngày Thông tư này có hiệu lực được tiếp tục thực hiện các kỹ thuật đã được phê duyệt trong phạm vi hoạt động chuyên môn đến ngày 31 tháng 12 năm 2027 mà không phải thực hiện thủ tục điều chỉnh giấy phép hoạt động.”, Thông tư số 25/2026/TT-BYT ngày 30/06/2026 của Bộ Y tế, người ký Trần Văn Thuấn.\nTrả lời: Cơ sở khám bệnh, chữa bệnh đã được cấp giấy phép hoạt động trước ngày Thông tư này có hiệu lực được tiếp tục thực hiện các kỹ thuật đã được phê duyệt trong phạm vi hoạt động chuyên môn đến ngày 31 tháng 12 năm 2027 mà không phải thực hiện thủ tục điều chỉnh giấy phép hoạt động (Thông tư số 25/2026/TT-BYT ngày 30/06/2026 của Bộ Y tế).",
+   "sec": 27.04
+  }
+ },
+ {
+  "id": "q123",
+  "rag": {
+   "chunks": [
+    4607,
+    4608,
+    4606
+   ],
+   "answer": "Trích: Trường hợp khám sức khỏe theo yêu cầu, chỉ khám, kết luận đối với từng chuyên khoa theo yêu cầu và không phân loại sức khỏe.\nTrả lời: Không phân loại sức khỏe. (Thông tư số 25/2026/TT-BYT ngày 30/06/2026 của Bộ Y tế)",
+   "sec": 25.95
+  }
+ },
+ {
+  "id": "q124",
+  "rag": {
+   "chunks": [
+    1893,
+    1894,
+    1889
+   ],
+   "answer": "Trích: Thông tư số 32/2026/TT-BKHCN ngày 11/06/2026 của Bộ Khoa học và Công nghệ, người ký Vũ Hải Quân. Trích yếu: Quy định danh mục các lĩnh vực và thời hạn người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp tư nhân, công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh, hợp tác xã sau khi thôi giữ chức vụ thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ\nTrả lời: Thời hạn không được lập doanh nghiệp sau khi thôi chức vụ được quy định tại Điều 4 của Thông tư này, cụ thể là 06 tháng đối với người không giữ chức vụ lãnh đạo, quản lý và 12 tháng đối với người giữ chức vụ lãnh đạo, quản lý thuộc các trường hợp khác theo quy định tại Điều 4 Thông tư này.",
+   "sec": 24.3
+  }
+ },
+ {
+  "id": "q125",
+  "rag": {
+   "chunks": [
+    7452,
+    1892,
+    1893
+   ],
+   "answer": "Trích: Thời hạn người có chức vụ, quyền hạn trong lĩnh vực quy định thuộc phạm vi quản lý của Bộ Khoa học và Công nghệ sau khi thôi giữ chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã trong lĩnh vực trước đây mình có trách nhiệm quản lý 1. Đối với người không giữ chức vụ lãnh đạo, quản lý a) Thời hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã trong các lĩnh vực quy định tại các khoản 1, 2, 3, 4, 5, 6 Điều 4 Thông tư này là đủ 06 tháng kể từ ngày thôi quyền hạn theo quyết định của cấp có thẩm quyền; b) Thời hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã trong các lĩnh vực quy định tại các khoản 7, 8, 9, 10, 11, 12, 13, 14 Điều 4 Thông tư này là đủ 12 tháng kể từ ngày thôi quyề\nTrả lời: Thời hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã trong các lĩnh vực quy định tại các khoản 1, 2, 3, 4, 5, 6 là đủ 06 tháng kể từ ngày thôi quyền hạn theo quyết định của cấp có thẩm quyền; trong các lĩnh vực quy định tại các khoản 7, 8, 9, 10, 11, 12, 13, 14 là đủ 12 tháng kể từ ngày thôi quyền hạn. (Thông tư số 32/2026/TT-BKHCN ngày 11/06/2026 của Bộ Khoa học và Công nghệ)",
+   "sec": 63.68
+  }
+ },
+ {
+  "id": "q126",
+  "rag": {
+   "chunks": [
+    4446,
+    4448,
+    4442
+   ],
+   "answer": "Trích: Hạn mức giao dịch qua các ví điện tử cá nhân của 01 khách hàng tại 01 tổ chức cung ứng dịch vụ ví điện tử (bao gồm giao dịch chuyển tiền và thanh toán theo quy định tại điểm b, điểm c, điểm d, điểm đ khoản 2 Điều 25 Thông tư này) tối đa là 100 (một trăm) triệu đồng Việt Nam trong một tháng.\nTrả lời: Tổng hạn mức giao dịch qua các ví điện tử cá nhân của một khách hàng tại một tổ chức cung ứng ví điện tử là tối đa 100 triệu đồng Việt Nam trong một tháng (văn bản 218681).",
+   "sec": 17.58
+  }
+ },
+ {
+  "id": "q127",
+  "rag": {
+   "chunks": [
+    4442,
+    4492,
+    4453
+   ],
+   "answer": "Trích: Tổ chức cung ứng dịch vụ ví điện tử không được nhận tiền mặt từ khách hàng để nạp tiền vào ví điện tử; không cho phép khách hàng rút tiền mặt từ ví điện tử tại tổ chức cung ứng dịch vụ ví điện tử; không được phép cấp tín dụng cho khách hàng sử dụng ví điện tử, trả lãi trên số dư ví điện tử.\nTrả lời: Tổ chức cung ứng dịch vụ ví điện tử không được nhận tiền mặt từ khách hàng để nạp tiền vào ví điện tử; không cho phép khách hàng rút tiền mặt từ ví điện tử tại tổ chức cung ứng dịch vụ ví điện tử; không được phép cấp tín dụng cho khách hàng sử dụng ví điện tử, trả lãi trên số dư ví điện tử (Văn bản 218681, ngày 26/05/2026).",
+   "sec": 32.29
+  }
+ },
+ {
+  "id": "q128",
+  "rag": {
+   "chunks": [
+    4531,
+    4350,
+    4496
+   ],
+   "answer": "Trích: 1. Thông tư số 41/2025/TT-NHNN ngày 05 tháng 11 năm 2025 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư số 40/2024/TT-NHNN quy định về hoạt động cung ứng dịch vụ trung gian thanh toán, có hiệu lực kể từ ngày 05 tháng 11 năm 2025. 2. Thông tư số 22/2026/TT-NHNN ngày 19 tháng 5 năm 2026 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư số 40/2024/TT-NHNN quy định về hoạt động cung ứng dịch vụ trung gian thanh toán, có hiệu lực kể từ ngày 19 tháng 5 năm 2026.\nTrả lời: Thông tư 40/2024/TT-NHNN đã được sửa đổi, bổ sung bởi Thông tư số 41/2025/TT-NHNN và Thông tư số 22/2026/TT-NHNN.",
+   "sec": 27.19
+  }
+ },
+ {
+  "id": "q129",
+  "rag": {
+   "chunks": [
+    4400,
+    4463,
+    4464
+   ],
+   "answer": "Trích: Điều 16. Dịch vụ cổng thanh toán điện tử Trước khi cung ứng dịch vụ cho khách hàng, tổ chức cung ứng dịch vụ phải: 1. Ký hợp đồng hoặc thỏa thuận với ngân hàng hợp tác, các bên liên quan phù hợp với nội dung Giấy phép đã được Ngân hàng Nhà nước cấp và quy định tại Thông tư này.\nTrả lời: Văn bản không cung cấp thông tin về số lượng tổ chức được Ngân hàng Nhà nước cấp phép cung ứng dịch vụ ví điện tử.",
+   "sec": 24.9
+  }
+ }
+]

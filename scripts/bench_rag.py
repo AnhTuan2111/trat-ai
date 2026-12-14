@@ -35,6 +35,37 @@ URL = "http://127.0.0.1:8099"
 SYSTEM = ("Bạn là trợ lý tra cứu văn bản hành chính. Chỉ trả lời dựa trên các đoạn trích được đưa kèm câu hỏi. "
           "Nếu các đoạn trích không có thông tin thì nói là không tìm thấy trong văn bản. Trả lời ngắn gọn bằng tiếng Việt "
           "và ghi số ký hiệu văn bản nguồn nếu có.")
+# Prompt v2 (issue #43): đọc 40 câu Gemma 4 E2B trả sai dù được đưa đoạn có đáp án thì 26 câu là "không tìm thấy" khi đáp
+# án nằm nguyên văn trong đoạn, và câu có tiền đề sai thì Gemma trả lời luôn mà không chỉ ra chỗ sai. Bản này bắt model
+# trích câu liên quan trước, chỉ từ chối khi không đoạn nào nói tới điều được hỏi, và kiểm tra tiền đề.
+SYSTEM2 = ("Bạn là trợ lý tra cứu văn bản hành chính. Mỗi đoạn trích mở đầu bằng dòng ghi văn bản chứa nó (loại, số ký hiệu, "
+           "ngày, cơ quan ban hành, người ký, trích yếu); đoạn trích là một phần của văn bản đó, nên điều đoạn trích quy định "
+           "là điều văn bản đó quy định.\n"
+           "Cách trả lời:\n"
+           "1. Tìm trong các đoạn trích câu nói về điều được hỏi. Câu hỏi có thể dùng chữ khác với văn bản, gọi văn bản bằng "
+           "số ký hiệu, ngày hay trích yếu.\n"
+           "2. Viết dòng \"Trích:\" chép nguyên văn câu ngắn nhất chứa thông tin cần, rồi dòng \"Trả lời:\" trả lời ngắn gọn "
+           "bằng tiếng Việt, kèm số ký hiệu văn bản nguồn.\n"
+           "3. Nếu câu hỏi giả định một điều mà văn bản nói khác (sai người, sai ngày, sai số, sai cơ quan), câu trả lời phải "
+           "nói rõ điều đó không đúng rồi nêu điều văn bản ghi.\n"
+           "4. Câu hỏi so sánh hai văn bản thì tìm thông tin của từng văn bản rồi mới so.\n"
+           "Chỉ khi không đoạn nào nói tới điều được hỏi thì chỉ trả lời một câu: Không tìm thấy trong văn bản.")
+
+
+def doc_header(meta: dict) -> str:
+    # Đoạn cắt giữa văn bản không còn tên văn bản, nên câu hỏi gọi văn bản bằng số hay ngày thì model không nối được.
+    # Trong sản phẩm, các trường này lấy từ bước trích trường của Trát; ở golden set lấy từ datasets/docs/meta.jsonl.
+    num = meta.get("number", "").strip(" .")
+    head = f"{meta.get('type', 'Văn bản')}{' số ' + num if num else ''}"
+    if meta.get("date"):
+        head += " ngày " + meta["date"].replace("-", "/")
+    if meta.get("issuer"):
+        head += " của " + meta["issuer"]
+    if meta.get("signer"):
+        head += ", người ký " + meta["signer"]
+    if meta.get("summary"):
+        head += ". Trích yếu: " + meta["summary"]
+    return head
 
 
 def norm(s: str) -> str:
@@ -212,8 +243,8 @@ def oracle_rows(q: dict, rows: list[dict], top: list[int]) -> list[int]:
     return picked[:3]
 
 
-def ask(messages: list[dict]) -> tuple[str, float]:
-    body = {"messages": messages, "temperature": 0, "max_tokens": 512}
+def ask(messages: list[dict], max_tokens: int = 512) -> tuple[str, float]:
+    body = {"messages": messages, "temperature": 0, "max_tokens": max_tokens}
     req = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     t = time.time()
@@ -223,6 +254,19 @@ def ask(messages: list[dict]) -> tuple[str, float]:
 
 def cmd_answer(args):
     rows = json.loads((args.work / "chunks.json").read_text(encoding="utf-8"))
+    meta = {}
+    if args.header:
+        for line in (DOCS / "meta.jsonl").read_text(encoding="utf-8").splitlines():
+            m = json.loads(line)
+            meta[m["docid"]] = m
+    system = SYSTEM2 if args.prompt == "v2" else SYSTEM
+
+    def label(k: int, i: int) -> str:
+        d = rows[i]["docid"]
+        if d in meta:
+            return f"[Đoạn {k + 1}, văn bản {d}: {doc_header(meta[d])}]"
+        return f"[Đoạn {k + 1}, văn bản {d}]"
+
     ret = {r["id"]: r for r in json.loads((args.work / f"retrieve{args.tag}.json").read_text(encoding="utf-8"))}
     proc = subprocess.Popen([str(args.llama), "--port", "8099", "--reasoning", "off", *args.server],
                             stdout=subprocess.DEVNULL, stderr=open(args.work / "llama-server.log", "w"))
@@ -235,19 +279,27 @@ def cmd_answer(args):
                 if proc.poll() is not None:
                     sys.exit("llama-server thoát, xem llama-server.log")
                 time.sleep(1)
-        out = []
-        for q in questions(args.gold):
+        # Ghi tệp sau mỗi câu và bỏ qua câu đã có, vì máy chấm (studio Lightning) bị cắt phiên sau 4 giờ.
+        out = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else []
+        done = {r["id"] for r in out}
+        part, parts = map(int, args.part.split("/"))
+        for n, q in enumerate(questions(args.gold)):
+            if q["id"] in done or n % parts != part:
+                continue
             res = {"id": q["id"]}
             for mode in args.modes.split(","):
                 top = ret[q["id"]]["top"][:args.k] if mode == "rag" else oracle_rows(q, rows, ret[q["id"]]["top"])
-                ctx = "\n\n".join(f"[Đoạn {k + 1}, văn bản {rows[i]['docid']}]\n{rows[i]['text']}"
-                                  for k, i in enumerate(top))
-                text, sec = ask([{"role": "system", "content": SYSTEM},
-                                 {"role": "user", "content": f"Các đoạn trích:\n\n{ctx}\n\nCâu hỏi: {q['question']}"}])
+                ctx = "\n\n".join(f"{label(k, i)}\n{rows[i]['text']}" for k, i in enumerate(top))
+                user = f"Các đoạn trích:\n\n{ctx}\n\nCâu hỏi: {q['question']}"
+                if args.prompt == "v2":
+                    # Nhắc câu hỏi trước các đoạn, để model đọc đoạn khi đã biết cần tìm gì.
+                    user = f"Câu hỏi: {q['question']}\n\n" + user
+                text, sec = ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                                args.max_tokens)
                 res[mode] = {"chunks": top, "answer": text, "sec": sec}
             out.append(res)
+            args.out.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
             print(q["id"], *(res[m]["sec"] for m in args.modes.split(",")), flush=True)
-        args.out.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     finally:
         proc.terminate()
 
@@ -293,6 +345,11 @@ def main():
     p.add_argument("--tag", default="", help="hậu tố tên tệp retrieve<tag>.json, để giữ nhiều cách tìm trong cùng --work")
     p.add_argument("--k", type=int, default=3, help="answer: số đoạn đưa cho model ở lượt rag")
     p.add_argument("--modes", default="rag,oracle", help="answer: các lượt cần chạy")
+    p.add_argument("--prompt", choices=["v1", "v2"], default="v1", help="answer: v2 trích trước rồi trả lời, bớt từ chối")
+    p.add_argument("--part", default="0/1", help="answer: i/n chỉ trả lời câu thứ i, i+n, i+2n..., để chia cho nhiều máy")
+    p.add_argument("--max-tokens", type=int, default=512,
+                   help="answer: giới hạn token trả lời; prompt v2 viết dòng Trích trước nên cần nhiều hơn")
+    p.add_argument("--header", action="store_true", help="answer: ghi loại, số, ngày, cơ quan, người ký, trích yếu ở đầu mỗi đoạn")
     argv = sys.argv[1:]
     server = argv[argv.index("--") + 1:] if "--" in argv else []
     args = p.parse_args(argv[:argv.index("--")] if "--" in argv else argv)
