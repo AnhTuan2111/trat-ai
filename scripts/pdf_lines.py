@@ -125,7 +125,8 @@ def main() -> None:
             for box, text in page_lines(page, dpi):
                 if not keep(text):
                     continue
-                pad = 0.12 * (box[3] - box[1])
+                # cùng mức nới với server/engine.py (LINE_PAD), để ảnh dòng lúc train giống lúc chạy thật
+                pad = 0.06 * (box[3] - box[1])
                 crop_box = (box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad)
                 name = f"{number}_{count:04d}.png"
                 image.crop(crop_box).save(folder / name)

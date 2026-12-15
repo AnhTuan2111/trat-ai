@@ -42,10 +42,33 @@ def _angle(poly) -> float:
     return float(np.degrees(np.arctan2(dy, dx)))
 
 
+LINE_PAD = 0.06  # nới khung dòng mỗi bên bằng 6% bề dày dòng, xem _pad_poly
+
+
+def _pad_poly(poly: np.ndarray) -> np.ndarray:
+    """Nới khung bốn điểm ra hai phía theo chiều dày của dòng. Model dò dòng trả khung bám sát nét chữ nên dấu thanh
+    hay bị cắt mất ("hướng" còn "huớng"), model đọc chữ phải tự đoán lại dấu. Nới theo cạnh ngắn, nên khung nghiêng
+    hay chữ dọc cũng nới vuông góc với hướng chạy của dòng chứ không nới dọc theo dòng."""
+    pts = np.asarray(poly, dtype=np.float32)
+    width = max(np.linalg.norm(pts[0] - pts[1]), np.linalg.norm(pts[2] - pts[3]))
+    height = max(np.linalg.norm(pts[0] - pts[3]), np.linalg.norm(pts[1] - pts[2]))
+    if height <= width:  # dòng nằm ngang: dày theo cạnh trên trái tới dưới trái
+        step = (pts[3] - pts[0]) + (pts[2] - pts[1])
+        order = (-1, -1, 1, 1)
+    else:  # chữ dọc: dày theo cạnh trên trái tới trên phải
+        step = (pts[1] - pts[0]) + (pts[2] - pts[3])
+        order = (-1, 1, 1, -1)
+    norm = float(np.linalg.norm(step))
+    if norm < 1e-6:
+        return pts
+    shift = step / norm * (min(width, height) * LINE_PAD)
+    return pts + np.float32([[s * shift[0], s * shift[1]] for s in order])
+
+
 def _straighten(pixels: np.ndarray, poly) -> Image.Image:
     """Cắt khung bốn điểm thành ảnh chữ nhật nằm ngang bằng phép biến đổi phối cảnh, như get_rotate_crop_image của
     PaddleOCR. Cắt theo hình chữ nhật bao quanh thì VietOCR nhận chữ nằm chéo, đọc dấu "HỎA TỐC" thành "chây"."""
-    pts = np.asarray(poly, dtype=np.float32)
+    pts = _pad_poly(poly)
     width = int(max(np.linalg.norm(pts[0] - pts[1]), np.linalg.norm(pts[2] - pts[3])))
     height = int(max(np.linalg.norm(pts[0] - pts[3]), np.linalg.norm(pts[1] - pts[2])))
     target = np.float32([[0, 0], [width, 0], [width, height], [0, height]])

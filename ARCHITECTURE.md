@@ -25,7 +25,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
    ở phần trang từ 35% trở xuống, để dấu đỏ đè lên tên người ký không làm bước tìm dòng cắt mất chữ đầu; phần trên giữ
    ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn 10 độ (dấu đóng chéo như
    "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc, và đứng riêng một hàng khi `trat/textlines.py`
-   ghép chữ của trang.
+   ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của
+   PP-OCRv6 bám sát nét chữ nên hay cắt mất dấu thanh ("hướng" còn "huớng"); `scripts/pdf_lines.py` nới cùng mức ấy.
 3. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
    `model/vietocr/base/` ngay lần đầu, từ đó không tải gì khi chạy. Bản fine-tune nằm ở `model/vietocr/`.
    Cạnh mỗi tệp `<tên>.pth` có tệp `<tên>.pth.json` ghi các dataset đã dùng để train.
