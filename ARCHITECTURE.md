@@ -98,6 +98,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `kaggle_rag_train` | chạy trên Kaggle: train e5 bằng `train_rag_embed` trên một GPU T4, có Hugging Face token thì cất checkpoint lên đó; không chạy ở máy |
 | `train_rag_embed` | fine-tune multilingual-e5-small trên cặp câu hỏi, đoạn văn: lọc cặp và lấy đoạn khó bằng e5 gốc, loss InfoNCE, lưu checkpoint định kỳ và chạy tiếp được |
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
+| `live_models` | in bản model đang chạy trên máy chủ (`--kube trat`), vì `model/releases.json` ở máy mình lạc hậu |
 
 ## Web
 
