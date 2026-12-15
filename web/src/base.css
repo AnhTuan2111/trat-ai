@@ -1,10 +1,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-/* Thanh cuộn của cả trang ẩn đi (vẫn lăn chuột, kéo touchpad được): trang dài (Docs) và trang vừa màn (Chạy thử) đổi
-   qua lại thì thanh này bật tắt, làm bề rộng nội dung nhảy theo (issue #45). Vùng cuộn bên trong giữ thanh mảnh. */
-html { scrollbar-width: none; }
-html::-webkit-scrollbar { display: none; }
-* { scrollbar-width: thin; scrollbar-color: var(--color-input) transparent; }
+/* Mọi thanh cuộn đều ẩn, vẫn lăn chuột, kéo touchpad được. Thanh cuộn của cả trang bật tắt khi đổi giữa trang dài
+   (Docs) và trang vừa màn (Chạy thử), làm bề rộng nội dung nhảy theo (issue #45); thanh của vùng cuộn bên trong (danh
+   sách tệp, khối code) là thanh mặc định của trình duyệt, lệch phong cách của web. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; caret-color: var(--color-primary); }
 ::selection { background: color-mix(in oklab, var(--color-primary) 18%, transparent); color: var(--color-foreground); }
 :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }

@@ -105,7 +105,7 @@ function FilesPanel({ files, selected, onSelect, onAdded, onDeleted }: {
         <span className="measured text-xs text-muted-foreground">{files.length}</span>
       </div>
       <SearchInput placeholder="Tìm văn bản đã tải lên" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Tìm tệp" />
-      <ul ref={box} className="relative min-h-0 flex-1 space-y-0.5 overflow-y-auto">
+      <ul ref={box} className="relative min-h-0 flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto">
         <span {...pill} className="slide-pill bg-card" />
         {shown.map((file) => {
           const Icon = file.kind === 'pdf' ? FileText : FileImage

@@ -50,10 +50,6 @@
 }
 }
 
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--color-input); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-track { background: transparent; }
-
 @keyframes pulse-soft { 50% { opacity: 0.45; } }
 .skeleton { background: var(--color-border); border-radius: 8px; animation: pulse-soft 1.4s var(--ease-in-out) infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

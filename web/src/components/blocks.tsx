@@ -6,7 +6,7 @@ import { cx } from './ui'
 export function CodeBlock({ children, copy, className, small }: { children: string; copy?: string; className?: string; small?: boolean }) {
   return (
     <div className={cx('relative min-w-0 rounded-[10px] bg-inverse', className)}>
-      <pre className={cx('measured m-0 overflow-x-auto py-3.5 pl-4 leading-[22px] whitespace-pre text-inverse-foreground', small ? 'text-xs' : 'text-[13px]', copy !== undefined ? 'pr-12' : 'pr-4')}>{children}</pre>
+      <pre className={cx('measured m-0 py-3.5 pl-4 leading-[22px] whitespace-pre-wrap [overflow-wrap:anywhere] text-inverse-foreground', small ? 'text-xs' : 'text-[13px]', copy !== undefined ? 'pr-12' : 'pr-4')}>{children}</pre>
       {copy !== undefined && (
         <button
           type="button"
