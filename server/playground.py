@@ -14,14 +14,20 @@ trùng với dòng kết quả trên web để rê chuột bên này thì vùng 
 trí theo trường, nên vùng của mỗi trường là dòng chữ chứa giá trị đó, dò trên dòng OCR (bản scan) hay dòng lớp text
 (PDF có chữ) của trang đầu và trang cuối (`locate`). Chạy thử không ghi vào bảng api_calls, vì đó là số liệu của request
 thật.
+
+Với trat-sign-layout, kết quả có thêm `fill`: chỗ ghi số, ngày trên trang đầu (trat/fill.py, issue #52). Trang Chạy thử có
+tệp gốc nên đọc được phông, cỡ, màu của từng ký tự trên PDF, kỹ hơn dòng chữ hệ thống gửi; bản scan thì OCR quanh hai ô.
+`fill_state` (ô của model, các hàng chữ) được lưu cạnh tệp để kiểm tra và ghi lại sau khi người dùng nhập số, ngày.
 """
 import json
 import re
 import time
 import unicodedata
+from dataclasses import asdict
 
 from PIL import Image
 
+from trat import fill as filling
 from trat import pdf_text
 from trat.layout_rules import Piece
 from trat.signlayout import host_jpeg
@@ -115,28 +121,8 @@ def layout_regions(output: dict, line_boxes: dict[str, tuple[int, list[float]]])
 
 def rows_of(pieces: list[Piece]) -> list[list[Piece]]:
     """Gom mẩu chữ thành hàng (chồng nhau theo chiều dọc), rồi tách cột khi hai mẩu cách xa nhau, như cách hệ thống
-    dựng các dòng gửi cho trat-sign-layout."""
-    rows: list[list[Piece]] = []
-    for piece in sorted(pieces, key=lambda q: (q.box[1] + q.box[3]) / 2):
-        if rows:
-            last = rows[-1][-1]
-            overlap = min(last.box[3], piece.box[3]) - max(last.box[1], piece.box[1])
-            if overlap > 0.5 * min(last.box[3] - last.box[1], piece.box[3] - piece.box[1]):
-                rows[-1].append(piece)
-                continue
-        rows.append([piece])
-    lines = []
-    for row in rows:
-        row.sort(key=lambda q: q.box[0])
-        height = max(q.box[3] - q.box[1] for q in row)
-        current = [row[0]]
-        for a, b in zip(row, row[1:]):
-            if b.box[0] - a.box[2] > 3 * height:
-                lines.append(current)
-                current = []
-            current.append(b)
-        lines.append(current)
-    return lines
+    dựng các dòng gửi cho trat-sign-layout (cùng cách với trat.fill.rows_of)."""
+    return filling.rows_of(pieces)
 
 
 def layout_page(number: int, pieces: list[Piece], width: int, height: int) -> tuple[dict, dict]:
@@ -158,6 +144,23 @@ def layout_page(number: int, pieces: list[Piece], width: int, height: int) -> tu
 def layout_pages(count: int, page: int) -> list[int]:
     """Trang gửi cho trat-sign-layout (đếm từ 0): trang 1, trang đang xem thay cho trang ký, hai trang cuối."""
     return sorted({0, page, max(count - 2, 0), count - 1})[:MAX_LAYOUT_PAGES]
+
+
+def fill_rows(original, page_image, is_text: bool, zones: list[dict]) -> tuple[list, list[dict], bool]:
+    """Hàng chữ của trang đầu cho trat.fill: PDF có chữ thì lấy lớp text kèm phông và đường chân chữ từng ký tự; bản scan,
+    ảnh thì OCR quanh ô số, ô ngày (provider.scan_rows, trả thêm các ô đã nới theo vết mực). Trả thêm cờ bản scan, để
+    khi ghi chỉ xoá vết mực trong ô (trat.fill.erase_boxes)."""
+    image = Image.open(page_image(0, False)).convert("RGB")
+    if str(original).lower().endswith(".pdf"):
+        # mẫu biểu không có Quốc hiệu thì tệp bị coi là không có chữ (is_text), nhưng lớp text vẫn đọc được
+        pdf = pdf_text.open_pdf(original)
+        page = pdf[0]
+        if is_text or filling.has_text_layer(page):
+            rows = filling.text_rows(pdf_text.pieces(page), *image.size, filling.char_fonts(page, *image.size))
+            pdf.close()
+            return rows, zones, False
+        pdf.close()
+    return *provider.scan_rows(image, zones, 1), True
 
 
 def wrap(model: str, data: dict, images: int = 0) -> dict:
@@ -239,6 +242,12 @@ def run(model: str, file: dict, page: int, original, page_image) -> dict:
             pdf.close()
         data = {"fileRole": "MAIN", "pageCount": file["pages"], "signers": [], "pages": pages}
         result["output"] = timed(model, provider.sign_layout, data, images)
+        zones = result["output"].get("zones") or []
+        rows, zones, scan = timed("Đọc chỗ ghi số, ngày", fill_rows, original, page_image, is_text, zones)
+        fill = filling.analyze(zones, rows, 1, {}, Image.open(page_image(0, False)).convert("RGB") if scan else None)
+        fill.pop("rows")
+        result["fill"] = fill
+        result["fill_state"] = {"zones": zones, "rows": [asdict(row) for row in rows], "scan": scan}
         result["line_text"] = {line["id"]: line["text"] for layout in pages for line in layout["lines"]}
         result["regions"] = layout_regions(result["output"], line_boxes)
         result["request"] = wrap(model, data, images=len(images))

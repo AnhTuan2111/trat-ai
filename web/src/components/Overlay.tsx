@@ -67,7 +67,7 @@ export function TooltipHost() {
   return (
     <div
       role="tooltip"
-      className="tip-in pointer-events-none fixed z-(--z-toast) max-w-72 rounded-md bg-inverse px-2.5 py-1.5 text-xs leading-snug font-medium text-inverse-foreground shadow-e3"
+      className="tip-in pointer-events-none fixed z-(--z-toast) max-w-72 rounded-md bg-inverse px-2.5 py-1.5 text-xs leading-snug font-medium whitespace-pre-line text-inverse-foreground shadow-e3"
       style={{ left: tip.x, top: tip.y, translate: `-50% ${tip.below ? '0' : '-100%'}` }}
     >
       {tip.text}

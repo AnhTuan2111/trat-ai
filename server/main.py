@@ -4,11 +4,12 @@ Chạy từ thư mục gốc của repo:
     python -m uvicorn server.main:app --port 8000
 rồi mở http://localhost:8000
 
-Trang web cho người dùng gồm bốn trang: Chạy thử (/api/files, /api/try), Model (/api/models, đã gộp Benchmark, issue
+Trang web cho người dùng gồm bốn trang: Chạy thử (/api/files, /api/try, /api/fill để ghi số và ngày, issue #52), Model (/api/models, đã gộp Benchmark, issue
 #39), API key (/api/keys, /api/calls/recent) và Docs (chữ viết sẵn trong web). Provider cho hệ thống khác gọi nằm ở /v1
 (server/provider.py).
 """
 import hashlib
+import json
 import secrets
 import shutil
 import statistics
@@ -23,6 +24,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel
 
+from trat import fill as filling
 from trat import pdf_text
 
 from . import auth, playground, provider, releases, store
@@ -88,19 +90,27 @@ def original(file: dict) -> Path:
     return next(folder.glob("original.*"))
 
 
-def page_image(file: dict, page: int, forms: bool = True) -> Path:
+def filled(file: dict) -> Path | None:
+    """Bản đã ghi số, ngày ở trang Chạy thử (issue #52); chưa ghi thì None."""
+    return next((FILES / file["id"]).glob("filled.*"), None)
+
+
+def page_image(file: dict, page: int, forms: bool = True, written: bool = False) -> Path:
     """Ảnh của một trang, vẽ ở 150 DPI kèm ô chữ ký của văn bản ký số, như ảnh hệ thống gửi cho trat-ocr. forms=False
-    thì bỏ các ô đó, như bản chưa ký hệ thống gửi cho trat-sign-layout (issue #31)."""
+    thì bỏ các ô đó, như bản chưa ký hệ thống gửi cho trat-sign-layout (issue #31). written=True thì vẽ từ bản đã ghi số,
+    ngày, chưa có bản đó thì vẽ từ tệp gốc."""
     if not 0 <= page < file["pages"]:
         raise HTTPException(404, "không có trang này")
-    target = FILES / file["id"] / (f"page-{page}.png" if forms or file["kind"] != "pdf" else f"page-{page}-unsigned.png")
+    source = (filled(file) if written else None) or original(file)
+    name = f"page-{page}" + ("" if forms or file["kind"] != "pdf" else "-unsigned") + ("-filled" if source != original(file) else "")
+    target = FILES / file["id"] / f"{name}.png"
     if not target.exists():
         if file["kind"] == "pdf":
-            pdf = pdf_text.open_pdf(original(file), forms=forms)
+            pdf = pdf_text.open_pdf(source, forms=forms)
             pdf_text.render(pdf[page]).save(target)
             pdf.close()
         else:
-            Image.open(original(file)).convert("RGB").save(target)
+            Image.open(source).convert("RGB").save(target)
     return target
 
 
@@ -155,8 +165,8 @@ def delete_file(file_id: str):
 
 
 @app.get("/api/files/{file_id}/pages/{page}.png")
-def get_page(file_id: str, page: int, forms: int = 1):
-    return FileResponse(page_image(need_file(file_id), page, bool(forms)), media_type="image/png")
+def get_page(file_id: str, page: int, forms: int = 1, filled: int = 0):
+    return FileResponse(page_image(need_file(file_id), page, bool(forms), bool(filled)), media_type="image/png")
 
 
 class TryRequest(BaseModel):
@@ -177,7 +187,90 @@ async def try_model(body: TryRequest):
     except ValueError as error:
         raise HTTPException(400, str(error))
     result["image"]["url"] = f"/api/files/{file['id']}/pages/{body.page}.png"
+    state = result.pop("fill_state", None)
+    if state is not None:
+        # lần chạy mới thì bắt đầu lại từ tệp gốc: bỏ bản đã ghi số, ngày của lần trước
+        clear_filled(file)
+        (FILES / file["id"] / "fill.json").write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
     return result
+
+
+# ---- ghi số, ngày lên tệp ở trang Chạy thử (issue #52)
+
+class FillBody(BaseModel):
+    file_id: str
+    issueNumber: str | None = None
+    symbol: str | None = None
+    place: str | None = None
+    day: int | None = None
+    month: int | None = None
+    year: int | None = None
+    docType: str | None = None
+    boxes: dict[str, list[float]] = {}
+    edit: list[str] = []
+
+
+def clear_filled(file: dict) -> None:
+    folder = FILES / file["id"]
+    for path in [*folder.glob("filled.*"), *folder.glob("page-*-filled.png")]:
+        path.unlink(missing_ok=True)
+
+
+def fill_analysis(body: FillBody) -> tuple[dict, dict]:
+    """Chạy lại trat.fill trên trạng thái đã lưu lúc chạy trat-sign-layout, với số, ngày, cách ghi và ô người dùng kéo."""
+    file = need_file(body.file_id)
+    path = FILES / file["id"] / "fill.json"
+    if not path.exists():
+        raise HTTPException(400, "chạy trat-sign-layout trên tệp này trước")
+    state = json.loads(path.read_text(encoding="utf-8"))
+    rows = [filling.Row(r["text"], r["box"], [filling.Word(**w) for w in r["words"]], r["font"], r.get("baseline"),
+                        r.get("size_pt")) for r in state["rows"]]
+    image = Image.open(page_image(file, 0, False)).convert("RGB") if state.get("scan") else None
+    found = filling.analyze(state["zones"], rows, 1, body.model_dump(exclude={"file_id"}, exclude_none=True), image)
+    found.pop("rows")
+    return file, found
+
+
+@app.post("/api/fill/check")
+def fill_check(body: FillBody):
+    return fill_analysis(body)[1]
+
+
+@app.post("/api/fill")
+def fill_write(body: FillBody):
+    file, found = fill_analysis(body)
+    if found["errors"]:
+        raise HTTPException(400, found["errors"][0])
+    writes = filling.writes_of(found)
+    if not writes:
+        raise HTTPException(400, "chưa có số hay ngày để ghi")
+    clear_filled(file)
+    folder = FILES / file["id"]
+    signed = False
+    try:
+        if file["kind"] == "pdf":
+            signed = filling.write_pdf(original(file), folder / "filled.pdf", 0, writes)
+        else:
+            filling.write_image(Image.open(original(file)), writes).save(folder / "filled.png")
+    except filling.FillError as error:
+        raise HTTPException(400, str(error))
+    return {"url": f"/api/files/{file['id']}/pages/0.png?forms=0&filled=1&v={int(time.time() * 1000)}",
+            "signed": signed, "fill": found}
+
+
+@app.delete("/api/fill/{file_id}")
+def fill_undo(file_id: str):
+    clear_filled(need_file(file_id))
+    return {"ok": True}
+
+
+@app.get("/api/files/{file_id}/filled")
+def fill_download(file_id: str):
+    file = need_file(file_id)
+    path = filled(file)
+    if path is None:
+        raise HTTPException(404, "chưa ghi số, ngày lên tệp này")
+    return FileResponse(path, filename=f"{Path(file['name']).stem}-filled{path.suffix}")
 
 
 # ---- model: phiên bản đọc từ model/releases.json, số liệu 30 ngày từ bảng api_calls (issue #39)

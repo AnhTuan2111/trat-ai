@@ -109,7 +109,7 @@ const DOCS: Record<ModelId, ModelDoc> = {
   },
   'trat-sign-layout': {
     lead: 'Gợi ý chỗ đặt chữ ký số, con dấu, ô số, ô ngày, ký nháy trên văn bản chưa ký, và chỉ ra các dòng thể thức như dòng số, dòng ngày, nơi nhận.',
-    send: <>Gửi các trang ứng viên (trang 1, trang ký, hai trang cuối, tối đa 6 trang) trong <Mark>pages</Mark>, mỗi trang kèm các dòng chữ của lớp text với <Mark>id</Mark> và khung theo phần trăm trang; bản scan gửi <Mark>lines</Mark> rỗng. Ảnh trang gửi kèm theo đúng thứ tự trong <Mark>pages</Mark>.</>,
+    send: <>Gửi các trang ứng viên (trang 1, trang ký, hai trang cuối, tối đa 6 trang) trong <Mark>pages</Mark>, mỗi trang kèm các dòng chữ của lớp text với <Mark>id</Mark> và khung theo phần trăm trang; bản scan gửi <Mark>lines</Mark> rỗng. Ảnh trang gửi kèm theo đúng thứ tự trong <Mark>pages</Mark>. Muốn Trát dựng sẵn chữ ghi số, ngày thì gửi thêm <Mark>issueNumber</Mark> (phần số), <Mark>issueDate</Mark> (năm-tháng-ngày) và <Mark>docType</Mark>; không gửi thì Trát vẫn tìm chỗ ghi và gợi ý thể thức.</>,
     request: `POST /v1/chat/completions
 {
   "model": "trat-sign-layout",
@@ -121,8 +121,8 @@ const DOCS: Record<ModelId, ModelDoc> = {
     ]
   }]
 }`,
-    receive: <>Các trường dòng trả <Mark>id</Mark> của dòng đã gửi; <Mark>zones</Mark> là các vùng nên đặt chữ ký, con dấu..., khung theo phần trăm trang.</>,
-    fields: [['numberLine', 'Dòng số ký hiệu'], ['dateLine', 'Dòng ngày ban hành'], ['endMark', 'Dòng có dấu kết thúc "./."'], ['recipientsLine', 'Dòng "Nơi nhận"'], ['signBlocks[]', 'Khối chữ ký: titleLines là các dòng chức vụ, nameLine là dòng họ tên, signerIndex trỏ vào signers'], ['zones[]', 'Vùng đặt: page, kind (SIGN, STAMP, NUMBER, DATE, INITIAL, ATTACH_REF), box, confidence'], ['initialLine', 'Dòng nên ký nháy'], ['scanned', 'Vùng số, ngày, chữ ký, con dấu trên trang không có lớp text'], ['confidence', 'Độ tin cậy chung']],
+    receive: <>Các trường dòng trả <Mark>id</Mark> của dòng đã gửi; <Mark>zones</Mark> là các vùng nên đặt chữ ký, con dấu..., khung theo phần trăm trang. <Mark>fill</Mark> là chỗ ghi số và ngày ban hành trên trang đầu.</>,
+    fields: [['numberLine', 'Dòng số ký hiệu'], ['dateLine', 'Dòng ngày ban hành'], ['endMark', 'Dòng có dấu kết thúc "./."'], ['recipientsLine', 'Dòng "Nơi nhận"'], ['signBlocks[]', 'Khối chữ ký: titleLines là các dòng chức vụ, nameLine là dòng họ tên, signerIndex trỏ vào signers'], ['zones[]', 'Vùng đặt: page, kind (SIGN, STAMP, NUMBER, DATE, INITIAL, ATTACH_REF), box, confidence'], ['initialLine', 'Dòng nên ký nháy'], ['scanned', 'Vùng số, ngày, chữ ký, con dấu trên trang không có lớp text'], ['confidence', 'Độ tin cậy chung'], ['fill.number, fill.date', 'Dòng số, dòng ngày tách thành từng chỗ trống trong slots: NUMBER, SYMBOL (ký hiệu in dở), PLACE, DAY, MONTH, YEAR; văn bản không có dòng thì là NUMBER_LINE, DATE_LINE (cả dòng). Mỗi chỗ có box, baseline (đường chân chữ), current (chữ đang có), filled (đã có, chỉ ghi khi gửi tên chỗ đó trong edit), prefix (chữ in sẵn ngay trước chỗ trống), text (chữ sẽ ghi, đã thêm số 0). font là phông, cỡ, kiểu, màu của chữ in trên dòng; hints là chỗ lệch thể thức'], ['fill.writes', 'Các chữ sẽ ghi: key, text, box, baseline, font, align']],
     example: `{
   "numberLine": "p1.l5",
   "dateLine": "p1.l7",
@@ -135,7 +135,17 @@ const DOCS: Record<ModelId, ModelDoc> = {
     ...
   ],
   "initialLine": "p6.l27",
-  "confidence": 0.85
+  "confidence": 0.85,
+  "fill": {
+    "number": {"source": "model", "line": false, "font": {"family": "Times New Roman", "size": 13, "italic": false},
+               "slots": {"NUMBER": {"box": [28.79, 14.83, 32.73, 16.82], "baseline": 16.38, "current": "", "filled": false,
+                                    "text": "05"}}, "hints": []},
+    "date": {"source": "model", "line": false, "font": {"family": "Times New Roman", "size": 13, "italic": true},
+             "slots": {"DAY": {"box": [68.82, 15.14, 72.5, 16.85], "baseline": 16.38, "current": "…", "filled": false, "text": "15"},
+                       "MONTH": {...}, "YEAR": {"prefix": "20", "text": "26", ...}}, "hints": []},
+    "writes": [{"key": "NUMBER", "text": "05", "box": [28.79, 14.83, 32.73, 16.82], "baseline": 16.38, "align": "right"}, ...],
+    "errors": []
+  }
 }`,
   },
 }

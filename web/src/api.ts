@@ -65,6 +65,48 @@ export type TryResult = {
   line_text?: Record<string, string>
   // trat-sign-layout: các trang (đếm từ 0) đã gửi kèm request
   pages?: number[]
+  // trat-sign-layout: chỗ ghi số, ngày trên trang đầu (issue #52)
+  fill?: FillInfo
+}
+
+// ---- ghi số, ngày (issue #52, server/main.py /api/fill)
+export type Box = [number, number, number, number]
+// chỗ trống trên dòng số, dòng ngày; NUMBER_LINE, DATE_LINE là cả dòng khi văn bản không có dòng đó
+export type SlotKey = 'NUMBER' | 'SYMBOL' | 'PLACE' | 'DAY' | 'MONTH' | 'YEAR' | 'NUMBER_LINE' | 'DATE_LINE'
+export type FillHint = { level: 'warn'; text: string }
+export type FillFont = { family: string; size: number; italic: boolean; bold: boolean; color: string; source: 'pdf' | 'default' }
+export type FillSlot = {
+  box: Box // khung phủ chỗ trống, phần trăm trang
+  baseline: number // đường chân chữ của hàng, phần trăm chiều cao trang
+  current: string // chữ đang có ở chỗ đó
+  filled: boolean // đã có số, ngày; chỉ ghi khi người dùng bấm Đổi
+  align: 'left' | 'right' | 'center'
+  prefix: string // chữ in sẵn ngay trước chỗ trống: "BC-" của ký hiệu, "20" của năm
+  grow: boolean // chữ được tràn ra phần giấy trắng ngoài ô thay vì thu nhỏ
+  text: string | null // chữ sẽ ghi, đã thêm số 0
+}
+export type FillItem = {
+  // model: ô model tìm; text: dòng tìm được trong chữ của trang; default: không có dòng, đặt cả dòng theo Nghị định 30
+  source: 'model' | 'text' | 'default'
+  confidence: number | null
+  line: boolean
+  row: string | null
+  font: FillFont
+  slots: Partial<Record<SlotKey, FillSlot>>
+  hints: FillHint[]
+  symbol?: string
+  place?: string
+}
+export type FillInfo = { number: FillItem; date: FillItem; errors: string[] }
+export type FillValues = {
+  issueNumber?: string
+  symbol?: string
+  place?: string
+  day?: number
+  month?: number
+  year?: number
+  boxes: Partial<Record<SlotKey, Box>>
+  edit: SlotKey[]
 }
 
 // days: số lần gọi mỗi ngày trong 30 ngày (ngày cuối là hôm nay), errors_days: số lần lỗi mỗi ngày (issue #40)
@@ -105,6 +147,10 @@ export const api = {
   },
   deleteFile: (id: string) => request(`/api/files/${id}`, { method: 'DELETE' }),
   tryModel: (fileId: string, model: ModelId, page: number) => request<TryResult>('/api/try', json({ file_id: fileId, model, page })),
+  fillCheck: (fileId: string, values: FillValues) => request<FillInfo>('/api/fill/check', json({ file_id: fileId, ...values })),
+  fillWrite: (fileId: string, values: FillValues) =>
+    request<{ url: string; signed: boolean; fill: FillInfo }>('/api/fill', json({ file_id: fileId, ...values })),
+  fillUndo: (fileId: string) => request(`/api/fill/${fileId}`, { method: 'DELETE' }),
   models: () => request<ModelInfo[]>('/api/models'),
   model: (model: ModelId) => request<ModelDetail>(`/api/models/${model}`),
   recentCalls: () => request<RecentCall[]>('/api/calls/recent'),
@@ -115,3 +161,6 @@ export const api = {
 
 // unsigned: bỏ ô chữ ký số, ô số, ô ngày đã ký, như bản chưa ký hệ thống gửi cho trat-sign-layout
 export const pageUrl = (file: FileItem, page: number, unsigned = false) => `/api/files/${file.id}/pages/${page}.png${unsigned ? '?forms=0' : ''}`
+
+// bản đã ghi số, ngày, tải về với tên <tên gốc>-filled
+export const filledUrl = (file: FileItem) => `/api/files/${file.id}/filled`

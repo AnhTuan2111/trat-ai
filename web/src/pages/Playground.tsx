@@ -14,6 +14,8 @@ import { Button, ChipGroup, cx, decimal, Empty, FilterChip, IconButton, SearchIn
 import { useSlidePill } from '../components/useSlidePill'
 import { MODELS } from '../models'
 import { keep, loaders, peek } from '../cache'
+import { FillBlock, FillBoxes } from './fill'
+import { startFill, useFillCheck, type FillState } from './fillState'
 
 type View = 'fields' | 'json' | 'api'
 type Filter = 'all' | 'review' | 'empty'
@@ -207,12 +209,14 @@ function ModelPicker({ value, onChange, info }: { value: ModelId; onChange: (id:
 
 // ---------- trang văn bản ----------
 
-function DocCanvas({ url, regions, active, onActive, alt }: {
+function DocCanvas({ url, regions, active, onActive, alt, overlay }: {
   url: string
   regions: Region[]
   active: string | null
   onActive: (key: string | null) => void
   alt: string
+  // lớp vẽ thêm trên trang (ô ghi số, ngày), nhận bề rộng trang đang hiện theo pixel
+  overlay?: (width: number) => ReactNode
 }) {
   const canvas = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState(600)
@@ -270,6 +274,7 @@ function DocCanvas({ url, regions, active, onActive, alt }: {
                 </div>
               )
             })}
+            {overlay?.(Math.max(fit, 200) * zoom)}
           </div>
         </div>
       </div>
@@ -334,12 +339,14 @@ function ResultRow({ row, active, onActive, first }: { row: Row; active: boolean
   )
 }
 
-function Results({ result, running, model, active, onActive }: {
+function Results({ result, running, model, active, onActive, extra }: {
   result: TryResult | null
   running: boolean
   model: ModelId
   active: string | null
   onActive: (key: string | null) => void
+  // khối chen giữa phần tóm tắt và các tab (khối "Số và ngày" của trat-sign-layout)
+  extra?: ReactNode
 }) {
   const [view, setView] = useState<View>('fields')
   const [filter, setFilter] = useState<Filter>('all')
@@ -372,6 +379,7 @@ function Results({ result, running, model, active, onActive }: {
         <Timing result={result} />
         {note && <p className="text-xs text-muted-foreground">{note}</p>}
       </div>
+      {extra}
       <Tabs label="Dạng kết quả" value={view} onChange={setView} className="border-b border-border px-4"
         items={[{ id: 'fields', name: first }, { id: 'json', name: 'JSON' }, { id: 'api', name: 'Gọi API' }]} />
       {view === 'fields' && (
@@ -429,6 +437,14 @@ export function PlaygroundPage() {
   const [running, setRunning] = useState(false)
   const [active, setActive] = useState<string | null>(null)
   const [info, setInfo] = useState<ModelInfo[]>(() => peek<ModelInfo[]>('models') ?? [])
+  // ghi số, ngày (issue #52): bắt đầu lại mỗi khi có kết quả trat-sign-layout mới
+  const [fill, setFill] = useState<FillState | null>(() => (kept.result?.fill ? startFill(kept.result.fill) : null))
+  const [fillFor, setFillFor] = useState(result)
+  if (fillFor !== result) {
+    setFillFor(result)
+    setFill(result?.fill ? startFill(result.fill) : null)
+  }
+  const changeFill = (change: Partial<FillState>) => setFill((f) => (f ? { ...f, ...change } : f))
 
   useEffect(() => {
     loaders.files().then((list) => {
@@ -455,6 +471,7 @@ export function PlaygroundPage() {
   }, [fileId, model])
 
   const file = files?.find((item) => item.id === fileId)
+  useFillCheck(file?.id, fill, changeFill)
 
   function added(saved: FileItem[]) {
     setFiles((list) => [...saved, ...(list ?? [])])
@@ -502,8 +519,10 @@ export function PlaygroundPage() {
     )
   }
 
-  const regions = (result?.regions ?? []).filter((region) => region.page === page)
+  // ô số, ô ngày, dòng số, dòng ngày của trang đầu đã vẽ bằng ô ghi số, ngày nên bỏ khỏi các vùng tô vàng
+  const regions = (result?.regions ?? []).filter((region) => region.page === page && !(fill && page === 0 && ['Ô số', 'Ô ngày', 'Dòng số', 'Dòng ngày'].includes(region.label)))
   const unsigned = model === 'trat-sign-layout'
+  const written = fill?.written && page === 0 ? fill.written.url : null
   return (
     <div className="grid min-h-0 flex-1 lg:h-[calc(100svh-var(--topbar))] lg:flex-none lg:grid-cols-[240px_minmax(0,1fr)_400px] xl:grid-cols-[264px_minmax(0,1fr)_460px] 2xl:grid-cols-[264px_minmax(0,1fr)_520px]">
       <FilesPanel files={files} selected={fileId} onSelect={(id) => { setFileId(id); setPage(0) }} onAdded={added} onDeleted={deleted} />
@@ -527,17 +546,25 @@ export function PlaygroundPage() {
         {file && (
           <DocCanvas
             key={file.id}
-            url={pageUrl(file, page, unsigned)}
+            url={written ?? pageUrl(file, page, unsigned)}
             alt={`${file.name}, trang ${page + 1}`}
-            regions={regions}
+            regions={written ? [] : regions}
             active={active}
             onActive={setActive}
+            overlay={fill && page === 0 && !fill.written && result
+              ? (width) => <FillBoxes state={fill} set={changeFill} pageWidth={width} imageWidth={result.image.width} imageHeight={result.image.height} />
+              : undefined}
           />
         )}
       </section>
 
       <section className="min-h-0 min-w-0 overflow-y-auto border-l border-border bg-background max-lg:border-l-0 max-lg:border-t" aria-label="Kết quả">
-        <Results result={result} running={running} model={model} active={active} onActive={setActive} />
+        <Results result={result} running={running} model={model} active={active} onActive={setActive}
+          extra={fill && file && (
+            <FillBlock file={file} state={fill} set={changeFill}
+              onWritten={(url, signed, info) => changeFill({ written: { url, signed }, info, busy: false })}
+              onUndone={() => changeFill({ written: null })} />
+          )} />
       </section>
     </div>
   )

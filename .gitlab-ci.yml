@@ -32,6 +32,9 @@ python:
   image: python:3.12-slim
   script:
     - python -m compileall -q trat scripts server tools
+    # test của phần ghi số, ngày (issue #52) chỉ cần Pillow, không cần model
+    - pip install --quiet --retries 5 --timeout 60 pillow==10.2.0
+    - python -m scripts.test_fill
 
 web:
   stage: check

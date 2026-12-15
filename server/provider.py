@@ -8,7 +8,8 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
 
     trat-ocr          OCR cả trang cho từng ảnh (PP-OCRv6 det, VietOCR của bản đang chạy)
     trat-sign-layout  luật bố cục trên các dòng hệ thống gửi kèm: dòng số, dòng ngày, "./.", "Nơi nhận", khối chữ ký;
-                      thêm vùng ký theo phần trăm trang từ model tìm vùng ký và bộ chấm dòng ký nháy (trat/signlayout.py)
+                      thêm vùng ký theo phần trăm trang từ model tìm vùng ký và bộ chấm dòng ký nháy (trat/signlayout.py),
+                      và chỗ ghi số, ngày kèm gợi ý thể thức (trat/fill.py, trường fill)
     trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
     trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo; e5-small gợi ý lĩnh vực trong danh sách
                       của cơ quan (trat/fieldmodel.py)
@@ -28,6 +29,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from PIL import Image
 
+from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
@@ -80,7 +82,11 @@ PIPELINES = {
                          "ConvNeXt-Tiny cộng đầu DETR, một kiểu model tìm vật trên ảnh, nhìn ảnh từng trang và khoanh vùng "
                          "đặt chữ ký, con dấu, ô số, ô ngày, dòng Kèm theo; bản scan dùng các vùng này cho trường scanned.",
                          "Ký nháy: chấm điểm từng dòng trên trang có lớp text, chọn dòng điểm cao nhất và đặt ô ngay cuối "
-                         "dòng đó."],
+                         "dòng đó.",
+                         "Ghi số, ngày: lấy ô số, ô ngày của trang đầu, cắt lại theo chữ “Số:”, “/”, “ngày”, “năm” in sẵn, đọc "
+                         "chữ đang có (bản scan thì OCR quanh ô), dựng chữ sẽ ghi với số 0 theo Nghị định 30 và gợi ý chỗ "
+                         "lệch thể thức. Văn bản không có dòng số hay dòng ngày thì đặt cả dòng ở chỗ Nghị định 30 quy "
+                         "định để người dùng kéo tới chỗ cần ghi."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
@@ -480,6 +486,7 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
     # vùng ký theo phần trăm trang (issue #31): hệ thống chưa đọc zones, initialLine; scanned thì đã đọc
     out["zones"], out["initialLine"] = find_zones(zone_models, zones_path(), initial_path(), pages, images,
                                                   int(data.get("pageCount") or len(pages)))
+    out["fill"] = fill_info(data, pages, images, out["zones"])
     text_pages = {page_number(p, i) for i, p in enumerate(pages) if p.get("hasText", True)}
     out["scanned"] = [{"page": z["page"], "kind": z["kind"], "box": z["box"]} for z in out["zones"]
                       if z["page"] not in text_pages and z["kind"] in SCANNED_KINDS]
@@ -532,6 +539,55 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
     found = sum(x is not None for x in (out["numberLine"], out["dateLine"])) + bool(out["signBlocks"])
     out["confidence"] = round(0.4 + 0.15 * found, 2)
     return out
+
+
+# ---- ghi số, ngày (issue #52)
+
+FILL_KEYS = ("issueNumber", "issueDate", "day", "month", "year", "docType", "symbol", "place", "boxes", "edit")
+
+
+def scan_rows(image: Image.Image, zones: list[dict], first: int = 1) -> tuple[list, list[dict]]:
+    """Bản scan không có lớp text: OCR dải ngang quanh ô số, ô ngày để có hàng chữ chứa ô, kèm đường chân chữ và khung
+    từng từ đọc từ vết mực (trat.fill.ocr_rows). Ô số có số viết tay thì nới khung model theo vết mực (widen_left). Trả
+    các hàng và danh sách ô đã nới. Chỉ đọc vài dòng nên nhanh hơn OCR cả trang nhiều."""
+    width, height = image.size
+    rows, seen = [], set()
+    picked = filling.pick_slots(zones, first)
+    # dòng model không tìm ra thì cả dòng sẽ đặt ở chỗ mặc định: đọc cả dải quanh chỗ đó để biết có đè lên chữ không
+    spots = filling.defaults()["line"]
+    bands = [z["box"] if z else [0, spots[k][1] - 5, 100, spots[k][3] + 5] for k, z in picked.items()]
+    with engine.lock:
+        for x0, y0, x1, y1 in bands:
+            top = max(0, round((y0 - 1.5) * height / 100))
+            band = image.crop((0, top, width, min(height, round((y1 + 1.5) * height / 100))))
+            for line in engine.read_lines(band, ocr_weights()):
+                box = [line["box"][0], line["box"][1] + top, line["box"][2], line["box"][3] + top]
+                key = (line["text"], round(box[1] / 4))
+                if line["text"].strip() and key not in seen:
+                    seen.add(key)
+                    rows += filling.ocr_rows([{"text": line["text"], "box": box}], width, height, image)
+    rows = filling.dedupe_rows(rows)
+    number = picked.get("NUMBER")
+    zones = [dict(z, box=filling.widen_left(image, z["box"])) if z is number else z for z in zones]
+    return rows, zones
+
+
+def fill_info(data: dict, pages: list[dict], images: list[Image.Image], zones: list[dict]) -> dict:
+    """Trường fill của trat-sign-layout: các chỗ trống trên dòng số, dòng ngày của trang đầu, chữ đang có, chữ sẽ ghi,
+    phông, đường chân chữ, gợi ý thể thức (trat/fill.py). Trang đầu có lớp text thì dùng các dòng hệ thống gửi; bản scan
+    thì OCR quanh hai ô."""
+    first = page_number(pages[0], 0) if pages else 1
+    values = {key: data.get(key) for key in FILL_KEYS if data.get(key) is not None}
+    rows = []
+    image = None
+    if pages and pages[0].get("hasText", True) and pages[0].get("lines"):
+        rows = filling.line_rows(pages[0]["lines"])
+    elif images:
+        image = images[0]
+        rows, zones = scan_rows(image, zones, first)
+    found = filling.analyze(zones, rows, first, values, image)
+    found.pop("rows", None)
+    return found
 
 
 HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify}

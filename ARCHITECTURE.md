@@ -53,6 +53,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `signlayout.py` | vùng ký của `trat-sign-layout` theo phần trăm trang: chạy `signnet.py` trên ảnh từng trang, bộ chấm dòng của `initial.py` trên dòng chữ hệ thống gửi |
 | `checkpoint.py` | lưu và nạp checkpoint train (optimizer, scheduler, bước, trạng thái random), đẩy lên và tải về từ repo private trên Hugging Face để chạy tiếp ở nền tảng khác |
 | `initial.py` | đoán ký nháy theo dòng chữ của lớp text: đặc trưng mỗi dòng, ghép ký nháy với dòng mang nó, đặt khung ngay cuối dòng |
+| `fill.py` | ghi số, ngày ban hành (issue #52): hàng chữ của trang (lớp text kèm phông, toạ độ, đường chân chữ từng ký tự; dòng OCR kèm khung từng từ và đường chân chữ đọc từ vết mực), tách dòng số, dòng ngày thành từng chỗ trống (số, ký hiệu in dở, địa danh, ngày, tháng, năm), chữ in sẵn giữ nguyên, chữ ghi vào đặt trên đường chân chữ của hàng, số 0 theo Nghị định 30, gợi ý thể thức; không có dòng thì đặt cả dòng ở chỗ giấy trắng gần chỗ Nghị định 30 quy định; ghi lên PDF (pypdfium2, PDF đã ký số thì ghi nối cuối tệp) hay lên ảnh, trên ảnh chỉ xoá dấu chấm trong ô |
+| `fill_defaults.json` | chỗ đặt mặc định khi văn bản không có dòng số, dòng ngày: trung vị trên golden dataset, dựng bằng `scripts/fill_defaults.py` |
+| `fonts/` | phông Tinos (đo chữ như Times New Roman, đủ chữ Việt, giấy phép OFL trong `OFL.txt`) để ghi số, ngày khi không có mạng |
 
 ## Lệnh trong scripts/
 
@@ -98,6 +101,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `kaggle_rag_train` | chạy trên Kaggle: train e5 bằng `train_rag_embed` trên một GPU T4, có Hugging Face token thì cất checkpoint lên đó; không chạy ở máy |
 | `train_rag_embed` | fine-tune multilingual-e5-small trên cặp câu hỏi, đoạn văn: lọc cặp và lấy đoạn khó bằng e5 gốc, loss InfoNCE, lưu checkpoint định kỳ và chạy tiếp được |
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
+| `fill_defaults` | tính chỗ đặt mặc định của dòng số, dòng ngày từ golden dataset của trat-sign-layout, ghi `trat/fill_defaults.json` |
+| `test_fill` | test của `trat/fill.py`: tách chỗ trống, chữ ghi vào mỗi chỗ, ngày không có thật, ô đã có chữ chỉ ghi khi bấm Đổi, cả dòng khi thiếu dòng, mỗi gợi ý thể thức một ca có và một ca không; chạy trong CI |
+| `bench_fill` | chấm chỗ ghi số, ngày trên golden dataset của trat-sign-layout theo loại tệp và nguồn của ô (model, dòng chữ, mặc định) |
 | `live_models` | in bản model đang chạy trên máy chủ (`--kube trat`), vì `model/releases.json` ở máy mình lạc hậu |
 
 ## Web
@@ -127,6 +133,13 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Dữ liệu của các trang (danh sách model, chi tiết từng model, key, lần gọi gần đây, tệp) được tải sẵn ngay khi vào app
   và giữ trong bộ nhớ của tab (`web/src/cache.ts`); mở một trang thì `useLoad` vẽ bản đã có rồi hỏi lại máy chủ ngầm.
   Trang Chạy thử nhớ tệp, model, trang đang xem và kết quả khi rời đi.
+- Ghi số, ngày ở Chạy thử khi chọn `trat-sign-layout` (issue #52, `web/src/pages/fill.tsx`): kết quả có thêm `fill`, tính
+  trên tệp gốc nên đọc được phông từng ký tự của PDF. Ô model, các hàng chữ của trang đầu lưu ở `app_data/files/<id>/fill.json`;
+  mỗi lần người dùng đổi số, ngày, ký hiệu, địa danh hay kéo ô thì trang gọi `/api/fill/check` để tính lại chữ sẽ ghi và gợi
+  ý. Ngày, tháng, năm chọn từ bảng (bảng ngày chỉ có những ngày tháng đó có); thiếu một trong ba thì chưa ghi dòng ngày.
+  `/api/fill` ghi ra `filled.pdf` (hay `filled.png` với ảnh) cạnh tệp gốc, ảnh trang của bản đó lấy qua
+  `/api/files/<id>/pages/<n>.png?filled=1`, tải về ở `/api/files/<id>/filled`, Hoàn tác là `DELETE /api/fill/<id>`. Chạy
+  lại model thì bỏ bản đã ghi. Chữ xem trước trên trang vẽ bằng Tinos (`@fontsource/tinos`) cùng cỡ, kiểu, màu với chữ sẽ ghi.
 - Tệp tải lên, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`).
 - Đặt `TRAT_ADMIN_PASSWORD` thì mọi đường `/api` cần đăng nhập (`server/auth.py`): một tài khoản lấy từ biến môi trường,
   cookie phiên ký bằng HMAC, không lưu ở server. Để trống thì không cần đăng nhập.
@@ -176,6 +189,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   `scanned` lấy các vùng số, ngày, chữ ký, con dấu trên trang không có lớp text. Hai model là phần `zones` (`.pt`) và
   `initial` (`.pkl`, train bằng `train_initial --no-meta`) của bản đang chạy; chưa phát hành thì đọc
   `model/signzone/zones.pt`, `model/signzone/initial.pkl`, không có tệp thì chỉ chạy luật.
+- `trat-sign-layout` trả thêm `fill` (`server/provider.py` `fill_info`, `trat/fill.py`): chỗ ghi số, ngày trên trang đầu.
+  Trang có lớp text thì dùng các dòng hệ thống gửi; bản scan thì OCR dải ngang quanh ô số, ô ngày. Request có thể gửi
+  `issueNumber`, `issueDate` (hay `day`, `month`, `year`), `docType`, `symbol`, `place`, `boxes`, `edit` để Trát dựng sẵn chữ
+  sẽ ghi; `writes` là danh sách chữ ghi vào từng chỗ kèm khung, đường chân chữ, phông và cách canh.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.
 
 ## Deploy

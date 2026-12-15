@@ -1,0 +1,41 @@
+{
+ "slot": {
+  "NUMBER": [
+   21.9,
+   12.4,
+   26.19,
+   13.9
+  ],
+  "DATE": [
+   64.6,
+   12.61,
+   74.85,
+   14.1
+  ]
+ },
+ "line": {
+  "NUMBER": [
+   17.56,
+   12.11,
+   37.85,
+   13.59
+  ],
+  "DATE": [
+   52.98,
+   12.59,
+   85.64,
+   14.07
+  ]
+ },
+ "count": {
+  "slot": {
+   "NUMBER": 63,
+   "DATE": 72
+  },
+  "line": {
+   "NUMBER": 30,
+   "DATE": 33
+  }
+ },
+ "source": "datasets/signlayout/gold.jsonl, trang 1"
+}
