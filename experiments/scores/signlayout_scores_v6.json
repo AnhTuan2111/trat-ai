@@ -1,0 +1,32 @@
+[
+ {
+  "name": "Đặt đúng chữ ký, golden dataset",
+  "value": 0.8906,
+  "detail": "114/128 văn bản (v5: 109/128)"
+ },
+ {
+  "name": "Khung chữ ký, golden dataset",
+  "value": 0.9231,
+  "detail": "132/143 khung, báo nhầm 2 (v5: 127/143, nhầm 2)"
+ },
+ {
+  "name": "Khung con dấu, golden dataset",
+  "value": 0.8347,
+  "detail": "101/121 khung, báo nhầm 2 (v5: 115/121, nhầm 10)"
+ },
+ {
+  "name": "Khung ô số, golden dataset",
+  "value": 0.9048,
+  "detail": "57/63 khung, báo nhầm 1 (v5: 57/63, nhầm 2)"
+ },
+ {
+  "name": "Khung ô ngày, golden dataset",
+  "value": 0.7849,
+  "detail": "73/93 khung, báo nhầm 14 (v5: 58/93, nhầm 9)"
+ },
+ {
+  "name": "Khung ký nháy, golden dataset",
+  "value": 0.5909,
+  "detail": "13/22 khung, báo nhầm 1 (v5: 10/22, nhầm 1)"
+ }
+]

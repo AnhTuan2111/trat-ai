@@ -1,0 +1,315 @@
+{
+ "gold": "datasets\\signlayout",
+ "zones": "model\\signzone\\hand-v6-seal75.pt",
+ "initial": "model\\signzone\\initial.pkl",
+ "items": 128,
+ "median_seconds": 2.54,
+ "groups": {
+  "pdf-text": {
+   "docs": 25,
+   "sign_ok": 20,
+   "stats": {
+    "sign": [
+     21,
+     25,
+     1
+    ],
+    "seal": [
+     17,
+     25,
+     0
+    ],
+    "number": [
+     25,
+     25,
+     0
+    ],
+    "date": [
+     18,
+     28,
+     10
+    ],
+    "initial": [
+     10,
+     12,
+     1
+    ],
+    "ref": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "all": {
+   "docs": 128,
+   "sign_ok": 114,
+   "stats": {
+    "sign": [
+     132,
+     143,
+     2
+    ],
+    "seal": [
+     101,
+     121,
+     2
+    ],
+    "number": [
+     57,
+     63,
+     1
+    ],
+    "date": [
+     73,
+     93,
+     14
+    ],
+    "initial": [
+     13,
+     22,
+     1
+    ],
+    "ref": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "image-signed": {
+   "docs": 20,
+   "sign_ok": 19,
+   "stats": {
+    "sign": [
+     19,
+     19,
+     0
+    ],
+    "seal": [
+     20,
+     20,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     0,
+     1,
+     1
+    ],
+    "initial": [
+     2,
+     8,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "photo": {
+   "docs": 10,
+   "sign_ok": 8,
+   "stats": {
+    "sign": [
+     10,
+     11,
+     0
+    ],
+    "seal": [
+     9,
+     9,
+     0
+    ],
+    "number": [
+     1,
+     1,
+     0
+    ],
+    "date": [
+     4,
+     4,
+     0
+    ],
+    "initial": [
+     1,
+     2,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "pdf-form": {
+   "docs": 24,
+   "sign_ok": 20,
+   "stats": {
+    "sign": [
+     28,
+     32,
+     0
+    ],
+    "seal": [
+     14,
+     19,
+     2
+    ],
+    "number": [
+     3,
+     4,
+     0
+    ],
+    "date": [
+     14,
+     17,
+     1
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "image-form": {
+   "docs": 20,
+   "sign_ok": 19,
+   "stats": {
+    "sign": [
+     25,
+     27,
+     0
+    ],
+    "seal": [
+     12,
+     19,
+     0
+    ],
+    "number": [
+     1,
+     3,
+     0
+    ],
+    "date": [
+     10,
+     14,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "pdf-scan": {
+   "docs": 25,
+   "sign_ok": 24,
+   "stats": {
+    "sign": [
+     25,
+     25,
+     1
+    ],
+    "seal": [
+     25,
+     25,
+     0
+    ],
+    "number": [
+     23,
+     25,
+     0
+    ],
+    "date": [
+     25,
+     25,
+     0
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "tried": {
+   "docs": 4,
+   "sign_ok": 4,
+   "stats": {
+    "sign": [
+     4,
+     4,
+     0
+    ],
+    "seal": [
+     4,
+     4,
+     0
+    ],
+    "number": [
+     3,
+     4,
+     1
+    ],
+    "date": [
+     2,
+     4,
+     2
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "lines": {
+  "date": [
+   22,
+   22
+  ],
+  "name": [
+   6,
+   22
+  ],
+  "signer": [
+   6,
+   22
+  ],
+  "number": [
+   16,
+   19
+  ]
+ }
+}
