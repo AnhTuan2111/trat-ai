@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Dòng đọc đúng trọn, golden dataset",
+  "value": 0.8803,
+  "detail": "419/476 dòng (v6: 387/476)"
+ },
+ {
+  "name": "Ký tự đọc đúng, golden dataset",
+  "value": 0.9962,
+  "detail": "sai 0,38% ký tự (v6: 0,81%)"
+ }
+]

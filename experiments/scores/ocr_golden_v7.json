@@ -1,0 +1,8 @@
+{
+ "weights": "X:/IdeaProjects/trat-ai/model/vietocr/hwv7_8k.pth",
+ "lines": 476,
+ "exact": 419,
+ "line_acc": 0.8803,
+ "cer": 0.0038,
+ "seconds_per_line": 0.091
+}

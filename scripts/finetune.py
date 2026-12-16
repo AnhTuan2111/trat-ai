@@ -14,6 +14,7 @@ từ đó; --hub-repo đẩy checkpoint lên Hugging Face để phiên sau ở n
 """
 import argparse
 import math
+import os
 import random
 import shutil
 import sys
@@ -25,12 +26,14 @@ import torch
 
 # VietOCR gom ảnh vào LMDB và xin sẵn 1 TB; trên Windows có thể bị cấp phát thật, nên hạ xuống 1 GB. Linux chỉ giữ chỗ
 # ảo, còn bộ trộn ảnh viết tay với danh sách v5 (hơn 100.000 dòng) vượt 1 GB, nên trên Linux cho 64 GB.
+# Bộ trộn lớn chạy trên Windows thì đặt TRAT_LMDB_GB để nới mức ấy, vì vượt mức là LMDB báo MDB_MAP_FULL giữa chừng.
 original_open = lmdb.open
+WIN_MAP_GB = int(os.environ.get("TRAT_LMDB_GB", "1"))
 
 
 def open_with_small_map(*args, **kwargs):
     if "map_size" in kwargs:
-        kwargs["map_size"] = 1024 ** 3 if sys.platform == "win32" else 64 * 1024 ** 3
+        kwargs["map_size"] = WIN_MAP_GB * 1024 ** 3 if sys.platform == "win32" else 64 * 1024 ** 3
     return original_open(*args, **kwargs)
 
 

@@ -1,0 +1,8 @@
+{
+ "weights": "model/vietocr/hwv6_4k.pth",
+ "lines": 476,
+ "exact": 387,
+ "line_acc": 0.813,
+ "cer": 0.0081,
+ "seconds_per_line": 0.092
+}
