@@ -1,87 +1,32 @@
 [
  {
   "name": "Đặt đúng chữ ký",
-  "value": 0.85156,
-  "detail": "109/128 tệp"
+  "value": 0.8516,
+  "detail": "109/128 văn bản"
  },
  {
-  "name": "Đặt đúng chữ ký, PDF có lớp text",
-  "value": 0.72,
-  "detail": "18/25 tệp"
- },
- {
-  "name": "Đặt đúng chữ ký, PDF mẫu biểu",
-  "value": 0.79167,
-  "detail": "19/24 tệp"
- },
- {
-  "name": "Đặt đúng chữ ký, PDF scan đã ký",
-  "value": 0.96,
-  "detail": "24/25 tệp"
- },
- {
-  "name": "Đặt đúng chữ ký, ảnh văn bản đã ký",
-  "value": 0.95,
-  "detail": "19/20 tệp"
- },
- {
-  "name": "Đặt đúng chữ ký, ảnh mẫu biểu",
-  "value": 0.85,
-  "detail": "17/20 tệp"
- },
- {
-  "name": "Đặt đúng chữ ký, ảnh chụp",
-  "value": 0.8,
-  "detail": "8/10 tệp"
- },
- {
-  "name": "Đặt đúng chữ ký, tệp đã thử",
-  "value": 1.0,
-  "detail": "4/4 tệp"
- },
- {
-  "name": "Chữ ký",
-  "value": 0.88811,
+  "name": "Khung chữ ký",
+  "value": 0.8881,
   "detail": "127/143 khung, báo nhầm 2"
  },
  {
-  "name": "Con dấu",
-  "value": 0.95041,
+  "name": "Khung con dấu",
+  "value": 0.9504,
   "detail": "115/121 khung, báo nhầm 10"
  },
  {
-  "name": "Ô số",
-  "value": 0.90476,
+  "name": "Khung ô số",
+  "value": 0.9048,
   "detail": "57/63 khung, báo nhầm 2"
  },
  {
-  "name": "Ô ngày",
-  "value": 0.62366,
+  "name": "Khung ô ngày",
+  "value": 0.6237,
   "detail": "58/93 khung, báo nhầm 9"
  },
  {
-  "name": "Ký nháy",
-  "value": 0.45455,
+  "name": "Khung ký nháy",
+  "value": 0.4545,
   "detail": "10/22 khung, báo nhầm 1"
- },
- {
-  "name": "Dòng số",
-  "value": 0.84211,
-  "detail": "16/19 văn bản có lớp text"
- },
- {
-  "name": "Dòng ngày",
-  "value": 1.0,
-  "detail": "22/22 văn bản có lớp text"
- },
- {
-  "name": "Dòng họ tên người ký",
-  "value": 0.95455,
-  "detail": "21/22 văn bản có lớp text"
- },
- {
-  "name": "Trỏ đúng người ký",
-  "value": 0.95455,
-  "detail": "21/22 văn bản có lớp text"
  }
 ]

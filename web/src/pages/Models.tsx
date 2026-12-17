@@ -278,8 +278,6 @@ function Matrix({ model }: { model: ModelDetail }) {
   } else {
     return <p className="text-muted-foreground">Bản đang chạy chưa có số đo trên tập test.</p>
   }
-  // nhiều bản thì chỉ hiện 4 bản mới nhất, cột bản đang chạy luôn ở đó
-  const keep = versions.map((_, i) => i >= versions.length - 4)
   return (
     <>
       {tabs && <Tabs label="Chữ đầu vào" items={INPUTS} value={input} onChange={setInput} className="-mt-2 mb-2" />}
@@ -290,7 +288,7 @@ function Matrix({ model }: { model: ModelDetail }) {
           <thead>
             <tr className="text-xs text-muted-foreground">
               <th className="border-b border-border py-2.5 pl-3 text-left font-medium">{tabs ? 'Trường' : 'Phép đo'}</th>
-              {versions.map((v, i) => keep[i] && (
+              {versions.map((v) => (
                 <th key={v.version} className={cx('w-26 border-b border-border py-2.5 text-center font-medium',
                   v.version === run && 'rounded-t-lg border-x-[1.5px] border-t-[1.5px] border-x-primary border-t-primary text-primary')}>
                   {v.version}{v.version === run ? ' đang chạy' : ''}
@@ -302,7 +300,7 @@ function Matrix({ model }: { model: ModelDetail }) {
             {rows.map((row, r) => (
               <tr key={row.name}>
                 <td className="border-b border-border py-3 pl-3 font-medium" title={row.detail}>{row.name}</td>
-                {row.cells.map((cell, i) => keep[i] && (
+                {row.cells.map((cell, i) => (
                   <td key={i} className={cx('measured border-b border-border text-center',
                     versions[i].version === run && 'border-x-[1.5px] border-x-primary font-bold text-primary',
                     versions[i].version === run && r === rows.length - 1 && 'rounded-b-lg border-b-[1.5px] border-b-primary',
