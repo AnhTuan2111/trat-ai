@@ -48,7 +48,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
-| `signzone.py` | nhãn vùng ký của trat-sign-layout (sign, seal, number, date, initial, ref, seam, mark); seam là dấu giáp lai, mark là dấu mức độ khẩn, mật; sáu loại đầu có trong model trước v5 |
+| `signzone.py` | nhãn vùng ký của trat-sign-layout (sign, seal, number, date, initial, ref, seam, mark, day, month, year, place, symbol); seam là dấu giáp lai, mark là dấu mức độ khẩn, mật; năm loại cuối là từng chỗ trống trên dòng số, dòng ngày (issue #54), chỉ trang khoanh tay mang `"slots": true` mới tính loss cho chúng; sáu loại đầu có trong model trước v5 |
 | `signnet.py` | model tìm vùng ký trên ảnh trang: ConvNeXt-Tiny cộng đầu DETR nhỏ, mỗi loại khung có query riêng (số query và ngưỡng từng loại ghi trong model), bỏ khung trùng cùng loại |
 | `signlayout.py` | vùng ký của `trat-sign-layout` theo phần trăm trang: chạy `signnet.py` trên ảnh từng trang, bộ chấm dòng của `initial.py` trên dòng chữ hệ thống gửi |
 | `checkpoint.py` | lưu và nạp checkpoint train (optimizer, scheduler, bước, trạng thái random), đẩy lên và tải về từ repo private trên Hugging Face để chạy tiếp ở nền tảng khác |
@@ -104,6 +104,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `fill_defaults` | tính chỗ đặt mặc định của dòng số, dòng ngày từ golden dataset của trat-sign-layout, ghi `trat/fill_defaults.json` |
 | `test_fill` | test của `trat/fill.py`: tách chỗ trống, chữ ghi vào mỗi chỗ, ngày không có thật, ô đã có chữ chỉ ghi khi bấm Đổi, cả dòng khi thiếu dòng, mỗi gợi ý thể thức một ca có và một ca không; chạy trong CI |
 | `bench_fill` | chấm chỗ ghi số, ngày trên golden dataset của trat-sign-layout theo loại tệp và nguồn của ô (model, dòng chữ, mặc định) |
+| `bench_slots` | chấm từng chỗ trống ngày, tháng, năm, địa danh, ký hiệu trên `datasets/signlayout/slots.jsonl`: khung model đoán, và ô `trat/fill.py` dùng để ghi |
 | `live_models` | in bản model đang chạy trên máy chủ (`--kube trat`), vì `model/releases.json` ở máy mình lạc hậu |
 
 ## Web
@@ -190,7 +191,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   `initial` (`.pkl`, train bằng `train_initial --no-meta`) của bản đang chạy; chưa phát hành thì đọc
   `model/signzone/zones.pt`, `model/signzone/initial.pkl`, không có tệp thì chỉ chạy luật.
 - `trat-sign-layout` trả thêm `fill` (`server/provider.py` `fill_info`, `trat/fill.py`): chỗ ghi số, ngày trên trang đầu.
-  Trang có lớp text thì dùng các dòng hệ thống gửi; bản scan thì OCR dải ngang quanh ô số, ô ngày. Request có thể gửi
+  Trang có lớp text thì dùng các dòng hệ thống gửi; bản scan thì OCR dải ngang quanh ô số, ô ngày. Trên bản scan, ảnh,
+  khoảng ngang của ô ngày, tháng, năm, địa danh lấy theo khung chỗ trống model đoán (issue #54) khi có; các khung đó không
+  vào `zones` mà nằm ở `fill.zones`. Request có thể gửi
   `issueNumber`, `issueDate` (hay `day`, `month`, `year`), `docType`, `symbol`, `place`, `boxes`, `edit` để Trát dựng sẵn chữ
   sẽ ghi; `writes` là danh sách chữ ghi vào từng chỗ kèm khung, đường chân chữ, phông và cách canh.
 - Trường Trát chưa làm được, hay đoạn model lấy ra có độ tin cậy dưới 0,5, thì trả `null`.

@@ -15,8 +15,12 @@ from trat.docmodel import fold
 # seam: dấu giáp lai, nửa con dấu ở mép trang; mark: dấu mức độ khẩn, mật ("HỎA TỐC", "KHẨN"). Hai loại này để model
 # nhận ra mọi vết mực đỏ trên bản đã ký thay vì coi chúng là con dấu hay chữ ký; hệ thống chưa nhận hai loại này nên
 # trat.signlayout không trả ra (issue #49). Model train trước v5 chỉ có sáu loại đầu (LABELS_V1).
-LABELS = ("sign", "seal", "number", "date", "initial", "ref", "seam", "mark")
+# day, month, year, place, symbol: từng chỗ trống trên dòng số và dòng ngày (chỗ ghi ngày, tháng, năm, địa danh, ký hiệu
+# sau dấu "/"), để bản scan và ảnh ghi số, ngày mà không cần OCR đọc đúng chữ "tháng", "năm" (issue #54). Chỉ trang đã
+# khoanh tay năm loại này mới mang nhãn của chúng (SLOTS); trang khác không phạt model ở các loại đó.
+LABELS = ("sign", "seal", "number", "date", "initial", "ref", "seam", "mark", "day", "month", "year", "place", "symbol")
 LABELS_V1 = LABELS[:6]
+SLOTS = LABELS[8:]
 MM = pdf_text.DPI / 25.4
 
 

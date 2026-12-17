@@ -22,6 +22,9 @@ from trat.signzone import MM
 # tên loại khung của trat.signzone ứng với tên loại ô của hệ thống
 KINDS = {"sign": "SIGN", "seal": "STAMP", "number": "NUMBER", "date": "DATE", "initial": "INITIAL", "ref": "ATTACH_REF"}
 SCANNED_KINDS = ("NUMBER", "DATE", "SIGN", "STAMP")  # loại ô hệ thống nhận trong trường scanned
+# chỗ trống trên dòng số, dòng ngày (issue #54): hệ thống không có loại ô này, chỉ trat.fill dùng để ghi số, ngày lên bản
+# scan, ảnh; ô mang "slot": true và không gửi cho hệ thống
+SLOT_KINDS = {"day": "DAY", "month": "MONTH", "year": "YEAR", "place": "PLACE", "symbol": "SYMBOL"}
 A4 = (210.0, 297.0)
 HOST_DPI = 100  # hệ thống gửi ảnh trang JPEG 100 dpi
 
@@ -99,6 +102,10 @@ def net_zones(model: SignNet, image: Image.Image, page: int, text: bool) -> list
     zones = []
     for box in predict(model, image, threshold=None):
         if text and box["label"] == "initial":
+            continue
+        if box["label"] in SLOT_KINDS:
+            zones.append({"page": page, "kind": SLOT_KINDS[box["label"]], "box": percent(box["box"], image.size),
+                          "confidence": box["score"], "slot": True})
             continue
         if box["label"] not in KINDS:  # dấu giáp lai, dấu khẩn: hệ thống chưa có loại vùng tương ứng
             continue

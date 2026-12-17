@@ -18,6 +18,7 @@ from trat import ROOT, pdf_text
 from trat import fill as filling
 from trat.signlayout import ZoneModels, host_jpeg
 from trat.signlayout import zones as find_zones
+from trat.provenance import snapshot
 
 
 def hit(box: list[float] | None, gold: list[float]) -> bool:
@@ -104,7 +105,7 @@ def main() -> None:
         good = sum(c["hit"] for (g, l), c in table.items() if l == label)
         print(f"tổng {label}: {good}/{total}")
     if args.out:
-        Path(args.out).write_text(json.dumps({"model": args.model, "summary": summary, "items": rows_out},
+        Path(args.out).write_text(json.dumps({"model": args.model, "summary": summary, "items": rows_out, "env": snapshot()},
                                              ensure_ascii=False, indent=1), encoding="utf-8")
 
 

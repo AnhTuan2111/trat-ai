@@ -103,10 +103,15 @@ def giou(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
 
 
 def loss(boxes: torch.Tensor, logits: torch.Tensor, targets: list[list[tuple[int, list[float]]]],
-         queries: int = QUERIES, labels: int = len(LABELS)) -> torch.Tensor:
+         queries: int = QUERIES, labels: int = len(LABELS), unknown: list[set[int]] | None = None) -> torch.Tensor:
     """targets[i]: các (chỉ số loại, khung cx cy w h theo tỉ lệ) của ảnh i; queries: số query mỗi loại; labels: số loại
-    của model. Query không ghép với đáp án nào thì học xác suất 0."""
+    của model. Query không ghép với đáp án nào thì học xác suất 0. unknown[i]: các loại chưa ai khoanh trên ảnh i (trang
+    chưa gắn nhãn chỗ trống, issue #54); khối query của các loại đó không bị tính loss xác suất."""
     present = torch.zeros_like(logits)
+    weight = torch.ones_like(logits)
+    for i, skip in enumerate(unknown or []):
+        for label in skip:
+            weight[i, label * queries:(label + 1) * queries] = 0
     pred, want = [], []
     for i, items in enumerate(targets):
         for label in range(labels):
@@ -122,7 +127,8 @@ def loss(boxes: torch.Tensor, logits: torch.Tensor, targets: list[list[tuple[int
                 present[i, label * queries + r] = 1
                 pred.append(p[r])
                 want.append(g[c])
-    total = F.binary_cross_entropy_with_logits(logits, present)
+    bce = F.binary_cross_entropy_with_logits(logits, present, reduction="none")
+    total = (bce * weight).sum() / weight.sum().clamp(min=1)
     if pred:
         p, g = torch.stack(pred), torch.stack(want)
         total = total + 5 * F.l1_loss(p, g) + 2 * (1 - giou(xyxy(p), xyxy(g))).mean()

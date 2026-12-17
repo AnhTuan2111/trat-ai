@@ -487,6 +487,10 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
     out["zones"], out["initialLine"] = find_zones(zone_models, zones_path(), initial_path(), pages, images,
                                                   int(data.get("pageCount") or len(pages)))
     out["fill"] = fill_info(data, pages, images, out["zones"])
+    # ô chỗ trống ngày, tháng, năm (issue #54) chỉ để ghi số, ngày: hệ thống không có loại ô này nên bỏ khỏi zones, giữ
+    # trong fill.zones để lần ghi sau (POST /api/fill) dùng lại
+    out["fill"]["zones"] = [z for z in out["zones"] if z.get("slot")]
+    out["zones"] = [z for z in out["zones"] if not z.get("slot")]
     text_pages = {page_number(p, i) for i, p in enumerate(pages) if p.get("hasText", True)}
     out["scanned"] = [{"page": z["page"], "kind": z["kind"], "box": z["box"]} for z in out["zones"]
                       if z["page"] not in text_pages and z["kind"] in SCANNED_KINDS]

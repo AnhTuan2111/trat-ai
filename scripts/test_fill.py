@@ -89,6 +89,34 @@ def test_analyze() -> None:
     assert w["box"] == [28.5, 20.0, 32.8, 22.0] and round(w["baseline"] - 20.0, 2) == round(16.4 - 14.85, 2), w
 
 
+def test_model_slots() -> None:
+    """Bản scan (OCR không có toạ độ từng chữ): model khoanh ô ngày, tháng, năm, địa danh (issue #54) thì khoảng ngang lấy
+    theo ô model; OCR đọc hỏng cả dòng thì dựng ô từ model; năm in dở giữ phần "20" đã in."""
+    zones = [{"page": 1, "kind": "DATE", "box": [66.0, 15.0, 80.0, 16.8], "confidence": 0.9}]
+    slots = [{"page": 1, "kind": k, "box": b, "confidence": 0.9, "slot": True} for k, b in
+             (("PLACE", [57.2, 15.0, 63.0, 16.8]), ("DAY", [68.4, 15.0, 71.8, 16.8]), ("MONTH", [77.2, 15.0, 80.6, 16.8]),
+              ("YEAR", [85.2, 15.0, 89.4, 16.8]))]
+    ocr = row("Hà Nội, ngày … tháng … năm 20…", (57.0, 15.0, 89.0, 16.8), 16.4)
+    out = fill.analyze(zones + slots, [ocr], 1, {"day": 5, "month": 3, "year": 2026})
+    got = out["date"]["slots"]
+    assert got["DAY"]["box"][0] == 68.4 and got["DAY"]["box"][2] == 71.8, got["DAY"]
+    assert got["MONTH"]["box"][0] == 77.2 and got["PLACE"]["box"][2] == 63.0
+    assert got["YEAR"]["prefix"] == "20" and got["YEAR"]["box"][0] > 85.2, got["YEAR"]
+    assert [w["text"] for w in out["writes"]] == ["05", "3", "26"], out["writes"]
+    # OCR không đọc ra dòng ngày: ô dựng thẳng từ model, vẫn ghi đủ ngày, tháng, năm
+    blind = fill.analyze(zones + slots, [], 1, {"day": 5, "month": 3, "year": 2026})
+    assert blind["date"]["source"] == "model", blind["date"]
+    assert [w["key"] for w in blind["writes"]] == ["DAY", "MONTH", "YEAR"], blind["writes"]
+    assert blind["date"]["slots"]["DAY"]["box"][:3:2] == [68.4, 71.8]
+    # trang PDF có lớp chữ: giữ toạ độ ký tự, không lấy ô model
+    words = [Word(w.text, w.box, [(w.box[0] + (w.box[2] - w.box[0]) * i / len(w.text),
+                                   w.box[0] + (w.box[2] - w.box[0]) * (i + 1) / len(w.text)) for i in range(len(w.text))])
+             for w in BLANK_DATE.words]
+    layer = Row(BLANK_DATE.text, BLANK_DATE.box, words, baseline=BLANK_DATE.baseline)
+    text = fill.analyze(zones + slots, [layer], 1, {"day": 5, "month": 3, "year": 2026})
+    assert text["date"]["slots"]["DAY"]["box"][0] != 68.4
+
+
 def test_line_mode() -> None:
     out = fill.analyze([], [], 1, {"issueNumber": "7", "symbol": "UBND", "day": 15, "month": 12, "year": 2026,
                                    "place": "Hà Nội"})

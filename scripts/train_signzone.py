@@ -25,11 +25,15 @@ from torch.utils.data import DataLoader, Dataset
 
 from trat.scan import VARIANTS, move_box, scan_like, user_variant
 from trat.signnet import QUERIES, SignNet, count_parameters, loss, predict, to_tensor
-from trat.signzone import LABELS, LABELS_V1, MM
+from trat.signzone import LABELS, LABELS_V1, MM, SLOTS
 
 BACKBONE_URL = "https://download.pytorch.org/models/convnext_tiny-983f1562.pth"
 BACKBONE = Path("model/torch/convnext_tiny-983f1562.pth")
-MARGIN = {"sign": 5, "seal": 5, "number": 3, "date": 3, "initial": 5, "ref": 3, "seam": 5, "mark": 5}
+MARGIN = {"sign": 5, "seal": 5, "number": 3, "date": 3, "initial": 5, "ref": 3, "seam": 5, "mark": 5, "day": 2,
+          "month": 2, "year": 2, "place": 2, "symbol": 2}
+# trang mang "slots": true đã được khoanh tay chỗ trống ngày, tháng, năm, địa danh, ký hiệu (issue #54); trang khác chưa
+# ai khoanh các loại đó nên loss và điểm val bỏ qua chúng
+UNKNOWN = {LABELS.index(label) for label in SLOTS}
 
 
 def read_rows(root: Path, name: str) -> list[dict]:
@@ -76,11 +80,15 @@ class Pages(Dataset):
             x0, y0, x1, y1 = (min(max(v, 0), m) for v, m in zip(b["box"], (w, h, w, h)))
             if x1 - x0 > 2 and y1 - y0 > 2:
                 target.append((LABELS.index(b["label"]), [(x0 + x1) / 2 / w, (y0 + y1) / 2 / h, (x1 - x0) / w, (y1 - y0) / h]))
-        return to_tensor(image, self.size), target
+        unknown = set() if row.get("slots") else set(UNKNOWN)
+        # "skip": ["seal"] nghĩa là trang có vết không chắc là con dấu, nên loss bỏ qua loại đó thay vì học trang này
+        # không có con dấu nào
+        unknown |= {LABELS.index(label) for label in row.get("skip") or [] if label in LABELS}
+        return to_tensor(image, self.size), target, unknown
 
 
 def collate(batch):
-    return torch.stack([x for x, _ in batch]), [t for _, t in batch]
+    return torch.stack([x for x, _, _ in batch]), [t for _, t, _ in batch], [u for _, _, u in batch]
 
 
 def near(p: list[float], box: list[float], m: float) -> bool:
@@ -91,6 +99,10 @@ def near(p: list[float], box: list[float], m: float) -> bool:
 def count(got: list[dict], row: dict, stats: dict) -> None:
     """Cộng vào stats[label] = [khung đáp án trúng, khung đáp án, khung đoán báo nhầm] của một trang."""
     for label in LABELS:
+        if label in SLOTS and not row.get("slots"):
+            continue
+        if label in (row.get("skip") or []):  # loại người soát không chắc thì không tính điểm trên trang này
+            continue
         want = [b["box"] for b in row["boxes"] if b["label"] == label]
         have = [b["box"] for b in got if b["label"] == label]
         m = MARGIN[label] * MM
@@ -140,12 +152,21 @@ def grow_queries(state: dict, old: int, new: int, labels: int, rng: torch.Genera
     return {**state, "query.weight": torch.cat(rows)}
 
 
+# loại mới chép khối query của loại gần nhất về vị trí, hình dạng: dấu giáp lai là nửa con dấu, dấu khẩn cũng là vết
+# mực đỏ; chỗ trống ngày, tháng, năm, địa danh nằm trên dòng ngày, ký hiệu nằm trên dòng số
+SOURCE = {"seam": "seal", "mark": "seal", "day": "date", "month": "date", "year": "date", "place": "date",
+          "symbol": "number"}
+
+
 def grow_labels(state: dict, old: tuple[str, ...], queries: int, rng: torch.Generator) -> dict:
-    """Trạng thái model có các loại old thành model đủ LABELS: khối query của loại mới chép từ khối query con dấu (loại
-    gần nhất về hình dạng: dấu giáp lai là nửa con dấu, dấu khẩn cũng là vết mực đỏ), cộng nhiễu nhỏ."""
+    """Trạng thái model có các loại old thành model đủ LABELS: khối query của loại mới chép từ khối query của loại
+    SOURCE, cộng nhiễu nhỏ."""
     weight = state["query.weight"]
-    seal = weight[old.index("seal") * queries:(old.index("seal") + 1) * queries]
-    extra = [seal + 0.02 * weight.std() * torch.randn(seal.shape, generator=rng) for _ in LABELS[len(old):]]
+    extra = []
+    for label in LABELS[len(old):]:
+        k = old.index(SOURCE[label])
+        block = weight[k * queries:(k + 1) * queries]
+        extra.append(block + 0.02 * weight.std() * torch.randn(block.shape, generator=rng))
     return {**state, "query.weight": torch.cat([weight, *extra])}
 
 
@@ -179,14 +200,15 @@ def main() -> None:
     if not BACKBONE.exists():
         BACKBONE.parent.mkdir(parents=True, exist_ok=True)
         torch.hub.download_url_to_file(BACKBONE_URL, str(BACKBONE))
-    # trang có khung không tin được (skip) thì bỏ hẳn, vì query của loại đó sẽ học sai là trang không có khung
+    # "skip": true thì bỏ hẳn trang; "skip": ["seal"] thì giữ trang mà loss và điểm val bỏ qua loại đó, vì query của loại
+    # ấy sẽ học sai là trang không có khung nào
     # cùng docid, trang, variant ở nhiều thư mục thì lấy dòng của thư mục sau: nhãn trang đã ký (scripts.sign_signed) thay
     # dòng scan cũ chỉ có ô số, ô ngày dù trên ảnh vẫn còn chữ ký tay
     parts = []
     for spec in args.data:
         folder, _, times = spec.partition("*")
         rows = [{**r, "root": folder} for r in read_rows(Path(folder), "labels.jsonl")
-                + read_rows(Path(folder), "negatives.jsonl") if not r.get("skip")]
+                + read_rows(Path(folder), "negatives.jsonl") if r.get("skip") is not True]
         parts.append((rows, int(times or 1)))
     key = lambda r: (r.get("docid"), r.get("page"), r.get("variant", ""))
     train, val = [], []
@@ -242,10 +264,10 @@ def main() -> None:
         if args.freeze:
             model.features.eval()
         start, total, steps = time.time(), 0.0, 0
-        for x, targets in loader:
+        for x, targets, unknown in loader:
             with torch.autocast("cuda", dtype=torch.float16, enabled=args.device.startswith("cuda")):
                 boxes, logits = model(x.to(args.device))
-            value = loss(boxes.float(), logits.float(), targets, args.queries, len(LABELS))
+            value = loss(boxes.float(), logits.float(), targets, args.queries, len(LABELS), unknown)
             optimizer.zero_grad()
             scaler.scale(value).backward()
             scaler.unscale_(optimizer)

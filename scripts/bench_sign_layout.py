@@ -22,6 +22,7 @@ from server import provider
 from server.playground import layout_page
 from trat import pdf_text
 from trat.signlayout import host_jpeg
+from trat.provenance import snapshot
 
 KINDS = {"SIGN": "sign", "STAMP": "seal", "NUMBER": "number", "DATE": "date", "INITIAL": "initial", "ATTACH_REF": "ref"}
 LABELS = ("sign", "seal", "number", "date", "initial", "ref")
@@ -120,6 +121,9 @@ def main() -> None:
     args = parser.parse_args()
     provider.zones_path = lambda: args.zones
     provider.initial_path = lambda: args.initial
+    # fill_info đọc chữ bằng OCR trên bản scan, ảnh nên cần engine như lúc chạy server
+    from server.engine import Engine
+    provider.engine = Engine()
     rows = [json.loads(l) for l in (args.gold / "gold.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     groups = defaultdict(lambda: {"docs": 0, "sign_ok": 0, "stats": {label: [0, 0, 0] for label in LABELS}})
     lines = defaultdict(lambda: [0, 0])
@@ -150,7 +154,7 @@ def main() -> None:
               "median_seconds": round(seconds[len(seconds) // 2], 2) if seconds else None,
               "groups": dict(groups), "lines": dict(lines), "per_item": items}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps({**report, "env": snapshot()}, ensure_ascii=False, indent=1), encoding="utf-8")
     for key, g in groups.items():
         cells = ", ".join(f"{label} {s[0]}/{s[1]} nhầm {s[2]}" for label, s in g["stats"].items() if s[1] or s[2])
         print(f"{GROUP_NAMES.get(key, 'Cả bộ')}: đặt đúng chữ ký {g['sign_ok']}/{g['docs']} văn bản; {cells}")

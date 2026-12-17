@@ -25,8 +25,10 @@ from pathlib import Path
 from trat import pdf_text
 from trat.layout_rules import find_fields
 from trat.signzone import LABELS, MM, iou, rule_initial, rule_seal, rule_sign_zone
+from trat.provenance import snapshot
 
-MARGIN = {"sign": 5, "seal": 5, "number": 3, "date": 3, "initial": 5, "ref": 3}
+MARGIN = {"sign": 5, "seal": 5, "number": 3, "date": 3, "initial": 5, "ref": 3, "seam": 5, "mark": 5, "day": 2,
+          "month": 2, "year": 2, "place": 2, "symbol": 2}
 
 
 def center(box):
@@ -129,7 +131,7 @@ def main() -> None:
             print(f"{label:<8}{kind:<5} trúng {r['hit']}/{r['total']}, báo nhầm {r['false']}, lệch tâm {r['median_mm']} mm, "
                   f"IoU {r['median_iou']}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps({"gold": str(args.gold), "pages": len(gold), "scores": report, "wrong": wrong[:80]},
+    args.out.write_text(json.dumps({"gold": str(args.gold), "pages": len(gold), "scores": report, "wrong": wrong[:80], "env": snapshot()},
                                    ensure_ascii=False, indent=1), encoding="utf-8")
 
 

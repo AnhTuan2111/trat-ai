@@ -390,7 +390,7 @@ def pick_slots(zones: list[dict], first_page: int = 1) -> dict[str, dict | None]
     """Ô số, ô ngày model tìm trên trang đầu, mỗi loại lấy ô có confidence cao nhất; dòng ngày ở cuối mẫu biểu vẫn tính."""
     out: dict[str, dict | None] = {}
     for kind in KINDS:
-        found = [z for z in zones if z["kind"] == kind and z["page"] == first_page]
+        found = [z for z in zones if z["kind"] == kind and z["page"] == first_page and not z.get("slot")]
         out[kind] = max(found, key=lambda z: z.get("confidence") or 0) if found else None
     return out
 
@@ -748,6 +748,44 @@ def model_slots(kind: str, zone: dict) -> dict[str, dict]:
             "MONTH": slot([x1 - third, 0, x1, 0], fake, "", False, "center")}
 
 
+# chỗ trống model khoanh riêng (issue #54), cách canh chữ ghi vào như date_slots
+SLOT_ALIGN = {"DAY": "center", "MONTH": "center", "YEAR": "left", "PLACE": "right"}
+
+
+def slot_zone(zones: list[dict], key: str, first_page: int, near: list[float] | None) -> dict | None:
+    """Ô chỗ trống loại key (DAY, MONTH, YEAR, PLACE) model khoanh trên trang đầu, cùng hàng với near (tâm dọc lệch không
+    quá nửa chiều cao hàng cộng 0,6% trang); near là None thì lấy ô điểm cao nhất."""
+    found = [z for z in zones if z.get("slot") and z["kind"] == key and z["page"] == first_page]
+    if near is not None:
+        cy = (near[1] + near[3]) / 2
+        found = [z for z in found if abs((z["box"][1] + z["box"][3]) / 2 - cy) <= (near[3] - near[1]) / 2 + 0.6]
+    return max(found, key=lambda z: z.get("confidence") or 0) if found else None
+
+
+def model_date_slots(slots: dict, zones: list[dict], first_page: int, near: list[float] | None) -> dict:
+    """Bản scan, ảnh: OCR không cho toạ độ từng chữ nên ô ước theo tỉ lệ ký tự hay lệch; model có ô ngày, tháng, năm, địa
+    danh thì lấy khoảng ngang theo ô của model, chữ đang có và cờ đã điền vẫn theo OCR. Ô OCR không tìm ra thì dựng từ ô
+    model. Năm in dở ("20…") giữ mép trái theo OCR để không ghi đè phần đã in."""
+    for key, align in SLOT_ALIGN.items():
+        z = slot_zone(zones, key, first_page, near)
+        if not z:
+            continue
+        x0, y0, x1, y1 = z["box"]
+        s = slots.get(key)
+        if s is None:
+            fake = Row("", [x0, y0 + 0.15, x1, y1 - 0.15], baseline=y1 - 0.25 * (y1 - y0))
+            slots[key] = slot([x0, 0, x1, 0], fake, "", False, align, grow=key in ("YEAR", "PLACE"))
+            slots[key]["model"] = True
+            if key == "PLACE":
+                slots[key]["comma"] = False
+            continue
+        if not (key == "YEAR" and s["prefix"]):
+            s["box"][0] = round(x0, 2)
+        s["box"][2] = round(max(x1, s["box"][2]) if key == "YEAR" else x1, 2)
+        s["model"] = True
+    return slots
+
+
 def collides(box: list[float], rows: list[Row], image: Image.Image | None) -> bool:
     """Khung có chạm chữ hay nét kẻ của văn bản không: có ảnh trang thì xem có mực trong khung (nới 0,3% trên dưới), không
     thì xem có hàng chữ nào chồng lên khung hay cách khung chưa tới 0,3% theo chiều dọc."""
@@ -807,7 +845,14 @@ def analyze(zones: list[dict], rows: list[Row], first_page: int = 1, values: dic
                 slots["NUMBER"]["box"][0] = min(zone["box"][0], colon + 0.2)
             if "/" in row.text:
                 slots["NUMBER"]["box"][2] = zone["box"][2]
-        if not slots and zone:
+        scan_row = row is None or not any(w.xs for w in row.words)
+        near = row.box if row else zone["box"] if zone else None
+        if kind == "DATE" and scan_row and slot_zone(zones, "DAY", first_page, near):
+            # model khoanh từng chỗ trống (issue #54): dùng ô của model thay cho chia ô theo tỉ lệ
+            slots = model_date_slots(slots, zones, first_page, near)
+            if source == "text":
+                source = "model"
+        elif not slots and zone:
             slots = model_slots(kind, zone)
         elif zone and kind == "DATE" and not ("DAY" in slots and "MONTH" in slots):
             # OCR đọc hỏng chữ "tháng", "năm" (bản scan mờ): ô ngày, ô tháng lấy theo khung model
@@ -846,10 +891,12 @@ def analyze(zones: list[dict], rows: list[Row], first_page: int = 1, values: dic
                     item["hints"].append(hit)
             # chỗ còn trống trên ảnh: chỉ xoá dấu chấm; chỗ đã có chữ mà bấm Đổi thì phủ trắng cả ô (ô số lấy theo khung
             # model, đã nới theo vết mực số viết tay)
-            if image is not None and row is not None and not line and not s["filled"] and not any(w.xs for w in row.words):
+            if image is not None and not line and not s["filled"] and (row is None and s.get("model") or row is not None
+                                                                       and not any(w.xs for w in row.words)):
+                band = row.box if row is not None else s["box"]
                 if s["grow"] and s["align"] == "left":
-                    s["box"] = extend_dots(image, s["box"], row.box)
-                s["erase"] = erase_boxes(image, s["box"], row.box, dots_only=True)
+                    s["box"] = extend_dots(image, s["box"], band)
+                s["erase"] = erase_boxes(image, s["box"], band, dots_only=True)
                 if s["erase"]:
                     # ô ước theo tỉ lệ ký tự hay lệch, còn hàng dấu chấm thì thấy rõ trên ảnh: canh chữ theo hàng dấu chấm
                     if s["align"] in ("left", "center"):

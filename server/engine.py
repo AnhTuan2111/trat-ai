@@ -119,7 +119,9 @@ class Engine:
                 pixels = np.array(region) if pixels is None else pixels
                 crops.append(_straighten(pixels, poly))
             else:
-                crops.append(region.crop(box))
+                # dòng thẳng cũng nới LINE_PAD như dòng nghiêng, để cắt giống ảnh train (scripts/pdf_lines.py)
+                pad = (box[3] - box[1]) * LINE_PAD
+                crops.append(region.crop((box[0], max(0.0, box[1] - pad), box[2], min(float(region.height), box[3] + pad))))
             boxes.append(box)
             tilts.append(tilted)
         # predict_batch chỉ gom các dòng cùng chiều rộng sau khi co về chiều cao chuẩn, nên chữ ra giống hệt đọc từng dòng

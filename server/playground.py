@@ -242,7 +242,7 @@ def run(model: str, file: dict, page: int, original, page_image) -> dict:
             pdf.close()
         data = {"fileRole": "MAIN", "pageCount": file["pages"], "signers": [], "pages": pages}
         result["output"] = timed(model, provider.sign_layout, data, images)
-        zones = result["output"].get("zones") or []
+        zones = (result["output"].get("zones") or []) + (result["output"].get("fill") or {}).get("zones", [])
         rows, zones, scan = timed("Đọc chỗ ghi số, ngày", fill_rows, original, page_image, is_text, zones)
         fill = filling.analyze(zones, rows, 1, {}, Image.open(page_image(0, False)).convert("RGB") if scan else None)
         fill.pop("rows")
