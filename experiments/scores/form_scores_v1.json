@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Trường điền đúng",
+  "value": 1.0,
+  "detail": "288/288 trường trên bảy tờ khai báo chí dựng theo mẫu 01/BC-BNG, đáp án đọc tay; gọi qua API Trát, model trat-form, Gemma 4 E2B Q4_K_M trên 6 nhân CPU"
+ },
+ {
+  "name": "Tờ khai ra JSON đọc được",
+  "value": 1.0,
+  "detail": "7/7 tờ; llama.cpp dựng grammar từ khuôn JSON nên câu trả lời không hỏng khuôn, không phải hỏi lại"
+ },
+ {
+  "name": "Ca khó điền đúng",
+  "value": 1.0,
+  "detail": "4/4 tờ khó: chữ OCR đọc nhầm (5l9224077 đọc thành 519224077), sáu phóng viên đủ bốn chức danh, tờ bỏ trống gần hết, tờ không xuống dòng"
+ }
+]

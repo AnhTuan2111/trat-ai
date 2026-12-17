@@ -155,6 +155,11 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Request có JSON giữa thẻ `<du_lieu>` thì Trát trả JSON theo khuôn tác vụ. Request không có thẻ đó, như client gọi
   một model OCR thường (prompt cộng ảnh), thì `trat-ocr` trả chữ thuần trong `content`, các trang cách nhau một dòng
   trống.
+- `trat-form` đi đường riêng: nó không có model train sẵn mà chuyển tiếp tin nhắn và khuôn JSON của client sang máy
+  chủ llama.cpp đang chạy Gemma 4 E2B (`server/formmodel.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm là
+  Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`). Client mô tả khuôn cần điền bằng `response_format` của chuẩn API
+  OpenAI, llama.cpp dựng grammar từ khuôn ấy nên câu trả lời không hỏng khuôn và không điền được mã ngoài danh sách
+  client liệt kê trong `enum`. Dùng cho biểu mẫu, mỗi loại một khuôn trường khác nhau, nên khuôn do client gửi.
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm, cộng model
   tìm vùng ký (mục dưới);
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một

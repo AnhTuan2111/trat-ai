@@ -38,7 +38,7 @@ from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
 
-from . import models, releases, store
+from . import formmodel, models, releases, store
 
 router = APIRouter(prefix="/v1")
 MODELS = {
@@ -46,6 +46,7 @@ MODELS = {
     "trat-extract": "Trích thông tin văn bản đến",
     "trat-classify": "Gợi ý phân loại văn bản đi",
     "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
+    "trat-form": "Điền các trường của biểu mẫu",
 }
 # các bước bên trong mỗi model, hiện ở trang Model và trang Docs của web: giữ thuật ngữ kỹ thuật, nhưng mỗi bước nói rõ
 # nó làm gì để người đọc lần đầu cũng hiểu (issue #39)
@@ -87,6 +88,14 @@ PIPELINES = {
                          "chữ đang có (bản scan thì OCR quanh ô), dựng chữ sẽ ghi với số 0 theo Nghị định 30 và gợi ý chỗ "
                          "lệch thể thức. Văn bản không có dòng số hay dòng ngày thì đặt cả dòng ở chỗ Nghị định 30 quy "
                          "định để người dùng kéo tới chỗ cần ghi."],
+    "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
+                  "nhắn user và điền các trường client mô tả.",
+                  "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
+                  "khuôn ấy rồi chỉ cho model sinh token hợp lệ, nên câu trả lời không hỏng khuôn và không điền được "
+                  "mã ngoài danh sách client liệt kê trong enum.",
+                  "Trường biểu mẫu bỏ trống thì model trả null, không đoán.",
+                  "Khác ba model kia, tác vụ này không train riêng: mỗi loại biểu mẫu một khuôn trường, nên khuôn do "
+                  "client gửi chứ không nằm trong model."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
@@ -137,9 +146,23 @@ def chat_completions(body: dict, request: Request):
     model = body.get("model", "")
     if model not in MODELS:
         return error(400, f"không có model {model}; các model của Trát: {', '.join(MODELS)}")
-    data, images = read_request(body)
     started = time.time()
     key_id = getattr(request.state, "api_key", "env")
+    if model == "trat-form":
+        # tác vụ này chuyển tiếp nguyên tin nhắn và khuôn JSON sang llama.cpp, không đi qua HANDLERS
+        try:
+            text, usage = formmodel.content(body)
+        except formmodel.LlmError as e:
+            store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
+            return error(502, str(e))
+        store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
+        return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started),
+                "model": model, "choices": [{"index": 0, "message": {"role": "assistant", "content": text},
+                                             "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": usage.get("prompt_tokens", 0),
+                          "completion_tokens": usage.get("completion_tokens", 0),
+                          "total_tokens": usage.get("total_tokens", 0)}}
+    data, images = read_request(body)
     try:
         output = HANDLERS[model](data or {}, images)
     except Exception:

@@ -1,0 +1,134 @@
+# llama.cpp chạy Gemma 4 E2B cho tác vụ trat-form (issue #58):
+#
+#   kubectl -n trat apply -f deploy/k8s/trat-llm.yaml
+#
+# Trát gọi máy chủ này qua Service bên dưới; biến TRAT_LLM_URL của Deployment trat trỏ vào đó (server/formmodel.py).
+#
+# Model để ở đâu
+# --------------
+# Tệp GGUF nặng 2,9 GiB, mà quota storage của namespace đã dùng hết cho PVC trat-data và project Rancher không cho
+# nâng, nên không thêm ổ đĩa riêng được. Cách bền là đóng tệp vào image (deploy/llm/Dockerfile), nhưng tài khoản
+# đẩy image hiện có chỉ kéo được image về chứ không đẩy lên được, nên tạm thời initContainer tải tệp từ Hugging Face
+# vào ổ tạm của pod mỗi lần pod khởi động: đo ngày 17/12/2026 thì cụm tải 33,9 MB/s, cả tệp mất 1,5 phút.
+#
+# Đổi lại, pod cần ra được Internet lúc khởi động. Có tài khoản đẩy image rồi thì bỏ initContainer và emptyDir đi,
+# đổi image của container llama thành image đã đóng sẵn model.
+#
+# Tốc độ đo được
+# --------------
+# Bảy tờ khai báo chí chạy trên cụm ngày 17/12/2026: 288/288 trường đúng, 716 giây, tức khoảng 102 giây một tờ. Cùng
+# model ấy trên laptop Ryzen 5 7535HS chỉ mất 31 giây một tờ, vì node cụm chạy Xeon Gold 6138 ở 2,0 GHz, chậm hơn hẳn
+# ở phần sinh token. Nới thêm CPU cũng không giúp: trần CPU của project Rancher chỉ còn chừng này.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trat-llm
+  labels:
+    app: trat-llm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # model chiếm gần hết RAM cấp cho namespace, hai pod cùng lúc thì pod mới không xin đủ
+  selector:
+    matchLabels:
+      app: trat-llm
+  template:
+    metadata:
+      labels:
+        app: trat-llm
+    spec:
+      enableServiceLinks: false
+      initContainers:
+        - name: tai-model
+          image: ghcr.io/ggml-org/llama.cpp:server
+          # tải lại từ đầu nếu đứt giữa chừng, rồi so kích thước: tệp hụt byte thì llama-server nạp sẽ hỏng
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              CAN=3106738272
+              if [ -f /models/model.gguf ] && [ "$(stat -c%s /models/model.gguf)" = "$CAN" ]; then
+                echo "model co san, bo qua buoc tai"
+                exit 0
+              fi
+              echo "tai model tu Hugging Face"
+              curl -fsSL --retry 3 --retry-delay 5 -o /models/model.gguf \
+                https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf
+              CO=$(stat -c%s /models/model.gguf)
+              [ "$CO" = "$CAN" ] || { echo "tai hut: $CO byte, can $CAN"; exit 1; }
+              echo "tai xong $CO byte"
+          volumeMounts:
+            - { name: models, mountPath: /models }
+          resources:
+            requests: { cpu: "100m", memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+      containers:
+        - name: llama
+          image: ghcr.io/ggml-org/llama.cpp:server
+          args:
+            - --model
+            - /models/model.gguf
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            # llama.cpp chia context đều cho các chỗ xử lý song song, nên 16384 chia hai là mỗi chỗ 8192 token, đủ
+            # cho một tờ khai (prompt khoảng 2.100 token, câu trả lời khoảng 700)
+            - --ctx-size
+            - "16384"
+            # hai tờ khai chạy cùng lúc được, vì bên gọi gửi nhiều tệp một lượt (DossierExtraction chạy ba luồng)
+            - --parallel
+            - "2"
+            # 6 thread là chỗ sinh token nhanh nhất đo được trên CPU: thêm thread nữa thì chậm lại vì nghẽn băng thông RAM
+            - --threads
+            - "6"
+            - --reasoning-budget
+            - "0"
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: TZ
+              value: Asia/Ho_Chi_Minh
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+            limits:
+              # trần CPU của namespace là 11984m và Deployment trat đã lấy 6000m, nên phần còn lại cho pod này là
+              # 5900m; xin 6000m thì lần dựng lại sau bị quota chặn
+              cpu: "5900m"
+              memory: 5Gi   # tệp model 2,9 GiB nạp bằng mmap, cộng bộ nhớ context và phần dôi của llama.cpp
+          # nạp model mất khoảng một phút, nên chờ tới 5 phút trước khi coi là hỏng
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 6   # một tờ khai mất khoảng 30 giây; 3 phút không trả lời mới dựng lại
+          volumeMounts:
+            - { name: models, mountPath: /models, readOnly: true }
+      volumes:
+        # ổ tạm trên đĩa của node, mất khi pod dựng lại; dùng tạm vì quota không cho thêm PVC (xem đầu tệp)
+        - name: models
+          emptyDir:
+            sizeLimit: 4Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trat-llm
+spec:
+  selector:
+    app: trat-llm
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

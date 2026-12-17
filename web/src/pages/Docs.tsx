@@ -107,6 +107,50 @@ const DOCS: Record<ModelId, ModelDoc> = {
   "abstractText": null
 }`,
   },
+  'trat-form': {
+    lead: 'Đọc chữ của một biểu mẫu rồi điền các trường theo khuôn JSON bạn gửi kèm. Dùng cho biểu mẫu nói chung, vì mỗi loại một khuôn trường riêng.',
+    send: <>Gửi chữ của biểu mẫu trong tin nhắn <Mark>user</Mark> như gọi một model thường, kèm lời dặn trường nào lấy ở đâu. Khuôn trường cần điền thì mô tả ở <Mark>response_format</Mark> theo JSON schema: mỗi khoá một kiểu, khoá nào cũng để trong <Mark>required</Mark> thì model mới điền đủ. Trường chỉ nhận một số giá trị, như mã quốc gia, thì liệt kê trong <Mark>enum</Mark>; model không điền được giá trị ngoài danh sách ấy.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-form",
+  "messages": [{
+    "role": "user",
+    "content": "Đọc tờ khai dưới đây và điền các trường ...\n\n<du_lieu>\nTHE ASSOCIATED PRESS\nĐƠN ĐỀ NGHỊ HOẠT ĐỘNG BÁO CHÍ ...\n</du_lieu>"
+  }],
+  "temperature": 0,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "to_khai",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "pressAgency": {"type": ["string", "null"]},
+          "members": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+              "fullName": {"type": ["string", "null"]},
+              "dateOfBirth": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+              "nationalityCode": {"type": ["string", "null"], "enum": ["JP", "FR", "US", null]}
+            },
+            "required": ["fullName", "dateOfBirth", "nationalityCode"]
+          }}
+        },
+        "required": ["pressAgency", "members"]
+      }
+    }
+  }
+}`,
+    receive: <>JSON đúng khuôn đã gửi nằm trong <Mark>content</Mark>. Trường biểu mẫu bỏ trống thì trả <Mark>null</Mark>, không đoán.</>,
+    fields: [['(theo khuôn bạn gửi)', 'Trát không đặt sẵn trường nào cho tác vụ này: khoá nào trong response_format thì model điền khoá đó']],
+    example: `{
+  "pressAgency": "The Associated Press",
+  "members": [
+    {"fullName": "Michael Robert OBrien", "dateOfBirth": "1983-12-01", "nationalityCode": "US"},
+    {"fullName": "Ana Beatriz Silva", "dateOfBirth": "1991-06-23", "nationalityCode": "BR"}
+  ]
+}`,
+  },
   'trat-sign-layout': {
     lead: 'Gợi ý chỗ đặt chữ ký số, con dấu, ô số, ô ngày, ký nháy trên văn bản chưa ký, và chỉ ra các dòng thể thức như dòng số, dòng ngày, nơi nhận.',
     send: <>Gửi các trang ứng viên (trang 1, trang ký, hai trang cuối, tối đa 6 trang) trong <Mark>pages</Mark>, mỗi trang kèm các dòng chữ của lớp text với <Mark>id</Mark> và khung theo phần trăm trang; bản scan gửi <Mark>lines</Mark> rỗng. Ảnh trang gửi kèm theo đúng thứ tự trong <Mark>pages</Mark>. Muốn Trát dựng sẵn chữ ghi số, ngày thì gửi thêm <Mark>issueNumber</Mark> (phần số), <Mark>issueDate</Mark> (năm-tháng-ngày) và <Mark>docType</Mark>; không gửi thì Trát vẫn tìm chỗ ghi và gợi ý thể thức.</>,
@@ -250,7 +294,7 @@ function Connect() {
   const config = `Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)
 Base URL       ${base}
 API key        key tạo ở trang API key
-Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout`
+Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-form`
   return (
     <>
       <h1>Kết nối</h1>
