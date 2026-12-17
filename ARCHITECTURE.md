@@ -170,7 +170,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   `stream: true` thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, chỉ đổi tên model trong mẩu thành `trat-chat`.
   Gemma gộp tin nhắn `system` vào lượt người dùng đầu, nên client nên ghép luật trả lời vào chính lượt hỏi: đo ngày
   18/12/2026 trên 80 câu hỏi của một trợ lý tra cứu, để luật ở lượt `system` riêng thì model không gọi công cụ nào,
-  ghép vào lượt người dùng thì chọn đúng công cụ và tham số 77/80 câu.
+  ghép vào lượt người dùng thì chọn đúng công cụ và tham số 73/80 câu. Luật viết càng dài thì điểm càng tụt: thêm
+  ba dòng dặn cách dựng liên kết làm tụt từ 76/80 xuống 73/80. Cuộc trò chuyện đã có lịch sử cũng khó hơn hẳn, chỉ
+  22/30 câu trên 10 ca, vì model hay hiểu sai câu rút gọn kiểu "thẻ của người này".
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm, cộng model
   tìm vùng ký (mục dưới);
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một

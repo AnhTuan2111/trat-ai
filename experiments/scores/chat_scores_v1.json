@@ -1,8 +1,8 @@
 [
  {
   "name": "Chọn đúng công cụ và tham số",
-  "value": 0.95,
-  "detail": "76/80 câu trung bình ba lượt chạy (77, 76, 75) trên bộ câu hỏi một lượt của một trợ lý tra cứu, đáp án viết tay; gọi qua API Trát, model trat-chat, Gemma 4 E2B Q4_K_M. Cùng bộ câu hỏi, Gemini qua gateway ngoài được 80/80.. Một lượt mất 6,5 giây trên RTX 4050 và 56 giây trên 6 nhân CPU của cụm, vì model sinh khoảng 600 token suy nghĩ trước khi gọi công cụ"
+  "value": 0.91,
+  "detail": "73/80 câu, ba lượt chạy đều 73, trên bộ câu hỏi một lượt của một trợ lý tra cứu, đáp án viết tay; gọi qua API Trát, model trat-chat, Gemma 4 E2B Q4_K_M. Cùng bộ câu hỏi, Gemini qua gateway ngoài được 80/80. Lời nhắc hệ thống dài thêm thì điểm tụt: bản cũ ngắn hơn được 76/80 nhưng để model viết liên kết hỏng. Một lượt mất 7,2 giây trên RTX 4050 và 56 giây trên 6 nhân CPU của cụm, vì model sinh khoảng 600 token suy nghĩ trước khi gọi công cụ"
  },
  {
   "name": "Không gọi công cụ khi không cần",
