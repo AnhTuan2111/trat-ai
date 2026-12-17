@@ -54,7 +54,8 @@ def find(value: str, text: str, folded: str, start: int = 0) -> tuple[int, int] 
 
 
 def find_date(date: str, folded: str) -> tuple[int, int] | None:
-    day, month, year = (int(x) for x in date.split("-"))
+    # meta.jsonl của cổng ghi ngày dd-mm-yyyy, nhãn gắn tay ghi dd/mm/yyyy: nhận cả hai
+    day, month, year = (int(x) for x in re.split(r"[-/]", date))
     match = re.search(rf"ngay\s*0?{day}\s*thang\s*0?{month}\s*nam\s*{year}", folded)
     return match.span() if match else None
 

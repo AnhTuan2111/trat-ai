@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Trường đọc đúng",
+  "value": 0.7377,
+  "detail": "trung bình 7 trường trên 110 văn bản"
+ },
+ {
+  "name": "Số ký hiệu",
+  "value": 0.9091,
+  "detail": "100/110 văn bản; trả rỗng 5"
+ },
+ {
+  "name": "Ngày ban hành",
+  "value": 0.9455,
+  "detail": "104/110 văn bản; trả rỗng 4"
+ },
+ {
+  "name": "Loại văn bản",
+  "value": 0.9545,
+  "detail": "105/110 văn bản; trả rỗng 0"
+ },
+ {
+  "name": "Cơ quan ban hành",
+  "value": 0.8545,
+  "detail": "94/110 văn bản; trả rỗng 8, thiếu chữ 1"
+ },
+ {
+  "name": "Trích yếu",
+  "value": 0.7091,
+  "detail": "78/110 văn bản; trả rỗng 18, thiếu chữ 5"
+ },
+ {
+  "name": "Người ký",
+  "value": 0.6636,
+  "detail": "73/110 văn bản; trả rỗng 32, thiếu chữ 2"
+ },
+ {
+  "name": "Chức vụ người ký",
+  "value": 0.1273,
+  "detail": "14/110 văn bản; trả rỗng 44, thiếu chữ 41"
+ },
+ {
+  "name": "Văn bản đúng cả bảy trường",
+  "value": 0.0455,
+  "detail": "5/110 văn bản"
+ }
+]
