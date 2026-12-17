@@ -155,11 +155,18 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Request có JSON giữa thẻ `<du_lieu>` thì Trát trả JSON theo khuôn tác vụ. Request không có thẻ đó, như client gọi
   một model OCR thường (prompt cộng ảnh), thì `trat-ocr` trả chữ thuần trong `content`, các trang cách nhau một dòng
   trống.
-- `trat-form` đi đường riêng: nó không có model train sẵn mà chuyển tiếp tin nhắn và khuôn JSON của client sang máy
-  chủ llama.cpp đang chạy Gemma 4 E2B (`server/formmodel.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm là
-  Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`). Client mô tả khuôn cần điền bằng `response_format` của chuẩn API
-  OpenAI, llama.cpp dựng grammar từ khuôn ấy nên câu trả lời không hỏng khuôn và không điền được mã ngoài danh sách
-  client liệt kê trong `enum`. Dùng cho biểu mẫu, mỗi loại một khuôn trường khác nhau, nên khuôn do client gửi.
+- `trat-form` và `trat-chat` đi đường riêng: hai tác vụ này không có model train sẵn mà chuyển tiếp tin nhắn của
+  client sang máy chủ llama.cpp đang chạy Gemma 4 E2B (`server/llm.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm
+  là Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`).
+- `trat-form`: client mô tả khuôn cần điền bằng `response_format` của chuẩn API OpenAI, llama.cpp dựng grammar từ
+  khuôn ấy nên câu trả lời không hỏng khuôn và không điền được mã ngoài danh sách client liệt kê trong `enum`. Dùng
+  cho biểu mẫu, mỗi loại một khuôn trường khác nhau, nên khuôn do client gửi.
+- `trat-chat`: client mô tả các công cụ nó cho model gọi trong `tools`, cũng theo chuẩn API OpenAI. Model cần dữ liệu
+  thì trả `tool_calls`, client chạy công cụ rồi hỏi tiếp lượt sau, nên vòng lặp gọi công cụ nằm ở client. Client gửi
+  `stream: true` thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, chỉ đổi tên model trong mẩu thành `trat-chat`.
+  Gemma gộp tin nhắn `system` vào lượt người dùng đầu, nên client nên ghép luật trả lời vào chính lượt hỏi: đo ngày
+  18/12/2026 trên 80 câu hỏi của một trợ lý tra cứu, để luật ở lượt `system` riêng thì model không gọi công cụ nào,
+  ghép vào lượt người dùng thì chọn đúng công cụ và tham số 77/80 câu.
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm, cộng model
   tìm vùng ký (mục dưới);
   `trat-extract`, `trat-classify` dùng hai bản BamiBERT (`trat/docmodel.py`). Hệ thống gửi chữ cả văn bản liền một

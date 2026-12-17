@@ -2,7 +2,7 @@
 #
 #   kubectl -n trat apply -f deploy/k8s/trat-llm.yaml
 #
-# Trát gọi máy chủ này qua Service bên dưới; biến TRAT_LLM_URL của Deployment trat trỏ vào đó (server/formmodel.py).
+# Trát gọi máy chủ này qua Service bên dưới; biến TRAT_LLM_URL của Deployment trat trỏ vào đó (server/llm.py).
 #
 # Model để ở đâu
 # --------------

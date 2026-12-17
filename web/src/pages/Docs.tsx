@@ -151,6 +151,39 @@ const DOCS: Record<ModelId, ModelDoc> = {
   ]
 }`,
   },
+  'trat-chat': {
+    lead: 'Trả lời câu hỏi của người dùng, và gọi công cụ do bạn mô tả khi cần dữ liệu trong hệ thống của bạn.',
+    send: <>Gửi cuộc trò chuyện trong <Mark>messages</Mark> và các công cụ model được gọi trong <Mark>tools</Mark>, theo chuẩn API OpenAI. Luật trả lời thì ghép vào chính lượt <Mark>user</Mark> đầu tiên chứ đừng để riêng ở lượt <Mark>system</Mark>: model gộp lượt system vào lượt user nên để riêng thì nó đọc luật xong trả lời thẳng mà không gọi công cụ nào. Thêm <Mark>stream</Mark> true thì câu trả lời về theo từng mẩu SSE.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-chat",
+  "messages": [
+    {"role": "user", "content": "Bạn là trợ lý tra cứu ... (luật trả lời)\n\nTìm phóng viên tên Yamada Taro"},
+    {"role": "assistant", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search_reporters", "arguments": "{\\"query\\":\\"Yamada Taro\\"}"}}]},
+    {"role": "tool", "tool_call_id": "c1", "content": "{\\"total\\":1,\\"items\\":[{\\"id\\":5,\\"name\\":\\"Yamada Taro\\"}]}"}
+  ],
+  "tools": [{
+    "type": "function",
+    "function": {
+      "name": "search_reporters",
+      "description": "Tìm phóng viên theo tên, lọc theo loại và quốc tịch",
+      "parameters": {
+        "type": "object",
+        "properties": {"query": {"type": "string", "description": "Họ tên hoặc một phần họ tên"}}
+      }
+    }
+  }],
+  "temperature": 0
+}`,
+    receive: <>Model cần dữ liệu thì <Mark>message.tool_calls</Mark> có lời gọi công cụ và <Mark>finish_reason</Mark> là <Mark>tool_calls</Mark>; bạn chạy công cụ, thêm kết quả vào <Mark>messages</Mark> rồi gọi lại. Trả lời xong thì chữ nằm trong <Mark>content</Mark>. Vòng lặp gọi công cụ nằm ở phía bạn, Trát không tự chạy công cụ nào.</>,
+    fields: [['message.content', 'Câu trả lời bằng chữ, rỗng khi model đang gọi công cụ'], ['message.tool_calls[]', 'Các công cụ model muốn gọi: function.name và function.arguments (JSON dạng chuỗi)'], ['finish_reason', 'stop khi đã trả lời, tool_calls khi còn chờ kết quả công cụ']],
+    example: `{
+  "choices": [{
+    "message": {"role": "assistant", "content": "Có 1 phóng viên tên Yamada Taro."},
+    "finish_reason": "stop"
+  }]
+}`,
+  },
   'trat-sign-layout': {
     lead: 'Gợi ý chỗ đặt chữ ký số, con dấu, ô số, ô ngày, ký nháy trên văn bản chưa ký, và chỉ ra các dòng thể thức như dòng số, dòng ngày, nơi nhận.',
     send: <>Gửi các trang ứng viên (trang 1, trang ký, hai trang cuối, tối đa 6 trang) trong <Mark>pages</Mark>, mỗi trang kèm các dòng chữ của lớp text với <Mark>id</Mark> và khung theo phần trăm trang; bản scan gửi <Mark>lines</Mark> rỗng. Ảnh trang gửi kèm theo đúng thứ tự trong <Mark>pages</Mark>. Muốn Trát dựng sẵn chữ ghi số, ngày thì gửi thêm <Mark>issueNumber</Mark> (phần số), <Mark>issueDate</Mark> (năm-tháng-ngày) và <Mark>docType</Mark>; không gửi thì Trát vẫn tìm chỗ ghi và gợi ý thể thức.</>,
@@ -294,7 +327,7 @@ function Connect() {
   const config = `Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)
 Base URL       ${base}
 API key        key tạo ở trang API key
-Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-form`
+Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-form, trat-chat`
   return (
     <>
       <h1>Kết nối</h1>

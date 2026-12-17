@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Chọn đúng công cụ và tham số",
+  "value": 0.95,
+  "detail": "76/80 câu trung bình ba lượt chạy (77, 76, 75) trên bộ câu hỏi của một trợ lý tra cứu, đáp án viết tay; gọi qua API Trát, model trat-chat, Gemma 4 E2B Q4_K_M. Cùng bộ câu hỏi, Gemini qua gateway ngoài được 80/80."
+ },
+ {
+  "name": "Không gọi công cụ khi không cần",
+  "value": 1.0,
+  "detail": "10/10 câu ngoài phạm vi (chào hỏi, hỏi thời tiết, hỏi quy định pháp luật) model trả lời thẳng, không gọi công cụ nào"
+ },
+ {
+  "name": "Giây một lượt",
+  "value": 6.5,
+  "detail": "522 giây cho 80 lượt trên RTX 4050; trên 6 nhân CPU của cụm là 56 giây một lượt vì model sinh khoảng 600 token suy nghĩ trước khi gọi công cụ"
+ }
+]

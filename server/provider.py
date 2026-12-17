@@ -19,6 +19,7 @@ api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) đ�
 """
 import base64
 import io
+import itertools
 import json
 import re
 import time
@@ -26,7 +27,7 @@ import uuid
 from pathlib import Path
 
 from fastapi import APIRouter, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from PIL import Image
 
 from trat import fill as filling
@@ -38,7 +39,7 @@ from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
 
-from . import formmodel, models, releases, store
+from . import llm, models, releases, store
 
 router = APIRouter(prefix="/v1")
 MODELS = {
@@ -47,6 +48,7 @@ MODELS = {
     "trat-classify": "Gợi ý phân loại văn bản đi",
     "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
     "trat-form": "Điền các trường của biểu mẫu",
+    "trat-chat": "Trả lời câu hỏi, gọi công cụ của client",
 }
 # các bước bên trong mỗi model, hiện ở trang Model và trang Docs của web: giữ thuật ngữ kỹ thuật, nhưng mỗi bước nói rõ
 # nó làm gì để người đọc lần đầu cũng hiểu (issue #39)
@@ -96,6 +98,14 @@ PIPELINES = {
                   "Trường biểu mẫu bỏ trống thì model trả null, không đoán.",
                   "Khác ba model kia, tác vụ này không train riêng: mỗi loại biểu mẫu một khuôn trường, nên khuôn do "
                   "client gửi chứ không nằm trong model."],
+    "trat-chat": ["Gemma 4 E2B đọc câu hỏi của người dùng cùng danh sách công cụ client mô tả trong tools, theo chuẩn "
+                  "API OpenAI.",
+                  "Cần dữ liệu của client thì model trả về tool_calls chứ không trả lời ngay; client chạy công cụ, gửi "
+                  "kết quả vào messages rồi hỏi tiếp lượt sau. Vòng lặp ấy nằm ở client, Trát chỉ chuyển tiếp.",
+                  "Client gửi stream true thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, nên chữ hiện dần trên màn "
+                  "hình người dùng.",
+                  "Luật trả lời (được nói gì, xưng hô ra sao) do client đặt trong tin nhắn; model gộp tin nhắn system "
+                  "vào lượt người dùng đầu, nên client nên ghép luật vào chính lượt hỏi."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
@@ -148,17 +158,32 @@ def chat_completions(body: dict, request: Request):
         return error(400, f"không có model {model}; các model của Trát: {', '.join(MODELS)}")
     started = time.time()
     key_id = getattr(request.state, "api_key", "env")
-    if model == "trat-form":
-        # tác vụ này chuyển tiếp nguyên tin nhắn và khuôn JSON sang llama.cpp, không đi qua HANDLERS
+    if model in ("trat-form", "trat-chat"):
+        # hai tác vụ này chuyển tiếp nguyên tin nhắn sang llama.cpp, không đi qua HANDLERS
+        if model == "trat-chat" and body.get("stream"):
+            try:
+                mau = llm.stream(body, model)
+                dau = next(mau, b"")
+            except llm.LlmError as e:
+                store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
+                return error(502, str(e))
+            store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
+            return StreamingResponse(itertools.chain([dau], mau), media_type="text/event-stream",
+                                     headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
         try:
-            text, usage = formmodel.content(body)
-        except formmodel.LlmError as e:
+            if model == "trat-chat":
+                answer, usage = llm.message(body)
+                answer.setdefault("role", "assistant")
+                finish = "tool_calls" if answer.get("tool_calls") else "stop"
+            else:
+                text, usage = llm.content(body)
+                answer, finish = {"role": "assistant", "content": text}, "stop"
+        except llm.LlmError as e:
             store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
             return error(502, str(e))
         store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
         return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started),
-                "model": model, "choices": [{"index": 0, "message": {"role": "assistant", "content": text},
-                                             "finish_reason": "stop"}],
+                "model": model, "choices": [{"index": 0, "message": answer, "finish_reason": finish}],
                 "usage": {"prompt_tokens": usage.get("prompt_tokens", 0),
                           "completion_tokens": usage.get("completion_tokens", 0),
                           "total_tokens": usage.get("total_tokens", 0)}}

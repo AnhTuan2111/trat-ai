@@ -1,14 +1,15 @@
-"""Test cho server/formmodel.py (issue #58): tác vụ trat-form chuyển tiếp gì sang llama.cpp, lấy gì về, báo lỗi ra sao.
+"""Test cho server/llm.py: hai tác vụ trat-form (issue #58) và trat-chat (issue #59) chuyển tiếp gì sang llama.cpp,
+lấy gì về, báo lỗi ra sao.
 
 Không gọi model thật: một máy chủ HTTP nhỏ đứng thay llama.cpp, ghi lại request nó nhận được.
-Chạy: python -m scripts.test_formmodel
+Chạy: python -m scripts.test_llm
 """
 import json
 import threading
 import urllib.error
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from server import formmodel
+from server import llm
 
 received: list[dict] = []
 answer_code = 200
@@ -35,7 +36,7 @@ class Fake(BaseHTTPRequestHandler):
 def start() -> HTTPServer:
     server = HTTPServer(("127.0.0.1", 0), Fake)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    formmodel.URL = f"http://127.0.0.1:{server.server_port}"
+    llm.URL = f"http://127.0.0.1:{server.server_port}"
     return server
 
 
@@ -46,7 +47,7 @@ def test_forwards_messages_and_schema():
     schema = {"type": "object", "properties": {"pressAgency": {"type": ["string", "null"]}}}
     answer_body = {"choices": [{"message": {"content": '{"pressAgency": "Reuters"}'}}],
                    "usage": {"prompt_tokens": 120, "completion_tokens": 8, "total_tokens": 128}}
-    text, usage = formmodel.content({
+    text, usage = llm.content({
         "model": "trat-form",
         "messages": [{"role": "user", "content": "đọc tờ khai"}],
         "response_format": {"type": "json_schema", "json_schema": {"name": "to_khai", "schema": schema}},
@@ -65,7 +66,7 @@ def test_keeps_the_temperature_the_client_asked_for():
     global answer_body
     received.clear()
     answer_body = {"choices": [{"message": {"content": "{}"}}]}
-    formmodel.content({"messages": [], "temperature": 0.7})
+    llm.content({"messages": [], "temperature": 0.7})
     assert received[0]["temperature"] == 0.7, received[0]["temperature"]
 
 
@@ -74,8 +75,8 @@ def test_turns_an_error_from_llama_into_LlmError():
     global answer_code, answer_body
     answer_code, answer_body = 400, {"error": {"message": "context quá dài"}}
     try:
-        formmodel.content({"messages": []})
-    except formmodel.LlmError as e:
+        llm.content({"messages": []})
+    except llm.LlmError as e:
         assert "400" in str(e), str(e)
     else:
         raise AssertionError("đáng lẽ phải báo LlmError")
@@ -85,27 +86,57 @@ def test_turns_an_error_from_llama_into_LlmError():
 
 def test_says_where_it_called_when_nothing_answers():
     """Chưa dựng máy chủ llama.cpp thì lỗi phải nói rõ địa chỉ đã gọi, để người đọc log biết sửa TRAT_LLM_URL."""
-    old = formmodel.URL
-    formmodel.URL = "http://127.0.0.1:1"
+    old = llm.URL
+    llm.URL = "http://127.0.0.1:1"
     try:
-        formmodel.content({"messages": []})
-    except formmodel.LlmError as e:
+        llm.content({"messages": []})
+    except llm.LlmError as e:
         assert "127.0.0.1:1" in str(e), str(e)
     else:
         raise AssertionError("đáng lẽ phải báo LlmError")
     finally:
-        formmodel.URL = old
+        llm.URL = old
 
 
 def test_complains_when_the_answer_has_no_choices():
     global answer_body
     answer_body = {"usage": {}}
     try:
-        formmodel.content({"messages": []})
-    except formmodel.LlmError as e:
+        llm.content({"messages": []})
+    except llm.LlmError as e:
         assert "choices" in str(e), str(e)
     else:
         raise AssertionError("đáng lẽ phải báo LlmError")
+
+
+def test_forwards_the_tools_the_client_described():
+    """Danh sách công cụ phải tới llama.cpp nguyên vẹn, nếu không model không biết nó gọi được gì."""
+    global answer_body
+    received.clear()
+    answer_body = {"choices": [{"message": {"role": "assistant", "content": "", "tool_calls": [
+        {"id": "c1", "type": "function",
+         "function": {"name": "search_reporters", "arguments": '{"query":"Yamada"}'}}]}}],
+        "usage": {"completion_tokens": 7}}
+    tools = [{"type": "function", "function": {"name": "search_reporters", "description": "Tìm phóng viên",
+                                               "parameters": {"type": "object", "properties": {}}}}]
+    message, usage = llm.message({"messages": [{"role": "user", "content": "Tìm Yamada"}],
+                                  "tools": tools, "tool_choice": "auto"})
+    assert received[0]["tools"] == tools, received[0].get("tools")
+    assert received[0]["tool_choice"] == "auto", received[0].get("tool_choice")
+    assert message["tool_calls"][0]["function"]["name"] == "search_reporters", message
+    assert usage["completion_tokens"] == 7, usage
+
+
+def test_renames_the_model_in_every_chunk_of_the_stream():
+    """Client đọc tên model trong từng mẩu SSE, nên mẩu nào cũng phải mang tên của Trát chứ không phải tên tệp GGUF."""
+    mau = llm._rename(b'data: {"model":"gemma","choices":[{"delta":{"content":"Co"}}]}\n', "trat-chat")
+    assert json.loads(mau[6:])["model"] == "trat-chat", mau
+    assert json.loads(mau[6:])["choices"][0]["delta"]["content"] == "Co"
+    # dòng [DONE] và dòng trống không phải JSON nên giữ nguyên
+    assert llm._rename(b"data: [DONE]\n", "trat-chat") == b"data: [DONE]\n"
+    assert llm._rename(b"\n", "trat-chat") == b"\n"
+    # mẩu không có trường model thì cũng giữ nguyên, không thêm trường mới
+    assert llm._rename(b'data: {"id":"x"}\n', "trat-chat") == b'data: {"id":"x"}\n'
 
 
 def main() -> None:
