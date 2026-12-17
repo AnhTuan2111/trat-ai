@@ -72,18 +72,19 @@ spec:
             - 0.0.0.0
             - --port
             - "8080"
-            # llama.cpp chia context đều cho các chỗ xử lý song song, nên 16384 chia hai là mỗi chỗ 8192 token, đủ
-            # cho một tờ khai (prompt khoảng 2.100 token, câu trả lời khoảng 700)
+            # llama.cpp chia context đều cho các chỗ xử lý song song, nên 32768 chia hai là mỗi chỗ 16384 token.
+            # Một tờ khai chỉ cần khoảng 2.800 token, nhưng cuộc trò chuyện của trợ lý thì dài: QLPV cho gửi 40.000
+            # ký tự lịch sử, khoảng 12.000 token, và với mỗi chỗ 8192 token thì llama.cpp trả 400 exceed_context_size.
             - --ctx-size
-            - "16384"
+            - "32768"
             # hai tờ khai chạy cùng lúc được, vì bên gọi gửi nhiều tệp một lượt (DossierExtraction chạy ba luồng)
             - --parallel
             - "2"
             # 6 thread là chỗ sinh token nhanh nhất đo được trên CPU: thêm thread nữa thì chậm lại vì nghẽn băng thông RAM
             - --threads
             - "6"
-            - --reasoning-budget
-            - "0"
+            # đọc template Jinja của model, cần cho tool calling của trat-chat
+            - --jinja
           ports:
             - name: http
               containerPort: 8080
