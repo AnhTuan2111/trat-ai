@@ -140,6 +140,15 @@ def test_forwards_chat_template_kwargs():
     assert text == '{"a":1}', text
 
 
+def test_forwards_stream_options():
+    """Client đếm token bằng mẩu usage cuối luồng, mà llama.cpp chỉ gửi mẩu ấy khi nhận được stream_options."""
+    received.clear()
+    body = {"messages": [{"role": "user", "content": "Chào"}], "stream": True,
+            "stream_options": {"include_usage": True}}
+    list(llm.stream(body, "trat-chat"))
+    assert received[0]["stream_options"] == {"include_usage": True}, received[0].get("stream_options")
+
+
 def test_renames_the_model_in_every_chunk_of_the_stream():
     """Client đọc tên model trong từng mẩu SSE, nên mẩu nào cũng phải mang tên của Trát chứ không phải tên tệp GGUF."""
     mau = llm._rename(b'data: {"model":"gemma","choices":[{"delta":{"content":"Co"}}]}\n', "trat-chat")

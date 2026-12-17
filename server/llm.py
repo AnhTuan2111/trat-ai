@@ -45,8 +45,10 @@ def _payload(body: dict) -> dict:
     # bỏ phần suy nghĩ, nên một tờ khai mười hai phóng viên xong trong 104 giây thay vì 182, vẫn điền đúng cả tờ
     # (đo ngày 18/12/2026 trên pod trat-llm). reasoning_budget của llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân
     # request thì model vẫn suy nghĩ như thường.
+    # stream_options đi cùng stream: client đặt include_usage thì llama.cpp thêm một mẩu cuối chỉ mang usage, nhờ
+    # đó client đếm được token đã dùng. Bỏ khoá này thì mẩu ấy không có và client ghi nhận 0 token.
     for key in ("response_format", "tools", "tool_choice", "max_tokens", "stop", "seed", "top_p",
-                "chat_template_kwargs"):
+                "chat_template_kwargs", "stream_options"):
         if body.get(key) is not None:
             payload[key] = body[key]
     return payload
