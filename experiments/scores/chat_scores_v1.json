@@ -2,12 +2,22 @@
  {
   "name": "Chọn đúng công cụ và tham số",
   "value": 0.95,
-  "detail": "76/80 câu trung bình ba lượt chạy (77, 76, 75) trên bộ câu hỏi của một trợ lý tra cứu, đáp án viết tay; gọi qua API Trát, model trat-chat, Gemma 4 E2B Q4_K_M. Cùng bộ câu hỏi, Gemini qua gateway ngoài được 80/80."
+  "detail": "76/80 câu trung bình ba lượt chạy (77, 76, 75) trên bộ câu hỏi một lượt của một trợ lý tra cứu, đáp án viết tay; gọi qua API Trát, model trat-chat, Gemma 4 E2B Q4_K_M. Cùng bộ câu hỏi, Gemini qua gateway ngoài được 80/80."
  },
  {
   "name": "Không gọi công cụ khi không cần",
   "value": 1.0,
   "detail": "10/10 câu ngoài phạm vi (chào hỏi, hỏi thời tiết, hỏi quy định pháp luật) model trả lời thẳng, không gọi công cụ nào"
+ },
+ {
+  "name": "Chọn đúng công cụ khi có lịch sử trò chuyện",
+  "value": 0.73,
+  "detail": "22/30 câu trung bình ba lượt (7, 8, 7) trên 10 ca có một lượt hỏi đáp trước đó, đáp án viết tay. Hay sai ở câu rút gọn kiểu 'thẻ của người này' hay 'hãng đó'. Ghép lời nhắc vào lượt hỏi mới nhất thay vì lượt đầu được 20/30, nên giữ cách ghép vào lượt đầu."
+ },
+ {
+  "name": "Câu trả lời sau khi có kết quả công cụ",
+  "value": 0.8,
+  "detail": "8/10 ca viết tay. Hai ca còn lại là cách trình bày: không nói rõ chỉ liệt kê 2 trên tổng 48, và không chỉ người dùng xem màn chi tiết khi bị hỏi số hộ chiếu. Không ca nào bịa dữ liệu hay viết sai số."
  },
  {
   "name": "Giây một lượt",
