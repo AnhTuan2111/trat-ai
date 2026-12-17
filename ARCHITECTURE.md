@@ -161,6 +161,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `trat-form`: client mô tả khuôn cần điền bằng `response_format` của chuẩn API OpenAI, llama.cpp dựng grammar từ
   khuôn ấy nên câu trả lời không hỏng khuôn và không điền được mã ngoài danh sách client liệt kê trong `enum`. Dùng
   cho biểu mẫu, mỗi loại một khuôn trường khác nhau, nên khuôn do client gửi.
+- Client tắt phần suy nghĩ của model bằng `chat_template_kwargs: {"enable_thinking": false}`, khoá đi thẳng vào
+  template Jinja của Gemma. Với việc điền biểu mẫu thì nên tắt: đo ngày 18/12/2026 trên pod `trat-llm`, một tờ khai
+  mười hai phóng viên xong trong 104 giây thay vì 182 mà vẫn điền đúng cả tờ. `reasoning_budget` của llama.cpp chỉ
+  nhận ở dòng lệnh, gửi trong thân request thì model vẫn suy nghĩ như thường.
 - `trat-chat`: client mô tả các công cụ nó cho model gọi trong `tools`, cũng theo chuẩn API OpenAI. Model cần dữ liệu
   thì trả `tool_calls`, client chạy công cụ rồi hỏi tiếp lượt sau, nên vòng lặp gọi công cụ nằm ở client. Client gửi
   `stream: true` thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, chỉ đổi tên model trong mẩu thành `trat-chat`.

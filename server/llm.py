@@ -41,7 +41,12 @@ def _payload(body: dict) -> dict:
         "messages": body.get("messages", []),
         "temperature": body.get("temperature", 0),
     }
-    for key in ("response_format", "tools", "tool_choice", "max_tokens", "stop", "seed", "top_p"):
+    # chat_template_kwargs đi thẳng vào template Jinja của model. Gemma đọc enable_thinking ở đó: đặt false thì nó
+    # bỏ phần suy nghĩ, nên một tờ khai mười hai phóng viên xong trong 104 giây thay vì 182, vẫn điền đúng cả tờ
+    # (đo ngày 18/12/2026 trên pod trat-llm). reasoning_budget của llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân
+    # request thì model vẫn suy nghĩ như thường.
+    for key in ("response_format", "tools", "tool_choice", "max_tokens", "stop", "seed", "top_p",
+                "chat_template_kwargs"):
         if body.get(key) is not None:
             payload[key] = body[key]
     return payload

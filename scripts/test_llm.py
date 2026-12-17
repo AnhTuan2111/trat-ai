@@ -127,6 +127,19 @@ def test_forwards_the_tools_the_client_described():
     assert usage["completion_tokens"] == 7, usage
 
 
+def test_forwards_chat_template_kwargs():
+    """Client tắt phần suy nghĩ của model bằng khoá này, nên nó phải tới llama.cpp chứ không bị bỏ dọc đường."""
+    global answer_body
+    received.clear()
+    answer_body = {"choices": [{"message": {"role": "assistant", "content": '{"a":1}'}}],
+                   "usage": {"completion_tokens": 4}}
+    kwargs = {"enable_thinking": False}
+    text, usage = llm.content({"messages": [{"role": "user", "content": "Đọc tờ khai"}],
+                               "chat_template_kwargs": kwargs})
+    assert received[0]["chat_template_kwargs"] == kwargs, received[0].get("chat_template_kwargs")
+    assert text == '{"a":1}', text
+
+
 def test_renames_the_model_in_every_chunk_of_the_stream():
     """Client đọc tên model trong từng mẩu SSE, nên mẩu nào cũng phải mang tên của Trát chứ không phải tên tệp GGUF."""
     mau = llm._rename(b'data: {"model":"gemma","choices":[{"delta":{"content":"Co"}}]}\n', "trat-chat")
