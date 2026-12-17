@@ -23,6 +23,7 @@ from server.playground import layout_page
 from trat import pdf_text
 from trat.docmodel import fold, signing_page
 from trat.textlines import to_lines
+from trat.provenance import snapshot
 
 FIELDS = {"number": "Dòng số", "date": "Dòng ngày", "name": "Dòng họ tên người ký", "signer": "Trỏ đúng người ký"}
 
@@ -111,7 +112,7 @@ def main() -> None:
         pdf.close()
     report = {"docs": docs, "scores": {f: [hits[f], totals[f]] for f in FIELDS}, "wrong": wrong[:60]}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps({**report, "env": snapshot()}, ensure_ascii=False, indent=1), encoding="utf-8")
     for field, name in FIELDS.items():
         print(f"{name}: {hits[field]}/{totals[field]}")
 

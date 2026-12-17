@@ -30,6 +30,7 @@ from trat import docmodel, pdf_text
 from trat.docmodel import FIELDS, fold, to_date
 from trat.heading import org_names, signer_title
 from trat.textlines import to_lines
+from trat.provenance import snapshot
 
 
 def qlvb_text(pdf_path: Path) -> dict | None:
@@ -132,7 +133,7 @@ def main() -> None:
     else:
         del report["examples"]
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps({**report, "env": snapshot()}, ensure_ascii=False, indent=1), encoding="utf-8")
     for label, rows in report["scores"].items():
         for name, row in rows.items():
             print(label, name, {f: f"{a}/{b}" for f, (a, b) in row.items()})

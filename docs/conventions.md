@@ -15,6 +15,11 @@
 - Không commit weights. Model fine-tune là `model/vietocr/<tên>.pth`, bên cạnh có `<tên>.pth.json` ghi các dataset
   train và val.
 - Mỗi dòng trong `experiments/scores/all.txt` có dạng `<model> <tập test> CER x% (...)`.
+- Mọi script chấm ghi khối `env` của `trat.provenance.snapshot()` vào tệp kết quả: bản đang dùng của từng model
+  `trat-*` kèm md5 tệp weights thật sự nằm trên đĩa, commit của cây mã và việc còn thay đổi chưa commit hay không.
+- So hai lần chấm thì chạy `python -m scripts.cmp_scores <model đang so> <cũ.json> <mới.json>`, không tự đọc hai tệp rồi
+  so bằng mắt. Script dừng khi một model khác model đang so có bản khác nhau, vì khi ấy chênh lệch không nói lên điều gì
+  về model đang so (issue #57).
 
 ## Cấu hình
 

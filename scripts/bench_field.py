@@ -23,6 +23,7 @@ import torch
 from server import provider
 from trat import fieldeval
 from trat.fieldmodel import FieldModel, name_hits
+from trat.provenance import snapshot
 
 BASE = Path("model/embed/intfloat__multilingual-e5-small")
 
@@ -105,7 +106,7 @@ def main() -> None:
     report["latency_ms"] = latency(labels)
     report["seconds"] = round(time.time() - started)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps({**report, "env": snapshot()}, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"test {len(data['test'])} văn bản, {len(labels)} lĩnh vực, calib {len(data['calib'])}")
     print(f"{'cột':10} {'full':>6} {'sub':>6} {'ngưỡng':>7} {'mixed':>6} {'sub trả':>7} {'sub đúng/trả':>12} {'open trả':>8}")

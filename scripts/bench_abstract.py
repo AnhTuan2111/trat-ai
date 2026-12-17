@@ -17,6 +17,7 @@ from pathlib import Path
 
 from server import provider
 from trat.docmodel import DocModels
+from trat.provenance import snapshot
 
 # Tự viết, theo cách cán bộ hay gõ trích yếu văn bản đi; đáp án là loại đứng đầu
 WRITTEN = [
@@ -68,7 +69,7 @@ def main() -> None:
     # danh mục của một cơ quan có thêm ba loại này, như danh mục hệ thống gửi kèm
     report["written"], report["written_wrong"] = score(WRITTEN, catalog + ["Báo cáo", "Kế hoạch", "Tờ trình"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps({**report, "env": snapshot()}, ensure_ascii=False, indent=1), encoding="utf-8")
     for part in ("portal", "written"):
         print(part, json.dumps(report[part], ensure_ascii=False))
     print("written_wrong", report["written_wrong"])

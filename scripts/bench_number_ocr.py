@@ -27,6 +27,7 @@ import pypdfium2 as pdfium
 
 from trat import pdf_text
 from trat.docmodel import fold
+from trat.provenance import snapshot
 
 TOP = 0.35
 NUMBER = re.compile(r"^\s*so\s*[:.]")
@@ -152,7 +153,7 @@ def main() -> None:
                       "total": len(found)} for label in models}
     report = {"scans": len(rows), "number_line_found": len(found), "dpi": args.dpi, "models": models, "scores": scores,
               "rows": rows}
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps({**report, "env": snapshot()}, ensure_ascii=False, indent=1), encoding="utf-8")
     partial.unlink()
     print(json.dumps(scores, ensure_ascii=False))
 
