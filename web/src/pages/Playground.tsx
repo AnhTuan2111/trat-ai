@@ -12,7 +12,7 @@ import { DropZone } from '../components/DropZone'
 import { ask } from '../components/Overlay'
 import { Button, ChipGroup, cx, decimal, Empty, FilterChip, IconButton, SearchInput, SkeletonRows, Spinner, Tabs } from '../components/ui'
 import { useSlidePill } from '../components/useSlidePill'
-import { MODELS } from '../models'
+import { UPLOAD_MODELS } from '../models'
 import { keep, loaders, peek } from '../cache'
 import { FillBlock, FillBoxes } from './fill'
 import { startFill, useFillCheck, type FillState } from './fillState'
@@ -161,7 +161,7 @@ function ModelPicker({ value, onChange, info }: { value: ModelId; onChange: (id:
   }, [open])
 
   const q = query.trim().toLowerCase()
-  const shown = MODELS.filter((m) => !q || `${m.id} ${m.title} ${m.group}`.toLowerCase().includes(q))
+  const shown = UPLOAD_MODELS.filter((m) => !q || `${m.id} ${m.title} ${m.group}`.toLowerCase().includes(q))
   return (
     <div ref={box} className="relative">
       <button
