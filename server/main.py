@@ -4,9 +4,9 @@ Chạy từ thư mục gốc của repo:
     python -m uvicorn server.main:app --port 8000
 rồi mở http://localhost:8000
 
-Trang web cho người dùng gồm bốn trang: Chạy thử (/api/files, /api/try, /api/fill để ghi số và ngày, issue #52), Model (/api/models, đã gộp Benchmark, issue
-#39), API key (/api/keys, /api/calls/recent) và Docs (chữ viết sẵn trong web). Provider cho hệ thống khác gọi nằm ở /v1
-(server/provider.py).
+Trang web cho người dùng gồm bốn trang: Chạy thử (/api/files, /api/try, /api/fill để ghi số và ngày, issue #52), Model
+(/api/models, đã gộp Benchmark, issue #39), API key (/api/keys, /api/calls/recent) và Docs (chữ viết sẵn trong web).
+Provider cho hệ thống khác gọi nằm ở /v1 (server/provider.py).
 """
 import hashlib
 import json

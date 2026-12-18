@@ -1,8 +1,8 @@
 # Pipeline của Trát.
 #
 #   check    mọi merge request và mọi commit trên main: Python biên dịch được, giao diện web dựng được
-#   build    chỉ main: Docker của máy chủ build build deploy/Dockerfile (giữ layer cache và cache mount giữa các
-#            lần build), push image lên registry, tag là SHA ngắn của commit
+#   build    chỉ main: Docker trên máy chủ build dựng image từ deploy/Dockerfile (giữ layer cache và cache mount
+#            giữa các lần build), push image lên registry, tag là SHA ngắn của commit
 #   deploy   chỉ main: ghi Secret trat-env trên cụm Kubernetes, đổi image của Deployment trat (deploy/k8s/trat.yaml),
 #            chỉ xanh khi pod mới lên; hỏng thì quay về bản trước
 #

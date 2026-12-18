@@ -1,6 +1,6 @@
 # Gợi ý lĩnh vực theo danh sách của cơ quan
 
-Đo ngày 30/11/2026 trên laptop của chủ repo, train và chấm đều trên CPU (6 thread), cho issue #17. Hệ thống quản lý văn
+Đo ngày 30/11/2026 trên laptop của tôi, train và chấm đều trên CPU (6 thread), cho issue #17. Hệ thống quản lý văn
 bản gửi trích yếu kèm `catalogs.fields`, danh sách lĩnh vực do từng cơ quan tự đặt, và cần một tên trong danh sách đó
 hoặc `null`. Cách máy chủ chọn tên ghi ở [../../ARCHITECTURE.md](../../ARCHITECTURE.md), mục Provider.
 

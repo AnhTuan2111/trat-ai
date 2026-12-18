@@ -1,6 +1,7 @@
-// Khung trang theo component "Top bar" và "Nav link" trong Figma (issue #37): thanh trên cao 52, con dấu và chữ
-// Trát vẽ từ nét phông bút lông (TratWordmark, dấu sắc nâng lên cho khỏi chìm vào nét ngang chữ T), bốn mục Chạy thử, Model, API key, Docs (mục đang mở chữ đậm màu, gạch đỏ ở dưới), bên phải là tên tài khoản và nút
-// đăng xuất. Mỗi trang tự bày phần dưới thanh.
+// Khung trang theo component "Top bar" và "Nav link" trong Figma (issue #37): thanh trên cao 52, con dấu và chữ Trát vẽ
+// từ nét phông bút lông (TratWordmark, dấu sắc nâng lên cho khỏi chìm vào nét ngang chữ T), bốn mục Chạy thử, Model,
+// API key, Docs (mục đang mở chữ đậm màu, gạch đỏ ở dưới), bên phải là tên tài khoản và nút đăng xuất. Mỗi trang tự bày
+// phần dưới thanh.
 import { LogOut } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'

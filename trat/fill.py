@@ -62,7 +62,7 @@ def defaults() -> dict:
 class Word:
     text: str
     box: list[float]
-    xs: list[tuple[float, float]] | None = None  # khoảng x của từng ký tự (lớp text PDF), phần trăm trang  # phần trăm trang
+    xs: list[tuple[float, float]] | None = None  # khoảng x của từng ký tự (lớp text PDF), phần trăm trang
 
 
 @dataclass

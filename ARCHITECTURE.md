@@ -10,9 +10,10 @@ trat-ai/
 ├── scripts/       lệnh chạy tay hay chạy nền: python -m scripts.<tên> ...
 ├── server/        FastAPI: trang web, provider /v1, SQLite
 ├── web/           React 19, Vite, Tailwind 4
-├── tools/         offline_check.py, make_logo.py
+├── deploy/        Dockerfile, compose, manifest Kubernetes của Trát và của máy chủ llama.cpp
+├── tools/         offline_check.py
 ├── docs/          vision, conventions, research, decisions
-└── experiments/scores/   điểm CER đã chấm
+└── experiments/scores/   điểm đã chấm của mọi model
 ```
 
 Mọi lệnh chạy từ thư mục gốc của repo.
@@ -23,9 +24,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
    toạ độ, không cần OCR.
 2. **Tìm dòng chữ.** Trước khi tìm dòng, `server/engine.py` bỏ mực màu (`trat/ink.py`, lấy kênh sáng nhất trong R, G, B)
    ở phần trang từ 35% trở xuống, để dấu đỏ đè lên tên người ký không làm bước tìm dòng cắt mất chữ đầu; phần trên giữ
-   ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn 10 độ (dấu đóng chéo như
-   "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc, và đứng riêng một hàng khi `trat/textlines.py`
-   ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của
+   ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn
+   10 độ (dấu đóng chéo như "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc, và đứng riêng một
+   hàng khi `trat/textlines.py` ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của
    PP-OCRv6 bám sát nét chữ nên hay cắt mất dấu thanh ("hướng" còn "huớng"); `scripts/pdf_lines.py` nới cùng mức ấy.
 3. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
    `model/vietocr/base/` ngay lần đầu, từ đó không tải gì khi chạy. Bản fine-tune nằm ở `model/vietocr/`.
@@ -43,6 +44,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `pdf_text.py` | mở PDF, render trang, lấy chữ và toạ độ từ lớp text; `open_pdf(forms=True)` vẽ cả ô chữ ký của văn bản ký số |
 | `ink.py` | bỏ mực màu (dấu đỏ, chữ ký mực xanh) trên ảnh trang, giữ nguyên một phần phía trên nếu cần |
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
+| `textlines.py` | ghép các dòng OCR cùng hàng thành chữ của trang theo thứ tự trên trang |
+| `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký |
+| `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký |
+| `provenance.py` | `snapshot()` ghi bản đang dùng của từng model `trat-*` kèm md5 weights và commit vào tệp kết quả chấm; `compare()` tìm chỗ hai lần chấm khác môi trường |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
@@ -100,12 +105,15 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `kaggle_rag_gen` | chạy trên Kaggle: tải llama.cpp và model GGUF, bật llama-server trên 2 GPU T4 rồi gọi `rag_pairs generate`; không chạy ở máy |
 | `kaggle_rag_train` | chạy trên Kaggle: train e5 bằng `train_rag_embed` trên một GPU T4, có Hugging Face token thì cất checkpoint lên đó; không chạy ở máy |
 | `train_rag_embed` | fine-tune multilingual-e5-small trên cặp câu hỏi, đoạn văn: lọc cặp và lấy đoạn khó bằng e5 gốc, loss InfoNCE, lưu checkpoint định kỳ và chạy tiếp được |
-| `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`) |
+| `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`), rồi in các dòng của `docs/vision.md` còn ghi bản khác bản đang chạy |
 | `fill_defaults` | tính chỗ đặt mặc định của dòng số, dòng ngày từ golden dataset của trat-sign-layout, ghi `trat/fill_defaults.json` |
 | `test_fill` | test của `trat/fill.py`: tách chỗ trống, chữ ghi vào mỗi chỗ, ngày không có thật, ô đã có chữ chỉ ghi khi bấm Đổi, cả dòng khi thiếu dòng, mỗi gợi ý thể thức một ca có và một ca không; chạy trong CI |
 | `bench_fill` | chấm chỗ ghi số, ngày trên golden dataset của trat-sign-layout theo loại tệp và nguồn của ô (model, dòng chữ, mặc định) |
 | `bench_slots` | chấm từng chỗ trống ngày, tháng, năm, địa danh, ký hiệu trên `datasets/signlayout/slots.jsonl`: khung model đoán, và ô `trat/fill.py` dùng để ghi |
-| `live_models` | in bản model đang chạy trên máy chủ (`--kube trat`), vì `model/releases.json` ở máy mình lạc hậu |
+| `live_models` | in bản model đang chạy trên máy chủ (`--kube trat`), vì `model/releases.json` ở máy cá nhân lạc hậu |
+| `cmp_scores` | so hai tệp kết quả chấm của một model; dừng khi một model khác model đang so có bản khác nhau giữa hai lần chấm |
+| `rag_sft`, `kaggle_rag_gemma` | dựng mẫu train RAFT cho Gemma 4 E2B; train LoRA trên Kaggle |
+| `test_llm` | test của `server/llm.py` (`trat-form`, `trat-chat`) |
 
 ## Web
 
@@ -125,7 +133,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   Components. Sửa một bên thì sửa cả bên kia.
 - Phông: chữ thường Be Vietnam Pro, số và mã JetBrains Mono, tên `trat-*` ở tiêu đề Comforter Brush (nét bút lông, làm
   đậm bằng viền 0,025em cùng màu chữ, lớp `.font-brand`). Cả ba đóng gói qua `@fontsource` nên chạy không cần mạng. Chữ
-  Trát cạnh con dấu là hình SVG (`web/src/components/TratWordmark.tsx`, dựng bằng `python tools/make_logo.py wordmark`):
+  Trát cạnh con dấu là hình SVG (`web/src/components/TratWordmark.tsx`, dựng bằng `tools/make_logo.py`, tệp chỉ có ở máy
+  tôi, không có trong Git):
   gõ chữ này bằng Comforter Brush thì nét ngang của chữ T đè mất dấu sắc, nên hình vẽ nâng dấu sắc lên trên nét ngang.
 - Trang chi tiết model hiện mọi phiên bản trong `model/releases.json`, mới nhất lên đầu và mở sẵn, các bản cũ thu gọn.
 - Chuyển động theo kiểu iOS: mục đang chọn ở menu trên, Tabs, hàng chip, mục lục Docs và danh sách tệp có lớp nền trượt
@@ -162,9 +171,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   khuôn ấy nên câu trả lời không hỏng khuôn và không điền được mã ngoài danh sách client liệt kê trong `enum`. Dùng
   cho biểu mẫu, mỗi loại một khuôn trường khác nhau, nên khuôn do client gửi.
 - Client tắt phần suy nghĩ của model bằng `chat_template_kwargs: {"enable_thinking": false}`, khoá đi thẳng vào
-  template Jinja của Gemma. Với việc điền biểu mẫu thì nên tắt: đo ngày 18/12/2026 trên pod `trat-llm`, một tờ khai
-  mười hai phóng viên xong trong 104 giây thay vì 182 mà vẫn điền đúng cả tờ. `reasoning_budget` của llama.cpp chỉ
-  nhận ở dòng lệnh, gửi trong thân request thì model vẫn suy nghĩ như thường.
+  template Jinja của Gemma. Việc cần chính xác như điền biểu mẫu thì nên để model suy nghĩ. Đo ngày 18/12/2026 trên
+  bảy tờ khai có đáp án đọc tay, để suy nghĩ thì điền đúng 288/288 trường trong 244 giây, tắt đi thì xong trong 194
+  giây nhưng chỉ đúng 281/288. `reasoning_budget` của llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân request thì model
+  vẫn suy nghĩ như thường.
 - `trat-chat`: client mô tả các công cụ nó cho model gọi trong `tools`, cũng theo chuẩn API OpenAI. Model cần dữ liệu
   thì trả `tool_calls`, client chạy công cụ rồi hỏi tiếp lượt sau, nên vòng lặp gọi công cụ nằm ở client. Client gửi
   `stream: true` thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, chỉ đổi tên model trong mẩu thành `trat-chat`.
@@ -224,6 +234,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   dữ liệu ở mục dưới, gắn vào đúng chỗ bằng `subPath`, nên dựng lại pod không mất gì. Deployment một replica,
   `Recreate`, vì SQLite và khoá dùng chung model chỉ cho một tiến trình. Ingress nhận tên miền. Tệp là khuôn có
   `${TRAT_HOST}`, `${TRAT_IMAGE}`, người quản trị apply bằng tay lần đầu hay khi tệp đổi.
+- `deploy/k8s/trat-llm.yaml` chạy llama.cpp với Gemma 4 E2B cho `trat-form`, `trat-chat`: initContainer tải tệp GGUF
+  từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động, vì quota storage của namespace không cho thêm PVC.
+  `deploy/llm/Dockerfile` là cách đóng model vào image, chưa dùng vì chưa đẩy được image này lên registry.
 - `deploy/compose.yaml` chạy cùng image trên một máy Docker, gắn các thư mục đó bằng bind mount.
 - `.gitlab-ci.yml`: merge request chỉ chạy bước kiểm tra; commit trên `main` thì build image bằng Docker của máy chủ
   build, push lên registry, rồi job deploy dùng ServiceAccount `trat-deployer` ghi Secret `trat-env` từ biến CI và đổi

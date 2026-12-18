@@ -1,7 +1,7 @@
 """Nạp model VietOCR; scripts.read_page, scripts.score, scripts.finetune, scripts.pdf_lines dùng chung.
 
 Cfg.load_config_from_name của VietOCR tải tệp cấu hình từ vocr.vn mỗi lần gọi, còn weights gốc nằm trong %TEMP%
-mà Windows có thể dọn. Nên lần đầu (có mạng) mình lưu cả hai vào model/vietocr/base/, từ đó chạy không cần mạng.
+mà Windows có thể dọn. Nên lần đầu (có mạng) Trát lưu cả hai vào model/vietocr/base/, từ đó chạy không cần mạng.
 """
 import shutil
 

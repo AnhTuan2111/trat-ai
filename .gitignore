@@ -43,11 +43,11 @@ backup/
 # Claude Code entry file: imports AGENTS.md and points to private memory outside the repo
 CLAUDE.md
 
-# Lệnh dựng logo, chủ repo hay sửa tay ở máy
+# Lệnh dựng logo: tôi hay sửa tay ở máy nên không đưa vào Git
 tools/make_logo.py
 
 # Script dựng thiết kế Figma qua Figwright, chỉ giữ ở máy
 tools/figma/
 
-# Thư mục làm việc tạm của GPU worker
+# Thư mục làm việc tạm của các lượt train, chấm chạy nền ở máy
 .worker/

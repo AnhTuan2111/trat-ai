@@ -17,7 +17,7 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 - Việc cần làm và tiến độ: issue trên GitHub (`AnhTuan2111/trat-ai`). Không có tệp roadmap. GitLab chỉ giữ code và
   pipeline deploy, không mở issue ở đó.
 
-## Nói chuyện với chủ repo
+## Nói chuyện với tôi
 
 - Trả lời bằng tiếng Việt có dấu, ngắn, chữ thường ngày, câu đầu là câu trả lời. Thuật ngữ giữ tiếng Anh.
 - Đưa một đề xuất kèm lý do, không liệt kê mọi phương án. Mỗi lần hỏi một câu, và câu hỏi tự đứng được: hỏi về cái gì,
@@ -30,7 +30,7 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 - **Hỏi trước** khi: viết code cho thiết kế chưa được duyệt; làm việc ra bên ngoài, dùng chung hay khó hoàn tác (commit,
   push, xoá dữ liệu hay model, tốn tiền thuê GPU); chọn giữa các thiết kế; nới phạm vi của
   một issue.
-- **Làm luôn**: việc chủ repo đã duyệt trong cuộc trò chuyện và các việc kéo theo hiển nhiên (test, sửa CI, cập nhật tài
+- **Làm luôn**: việc tôi đã duyệt trong cuộc trò chuyện và các việc kéo theo hiển nhiên (test, sửa CI, cập nhật tài
   liệu); đọc, tìm, chạy lab trên dữ liệu ở máy.
 - Không ghi đè tệp trong `out/`, `datasets/`, `experiments/`, `app_data/` để thử: ghi ra thư mục tạm. Label trong đó có
   thể có chỗ người đã sửa tay mà không còn bản nào khác.
@@ -39,6 +39,14 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
 
 - Tìm hiểu trước khi thiết kế: đọc các dự án mã nguồn mở đã có nhiều người dùng và paper gốc, so sánh, đề xuất
   một cách, rồi chờ duyệt.
+- Bản đang chạy và điểm của từng model chỉ ghi ở bảng tình trạng của [docs/vision.md](docs/vision.md), kèm ngày;
+  README, ARCHITECTURE và trang web dẫn link tới đó chứ không chép số. Phát hành hay đổi bản đang chạy bằng
+  `scripts/release.py` thì sửa bảng ấy trong cùng lượt làm việc, rồi mới báo xong; script in ra dòng nào
+  còn ghi bản cũ.
+- Câu nói model nào, bản nào đang chạy thì lấy từ `python -m scripts.live_models --kube trat` ngay lúc viết.
+  `model/releases.json` ở máy, ghi chú cũ và issue có thể đã lạc hậu.
+- Rà tài liệu cho khớp hiện trạng thì đọc trọn từng tệp: tài liệu, chú thích trong `deploy/`, `.env.example`, chữ
+  trên web, giá trị mặc định của script. Tìm theo số phiên bản không bắt được chữ cũ kiểu "chưa làm", "bốn model".
 - Mọi con số trong tài liệu hay issue đến từ một lần chạy lặp lại được: ghi lệnh, dữ liệu, model. Kết quả trên dữ liệu
   tự sinh hay giả lập thì nói rõ.
 - Tập test chia theo văn bản, không chia theo dòng, và không bao giờ dùng để train. Chỉ so hai model trên cùng một tập
@@ -47,8 +55,8 @@ commit message và log. Agent nào cần những thông tin đó thì giữ tron
   0 lần gọi ra mạng.
 - Mỗi thay đổi code có một issue ghi thiết kế và kế hoạch. Repo chỉ có nhánh `main`: không tách nhánh, không merge
   request. Commit `type(scope): tóm tắt (#<issue>)`, thay đổi chỉ ở tài liệu thì `docs: tóm tắt`. Mỗi lần push lên
-  `main` thì pipeline build và deploy lại, nên chỉ push khi chủ repo đã duyệt; push chỉ để lưu thì thêm `-o ci.skip`.
-- Commit chỉ mang tên chủ repo: không dòng co-author hay "generated with".
+  `main` thì pipeline build và deploy lại, nên chỉ push khi tôi đã duyệt; push chỉ để lưu thì thêm `-o ci.skip`.
+- Commit chỉ mang tên tôi: không dòng co-author hay "generated with".
 - Không ghi bí mật vào Git, tài liệu, issue hay log. Cấu hình ở máy nằm trong `.env` (chép từ `.env.example`), cấu hình
   CI nằm trong CI/CD variables.
 - Tài liệu và chú thích viết tiếng Việt có dấu. Tên tệp, tên biến, tên hàm, thuật ngữ, định nghĩa trong code giữ tiếng

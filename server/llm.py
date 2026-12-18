@@ -41,10 +41,10 @@ def _payload(body: dict) -> dict:
         "messages": body.get("messages", []),
         "temperature": body.get("temperature", 0),
     }
-    # chat_template_kwargs đi thẳng vào template Jinja của model. Gemma đọc enable_thinking ở đó: đặt false thì nó
-    # bỏ phần suy nghĩ, nên một tờ khai mười hai phóng viên xong trong 104 giây thay vì 182, vẫn điền đúng cả tờ
-    # (đo ngày 18/12/2026 trên pod trat-llm). reasoning_budget của llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân
-    # request thì model vẫn suy nghĩ như thường.
+    # chat_template_kwargs đi thẳng vào template Jinja của model. Gemma đọc enable_thinking ở đó: đặt false thì nó bỏ
+    # phần suy nghĩ. Đo ngày 18/12/2026 trên bảy tờ khai có đáp án đọc tay: tắt thì xong trong 194 giây thay vì 244
+    # nhưng chỉ đúng 281/288 trường thay vì 288/288, nên việc cần chính xác thì để nguyên. reasoning_budget của
+    # llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân request thì model vẫn suy nghĩ như thường.
     # stream_options đi cùng stream: client đặt include_usage thì llama.cpp thêm một mẩu cuối chỉ mang usage, nhờ
     # đó client đếm được token đã dùng. Bỏ khoá này thì mẩu ấy không có và client ghi nhận 0 token.
     for key in ("response_format", "tools", "tool_choice", "max_tokens", "stop", "seed", "top_p",

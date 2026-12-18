@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1.7
 # Image của Trát: máy chủ FastAPI kèm trang web đã dựng. Build từ thư mục gốc của repo:
 #   docker build -f deploy/Dockerfile .
-# Model và dữ liệu không nằm trong image; deploy/compose.yaml gắn chúng vào bằng bind mount.
+# Model và dữ liệu không nằm trong image: trên Kubernetes chúng nằm ở PVC (deploy/k8s/trat.yaml), trên một máy Docker
+# thì deploy/compose.yaml gắn chúng vào bằng bind mount.
 # Cache mount (trat-npm, trat-pip) giữ thư viện đã tải giữa các lần build trên cùng một máy Docker.
 
 FROM node:24-alpine AS web

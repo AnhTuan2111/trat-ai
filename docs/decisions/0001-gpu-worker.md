@@ -1,6 +1,6 @@
 # 0001: Train trên máy có GPU bằng một worker tự hỏi máy chủ
 
-Ngày 28/11/2026, chủ repo đã duyệt.
+Ngày 28/11/2026, tôi đã duyệt.
 
 ## Bài toán
 

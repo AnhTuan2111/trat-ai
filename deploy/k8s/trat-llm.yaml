@@ -1,4 +1,4 @@
-# llama.cpp chạy Gemma 4 E2B cho tác vụ trat-form (issue #58):
+# llama.cpp chạy Gemma 4 E2B cho hai tác vụ trat-form (issue #58) và trat-chat (issue #59):
 #
 #   kubectl -n trat apply -f deploy/k8s/trat-llm.yaml
 #
@@ -6,19 +6,20 @@
 #
 # Model để ở đâu
 # --------------
-# Tệp GGUF nặng 2,9 GiB, mà quota storage của namespace đã dùng hết cho PVC trat-data và project Rancher không cho
-# nâng, nên không thêm ổ đĩa riêng được. Cách bền là đóng tệp vào image (deploy/llm/Dockerfile), nhưng tài khoản
-# đẩy image hiện có chỉ kéo được image về chứ không đẩy lên được, nên tạm thời initContainer tải tệp từ Hugging Face
-# vào ổ tạm của pod mỗi lần pod khởi động: đo ngày 17/12/2026 thì cụm tải 33,9 MB/s, cả tệp mất 1,5 phút.
+# Tệp GGUF nặng 2,9 GiB, mà quota storage của namespace đã dùng hết cho PVC trat-data và project Rancher không cho nâng,
+# nên không thêm ổ đĩa riêng được. Cách bền là đóng tệp vào image (deploy/llm/Dockerfile), nhưng image ấy chưa đẩy được
+# lên registry, nên tạm thời initContainer tải tệp từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động: đo ngày
+# 17/12/2026 thì cụm tải 33,9 MB/s, cả tệp mất 1,5 phút.
 #
-# Đổi lại, pod cần ra được Internet lúc khởi động. Có tài khoản đẩy image rồi thì bỏ initContainer và emptyDir đi,
+# Đổi lại, pod cần ra được Internet lúc khởi động. Đẩy được image ấy lên rồi thì bỏ initContainer và emptyDir đi,
 # đổi image của container llama thành image đã đóng sẵn model.
 #
 # Tốc độ đo được
 # --------------
 # Bảy tờ khai báo chí chạy trên cụm ngày 17/12/2026: 288/288 trường đúng, 716 giây, tức khoảng 102 giây một tờ. Cùng
 # model ấy trên laptop Ryzen 5 7535HS chỉ mất 31 giây một tờ, vì node cụm chạy Xeon Gold 6138 ở 2,0 GHz, chậm hơn hẳn
-# ở phần sinh token. Nới thêm CPU cũng không giúp: trần CPU của project Rancher chỉ còn chừng này.
+# ở phần sinh token. Thêm CPU cũng không nhanh hơn: ngày 18/12/2026 nâng từ 6 lên 9 nhân thì sinh 9,5 token một
+# giây so với 10,3, vì chỗ nghẽn là băng thông RAM chứ không phải số nhân.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -39,24 +40,24 @@ spec:
     spec:
       enableServiceLinks: false
       initContainers:
-        - name: tai-model
+        - name: download-model
           image: ghcr.io/ggml-org/llama.cpp:server
           # tải lại từ đầu nếu đứt giữa chừng, rồi so kích thước: tệp hụt byte thì llama-server nạp sẽ hỏng
           command: ["sh", "-c"]
           args:
             - |
               set -e
-              CAN=3106738272
-              if [ -f /models/model.gguf ] && [ "$(stat -c%s /models/model.gguf)" = "$CAN" ]; then
-                echo "model co san, bo qua buoc tai"
+              EXPECTED=3106738272
+              if [ -f /models/model.gguf ] && [ "$(stat -c%s /models/model.gguf)" = "$EXPECTED" ]; then
+                echo "model already present, skipping download"
                 exit 0
               fi
-              echo "tai model tu Hugging Face"
+              echo "downloading model from Hugging Face"
               curl -fsSL --retry 3 --retry-delay 5 -o /models/model.gguf \
                 https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf
-              CO=$(stat -c%s /models/model.gguf)
-              [ "$CO" = "$CAN" ] || { echo "tai hut: $CO byte, can $CAN"; exit 1; }
-              echo "tai xong $CO byte"
+              GOT=$(stat -c%s /models/model.gguf)
+              [ "$GOT" = "$EXPECTED" ] || { echo "short download: $GOT bytes, expected $EXPECTED"; exit 1; }
+              echo "downloaded $GOT bytes"
           volumeMounts:
             - { name: models, mountPath: /models }
           resources:
@@ -73,11 +74,12 @@ spec:
             - --port
             - "8080"
             # llama.cpp chia context đều cho các chỗ xử lý song song, nên 32768 chia hai là mỗi chỗ 16384 token.
-            # Một tờ khai chỉ cần khoảng 2.800 token, nhưng cuộc trò chuyện của trợ lý thì dài: QLPV cho gửi 40.000
-            # ký tự lịch sử, khoảng 12.000 token, và với mỗi chỗ 8192 token thì llama.cpp trả 400 exceed_context_size.
+            # Một tờ khai chỉ cần khoảng 2.800 token, nhưng cuộc trò chuyện của trợ lý thì dài: hệ thống gọi tới gửi kèm
+            # 40.000 ký tự lịch sử, khoảng 12.000 token, và với mỗi chỗ 8192 token thì llama.cpp trả 400
+            # exceed_context_size.
             - --ctx-size
             - "32768"
-            # hai tờ khai chạy cùng lúc được, vì bên gọi gửi nhiều tệp một lượt (DossierExtraction chạy ba luồng)
+            # hai tờ khai chạy cùng lúc được, vì bên gọi đọc ba tệp song song
             - --parallel
             - "2"
             # 6 thread là chỗ sinh token nhanh nhất đo được trên CPU: thêm thread nữa thì chậm lại vì nghẽn băng thông RAM
@@ -96,8 +98,8 @@ spec:
               cpu: "2"
               memory: 4Gi
             limits:
-              # trần CPU của namespace là 11984m và Deployment trat đã lấy 6000m, nên phần còn lại cho pod này là
-              # 5900m; xin 6000m thì lần dựng lại sau bị quota chặn
+              # trần CPU của namespace là 15 nhân, Deployment trat lấy 6; pod này để 5900m vì thêm nhân không nhanh
+              # hơn (xem đầu tệp)
               cpu: "5900m"
               memory: 5Gi   # tệp model 2,9 GiB nạp bằng mmap, cộng bộ nhớ context và phần dôi của llama.cpp
           # nạp model mất khoảng một phút, nên chờ tới 5 phút trước khi coi là hỏng
@@ -113,7 +115,7 @@ spec:
             httpGet: { path: /health, port: http }
             periodSeconds: 30
             timeoutSeconds: 10
-            failureThreshold: 6   # một tờ khai mất khoảng 30 giây; 3 phút không trả lời mới dựng lại
+            failureThreshold: 6   # một tờ khai trên cụm mất khoảng 100 giây; 3 phút không trả lời mới dựng lại
           volumeMounts:
             - { name: models, mountPath: /models, readOnly: true }
       volumes:

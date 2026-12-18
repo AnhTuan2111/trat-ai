@@ -3,7 +3,7 @@
     python -m scripts.live_models --kube trat
     python -m scripts.live_models --host user@may-chu --root /srv/trat
 
-Tệp `model/releases.json` ở máy mình chỉ ghi các bản đã phát hành từ chính máy này, nên nó lạc hậu so với máy chủ.
+Tệp `model/releases.json` ở máy cá nhân chỉ ghi các bản đã phát hành từ chính máy này, nên nó lạc hậu so với máy chủ.
 Trước khi train tiếp, so model hay viết câu "bản production" thì chạy lệnh này để lấy bản thật.
 """
 import argparse

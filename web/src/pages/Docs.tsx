@@ -1,6 +1,7 @@
 // Trang Docs (issue #41): cách gọi Trát và từng model trat-*, gửi gì, nhận gì, các bước bên trong, model gốc để tải về.
 // Chữ viết sẵn ở đây vì khuôn request, response đi theo code của server/provider.py: sửa khuôn bên đó thì sửa cả tệp này.
-// Ví dụ trả về lấy từ lần chạy thật trên công văn 686 (tools/figma/model_runs/run4.json, run5.json).
+// Ví dụ trả về lấy từ lần chạy thật trên công văn 686 (tools/figma/model_runs/run4.json, run5.json,
+// chỉ có ở máy tôi, không có trong Git).
 import { Download } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink, useParams } from 'react-router-dom'
@@ -17,10 +18,11 @@ type Base = { name: string; by: string; license: string; url: string; models: Mo
 // model nền Trát train tiếp từ đó; nút tải mở trang gốc, Trát không phát tệp model đã train
 const BASES: Base[] = [
   { name: 'PP-OCRv6_small_det', by: 'PaddleOCR', license: 'Apache-2.0', url: 'https://github.com/PaddlePaddle/PaddleOCR', models: ['trat-ocr'], note: 'Tìm khung dòng chữ trên ảnh trang, dùng nguyên bản.' },
-  { name: 'VietOCR vgg_seq2seq', by: 'pbcquoc/vietocr', license: 'Apache-2.0', url: 'https://github.com/pbcquoc/vietocr', models: ['trat-ocr'], note: 'Đọc chữ tiếng Việt từng dòng; Trát train thêm trên dòng chữ văn bản hành chính.' },
+  { name: 'VietOCR vgg_seq2seq', by: 'pbcquoc/vietocr', license: 'Apache-2.0', url: 'https://github.com/pbcquoc/vietocr', models: ['trat-ocr'], note: 'Đọc chữ tiếng Việt từng dòng; Trát train thêm trên dòng chữ văn bản hành chính và chữ viết tay.' },
   { name: 'BamiBERT', by: 'Qualcomm AI Research', license: 'BSD 3-Clause Clear và Qualcomm RAIL', url: 'https://huggingface.co/Qualcomm-AI-Research/BamiBERT', models: ['trat-extract', 'trat-classify'], note: 'Model ngôn ngữ tiếng Việt cỡ base; Trát train hai bản, một bản trích thông tin, một bản phân loại.' },
   { name: 'multilingual-e5-small', by: 'intfloat', license: 'MIT', url: 'https://huggingface.co/intfloat/multilingual-e5-small', models: ['trat-classify'], note: 'So nghĩa trích yếu với tên lĩnh vực; Trát train thêm trên cặp trích yếu, lĩnh vực.' },
   { name: 'ConvNeXt-Tiny (ImageNet)', by: 'torchvision', license: 'BSD-3-Clause', url: 'https://download.pytorch.org/models/convnext_tiny-983f1562.pth', models: ['trat-sign-layout'], note: 'Phần nhìn ảnh của model tìm vùng ký; Trát gắn thêm đầu DETR rồi train trên trang văn bản đã ký.' },
+  { name: 'Gemma 4 E2B (GGUF Q4_K_M)', by: 'Google DeepMind', license: 'Apache-2.0', url: 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF', models: ['trat-form', 'trat-chat'], note: 'Language model đọc hiểu tiếng Việt, dùng nguyên bản, chạy bằng llama.cpp trên CPU.' },
 ]
 
 type ModelDoc = { lead: string; send: ReactNode; request: string; receive: ReactNode; fields: [string, string][]; example: string }
@@ -361,10 +363,10 @@ Authorization: Bearer <key>
   return (
     <>
       <h1>Gửi request</h1>
-      <p className="text-base leading-[26px]">Request nào cũng là một tin nhắn user gửi tới <Mark>/v1/chat/completions</Mark>. Dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>; ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>.</p>
+      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với bốn model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
       <CodeBlock>{shape}</CodeBlock>
       <Section title="Đọc kết quả">
-        <p className="text-[15px] leading-6">Kết quả nằm trong <Mark>choices[0].message.content</Mark>, là chuỗi JSON theo khuôn của từng model (xem mục Model ở cột trái). Tin nhắn system, nếu có, Trát bỏ qua.</p>
+        <p className="text-[15px] leading-6">Kết quả nằm trong <Mark>choices[0].message.content</Mark>. Với bốn model đọc văn bản, đó là chuỗi JSON theo khuôn của từng model (xem mục Model ở cột trái), và tin nhắn system, nếu có, bị bỏ qua. trat-form trả JSON theo khuôn bạn gửi, còn trat-chat trả câu trả lời hay lời gọi công cụ.</p>
       </Section>
       <Section title="Lỗi">
         <p className="text-[15px] leading-6">Sai hay thiếu key trả 401; sai tên model trả 400 kèm <Mark>error.message</Mark> nói rõ chỗ sai. Dữ liệu thiếu trường nào thì trường kết quả tương ứng là null.</p>

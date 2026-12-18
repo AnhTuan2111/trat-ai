@@ -3,7 +3,7 @@
 Chatbot trả lời câu hỏi về văn bản hành chính qua hai bước. Bước một, model embedding `multilingual-e5-small` tìm trong kho
 những đoạn văn gần nghĩa với câu hỏi nhất. Bước hai, language model đọc các đoạn ấy rồi viết câu trả lời. Cách làm này
 gọi là RAG (retrieval-augmented generation). Ghi chép dưới đây đo cả hai bước trên một golden set làm tay (issue #35),
-ngày 09/12/2026, trên laptop của chủ repo và chỉ dùng CPU.
+ngày 09/12/2026, trên laptop của tôi và chỉ dùng CPU.
 
 ## Golden set
 

@@ -32,6 +32,6 @@ nhập, hợp khi chạy ở máy cá nhân. Các lệnh khác chạy từ thư 
 
 ## Gọi từ hệ thống khác
 
-Tạo key ở trang API key, rồi gọi `POST /v1/chat/completions` như gọi API của OpenAI. Tên model là một trong bốn model
+Tạo key ở trang API key, rồi gọi `POST /v1/chat/completions` như gọi API của OpenAI. Tên model là một trong sáu model
 `trat-*` mà [giới thiệu](.github/README.md) liệt kê. Chạy một model ở trang Chạy thử xong thì tab Gọi API có sẵn lệnh
 curl gửi lại request ấy, chép ra dùng được ngay.

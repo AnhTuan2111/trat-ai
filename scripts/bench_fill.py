@@ -5,7 +5,7 @@ tìm vùng ký trên ảnh trang 1 (ảnh JPEG 100 dpi như hệ thống gửi),
 OCR quanh ô (server/provider.scan_rows), rồi trat.fill.analyze. Một ô tính là trúng khi ô số (hay khung bao ô ngày và ô
 tháng) chồng lên ô đáp án từ một nửa bề rộng ô đáp án trở lên và cùng hàng. Đếm theo loại tệp và theo nguồn
 của ô: model tìm, dòng tìm được trong chữ của trang (model sót), hay vị trí mặc định (không tìm ra, người dùng phải kéo).
-Chạy: python -m scripts.bench_fill [--model model/signzone/signed-v5c.pt] [--out experiments/scores/fill_v1.json]
+Chạy: python -m scripts.bench_fill [--model model/signzone/hand-v6-seal75.pt] [--out experiments/scores/fill_v1.json]
 """
 import argparse
 import json
@@ -43,7 +43,8 @@ def value_box(slots: dict) -> list[float] | None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gold", default=str(ROOT / "datasets" / "signlayout" / "gold.jsonl"))
-    parser.add_argument("--model", default=str(ROOT / "model" / "signzone" / "signed-v5c.pt"))
+    # mặc định là zones.pt của trat-sign-layout v6
+    parser.add_argument("--model", default=str(ROOT / "model" / "signzone" / "hand-v6-seal75.pt"))
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
     import server.provider as provider

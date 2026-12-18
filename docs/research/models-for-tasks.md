@@ -1,7 +1,8 @@
 # Còn bao nhiêu tác vụ, model nào cho từng tác vụ
 
-Ghi ngày 28/11/2026. Mười tác vụ lấy từ bảng ở [../vision.md](../vision.md). Cột Đã có là điều đo được trong repo;
-cột Model ứng viên là điều đọc được từ model card và bài báo, chưa chạy thử trên dữ liệu của Trát.
+Ghi ngày 28/11/2026, nên phần Đếm và cột Đã có là tình trạng ngày ấy; tình trạng mới nhất ở bảng của
+[../vision.md](../vision.md). Mười tác vụ lấy từ bảng ở [../vision.md](../vision.md). Cột Đã có là điều đo được trong
+repo; cột Model ứng viên là điều đọc được từ model card và bài báo, chưa chạy thử trên dữ liệu của Trát.
 
 ## Đếm
 

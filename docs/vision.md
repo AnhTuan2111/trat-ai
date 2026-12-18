@@ -14,20 +14,23 @@ Hệ thống quản lý văn bản đã định nghĩa sẵn mười tác vụ A
 lời cả mười bằng một language model thuê ngoài; Trát được làm ra để trả lời chúng ngay trên máy chủ của khách. Bảng
 ghép từng tác vụ với mã và khuôn JSON của hệ thống được giữ ngoài repo.
 
-| Tác vụ | Hệ thống cần nhận lại | Cách dựng có thể dùng (cần tìm hiểu thêm) | Tình trạng |
+| Tác vụ | Hệ thống cần nhận lại | Cách dựng có thể dùng (cần tìm hiểu thêm) | Tình trạng ngày 18/12/2026 |
 |---|---|---|---|
-| OCR trang | chữ của từng trang, chất lượng trang | text detection và đọc dòng chữ tiếng Việt | chạy được: PP-OCRv6 det và VietOCR, CER (tỉ lệ ký tự đọc sai) 0,08% với model `mix1500lr3` trên dòng thật cắt từ PDF, xem [research](research/README.md) |
-| Vị trí ký, đóng dấu | dòng số, dòng ngày, khối chữ ký, dấu kết thúc "./.", dòng "Nơi nhận", phụ lục; trên trang scan thì khung chỗ số, ngày, chữ ký, con dấu | luật bố cục theo Nghị định 30/2020/NĐ-CP trên các dòng OCR, tìm con dấu | một phần: dòng số, dòng ngày, khung con dấu |
-| Trích thông tin | cơ quan ban hành, cơ quan chủ quản, số ký hiệu, ngày, loại văn bản, trích yếu, người ký, độ khẩn, độ mật | luật bố cục trên các dòng OCR, token classifier nhỏ | chưa làm |
-| Phân loại | loại văn bản, lĩnh vực, độ khẩn, độ mật, trích yếu | text classifier | chưa làm |
+| OCR trang | chữ của từng trang, chất lượng trang | text detection và đọc dòng chữ tiếng Việt | chạy được, `trat-ocr` v7: PP-OCRv6 det tìm dòng, VietOCR train thêm trên chữ in và chữ viết tay đọc dòng; golden dataset 419/476 dòng đúng trọn, sai 0,38% ký tự (issue #55). Chất lượng trang mới chỉ báo trang trống hay không |
+| Vị trí ký, đóng dấu | dòng số, dòng ngày, khối chữ ký, dấu kết thúc "./.", dòng "Nơi nhận", phụ lục; trên trang scan thì khung chỗ số, ngày, chữ ký, con dấu | luật bố cục theo Nghị định 30/2020/NĐ-CP trên các dòng OCR, tìm con dấu | chạy được, `trat-sign-layout` v6: luật bố cục cộng model tìm vùng ký (chữ ký, con dấu, ô số, ô ngày, dòng Kèm theo), bộ chấm dòng cho ký nháy, và chỗ ghi số, ngày; golden dataset 114/128 văn bản đặt đúng chữ ký (issue #56) |
+| Trích thông tin | cơ quan ban hành, cơ quan chủ quản, số ký hiệu, ngày, loại văn bản, trích yếu, người ký, độ khẩn, độ mật | luật bố cục trên các dòng OCR, token classifier nhỏ | chạy được, `trat-extract` v5: BamiBERT cộng luật; golden dataset số ký hiệu 100/110, ngày 104/110, trích yếu 78/110, người ký 73/110 văn bản (`experiments/scores/extract_scores_v5.json`) |
+| Phân loại | loại văn bản, lĩnh vực, độ khẩn, độ mật, trích yếu | text classifier | chạy được, `trat-classify` v6: loại văn bản bằng BamiBERT, lĩnh vực bằng e5-small, độ khẩn, độ mật theo luật; chưa gợi ý trích yếu; golden dataset loại văn bản 85/110 khi chỉ có trích yếu (`experiments/scores/classify_scores_v6.json`) |
 | Thời hạn lưu trữ | một mục trong bảng thời hạn lưu trữ | text classifier hoặc so embedding | chưa làm |
 | Gợi ý nơi xử lý | đơn vị xử lý, chọn trong danh sách ứng viên cho sẵn | so độ giống embedding, xếp hạng | chưa làm |
-| Văn bản liên quan | văn bản liên quan và kiểu liên quan, chọn trong danh sách ứng viên | so độ giống embedding, xếp hạng | chưa làm |
+| Văn bản liên quan | văn bản liên quan và kiểu liên quan, chọn trong danh sách ứng viên | so độ giống embedding, xếp hạng | chưa có trong provider; mới đo thử e5-small (`experiments/scores/related_*.json`) |
 | Hiểu câu hỏi tra cứu | bộ lọc và từ khoá rút ra từ câu hỏi tự nhiên | luật, language model nhỏ | chưa làm |
 | Tóm tắt | tóm tắt 2-3 câu, ý chính, việc cần làm kèm thời hạn | language model nhỏ chạy CPU | chưa làm |
 | Gợi ý soạn thảo | dàn ý và phần thân của văn bản đi | language model nhỏ chạy CPU | chưa làm |
 
-Chatbot có gọi tool thì để sau, khi các tác vụ trên đã chạy được.
+Ngoài mười tác vụ trên, Trát có thêm hai model dùng Gemma 4 E2B chạy bằng llama.cpp trên CPU. `trat-form` v1 điền trường
+biểu mẫu theo khuôn client gửi (issue #58), còn `trat-chat` v1 trả lời câu hỏi và gọi công cụ của client (issue #59); cả
+hai phát hành ngày 18/12/2026. Phiên bản ghi trong bảng và đoạn này là bản chạy trên máy chủ ngày 18/12/2026; bản đang
+chạy lúc khác xem ở trang Model của web hay bằng `python -m scripts.live_models --kube trat`.
 
 ## Hướng đi: một dịch vụ, bên trong nhiều model nhỏ
 
@@ -50,8 +53,8 @@ Phần làm mỗi tác vụ có tập test riêng để đo, phần nào kém th
 2. Trích thông tin, rồi phân loại.
 3. Thời hạn lưu trữ, nơi xử lý, văn bản liên quan.
 4. Tóm tắt, gợi ý soạn thảo, hiểu câu hỏi tra cứu, sau khi đo được language model nhỏ nào chạy nổi trên CPU.
-5. Cho hệ thống gọi được Trát theo khuôn JSON của nó (cách gọi còn mở, xem Câu hỏi còn mở), để hệ thống chuyển từng
-   tác vụ sang Trát khi tác vụ đó đủ tốt.
+5. Cho hệ thống gọi được Trát theo khuôn JSON của nó (cách gọi chốt ở mục Provider và model dưới đây), để hệ thống
+   chuyển từng tác vụ sang Trát khi tác vụ đó đủ tốt.
 
 ### Provider và model
 
@@ -74,5 +77,6 @@ ngoài. Khi khách muốn tự chạy Trát trên máy chủ của họ thì c�
 
 ## Câu hỏi còn mở
 
-- Language model nhỏ nào, nếu có, làm được tóm tắt, gợi ý soạn thảo và hiểu câu hỏi tra cứu trên CPU đủ nhanh.
+- Gemma 4 E2B đã chạy trên CPU cho `trat-form` và `trat-chat`. Còn mở: nó, hay language model nhỏ nào khác, làm được
+  tóm tắt, gợi ý soạn thảo và hiểu câu hỏi tra cứu đủ tốt và đủ nhanh hay không.
 - Lấy bản scan thật có đáp án ở đâu, với nhiều biến thể (thiếu chữ ngày, giấy bẩn, mờ, viết tay).

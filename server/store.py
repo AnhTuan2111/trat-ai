@@ -11,7 +11,7 @@ DATA = ROOT / "app_data"
 FILES = DATA / "files"
 
 # FastAPI chạy các hàm đồng bộ trên nhiều luồng mà cả máy chủ dùng chung một kết nối SQLite. Hai luồng cùng đọc một lúc
-# trên một kết nối thì sqlite3 báo lỗi (trang tải song song /api/jobs và /api/labels ra 500), nên đọc cũng đi qua khoá.
+# trên một kết nối thì sqlite3 báo lỗi (trang web tải song song nhiều API thì ra 500), nên đọc cũng đi qua khoá.
 _lock = threading.RLock()
 
 

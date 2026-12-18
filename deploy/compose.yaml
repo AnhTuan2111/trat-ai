@@ -1,4 +1,5 @@
-# Chạy trên máy chủ, trong thư mục DEPLOY_PATH. Job deploy của .gitlab-ci.yml chép tệp này lên và ghi .env bên cạnh:
+# Chạy Trát trên một máy Docker, trong thư mục DEPLOY_PATH. Từ 09/12/2026 job deploy của .gitlab-ci.yml deploy lên
+# Kubernetes (deploy/k8s/trat.yaml) chứ không dùng tệp này nữa; người quản trị tự chép tệp lên và ghi .env bên cạnh:
 #   TRAT_IMAGE  image của lần deploy này
 #   TRAT_BIND   địa chỉ và cổng mở trên máy chủ, dạng <ip>:<cổng>; chỉ nên là địa chỉ mạng nội bộ
 #   TRAT_ADMIN_USER, TRAT_ADMIN_PASSWORD, TRAT_SECRET   tài khoản đăng nhập web và khoá ký cookie (server/auth.py)
@@ -14,9 +15,10 @@ services:
     environment:
       TZ: Asia/Ho_Chi_Minh
       PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: "True"
-      # paddle và torch mở số thread bằng số lõi của cả máy chủ, không nhìn giới hạn cpus bên dưới; nhiều thread giành
-      # 2 CPU thì một trang đọc hơn 15 phút, đặt bằng cpus thì còn khoảng 1 phút rưỡi. Máy ảo hiện che AVX2 của CPU,
-      # PyTorch chạy đường chậm; 6 CPU để BamiBERT của trat-extract kịp thời hạn 20 giây của hệ thống
+      # paddle và torch mở số thread bằng số lõi của cả máy chủ, không nhìn giới hạn cpus bên dưới; nhiều thread
+      # giành 2 CPU thì một trang đọc hơn 15 phút, đặt bằng cpus thì còn khoảng 1 phút rưỡi. Máy ảo chạy compose
+      # trước đây che AVX2 của CPU, PyTorch chạy đường chậm; 6 CPU để BamiBERT của trat-extract kịp thời hạn 20 giây
+      # của hệ thống
       OMP_NUM_THREADS: "6"
       MKL_NUM_THREADS: "6"
       OPENBLAS_NUM_THREADS: "6"

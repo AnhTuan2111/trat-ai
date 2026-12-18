@@ -20,7 +20,7 @@ spec:
   storageClassName: longhorn
   resources:
     requests:
-      storage: 8Gi               # model khoảng 3,2 GB, phần còn lại khoảng 0,6 GB; chừa chỗ cho các bản model sau
+      storage: 8Gi               # ngày 18/12/2026 dùng 5,2 GB, model chiếm 4,6 GB; chừa chỗ cho các bản model sau
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -69,7 +69,7 @@ spec:
               value: "6"
             - name: OPENBLAS_NUM_THREADS
               value: "6"
-            # máy chủ llama.cpp chạy model của tác vụ trat-form (server/llm.py, deploy/k8s/trat-llm.yaml)
+            # máy chủ llama.cpp chạy model của trat-form, trat-chat (server/llm.py, deploy/k8s/trat-llm.yaml)
             - name: TRAT_LLM_URL
               value: http://trat-llm:8080
           resources:

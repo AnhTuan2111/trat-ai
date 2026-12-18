@@ -3,11 +3,11 @@
 trat-ocr v5 đọc chữ in trên bản scan rất tốt nhưng gặp chữ viết tay thì sai gần hết: trên ba tập test chữ viết tay, tỉ lệ
 ký tự sai (CER) của nó là 38%, 91% và 38%. Văn bản người dùng tải lên lại hay có chữ viết tay, như số và ngày điền bằng
 bút, lời phê, phiếu viết tay. Ghi chép này kể dữ liệu chữ viết tay đã gom, cách train trat-ocr v6 từ v5 và điểm của hai
-bản, đo ngày 12-13/12/2026.
+bản, đo ngày 12-13/12/2026. Ngày 16/12/2026 trat-ocr v7 thay v6 (issue #55).
 
 ## Dữ liệu
 
-Các bộ dữ liệu chữ viết tay tiếng Việt công khai đều chỉ cho dùng phi thương mại. Trát không bán, nên chủ repo quyết định
+Các bộ dữ liệu chữ viết tay tiếng Việt công khai đều chỉ cho dùng phi thương mại. Trát không bán, nên tôi quyết định
 dùng các bộ dưới đây; model train từ chúng cũng chỉ dùng phi thương mại.
 
 | Bộ | Dùng | Giấy phép | Nhãn |

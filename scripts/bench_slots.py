@@ -58,7 +58,8 @@ def page_of(gold_dir: Path, items: dict, entry: dict) -> tuple[Image.Image, bool
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gold", default=str(ROOT / "datasets" / "signlayout"))
-    parser.add_argument("--model", default=str(ROOT / "model" / "signzone" / "signed-v5c.pt"))
+    # mặc định là zones.pt của trat-sign-layout v6
+    parser.add_argument("--model", default=str(ROOT / "model" / "signzone" / "hand-v6-seal75.pt"))
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
     import server.provider as provider

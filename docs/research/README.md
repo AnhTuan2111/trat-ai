@@ -1,6 +1,6 @@
 # Ghi chép tìm hiểu
 
-Đo trên laptop của chủ repo (RTX 4050 6 GB để train, CPU để chạy), 25-27/11/2026. Kết quả gốc nằm trong
+Đo trên laptop của tôi (RTX 4050 6 GB để train, CPU để chạy), 25-27/11/2026. Kết quả gốc nằm trong
 `experiments/scores/all.txt` và `out/eval_base.log`. Tệp sau không có trong Git; nó là output của lệnh ở mục Chỗ điền
 số và ngày.
 

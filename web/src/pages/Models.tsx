@@ -1,8 +1,8 @@
-// Trang Model, gộp trang Benchmark cũ, theo các màn "Model" trong Figma (issue #39).
-// /models: bốn thẻ, mỗi thẻ có thời gian trả lời trung bình 30 ngày, điểm chính trên tập test, đường thời gian 30 lần gọi
-// gần nhất. /models/<model>: dải đen có các số lớn và cột tần suất 30 ngày (rê chuột lên cột thì hiện số của ngày đó),
-// biểu đồ tốc độ, bảng điểm của các bản đặt cạnh nhau, danh sách phiên bản gập lại được, các bước bên trong.
-// Không có hạn chờ: thời gian chờ do bên gọi tự đặt. Số liệu từ bảng api_calls, phiên bản từ model/releases.json.
+// Trang Model, gộp trang Benchmark cũ, theo các màn "Model" trong Figma (issue #39). /models: mỗi model một thẻ, thẻ có
+// thời gian trả lời trung bình 30 ngày, điểm chính trên tập test, đường thời gian 30 lần gọi gần nhất. /models/<model>:
+// dải đen có các số lớn và cột tần suất 30 ngày (rê chuột lên cột thì hiện số của ngày đó), biểu đồ tốc độ, bảng điểm
+// của các bản đặt cạnh nhau, danh sách phiên bản gập lại được, các bước bên trong. Không có hạn chờ: thời gian chờ do
+// bên gọi tự đặt. Số liệu từ bảng api_calls, phiên bản từ model/releases.json.
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -276,7 +276,7 @@ function Matrix({ model }: { model: ModelDetail }) {
       cells: versions.map((v) => (v.bench?.[input]?.[key] ? pct(v.bench[input][key]) : null)),
     }))
   } else {
-    return <p className="text-muted-foreground">Bản đang chạy chưa có số đo trên tập test.</p>
+    return <p className="text-muted-foreground">Bản đang chạy chưa có số đo.</p>
   }
   return (
     <>

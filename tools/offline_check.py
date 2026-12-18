@@ -1,5 +1,5 @@
-"""Kiểm tra lab chạy được khi không có mạng: cắt mọi kết nối ra ngoài máy rồi gọi cả ba tác vụ trên một trang, cộng
-model tìm vùng ký của trat-sign-layout khi model/signzone/zones.pt có sẵn.
+"""Kiểm tra lab chạy được khi không có mạng: cắt mọi kết nối ra ngoài máy rồi chạy ba việc của server/engine.py (ocr,
+fields, seal) trên một trang, cộng model tìm vùng ký của trat-sign-layout khi model/signzone/zones.pt có sẵn.
 
     python tools/offline_check.py <ảnh trang>
 

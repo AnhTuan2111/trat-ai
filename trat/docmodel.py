@@ -152,10 +152,11 @@ def _spans(tags: list[int], probs, offsets, text: str) -> dict[str, tuple[str, f
 def extract(probs, offsets, text: str) -> dict[str, tuple[str, float]]:
     """Lấy đoạn của từng trường; probs là xác suất từng nhãn của từng token.
     Số ký hiệu và ngày đọc theo argmax từng token, trích yếu và người ký đọc theo dãy nhãn hợp luật BIO (_viterbi).
-    Đo trên tập test datasets/docs (split-v5, lớp text, OCR và chữ QLVB), dãy hợp luật lấy lại được 4 trích yếu OCR bị
-    cắt mất phần đầu. Với số ký hiệu và ngày thì nó lại kéo rác OCR vào đầu đoạn ("| /VBHN -BNNMT", "ngày 80 tháng 6"),
-    làm hỏng 2 số và 1 ngày, nên hai trường đó giữ cách cũ. Trên chữ OCR, dãy hợp luật có khi bỏ hẳn một mảnh tên người
-    ký đứng riêng; khi đó vẫn trả đoạn argmax, vì luật tìm chức vụ người ký (trat.heading) cần tên đó để dò dòng chức vụ."""
+    Đo trên tập test datasets/docs (split-v5; lớp text, OCR và chữ theo cách hệ thống quản lý văn bản gửi), dãy hợp luật
+    lấy lại được 4 trích yếu OCR bị cắt mất phần đầu. Với số ký hiệu và ngày thì nó lại kéo rác OCR vào đầu đoạn
+    ("| /VBHN -BNNMT", "ngày 80 tháng 6"), làm hỏng 2 số và 1 ngày, nên hai trường đó giữ cách cũ. Trên chữ OCR, dãy hợp
+    luật có khi bỏ hẳn một mảnh tên người ký đứng riêng; khi đó vẫn trả đoạn argmax, vì luật tìm chức vụ người ký
+    (trat.heading) cần tên đó để dò dòng chức vụ."""
     by_token = _spans(_whole_words(probs.argmax(-1).tolist(), offsets, text), probs, offsets, text)
     by_path = _spans(_whole_words(_viterbi(probs), offsets, text), probs, offsets, text)
     out = dict(by_token)

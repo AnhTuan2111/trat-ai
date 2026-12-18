@@ -43,7 +43,8 @@
 
 /* tên trat-* ở tiêu đề: nét bút lông như chữ câu đối. Phông chỉ có một độ đậm nên làm đậm
    bằng viền cùng màu chữ; paint-order vẽ viền dưới nét chữ nên lòng chữ không bị lấp, phần lộ ra là nửa độ dày viền.
-   Figma vẽ cùng độ đậm bằng viền OUTSIDE dày bằng nửa số này (tools/figma/v6.py, BRAND_STROKE). */
+   Figma vẽ cùng độ đậm bằng viền OUTSIDE dày bằng nửa số này (tools/figma/v6.py, BRAND_STROKE; thư mục
+   tools/figma chỉ có ở máy tôi, không có trong Git). */
 .font-brand {
   font-family: var(--font-brand);
   font-weight: 400;

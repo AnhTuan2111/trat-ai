@@ -6,8 +6,9 @@ Nguồn (đều chỉ dùng phi thương mại, xem docs/research/handwriting-oc
 - Cinnamon: ảnh địa chỉ viết tay, nhãn đã soát tay từng ảnh ở labels_fixed.json (ảnh cắt mất chữ hay gạch xoá đã bỏ).
   Bộ này không ghi người viết, nên chia train/val/test ngẫu nhiên theo ảnh với seed cố định.
 - HenryBui/vietnamese_handwriting_line_ocr: giữ nguyên tập test của tác giả, tách 300 dòng train làm val.
-- Dòng chữ in lấy từ danh sách train của model đang chạy (--printed), một phần giữ sạch, một phần làm cũ như bản scan,
-  để model mới không quên chữ in. Val thêm dòng chữ in từ danh sách val (--printed-val), không lấy dòng nào của test.
+- Dòng chữ in lấy từ danh sách train chữ in (--printed, mặc định là danh sách train của trat-ocr v3), một phần giữ sạch,
+  một phần làm cũ như bản scan, để model mới không quên chữ in. Val thêm dòng chữ in từ danh sách val (--printed-val),
+  không lấy dòng nào của test.
 
 Bản đầu chỉ trộn 3.000 dòng chữ in sạch nên model đọc chữ viết tay tốt hơn nhưng đọc bản scan kém đi (CER trên
 gov_test_scan từ 0,15% lên 0,76%); bản này tăng phần chữ in và thêm bản scan của cả chữ in lẫn chữ viết tay.

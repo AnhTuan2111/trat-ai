@@ -13,6 +13,9 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
     trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
     trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo; e5-small gợi ý lĩnh vực trong danh sách
                       của cơ quan (trat/fieldmodel.py)
+    trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
+                      (server/llm.py)
+    trat-chat         Gemma 4 E2B qua llama.cpp trả lời câu hỏi hay trả tool_calls theo tools client gửi (server/llm.py)
 
 Model nào chạy phiên bản nào đọc từ model/releases.json (server/releases.py). Mỗi request ghi một dòng vào bảng
 api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) để trang Model hiện số liệu thật.
@@ -96,7 +99,8 @@ PIPELINES = {
                   "khuôn ấy rồi chỉ cho model sinh token hợp lệ, nên câu trả lời không hỏng khuôn và không điền được "
                   "mã ngoài danh sách client liệt kê trong enum.",
                   "Trường biểu mẫu bỏ trống thì model trả null, không đoán.",
-                  "Khác ba model kia, tác vụ này không train riêng: mỗi loại biểu mẫu một khuôn trường, nên khuôn do "
+                  "Khác bốn model đọc văn bản, tác vụ này không train riêng: mỗi loại biểu mẫu một khuôn trường, "
+                  "nên khuôn do "
                   "client gửi chứ không nằm trong model."],
     "trat-chat": ["Gemma 4 E2B đọc câu hỏi của người dùng cùng danh sách công cụ client mô tả trong tools, theo chuẩn "
                   "API OpenAI.",
