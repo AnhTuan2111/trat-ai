@@ -16,10 +16,11 @@ làm qua SSH trên một máy chạy deploy/compose.yaml, với --root là thư 
 này, với --root là thư mục repo (mặc định thư mục hiện tại).
 
 Tên phần model mà máy chủ đọc: trat-extract cần type và fields, trat-classify cần type, trat-ocr cần recognizer (tệp
-.pth của VietOCR), trat-sign-layout cần zones (tệp .pt của trat.signnet) và initial (tệp .pkl của scripts.train_initial). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Benchmark hiện.
-Model có điểm không theo dạng bench_doc (trat-ocr, trat-classify) thì dùng --scores: tệp json là danh sách dòng
-{name, value, detail}, value là tỉ lệ 0-1 và cao là tốt (issue #20). Chỉ có --scores mà phiên bản đã có thì chỉ gắn điểm,
-giữ nguyên đường dẫn, ngày và bản đang chạy:
+.pth của VietOCR), trat-sign-layout cần zones (tệp .pt của trat.signnet) và initial (tệp .pkl của
+scripts.train_initial). --bench lấy điểm của nhãn --bench-label trong tệp kết quả scripts.bench_doc để trang Model hiện.
+Model có điểm không theo dạng bench_doc (trat-ocr, trat-classify) thì dùng --scores: tệp json là danh sách dòng {name,
+value, detail}, value là tỉ lệ 0-1 và cao là tốt (issue #20). Chỉ có --scores mà phiên bản đã có thì chỉ gắn điểm, giữ
+nguyên đường dẫn, ngày và bản đang chạy:
 
     python -m scripts.release trat-ocr v3 --scores experiments/scores/ocr_scores_v3.json --kube <namespace>
 
@@ -28,12 +29,16 @@ có số đo (issue #22).
 
 Máy chủ đọc lại releases.json ở request sau, không cần restart.
 
+Xong việc, script so bản đang chạy với bảng tình trạng trong docs/vision.md (issue #60): dòng nào ghi `trat-xxx` vN
+khác bản vừa cho chạy thì in ra để sửa trong cùng lượt làm việc.
+
 Chạy từ Git Bash trên Windows thì đặt MSYS_NO_PATHCONV=1, không thì Git Bash đổi --root /home/... thành đường dẫn
 Windows trước khi Python nhận được.
 """
 import argparse
 import datetime
 import json
+import re
 import shlex
 import subprocess
 import tarfile
@@ -114,6 +119,27 @@ def read_scores(path: Path) -> list[dict]:
     return rows
 
 
+VISION = Path(__file__).resolve().parent.parent / "docs" / "vision.md"
+
+
+def stale_vision_lines(model: str, active: str, path: Path = VISION) -> list[str] | None:
+    """Các dòng của docs/vision.md ghi `model` vN mà N khác bản đang chạy; None khi tệp không ghi bản nào của model.
+
+    Bảng tình trạng là chỗ duy nhất ghi bản đang chạy (AGENTS.md), nên phát hành mà quên sửa nó thì người đọc tài liệu
+    sẽ thấy bản cũ. Không có tệp (chạy script từ một bản chép không kèm docs/) thì trả danh sách rỗng.
+    """
+    if not path.exists():
+        return []
+    pattern = re.compile(rf"`{re.escape(model)}` (v[0-9][0-9.]*)")
+    found, stale = False, []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for match in pattern.finditer(line):
+            found = True
+            if match.group(1) != active:
+                stale.append(f"  dòng {number}: ...{line[max(0, match.start() - 30):match.end() + 50]}...")
+    return stale if found else None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("model")
@@ -142,7 +168,7 @@ def main() -> None:
 
     scores = read_scores(args.scores) if args.scores else None
     existing = next((v for v in entry["versions"] if v["version"] == args.version), None)
-    # không phát hành, không cho chạy bản không có số đo (issue #22): trang Benchmark, Model sẽ trống mà không ai biết bản
+    # không phát hành, không cho chạy bản không có số đo (issue #22): trang Model sẽ trống mà không ai biết bản
     # đó tốt hơn hay kém hơn bản cũ. Kiểm trước khi chép model lên máy chủ.
     if not args.activate_only and not args.bench and scores is None:
         raise SystemExit(f"{args.model} {args.version}: thiếu số đo. Gắn --bench (kèm --bench-label) hay --scores khi phát hành.")
@@ -179,6 +205,14 @@ def main() -> None:
             entry["active"] = args.version
     write_releases(args.host, model_dir, data)
     print(f"{args.model}: đang chạy {entry['active']}, có {', '.join(v['version'] for v in entry['versions'])}")
+    if entry["active"]:
+        stale = stale_vision_lines(args.model, entry["active"])
+        if stale is None:
+            print(f"\nCẦN SỬA docs/vision.md: bảng tình trạng chưa ghi `{args.model}` {entry['active']}.")
+        elif stale:
+            print(f"\nCẦN SỬA docs/vision.md: bản đang chạy là {entry['active']} mà các dòng sau ghi bản khác"
+                  " (sửa cả ngày ở đầu cột Tình trạng):")
+            print("\n".join(stale))
 
 
 if __name__ == "__main__":
