@@ -228,8 +228,10 @@ def ocr_page(image: Image.Image) -> tuple[list[dict], str]:
     """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang. PaddlePaddle và VietOCR không chạy an toàn khi
     nhiều request cùng gọi, nên đi qua khoá của Engine."""
     with engine.lock:
-        lines = engine.read_lines(image, ocr_weights())
-    text = to_lines([Piece(line["text"], tuple(line["box"]), tilted=line.get("tilted", False))
+        # prepare: nắn trang chụp nghiêng, chụm phối cảnh về phẳng trước khi tìm dòng (trat.preprocess, issue #61)
+        lines = engine.read_lines(image, ocr_weights(), prepare=True)
+    # xếp đoạn theo khung trên trang đã nắn (page_box); khung theo ảnh gốc chỉ để trả về cho client
+    text = to_lines([Piece(line["text"], tuple(line.get("page_box", line["box"])), tilted=line.get("tilted", False))
                      for line in lines if line["text"].strip()])
     return lines, text
 

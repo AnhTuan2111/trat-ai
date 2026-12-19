@@ -20,6 +20,7 @@ tệp gốc nên đọc được phông, cỡ, màu của từng ký tự trên 
 `fill_state` (ô của model, các hàng chữ) được lưu cạnh tệp để kiểm tra và ghi lại sau khi người dùng nhập số, ngày.
 """
 import json
+import math
 import re
 import time
 import unicodedata
@@ -44,6 +45,19 @@ MAX_LAYOUT_PAGES = 6  # hệ thống gửi trat-sign-layout tối đa 6 trang �
 def percent_box(box, width: int, height: int) -> list[float]:
     return [round(box[0] * 100 / width, 2), round(box[1] * 100 / height, 2),
             round(box[2] * 100 / width, 2), round(box[3] * 100 / height, 2)]
+
+
+def percent_poly(points, width: int, height: int) -> list[list[float]]:
+    return [[round(x * 100 / width, 2), round(y * 100 / height, 2)] for x, y in points]
+
+
+def slanted(points, degrees: float = 1.5) -> bool:
+    """Khung bốn góc lệch khỏi hình chữ nhật đứng thẳng: dòng nằm chéo, hay dòng của trang chụp chụm phối cảnh. Cạnh
+    trên hay cạnh trái lệch khỏi phương ngang, phương dọc quá chừng ấy độ thì web phải tô theo bốn góc."""
+    (x0, y0), (x1, y1), _, (x3, y3) = points[:4]
+    top = abs(math.degrees(math.atan2(y1 - y0, x1 - x0)))
+    left = abs(math.degrees(math.atan2(x3 - x0, y3 - y0)))
+    return min(top, abs(180 - top)) > degrees or min(left, abs(180 - left)) > degrees
 
 
 def fold(text: str) -> str:
@@ -190,10 +204,15 @@ def run(model: str, file: dict, page: int, original, page_image) -> dict:
         lines, text = timed("trat-ocr", provider.ocr_page, image)
         result["output"] = {"pages": [{"no": page + 1, "text": text, "quality": "GOOD" if text.strip() else "BLANK"}]}
         result["request"] = wrap(model, {"pageFrom": page + 1, "language": "vi"}, images=1)
-        result["boxes"] = [{"box": line["box"], "label": line["text"], "score": line["score"]} for line in lines if line["text"].strip()]
-        result["regions"] = [{"key": f"line-{i}", "label": f"Dòng {i + 1}", "page": page, "score": box["score"],
-                              "box": percent_box(box["box"], image.width, image.height)}
-                             for i, box in enumerate(result["boxes"])]
+        kept = [line for line in lines if line["text"].strip()]
+        result["boxes"] = [{"box": line["box"], "label": line["text"], "score": line["score"]} for line in kept]
+        result["regions"] = [{"key": f"line-{i}", "label": f"Dòng {i + 1}", "page": page, "score": line["score"],
+                              "box": percent_box(line["box"], image.width, image.height),
+                              # dòng chéo, dòng dọc, dòng của trang chụp nghiêng thì gửi thêm bốn góc để web tô
+                              # theo hướng chữ
+                              **({"poly": percent_poly(line["poly"], image.width, image.height)}
+                                 if line.get("poly") and (line.get("tilted") or slanted(line["poly"])) else {})}
+                             for i, line in enumerate(kept)]
         result["source"] = "ocr"
     elif model in ("trat-extract", "trat-classify"):
         # dòng chữ của trang đầu và trang cuối, theo phần trăm trang, để dò vị trí từng trường

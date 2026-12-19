@@ -137,6 +137,18 @@ dialog.ask[open]::backdrop { background: rgb(42 37 34 / 0.4); }
   transition: outline-color var(--dur-micro) var(--ease-ios);
 }
 .mark[data-active="true"] { outline-color: var(--color-primary); z-index: 2; }
+/* dòng chéo, dòng dọc: cùng màu tô với .mark nhưng là đa giác trong lớp SVG phủ trang; viền giữ 2px dù trang phóng to */
+.mark-poly {
+  fill: var(--color-mark);
+  mix-blend-mode: multiply;
+  stroke: transparent;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  pointer-events: all;
+  transition: stroke var(--dur-micro) var(--ease-ios);
+}
+.mark-poly[data-active="true"] { stroke: var(--color-primary); }
 /* chỗ ghi số, ngày trên trang (issue #52, Figma "Fill box"): tô vàng như vùng tìm được, chữ xem trước cùng phông với
    chữ sẽ ghi; rê chuột hay đang kéo thì có viền đỏ, tên chỗ ghi ở dưới và bốn núm đổi cỡ. Cả dòng (văn bản không có dòng
    số, dòng ngày) thì viền đứt, nền giấy, luôn hiện tên để người dùng biết kéo đi */

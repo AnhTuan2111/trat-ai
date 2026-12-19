@@ -21,3 +21,5 @@ python-dotenv
 transformers==5.5.0
 # bộ chấm dòng ký nháy của trat-sign-layout (issue #31) lưu bằng pickle, chỉ nạp an toàn trên đúng bản đã train
 scikit-learn==1.9.1
+# so dòng đọc ra với dòng đáp án khi bench OCR cả trang (scripts/bench_ocr_pages.py, issue #61)
+rapidfuzz==4.0.1

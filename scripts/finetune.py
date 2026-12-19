@@ -151,6 +151,8 @@ def main() -> None:
     parser.add_argument("--save-every", type=int, default=500)
     parser.add_argument("--hub-repo", help="repo private trên Hugging Face để cất checkpoint")
     parser.add_argument("--max-minutes", type=float, help="dừng gọn, lưu checkpoint rồi thoát mã 3 sau bấy nhiêu phút")
+    parser.add_argument("--augment", choices=["vietocr", "ugly"], default="vietocr",
+                        help="ugly: làm xấu ảnh theo trat.augment (chụp mờ, JPEG, bóng tay...) thay cho bộ mặc định")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         raise SystemExit("PyTorch không thấy GPU, xem lại bước cài torch bản cu126")
@@ -171,7 +173,11 @@ def main() -> None:
     config["optimizer"].update(max_lr=args.lr)
 
     deadline = time.time() + args.max_minutes * 60 if args.max_minutes else None
-    trainer = SmallDataTrainer(config, pretrained=True)
+    if args.augment == "ugly":
+        from trat.augment import UglyAug
+        trainer = SmallDataTrainer(config, pretrained=True, augmentor=UglyAug())
+    else:
+        trainer = SmallDataTrainer(config, pretrained=True)
     if args.init:
         trainer.load_weights(args.init)
     code = trainer.run(args.ckpt, args.save_every, args.hub_repo, deadline)

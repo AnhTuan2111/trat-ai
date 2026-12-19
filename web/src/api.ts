@@ -45,7 +45,11 @@ export type ModelInfo = {
 }
 export type ModelDetail = ModelInfo & { history: Call[] }
 
-export type Region = { key: string; label: string; page: number; box: [number, number, number, number]; score: number | null }
+// poly: bốn góc theo phần trăm trang, chỉ có ở dòng chữ nằm chéo hay nằm dọc, để tô theo đúng hướng dòng
+export type Region = {
+  key: string; label: string; page: number; box: [number, number, number, number]; score: number | null
+  poly?: [number, number][]
+}
 
 export type TryBox = { box: [number, number, number, number]; label: string; score?: number }
 

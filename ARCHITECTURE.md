@@ -22,18 +22,27 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 1. **Ảnh trang.** `trat/pdf_text.py` render PDF thành ảnh 150 DPI bằng pypdfium2. PDF có lớp text thì đọc thẳng chữ và
    toạ độ, không cần OCR.
-2. **Tìm dòng chữ.** Trước khi tìm dòng, `server/engine.py` bỏ mực màu (`trat/ink.py`, lấy kênh sáng nhất trong R, G, B)
+2. **Nắn trang (tác vụ đọc chữ cả trang).** `trat/preprocess.py` nắn ảnh chụp về một trang phẳng, nhìn thẳng. Thấy
+   mép giấy thì nắn theo bốn góc tờ giấy. Không thấy mép (ảnh chụp màn hình, giấy tràn khung) thì đo phối cảnh từ
+   chính dòng chữ: dò dòng một lượt trên ảnh thu nhỏ, lấy điểm chụm của các dòng làm hướng ngang, lấy điểm chụm của lề
+   đoạn văn và các cạnh dài gần dọc (mép giấy, mép màn hình, đường kẻ bảng) làm hướng dọc, rồi nắn cả ảnh một lần. Bước
+   này ghi phần trăm chiều sâu, tức chữ ở đầu xa nhỏ hơn chữ ở đầu gần bao nhiêu. Sau đó trang được cân sáng và phóng
+   lên khi chữ quá nhỏ. Chiều xuôi hay lộn ngược của trang do model `PP-LCNet_x1_0_textline_ori` quyết trên 20 dòng dài
+   nhất; khi model phân vân, VietOCR đọc thử cả hai chiều rồi chọn chiều nó tự tin hơn. Khung dòng trả về vẫn theo toạ
+   độ ảnh gửi vào.
+3. **Tìm dòng chữ.** Trước khi tìm dòng, `server/engine.py` bỏ mực màu (`trat/ink.py`, lấy kênh sáng nhất trong R, G, B)
    ở phần trang từ 35% trở xuống, để dấu đỏ đè lên tên người ký không làm bước tìm dòng cắt mất chữ đầu; phần trên giữ
    ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn
-   10 độ (dấu đóng chéo như "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc, và đứng riêng một
+   10 độ (dấu đóng chéo như "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc (`PP-LCNet_x1_0_textline_ori`
+   quyết dòng ấy xuôi hay ngược, phân vân thì VietOCR đọc cả hai chiều), và đứng riêng một
    hàng khi `trat/textlines.py` ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của
    PP-OCRv6 bám sát nét chữ nên hay cắt mất dấu thanh ("hướng" còn "huớng"); `scripts/pdf_lines.py` nới cùng mức ấy.
-3. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
+4. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
    `model/vietocr/base/` ngay lần đầu, từ đó không tải gì khi chạy. Bản fine-tune nằm ở `model/vietocr/`.
    Cạnh mỗi tệp `<tên>.pth` có tệp `<tên>.pth.json` ghi các dataset đã dùng để train.
-4. **Luật bố cục.** `trat/layout_rules.py` lấy Quốc hiệu làm mốc để tìm dòng số ("Số: .../...") và dòng ngày ("<địa
-   danh>, ngày ... tháng ... năm ..."), rồi tìm chỗ điền. `trat/reader.py` gom bước 1-3 cho phần đầu trang.
-5. **Con dấu.** `server/engine.py` lọc vùng màu đỏ và chạy thêm `PP-DocLayout-M`, để bản scan không màu vẫn tìm
+5. **Luật bố cục.** `trat/layout_rules.py` lấy Quốc hiệu làm mốc để tìm dòng số ("Số: .../...") và dòng ngày ("<địa
+   danh>, ngày ... tháng ... năm ..."), rồi tìm chỗ điền. `trat/reader.py` gom bước 1, 3, 4 cho phần đầu trang.
+6. **Con dấu.** `server/engine.py` lọc vùng màu đỏ và chạy thêm `PP-DocLayout-M`, để bản scan không màu vẫn tìm
    được con dấu.
 
 ## Thư viện trat/
@@ -43,6 +52,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `__init__.py` | `ROOT` của repo; trỏ PaddleX vào `model/paddlex` và tắt bước hỏi máy chủ model, để chạy được khi không có mạng |
 | `pdf_text.py` | mở PDF, render trang, lấy chữ và toạ độ từ lớp text; `open_pdf(forms=True)` vẽ cả ô chữ ký của văn bản ký số |
 | `ink.py` | bỏ mực màu (dấu đỏ, chữ ký mực xanh) trên ảnh trang, giữ nguyên một phần phía trên nếu cần |
+| `preprocess.py` | nắn ảnh trang trước khi tìm dòng: cắt trang khỏi nền, nắn nghiêng, nắn phối cảnh đo từ dòng chữ (`estimate_perspective`), cân sáng, phóng chữ nhỏ; ghi phép biến đổi để trả khung theo ảnh gốc |
+| `augment.py` | làm xấu ảnh dòng khi train VietOCR (`scripts/finetune.py --augment ugly`): mờ, JPEG, nhiễu, bóng, nghiêng nhẹ |
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `textlines.py` | ghép các dòng OCR cùng hàng thành chữ của trang theo thứ tự trên trang |
 | `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký |
@@ -69,7 +80,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `read_page` | OCR một trang, ghi ảnh từng dòng và dataset nháp vào `out/<trang>/` |
 | `make_lines` | sinh ảnh dòng chữ kèm label |
 | `pdf_lines` | cắt dòng thật từ PDF có lớp text, chia train, val, test theo văn bản |
-| `finetune` | fine-tune VietOCR trên dataset train và val; `--init` đi từ một bản fine-tune có sẵn, `--ckpt` lưu checkpoint để chạy tiếp khi phiên GPU bị cắt |
+| `finetune` | fine-tune VietOCR trên dataset train và val; `--init` đi từ một bản fine-tune có sẵn, `--ckpt` lưu checkpoint để chạy tiếp khi phiên GPU bị cắt; `--augment ugly` làm xấu ảnh theo `trat/augment.py` (mờ, JPEG, bóng tay, nghiêng) |
+| `bench_ocr_pages` | đo trat-ocr trên ảnh cả trang qua đường chạy của máy chủ (nắn trang, tìm dòng, đọc dòng), so với chữ người đọc gõ lại; ghi số giây từng bước |
 | `hw_data` | gom dòng chữ viết tay (Cinnamon, HenryBui, ảnh web đã gắn nhãn) cùng dòng chữ in thành bộ train VietOCR, ảnh cao 64 px |
 | `score` | tính CER của một model trên một dataset |
 | `find_fields`, `eval_fields` | tìm chỗ điền số và ngày; đo trên PDF sạch và bản scan giả lập |
@@ -248,7 +260,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 - `data/`, `datasets/`, `experiments/data/`, `experiments/lists/`, `out/`: các dataset (tệp .txt, mỗi dòng
   `<đường dẫn ảnh>\t<chữ>`) và ảnh của chúng.
-- `model/`: mọi model, git-ignore. `model/paddlex/official_models/` chứa model PaddleOCR (`PP-OCRv6_small_det`,
+- `model/`: mọi model, git-ignore. `model/paddlex/official_models/` chứa model PaddleOCR (`PP-OCRv6_small_det`, `PP-LCNet_x1_0_textline_ori`,
   `PP-DocLayout-M`), `model/vietocr/` chứa VietOCR gốc trong `base/` và các bản fine-tune, `model/signzone/` chứa các
   bản model tìm vùng ký. Chép thư mục `model/` sang máy
   khác là đủ model, máy đó không cần tải lại.

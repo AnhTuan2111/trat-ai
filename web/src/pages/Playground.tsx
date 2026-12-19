@@ -254,6 +254,19 @@ function DocCanvas({ url, regions, active, onActive, alt, overlay }: {
         <div className="flex min-h-full min-w-fit justify-center p-6 pb-20">
           <div className="relative shrink-0 self-start bg-white shadow-e2" style={{ width: Math.max(fit, 200) * zoom }}>
             <img src={url} alt={alt} className="block w-full" draggable={false} />
+            {/* dòng chéo, dòng dọc: tô đa giác theo bốn góc của dòng; lớp SVG phủ cả trang, toạ độ theo phần trăm */}
+            <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ pointerEvents: 'none' }}>
+              {regions.map((region, i) => region.poly && (
+                <polygon
+                  key={i}
+                  className="mark-poly"
+                  data-active={active === region.key}
+                  points={region.poly.map(([x, y]) => `${x},${y}`).join(' ')}
+                  onPointerEnter={() => onActive(region.key)}
+                  onPointerLeave={() => onActive(null)}
+                />
+              ))}
+            </svg>
             {regions.map((region, i) => {
               const [x0, y0, x1, y1] = region.box
               const on = active === region.key
@@ -263,13 +276,15 @@ function DocCanvas({ url, regions, active, onActive, alt, overlay }: {
               // nhãn nằm ngoài lớp tô vàng: lớp tô pha màu kiểu multiply, nhãn thì giữ màu đỏ đặc
               return (
                 <div key={i}>
-                  <div
-                    className="mark"
-                    data-active={on}
-                    onPointerEnter={() => onActive(region.key)}
-                    onPointerLeave={() => onActive(null)}
-                    style={{ ...place, width: `calc(${x1 - x0}% + 6px)`, height: `calc(${y1 - y0}% + 6px)` }}
-                  />
+                  {!region.poly && (
+                    <div
+                      className="mark"
+                      data-active={on}
+                      onPointerEnter={() => onActive(region.key)}
+                      onPointerLeave={() => onActive(null)}
+                      style={{ ...place, width: `calc(${x1 - x0}% + 6px)`, height: `calc(${y1 - y0}% + 6px)` }}
+                    />
+                  )}
                   {tag && <span className="mark-tag" style={place}>{region.label}</span>}
                 </div>
               )
