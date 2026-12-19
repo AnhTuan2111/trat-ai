@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Dòng đọc đúng trọn",
+  "value": 0.916,
+  "detail": "golden cũ, dòng cắt sẵn: 436/476 dòng (v7: 419/476)"
+ },
+ {
+  "name": "Ký tự đọc đúng",
+  "value": 0.9972,
+  "detail": "golden cũ: sai 0,28% ký tự (v7: 0,38%)"
+ },
+ {
+  "name": "Dòng đọc đúng trọn, ảnh cả trang",
+  "value": 0.6639,
+  "detail": "golden OCR 61 trang ảnh chụp, scan xấu, qua nắn trang và tìm dòng: 1.039/1.565 dòng (v7 cùng đường chạy: 926/1.565)"
+ },
+ {
+  "name": "Ký tự đọc đúng, ảnh cả trang",
+  "value": 0.9528,
+  "detail": "golden OCR 61 trang: sai 4,72% ký tự (v7: 6,28%)"
+ }
+]
