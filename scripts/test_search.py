@@ -55,6 +55,14 @@ def test_full_text_and_plain() -> None:
     assert r["fullText"] and r["keywords"] == "Luật Đất đai" and r["kind"] is None, r
     r = parse("cong van den tu bo tai chinh thang 11", today, CRITERIA)
     assert r["kind"] == "incoming" and filters(r)["org"] == "bo tai chinh", r
+    r = parse("văn bản nào nói về phòng chống rửa tiền", today, CRITERIA)
+    assert r["fullText"] and r["keywords"] == "phòng chống rửa tiền", r
+    r = parse("công văn đến của Cục Thuế Hà Nội về hoàn thuế", today, CRITERIA)
+    assert not r["fullText"], r  # "Hà Nội về" không phải "nói về"
+    r = parse("công văn về quyết toán ngân sách", today, CRITERIA)
+    assert r["keywords"] == "quyết toán ngân sách", r  # "sách" cuối câu là chữ thật
+    r = parse("cho tôi danh sách công văn về tiền lương", today, CRITERIA)
+    assert r["keywords"] == "tiền lương", r
 
 
 def test_only_allowed_criteria() -> None:

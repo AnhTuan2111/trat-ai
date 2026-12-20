@@ -31,7 +31,7 @@ ORG_STOP = r"(?= ve | ve$| thang| nam (?=\d|nay|ngoai|truoc|roi)| nam$| quy | qu
 FILLER = {"tìm", "kiếm", "cho", "tôi", "mình", "giúp", "xem", "các", "những", "nào", "có", "không", "văn", "bản", "về",
           "việc", "liên", "quan", "đến", "tới", "trong", "của", "do", "soạn", "lập", "ký", "nhận",
           "được", "từ", "là", "nhé", "ạ", "với", "hay", "đi", "nội", "dung", "nhắc", "chữ", "cụm", "mới", "hiện", "thị",
-          "danh", "sách", "ra", "ở", "thử", "vb"}
+          "ra", "ở", "thử", "vb"}
 FILLER_FOLDED = {"tim", "kiem", "cho", "toi", "minh", "giup", "xem", "cac", "nhung", "nao", "co", "khong", "van", "ban",
                  "ve", "viec", "lien", "quan", "den", "trong", "cua", "do", "soan", "lap", "phat", "hanh", "ky", "gui",
                  "nhan", "duoc", "tu", "la", "di", "vb"}
@@ -211,7 +211,7 @@ def catalog_hit(s: Span, values: list[str], limit: int | None = None) -> tuple[s
 
 def topic_start(f: str) -> int:
     """Vị trí chữ mở đầu phần nội dung cần tìm ("về", "nhắc đến", "có nội dung"...); không có thì hết câu."""
-    m = re.search(r"\b(?:ve viec|ve|lien quan den|lien quan toi|nhac den|nhac toi|co noi dung|noi dung|co chu|co cum tu|"
+    m = re.search(r"\b(?:ve viec|(?<=nao |ban |.vb )noi ve|ve|lien quan den|lien quan toi|nhac den|nhac toi|co noi dung|noi dung|co chu|co cum tu|"
                   r"trong van ban co)\b", f)
     return m.start() if m else len(f)
 
@@ -297,7 +297,7 @@ def parse(q: str, today: date, criteria: list[dict]) -> dict:
         if value and (key in allowed or key in ("date_gte", "date_lte") and "date" in allowed):
             filters.append({"key": key, "value": str(value)})
 
-    full_text = bool(re.search(r"\b(co noi dung|noi dung co|trong noi dung|nhac den|nhac toi|co chu|co cum tu|"
+    full_text = bool(re.search(r"\b(co noi dung|noi dung co|trong noi dung|nhac den|nhac toi|(?<=nao |ban |.vb )noi ve|co chu|co cum tu|"
                                r"trong van ban co|toan van)\b", s.f))
     sym = symbol(s)
     gte, lte = dates(s, today)
@@ -354,14 +354,15 @@ def parse(q: str, today: date, criteria: list[dict]) -> dict:
     start = topic_start(fold(rest))
     tail = rest[start:] if start < len(rest) else rest
     # bỏ chữ mở đầu phần nội dung rồi bỏ từ đệm ở hai đầu, giữ nguyên các chữ ở giữa
-    tail = re.sub(r"^\s*(?:về việc|về|liên quan (?:đến|tới)|nhắc (?:đến|tới)|có nội dung|nội dung|có chữ|có cụm từ|"
+    tail = re.sub(r"^\s*(?:về việc|nói về|về|liên quan (?:đến|tới)|nhắc (?:đến|tới)|có nội dung|nội dung|có chữ|có cụm từ|"
                   r"trong văn bản có)\s*", "", tail.strip(), flags=re.I)
     tokens = tail.split()
     plain = s.q == s.f  # câu gõ không dấu thì so từ đệm trên chữ không dấu
     filler = FILLER_FOLDED if plain else FILLER
     clean = (lambda t: fold(t).strip(",.?")) if plain else (lambda t: t.lower().strip(",.?"))
-    while tokens and clean(tokens[0]) in filler:
-        tokens.pop(0)
+    while tokens and (clean(tokens[0]) in filler or [fold(t) for t in tokens[:2]] == ["danh", "sach"]):
+        # "danh sách" chỉ là từ đệm khi đứng đầu ("cho tôi danh sách ..."); ở cuối thì là chữ thật ("ngân sách")
+        del tokens[:2 if [fold(t) for t in tokens[:2]] == ["danh", "sach"] else 1]
     while tokens and clean(tokens[-1]) in filler:
         tokens.pop()
     keywords = " ".join(tokens).strip(" ,.?") or None
