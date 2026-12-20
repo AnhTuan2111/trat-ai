@@ -1,0 +1,719 @@
+{
+ "set": "gold",
+ "docs": 17,
+ "deadlines": {
+  "right": 21,
+  "wrong": 0,
+  "missed": 1
+ },
+ "max_cluster_estimate_s": 30,
+ "rows": [
+  {
+   "docid": "219074",
+   "prompt_tokens": 740,
+   "completion_tokens": 139,
+   "seconds": 7.6,
+   "cluster_estimate_s": 18,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 7562/VPCP-CN ngày 31/07/2026 của Văn phòng Chính phủ về báo cáo Quốc hội tình hình triển khai Dự án đầu tư xây dựng đường bộ cao tốc Quy Nhơn - Pleiku theo Nghị quyết số 219/2025/QH15 ngày 27/6/2025 của Quốc hội. Phó Thủ tướng Thường trực Chính phủ giao Bộ trưởng Bộ Xây dựng tiếp thu ý kiến và hoàn thiện báo cáo gửi Quốc hội. Bộ Xây dựng chịu trách nhiệm về thông tin và số liệu báo cáo.",
+    "keyPoints": [
+     "Bộ trưởng Bộ Xây dựng tiếp thu ý kiến Thành viên Chính phủ.",
+     "Bộ trưởng Bộ Xây dựng hoàn thiện báo cáo gửi Quốc hội.",
+     "Thủ tướng Chính phủ thừa ủy quyền ký báo cáo.",
+     "Bộ Xây dựng chịu trách nhiệm về thông tin, số liệu báo cáo."
+    ],
+    "actions": [
+     {
+      "text": "Giao Bộ trưởng Bộ Xây dựng tiếp thu ý kiến các Thành viên Chính phủ, hoàn thiện Báo cáo",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219146",
+   "prompt_tokens": 852,
+   "completion_tokens": 163,
+   "seconds": 8.3,
+   "cluster_estimate_s": 21,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 7874/VPCP-V.I ngày 07/08/2026 của Văn phòng Chính phủ về kết quả đấu tranh, triệt phá đường dây buôn lậu, vận chuyển trái phép hàng hóa qua biên giới; trốn thuế, đưa, nhận hối lộ, in trái phép hóa đơn tại Thành phố Hải Phòng. Phó Thủ tướng Thường trực Chính phủ có ý kiến chỉ đạo về kết quả đấu tranh, triệt phá các đường dây buôn lậu, trốn thuế tại Hải Phòng. Giao Bộ Công an và các đơn vị liên quan tiếp tục điều tra và đề xuất khen thưởng.",
+    "keyPoints": [
+     "Giao Bộ Công an và các đơn vị liên quan điều tra, làm rõ trách nhiệm.",
+     "Xem xét đề xuất khen thưởng các cá nhân, tập thể xuất sắc.",
+     "Văn phòng Thường trực Ban Chỉ đạo quốc gia theo dõi, tổng hợp kết quả.",
+     "Báo cáo Trưởng Ban Chỉ đạo quốc gia theo quy định."
+    ],
+    "actions": [
+     {
+      "text": "Giao Bộ Công an, Ban Chỉ đạo chống buôn lậu, gian lận thương mại và hàng giả Thành phố Hải Phòng chỉ đạo Cục Cảnh sát phòng chống tội phạm về môi trường và Công an Thành...",
+      "deadline": null
+     },
+     {
+      "text": "Giao Văn phòng Thường trực Ban Chỉ đạo quốc gia theo dõi, đôn đốc, tổng hợp kết quả thực hiện, báo cáo Trưởng Ban Chỉ đạo quốc gia theo quy định",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219181",
+   "prompt_tokens": 671,
+   "completion_tokens": 191,
+   "seconds": 9.0,
+   "cluster_estimate_s": 23,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 8082/VPCP-CN ngày 12/08/2026 của Văn phòng Chính phủ về hoàn thiện hồ sơ dự thảo Nghị định sửa đổi, bổ sung một số điều của các Nghị định quy định chi tiết một số điều của Luật Đầu tư theo phương thức đối tác công tư. Phó Thủ tướng Chính phủ có ý kiến về việc hoàn thiện hồ sơ dự thảo Nghị định sửa đổi, bổ sung một số điều của các Nghị định quy định chi tiết một số điều của Luật Đầu tư theo phương thức đối tác công tư. Yêu cầu Bộ Tài chính và Bộ Tư pháp khẩn trương phối hợp hoàn thiện hồ sơ để trình Chính phủ.",
+    "keyPoints": [
+     "Bộ Tài chính và Bộ Tư pháp khẩn trương phối hợp hoàn thiện hồ sơ dự thảo Nghị định.",
+     "Phối hợp hoàn thiện hồ sơ theo quy định tại Nghị định số 191/2026/NĐ-CP.",
+     "Đảm bảo hồ sơ đủ điều kiện trình Chính phủ theo quy định.",
+     "Văn phòng Chính phủ thông báo để các cơ quan liên quan biết."
+    ],
+    "actions": [
+     {
+      "text": "Yêu cầu Bộ Tài chính và Bộ Tư pháp thực hiện theo đúng quy định tại Điều 15 Quy chế làm việc của Chính phủ ban hành kèm theo Nghị định số 191/2026/NĐ-CP ngày 29 tháng 5...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219349",
+   "prompt_tokens": 1470,
+   "completion_tokens": 197,
+   "seconds": 11.7,
+   "cluster_estimate_s": 28,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 8916/VPCP-NN ngày 28/08/2026 của Văn phòng Chính phủ về tập trung khắc phục hậu quả bão số 4 và mưa lũ. Phó Thủ tướng Chính phủ đánh giá cao sự chủ động ứng phó của các bộ, ngành và địa phương. Yêu cầu Chủ tịch UBND các tỉnh khẩn trương khắc phục hậu quả, đảm bảo đời sống nhân dân và ổn định các cơ sở giáo dục. Các Bộ được giao nhiệm vụ cụ thể về hỗ trợ và khắc phục hạ tầng, y tế, nông nghiệp.",
+    "keyPoints": [
+     "Chủ tịch UBND các tỉnh chỉ đạo khắc phục hậu quả lũ lụt.",
+     "Khắc phục cơ sở giáo dục trước ngày 01/9/2026.",
+     "Khôi phục giao thông, điện và xử lý môi trường.",
+     "Bộ Giáo dục và Đào tạo hỗ trợ cơ sở giáo dục; Bộ Xây dựng khắc phục hạ tầng; Bộ Y tế khắc phục cơ sở y tế."
+    ],
+    "actions": [
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Khắc phục ngay cơ sở giáo dục bị ảnh hưởng, hư hỏng do mưa lũ, hoàn thành trước ngày 01 tháng 9 năm 2026 để kịp khai giảng năm học mới, tuyệt đối không để học sinh thiếu...",
+      "deadline": "2026-09-01"
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo chỉ đạo, đôn đốc, hỗ trợ địa phương khắc phục nhanh các cơ sở giáo dục bị thiệt hại do mưa lũ",
+      "deadline": "2026-09-02"
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Tổ chức thăm hỏi, động viên, hỗ trợ các gia đình bị thiệt hại do thiên tai, nhất là gia đình có người bị tử vong, sập đổ nhà cửa; cứu chữa người bị thương",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Huy động lực lượng hỗ trợ Nhân dân sửa chữa nhà cửa; bố trí chỗ ở tạm, hỗ trợ lương thực, nước uống, nhu yếu phẩm cho những hộ dân bị mất nhà cửa, tuyệt đối không để...",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Khắc phục nhanh nhất các tuyến đường bị ách tắc, sạt lở, bảo đảm an toàn giao thông, phục vụ đi lại và công tác cứu trợ",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Xử lý vệ sinh môi trường không để bùng phát dịch bệnh sau lũ; khôi phục sản xuất nông nghiệp để sớm ổn định lại đời sống cho người dân",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Rà soát, thống kê đầy đủ, chính xác thiệt hại do mưa lũ, kịp thời sử dụng dự phòng ngân sách và các nguồn lực của địa phương để chủ động triển khai các chính sách hỗ trợ...",
+      "deadline": null
+     },
+     {
+      "text": "Các Bộ: Quốc phòng, Công an chỉ đạo các lực lượng quân đội, công an sẵn sàng lực lượng, vật tư, phương tiện, kịp thời hỗ trợ Nhân dân khắc phục hậu quả mưa lũ khi có đề...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219351",
+   "prompt_tokens": 752,
+   "completion_tokens": 173,
+   "seconds": 8.3,
+   "cluster_estimate_s": 21,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 8941/VPCP-CN ngày 30/08/2026 của Văn phòng Chính phủ về trình cơ chế, chính sách áp dụng chung cho các tuyến cao tốc giai đoạn 2026 - 2030. Phó Thủ tướng Thường trực Chính phủ có ý kiến về việc áp dụng cơ chế, chính sách chung cho các tuyến cao tốc giai đoạn 2026 - 2030. Bộ Xây dựng cần nghiên cứu quy định pháp luật để xác định khó khăn, vướng mắc và áp dụng chính sách phù hợp.",
+    "keyPoints": [
+     "Bộ Xây dựng tiếp thu ý kiến các Bộ liên quan.",
+     "Nghiên cứu quy định pháp luật để xác định khó khăn, vướng mắc.",
+     "Áp dụng cơ chế, chính sách đặc thù phải đảm bảo trình tự, thẩm quyền.",
+     "Tạo cơ sở pháp lý để đẩy nhanh tiến độ các tuyến cao tốc."
+    ],
+    "actions": [
+     {
+      "text": "Bộ Xây dựng tiếp thu ý kiến Bộ Tư pháp, Bộ Tài chính và các cơ quan liên quan, nghiên cứu kỹ lưỡng quy định pháp luật hiện hành về ngân sách nhà nước, đầu tư công, đầu...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219505",
+   "prompt_tokens": 1063,
+   "completion_tokens": 154,
+   "seconds": 8.2,
+   "cluster_estimate_s": 21,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công điện số 65/CĐ-TTg ngày 16/09/2026 của Thủ tướng Chính phủ về vụ cháy nhà dân tại số 2B ngách 264/2 phố Thụy Khuê, phường Tây Hồ, thành phố Hà Nội. Thủ tướng Chính phủ gửi lời chia buồn về vụ cháy nhà dân tại Hà Nội và yêu cầu các cơ quan liên quan khẩn trương điều tra, xử lý vi phạm. Đề nghị các cấp tiếp tục thực hiện nghiêm các quy định về phòng cháy chữa cháy.",
+    "keyPoints": [
+     "Ủy ban nhân dân thành phố Hà Nội hỗ trợ gia đình người bị nạn.",
+     "Phối hợp điều tra nguyên nhân cháy và xử lý vi phạm.",
+     "Các cấp, ngành tăng cường công tác phòng cháy chữa cháy.",
+     "Bộ Công an và UBND các tỉnh, thành phố thực hiện nghiêm quy định PCCC."
+    ],
+    "actions": [
+     {
+      "text": "Ủy ban nhân dân thành phố Hà Nội chỉ đạo thăm hỏi, hỗ trợ, tạo mọi điều kiện tốt nhất sớm ổn định cuộc sống cho gia đình người bị nạn",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219597",
+   "prompt_tokens": 1516,
+   "completion_tokens": 199,
+   "seconds": 11.2,
+   "cluster_estimate_s": 28,
+   "wrong": [],
+   "missed": [
+    "2027-08-30"
+   ],
+   "out": {
+    "summary": "Thông báo số 494/TB-VPCP ngày 22/09/2026 của Văn phòng Chính phủ: Kết luận của Thủ tướng Chính phủ tại cuộc họp về cung ứng sách giáo khoa, rà soát chương trình, sách giáo khoa giáo dục phổ thông, một số vấn đề trọng tâm trong lĩnh vực giáo dục. Thủ tướng yêu cầu Bộ Giáo dục và Đào tạo khẩn trương giải quyết thiếu sách giáo khoa và rà soát chương trình, sách giáo khoa. Bộ Giáo dục và Đào tạo phải xây dựng kế hoạch hoàn thiện bộ sách giáo khoa mới sử dụng thống nhất từ năm học 2028-2029.",
+    "keyPoints": [
+     "Bộ Giáo dục và Đào tạo cấp bách giải quyết thiếu sách giáo khoa đến 25/9/2026.",
+     "Bộ Giáo dục và Đào tạo kiểm điểm trách nhiệm liên quan về cung ứng sách.",
+     "Bộ Giáo dục và Đào tạo rà soát, đề xuất giải pháp về cơ sở giáo dục.",
+     "Xây dựng kế hoạch hoàn thiện sách giáo khoa phổ thông đến năm học 2028-2029."
+    ],
+    "actions": [
+     {
+      "text": "Bộ trưởng Bộ Giáo dục và Đào tạo tập trung chỉ đạo, chịu trách nhiệm trực tiếp trước Chính phủ, Thủ tướng Chính phủ về việc áp dụng các biện pháp cấp bách giải quyết dứt...",
+      "deadline": "2026-09-25"
+     },
+     {
+      "text": "Bộ trưởng Bộ Giáo dục và Đào tạo chỉ đạo nghiêm túc kiểm điểm, làm rõ trách nhiệm của các tổ chức, đơn vị, cá nhân liên quan và xử lý nghiêm theo quy định trong việc...",
+      "deadline": "2026-10-10"
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo khẩn trương rà soát, tổng hợp, tổ chức họp trực tuyến với các địa phương, xác định rõ những hạn chế, bất cập, chủ động có giải pháp xử lý các...",
+      "deadline": "2026-10-05"
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo khẩn trương chỉ đạo, hướng dẫn các địa phương, các cơ sở giáo dục còn thiếu sách giáo khoa thực hiện ngay các giải pháp phù hợp hỗ trợ học tập cho...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo chủ trì, phối hợp với các cơ quan liên quan, các địa phương triển khai ngay các biện pháp cần thiết bảo đảm chất lượng, vệ sinh an toàn thực phẩm...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Tài chính chủ trì, phối hợp với các cơ quan liên quan triển khai ngay việc đề xuất cấp có thẩm quyền miễn thuế thu nhập doanh nghiệp cho các doanh nghiệp cung cấp...",
+      "deadline": null
+     },
+     {
+      "text": "Yêu cầu đặt ra đối với việc rà soát, hoàn thiện Chương trình, sách giáo khoa giáo dục phổ thông là bảo đảm phù hợp với đặc điểm, điều kiện, trình độ phát triển kinh tế -...",
+      "deadline": null
+     },
+     {
+      "text": "đặt ra đối với việc: đồng thời góp phần giảm áp lực thi cử, tuyển sinh. Trong quá trình thực hiện, Bộ Giáo dục và Đào tạo phải cầu thị, lắng nghe ý kiến của đội ngũ giáo viên, học sinh, cha...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219755",
+   "prompt_tokens": 888,
+   "completion_tokens": 157,
+   "seconds": 8.0,
+   "cluster_estimate_s": 21,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 10065/VPCP-KGVX ngày 02/10/2026 của Văn phòng Chính phủ về phương án nghỉ một số dịp Lễ, Tết năm 2026 và năm 2027. Phó Thủ tướng Chính phủ đồng ý với đề xuất về phương án nghỉ Lễ, Tết năm 2026 và 2027. Bộ trưởng Bộ Nội vụ thông báo phương án nghỉ cho các đơn vị liên quan.",
+    "keyPoints": [
+     "Đồng ý phương án nghỉ Tết Âm lịch và lễ Quốc khánh 2027.",
+     "Đồng ý phương án nghỉ Ngày Văn hóa Việt Nam 2026.",
+     "Bộ trưởng Bộ Nội vụ thông báo cho các cơ quan, tổ chức.",
+     "Các cơ quan, địa phương cần chủ động ổn định hoạt động kinh tế xã hội."
+    ],
+    "actions": [
+     {
+      "text": "Đồng ý với đề xuất của Bộ Nội vụ tại Tờ trình số 10033/TTr-BNV ngày 11 tháng 9 năm 2026 về phương án nghỉ 07 ngày trong dịp Tết Âm lịch và nghỉ 04 ngày trong dịp lễ Quốc...",
+      "deadline": null
+     },
+     {
+      "text": "Đồng ý với đề xuất của Bộ Nội vụ tại Tờ trình số 10137/TTr-BNV ngày 14 tháng 9 năm 2026 về phương án nghỉ 01 ngày nhân Ngày Văn hóa Việt Nam năm 2026",
+      "deadline": null
+     },
+     {
+      "text": "Bộ trưởng Bộ Nội vụ thông báo cho các cơ quan hành chính, sự nghiệp, tổ chức chính trị, tổ chức chính trị - xã hội và doanh nghiệp, người lao động theo quy định",
+      "deadline": null
+     },
+     {
+      "text": "Các cơ quan, đơn vị bố trí, sắp xếp các bộ phận ứng trực theo quy định và làm việc hợp lý để giải quyết công việc liên tục, bảo đảm công tác phục vụ Nhân dân",
+      "deadline": null
+     },
+     {
+      "text": "Các bộ, cơ quan, địa phương có kế hoạch, biện pháp cụ thể, phù hợp khuyến khích các đơn vị, doanh nghiệp, tổ chức, cá nhân tích cực, chủ động triển khai thực hiện các...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "219889",
+   "prompt_tokens": 1467,
+   "completion_tokens": 205,
+   "seconds": 11.4,
+   "cluster_estimate_s": 29,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Thông báo số 519/TB-VPCP ngày 07/10/2026 của Văn phòng Chính phủ: Kết luận của Phó Thủ tướng Chính phủ Lê Tiến Châu tại cuộc họp về tháo gỡ các điểm nghẽn trong xã hội hóa giáo dục, làm việc, đối thoại với một số doanh nghiệp trong lĩnh vực giáo dục và đào tạo. Phó Thủ tướng Chính phủ Lê Tiến Châu kết luận các nhiệm vụ trọng tâm về xã hội hóa giáo dục, giao Bộ Giáo dục và Đào tạo chủ trì xây dựng chính sách, phối hợp với Bộ Tài chính bố trí ngân sách và rà soát cơ chế ưu đãi. Các cơ quan liên quan phải giải quyết kiến nghị của doanh nghiệp và xử lý vướng mắc dự án giáo dục ngoài công lập.",
+    "keyPoints": [
+     "Bộ Giáo dục và Đào tạo xây dựng Nghị định khuyến khích xã hội hóa giáo dục.",
+     "Bộ Tài chính bố trí ngân sách và rà soát cơ chế ưu đãi thuế cho giáo dục.",
+     "Các bộ, cơ quan giải quyết kiến nghị doanh nghiệp trước tháng 10/2026.",
+     "Bộ Giáo dục và Đào tạo tiếp nhận phản ánh doanh nghiệp và tham mưu Thủ tướng Chính phủ."
+    ],
+    "actions": [
+     {
+      "text": "Các bộ, cơ quan, các địa phương theo chức năng, nhiệm vụ, thẩm quyền nghiên cứu, trả lời các kiến nghị thuộc thẩm quyền đối với các kiến nghị của các tập đoàn, doanh...",
+      "deadline": "2026-11-15"
+     },
+     {
+      "text": "các doanh nghiệp, tập đoàn, đơn vị đầu tư trong lĩnh vực giáo dục và đào tạo: Cung cấp danh mục cụ thể các dự án đang vướng mắc, nội dung vướng mắc, văn bản liên quan, cơ quan đang xử lý, gửi Bộ Giáo dục và Đào tạo trước ngày 31 tháng 10 năm 2026...",
+      "deadline": "2026-10-31"
+     },
+     {
+      "text": "Yêu cầu các bộ, cơ quan liên quan rà soát, sửa đổi các quy định về xã hội hóa giáo dục, đặc biệt là lĩnh vực đất đai, quy hoạch, xây dựng, thuế, đầu tư và tín dụng, bảo...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Tài chính chủ trì, phối hợp với các bộ, cơ quan liên quan tiếp thu, hoàn thiện Dự án Luật sửa đổi, bổ sung một số điều của Luật Thuế sử dụng đất phi nông nghiệp, Luật...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo chủ trì, phối hợp với các bộ, cơ quan liên quan xây dựng Nghị định quy định chính sách khuyến khích xã hội hóa trong lĩnh vực giáo dục, đào tạo",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Nông nghiệp và Môi trường chủ trì, phối hợp với các bộ, cơ quan liên quan tiếp thu, hoàn thiện hồ sơ trình Dự án Luật Đất đai (sửa đổi)",
+      "deadline": null
+     },
+     {
+      "text": "Ủy ban nhân dân các tỉnh, thành phố tập trung rà soát, bố trí quỹ đất sạch, tích hợp nhu cầu phát triển mạng lưới cơ sở giáo dục vào quy hoạch sử dụng đất",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Tài chính chủ trì, phối hợp với Bộ Giáo dục và Đào tạo bố trí ngân sách nhà nước cho giáo dục và đào tạo bảo đảm các tỷ lệ chi theo Nghị quyết số 71- NQ/TW (trong đó...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220077",
+   "prompt_tokens": 1463,
+   "completion_tokens": 216,
+   "seconds": 11.9,
+   "cluster_estimate_s": 30,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 10790/VPCP-CN ngày 22/10/2026 của Văn phòng Chính phủ về tập trung triển khai ngay các giải pháp bảo đảm cung ứng điện giai đoạn 2027 – 2030. Thủ tướng Chính phủ yêu cầu Bộ Công Thương tập trung triển khai các giải pháp bảo đảm cung ứng điện giai đoạn 2027 – 2030. Các cơ quan, địa phương cần triển khai đồng bộ các giải pháp cụ thể để đảm bảo cung ứng điện, xác định rõ trách nhiệm và thời hạn hoàn thành.",
+    "keyPoints": [
+     "Bộ Công Thương triển khai các chỉ đạo về bảo đảm cung ứng điện 2027 và các năm tiếp theo.",
+     "Các bộ, cơ quan và địa phương phải triển khai giải pháp phát triển điện mặt trời mái nhà và hệ thống lưu trữ năng lượng.",
+     "Hướng dẫn địa phương ban hành chính sách hỗ trợ lắp đặt điện mặt trời tự sản xuất, tự tiêu thụ trước tháng 12/2026.",
+     "Các tập đoàn nhà nước rà soát dự án điện, lưới truyền tải để thống nhất danh mục đầu tư."
+    ],
+    "actions": [
+     {
+      "text": "Bộ Công Thương: Chỉ đạo, đôn đốc các bộ, cơ quan và địa phương tập trung phát triển điện mặt trời mái nhà tự sản tự tiêu tại các hộ gia đình, cơ quan, công sở, cơ sở sản xuất kinh...",
+      "deadline": "2026-10-30"
+     },
+     {
+      "text": "Bộ Công Thương: Trực tiếp làm việc với lãnh đạo Bộ Tài chính, Chủ tịch, Tổng Giám đốc các Tập đoàn: Điện lực Việt Nam (EVN), Công nghiệp – Năng lượng Quốc gia Việt Nam (PVN), Công...",
+      "deadline": "2026-10-30"
+     },
+     {
+      "text": "Bộ Công Thương: Tập trung thực hiện các giải pháp cấp bách trước mắt để bảo đảm cung ứng đủ điện năm 2027",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Công Thương: Hướng dẫn và đôn đốc các địa phương khẩn trương ban hành chính sách hỗ trợ cho hộ gia đình lắp đặt điện mặt trời tự sản xuất, tự tiêu thụ theo khoản 2 Điều 22 Luật Điện...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Công Thương: Chỉ đạo các chủ đầu tư tập trung triển khai bảo đảm tiến độ, hoàn thành và đưa vào vận hành thương mại các nhà máy nhiệt điện Na Dương 2, nhà máy nhiệt điện Quảng Trạch...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Công Thương: Khẩn trương rà soát, đôn đốc và đề xuất Thủ tướng Chính phủ giao nhiệm vụ cụ thể cho các địa phương, tập đoàn triển khai ngay các dự án điện mặt trời tập trung, điện mặt...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Công Thương: Chủ trì, phối hợp với Bộ Tài chính, Bộ Tư pháp và các bộ, cơ quan liên quan nghiên cứu, ban hành cơ chế, chính sách, hướng dẫn phát triển nhanh hệ thống lưu trữ năng...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Công Thương: Chỉ đạo các bộ, cơ quan và địa phương đẩy mạnh việc sử dụng điện tiết kiệm, hằng năm tiết kiệm điện tối thiểu đạt 3% tổng điện năng tiêu thụ toàn quốc",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220088",
+   "prompt_tokens": 1021,
+   "completion_tokens": 163,
+   "seconds": 8.6,
+   "cluster_estimate_s": 22,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 10851/VPCP-KGVX ngày 24/10/2026 của Văn phòng Chính phủ về tổ chức Chương trình nghệ thuật đặc biệt chào mừng Ngày Văn hóa Việt Nam năm 2026. Phó Thủ tướng Chính phủ thống nhất phương án tổ chức Chương trình nghệ thuật đặc biệt và yêu cầu Ủy ban nhân dân thành phố Hà Nội khẩn trương hoàn thiện kế hoạch. Các Bộ và Đài Truyền hình Việt Nam cần phối hợp thực hiện theo phân công.",
+    "keyPoints": [
+     "Thống nhất phương án tổ chức Chương trình nghệ thuật đặc biệt.",
+     "Ủy ban nhân dân thành phố Hà Nội hoàn thiện kế hoạch tổ chức.",
+     "Phối hợp xây dựng kịch bản, phân công trách nhiệm thực hiện.",
+     "Đề nghị các Bộ và Đài Truyền hình Việt Nam cử đại diện tham gia và phối hợp công tác tổ chức."
+    ],
+    "actions": [
+     {
+      "text": "Ủy ban nhân dân thành phố Hà Nội: Văn hóa, Thể thao và Du lịch, Quốc phòng, Công an, Ngoại giao và các cơ quan liên quan xây dựng kịch bản chi tiết, phân công trách nhiệm thực hiện cụ thể để Chương trình...",
+      "deadline": null
+     },
+     {
+      "text": "Đề nghị Đài Truyền hình Việt Nam, các Bộ: Công an, Quốc phòng, Ngoại giao, Văn hóa, Thể thao và Du lịch căn cứ chức năng, nhiệm vụ cử đại diện lãnh đạo tham gia Ban Tổ...",
+      "deadline": null
+     },
+     {
+      "text": "Văn phòng Chính phủ đề nghị Đài Truyền hình Việt Nam phối hợp thực hiện và thông báo để các Bộ: Văn hóa, Thể thao và Du lịch, Quốc phòng, Công an, Ngoại giao, Ủy ban...",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220153",
+   "prompt_tokens": 1461,
+   "completion_tokens": 199,
+   "seconds": 11.1,
+   "cluster_estimate_s": 28,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Thông báo số 562/TB-VPCP ngày 31/10/2026 của Văn phòng Chính phủ: Kết luận của Phó Thủ tướng Chính phủ Lê Tiến Châu tại cuộc họp về tình hình, tiến độ sắp xếp các cơ sở giáo dục đại học và giáo dục nghề nghiệp. Giao các bộ, cơ quan khẩn trương rà soát số liệu, ban hành quyết định sáp nhập/giải thể và hoàn thiện dự thảo nghị quyết, quyết định liên quan.",
+    "keyPoints": [
+     "Rà soát số liệu, xác định trách nhiệm sắp xếp cơ sở giáo dục nghề nghiệp.",
+     "Thẩm định và ban hành quyết định sáp nhập, giải thể trước ngày 20/11/2026.",
+     "Chủ trì tổng hợp báo cáo kết quả sắp xếp trước ngày 10/12/2026.",
+     "Hoàn thiện dự thảo Nghị quyết và Quyết định về sắp xếp cơ sở giáo dục đại học."
+    ],
+    "actions": [
+     {
+      "text": "Bộ Giáo dục và Đào tạo: Tập trung thẩm định, ban hành quyết định sáp nhập, giải thể các cơ sở giáo dục nghề nghiệp theo thẩm quyền ngay khi hồ sơ bảo đảm quy định, hoàn thành trước ngày 20...",
+      "deadline": "2026-11-20"
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo: Tập trung thẩm định, ban hành quyết định sáp nhập, giải thể các cơ sở giáo dục nghề nghiệp theo thẩm quyền ngay khi hồ sơ bảo đảm quy định, hoàn thành trước ngày 20...",
+      "deadline": "2026-11-15"
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo: Chủ trì, phối hợp với các bộ, cơ quan, địa phương tổng hợp, báo cáo Chính phủ, Thủ tướng Chính phủ kết quả sắp xếp các cơ sở giáo dục nghề nghiệp trước ngày 10 tháng 12...",
+      "deadline": "2026-12-10"
+     },
+     {
+      "text": "Bộ Giáo dục và Đào tạo: Tổng hợp, tiếp thu ý kiến các bộ, ngành, cơ quan liên quan, hoàn thiện dự thảo Nghị quyết của Chính phủ xác định cơ sở giáo dục đại học công lập đa ngành, đa lĩnh vực...",
+      "deadline": "2026-11-10"
+     },
+     {
+      "text": "Các bộ, cơ quan có cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học trực thuộc: Khẩn trương hoàn thiện hồ sơ chuyển giao, sáp nhập, giải thể theo phương án đã được xác định",
+      "deadline": "2026-11-06"
+     },
+     {
+      "text": "Các bộ, cơ quan có cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học trực thuộc: Đối với các cơ sở giáo dục nghề nghiệp chuyển giao cho địa phương: tổ chức bàn giao nguyên trạng cho địa phương trong thời hạn 15 ngày kể từ ngày quyết định chuyển giao...",
+      "deadline": "2026-11-16"
+     },
+     {
+      "text": "Các bộ, cơ quan có cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học trực thuộc: Đối với các cơ sở giáo dục đại học công lập trực thuộc: hoàn thành rà soát, đề xuất phương án sắp xếp đối với từng cơ sở chậm nhất ngày 15 tháng 12 năm 2026",
+      "deadline": "2026-12-15"
+     },
+     {
+      "text": "Các bộ, cơ quan có cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học trực thuộc: Đối với các cơ sở giáo dục đại học công lập trực thuộc: hoàn thành rà soát, đề xuất phương án sắp xếp đối với từng cơ sở chậm nhất ngày 15 tháng 12 năm 2026",
+      "deadline": "2027-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220205",
+   "prompt_tokens": 925,
+   "completion_tokens": 173,
+   "seconds": 8.7,
+   "cluster_estimate_s": 22,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 11281/VPCP-CN ngày 05/11/2026 của Văn phòng Chính phủ về hoàn thiện Chiến lược phát triển dịch vụ vận tải và Chương trình hành động chuyển đổi năng lượng xanh, giảm phát thải khí nhà kính trong GTVT. Phó Thủ tướng Thường trực Chính phủ có ý kiến về việc hoàn thiện Chiến lược phát triển dịch vụ vận tải và Chương trình hành động chuyển đổi năng lượng xanh, giảm phát thải khí nhà kính trong GTVT. Giao Bộ Xây dựng chủ trì nghiên cứu, tiếp thu ý kiến và hoàn thiện các dự thảo Quyết định.",
+    "keyPoints": [
+     "Bộ Xây dựng chủ trì nghiên cứu, tiếp thu ý kiến chỉ đạo.",
+     "Hoàn thiện dự thảo Quyết định Chiến lược và Chương trình hành động.",
+     "Báo cáo Thủ tướng Chính phủ trước ngày 15/11/2026.",
+     "Không quy định bắt buộc chuyển sang phương tiện thuần điện."
+    ],
+    "actions": [
+     {
+      "text": "Giao Bộ Xây dựng chủ trì, phối hợp với các cơ quan có liên quan nghiên cứu, tiếp thu đầy đủ ý kiến chỉ đạo của đồng chí Tổng Bí thư, Chủ tịch nước Tô Lâm tại cuộc họp...",
+      "deadline": "2026-11-15"
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220271",
+   "prompt_tokens": 1206,
+   "completion_tokens": 151,
+   "seconds": 8.5,
+   "cluster_estimate_s": 22,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công điện số 74/CĐ-TTg ngày 13/11/2026 của Thủ tướng Chính phủ về khắc phục hậu quả vụ tai nạn giao thông đặc biệt nghiêm trọng trên địa bàn tỉnh Tây Ninh. Thủ tướng Chính phủ chỉ đạo các bộ, ngành và địa phương khắc phục hậu quả tai nạn giao thông và tăng cường các biện pháp phòng ngừa tai nạn tương tự. Yêu cầu các đơn vị liên quan thực hiện các nhiệm vụ cụ thể được phân công.",
+    "keyPoints": [
+     "Chỉ đạo thăm hỏi, hỗ trợ gia đình nạn nhân.",
+     "Tăng cường tuần tra, xử lý nghiêm vi phạm giao thông.",
+     "Sở Xây dựng tổ chức giao thông khoa học, tuyên truyền an toàn.",
+     "Công an điều tra nguyên nhân và trình Chỉ thị về an toàn giao thông."
+    ],
+    "actions": [
+     {
+      "text": "Bộ Công an chỉ đạo Công an các đơn vị, địa phương khẩn trương điều tra nguyên nhân xảy ra tai nạn, có biện pháp phòng ngừa hiệu quả, không để xảy ra các trường hợp tương...",
+      "deadline": "2026-11-30"
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân tỉnh Tây Ninh: Chỉ đạo các cơ quan, đơn vị chức năng tiếp tục tổ chức thăm hỏi, hỗ trợ, động viên gia đình các nạn nhân tử vong trong vụ tai nạn",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân tỉnh Tây Ninh: Chỉ đạo lực lượng chức năng của địa phương tăng cường tuần tra, kiểm soát, ngăn chặn và xử lý nghiêm các hành vi vi phạm về tốc độ, đi không đúng phần đường, làn đường...",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân tỉnh Tây Ninh: Chỉ đạo Sở Xây dựng và các đơn vị chức năng tổ chức giao thông hợp lý, khoa học trên các tuyến đường thuộc phạm vi quản lý, nhất là đường tỉnh, đường xã…, không để tồn...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ trưởng các Bộ: Công an, Xây dựng tiếp tục triển khai các chỉ đạo của Thủ tướng Chính phủ về bảo đảm trật tự, an toàn giao thông",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220337",
+   "prompt_tokens": 766,
+   "completion_tokens": 172,
+   "seconds": 8.2,
+   "cluster_estimate_s": 21,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 11966/VPCP-CN ngày 19/11/2026 của Văn phòng Chính phủ về triển khai kết luận của Bộ Chính trị về khai thác, quản trị và bảo vệ không gian tầm thấp phục vụ phát triển kinh tế xã hội trong tình hình mới. Thủ tướng Chính phủ có ý kiến về việc Đảng ủy Bộ Khoa học và Công nghệ rà soát, hoàn thiện Kế hoạch hành động của Chính phủ thực hiện Kết luận số 99-KL/TW. Đảng ủy Bộ Khoa học và Công nghệ phải trình Chính phủ Kế hoạch này trước ngày 24/11/2026.",
+    "keyPoints": [
+     "Đảng ủy Bộ Khoa học và Công nghệ rà soát, hoàn thiện Kế hoạch hành động.",
+     "Trình Chính phủ Kế hoạch trước ngày 24/11/2026.",
+     "Văn phòng Chính phủ thông báo để các cơ quan liên quan triển khai thực hiện."
+    ],
+    "actions": [
+     {
+      "text": "Đảng ủy Bộ Khoa học và Công nghệ chỉ đạo Bộ Khoa học và Công nghệ rà soát, hoàn thiện Nghị quyết của Chính phủ ban hành Kế hoạch hành động của Chính phủ thực hiện Kết...",
+      "deadline": "2026-11-24"
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220361",
+   "prompt_tokens": 1522,
+   "completion_tokens": 218,
+   "seconds": 12.1,
+   "cluster_estimate_s": 30,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công văn số 12126/VPCP-KGVX ngày 24/11/2026 của Văn phòng Chính phủ về đẩy nhanh tiến độ hoàn thiện, đưa vào vận hành hệ thống giám định ADN công nghệ mới. Phó Thủ tướng Chính phủ ghi nhận sự vào cuộc của các cơ quan và đánh giá cao sự đồng hành của Tập đoàn Vingroup. Đề nghị Tập đoàn Vingroup đẩy nhanh hoàn thiện hạ tầng và bàn giao hệ thống giám định ADN công nghệ mới, đồng thời các Bộ, cơ quan có nhiệm vụ hoàn thiện quy trình và cơ chế chia sẻ dữ liệu.",
+    "keyPoints": [
+     "Ghi nhận sự vào cuộc của các Bộ, cơ quan và Vingroup.",
+     "Đề nghị Vingroup hoàn thành bàn giao hệ thống giám định ADN tại Viện Pháp y Quân đội trước ngày 15/12/2026.",
+     "Bộ Quốc phòng hoàn thiện quy trình giám định và hướng dẫn tiếp nhận mẫu trước ngày 25/12/2026.",
+     "Bộ Công an thiết lập cơ chế chia sẻ dữ liệu ADN và hoàn thiện báo cáo nghiên cứu khả thi."
+    ],
+    "actions": [
+     {
+      "text": "Đề nghị Tập đoàn Vingroup tiếp tục quan tâm, ưu tiên nguồn lực, chỉ đạo quyết liệt các nhà thầu thi công và các nhà cung cấp trang thiết bị hoàn thành các hạng mục phòng...",
+      "deadline": "2026-12-15"
+     },
+     {
+      "text": "Bộ Quốc phòng chủ trì, phối hợp với các Bộ, cơ quan: Y tế, Công an, Tài chính, Nội vụ và Viện Hàn lâm Khoa học và Công nghệ Việt Nam khẩn trương hoàn thiện, ban hành...",
+      "deadline": "2026-12-25"
+     },
+     {
+      "text": "Các Bộ: Quốc phòng, Công an, Y tế và Viện Hàn lâm Khoa học và Công nghệ Việt Nam trực tiếp chỉ đạo các cơ sở giám định trực thuộc bám sát tiến độ, chủ động phối hợp chặt...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Công an chỉ đạo Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06) phối hợp với Bộ Nội vụ, Viện Hàn lâm Khoa học và Công nghệ Việt Nam và các cơ sở giám định...",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Tài chính chủ trì, phối hợp với Bộ Nội vụ, Bộ Y tế và các cơ quan liên quan khẩn trương hướng dẫn, xử lý dứt điểm kinh phí thanh, quyết toán còn tồn đọng đối với các...",
+      "deadline": null
+     },
+     {
+      "text": "Viện trưởng các Viện: Pháp y Quân đội (Bộ Quốc phòng), Khoa học hình sự (Bộ Công an), Pháp y Quốc gia (Bộ Y tế) và Sinh học (Viện Hàn lâm Khoa học và Công nghệ Việt Nam)...",
+      "deadline": null
+     },
+     {
+      "text": "Văn phòng Ban Chỉ đạo quốc gia chủ trì theo dõi, đôn đốc tiến độ thực hiện các nhiệm vụ nêu trên của các cơ quan, đơn vị",
+      "deadline": null
+     }
+    ]
+   }
+  },
+  {
+   "docid": "220381",
+   "prompt_tokens": 1542,
+   "completion_tokens": 203,
+   "seconds": 11.5,
+   "cluster_estimate_s": 29,
+   "wrong": [],
+   "missed": [],
+   "out": {
+    "summary": "Công điện số 76/CĐ-TTg ngày 26/11/2026 của Thủ tướng Chính phủ về chủ động ứng phó với mưa lớn, lũ, ngập lụt, lũ quét, sạt lở đất tại khu vực Nam Trung Bộ - Tây Nguyên. Thủ tướng Chính phủ yêu cầu các cơ quan chức năng chủ động ứng phó với mưa lớn, lũ lụt, sạt lở đất tại khu vực Nam Trung Bộ - Tây Nguyên. Các cơ quan phải theo dõi sát sao, cảnh báo sớm và triển khai các biện pháp ứng phó kịp thời để giảm thiểu thiệt hại.",
+    "keyPoints": [
+     "Thường trực Ban chỉ đạo phòng thủ dân sự quốc gia và các Bộ, UBND tỉnh phải theo dõi, chỉ đạo ứng phó.",
+     "Chủ tịch UBND tỉnh phải rà soát, cảnh báo và tổ chức di dời người dân khỏi khu vực nguy hiểm.",
+     "Các Bộ cần theo dõi, dự báo và phối hợp ứng phó với các cơ quan địa phương.",
+     "Quốc phòng, Công an phối hợp bố trí lực lượng hỗ trợ sơ tán, cứu hộ cứu nạn."
+    ],
+    "actions": [
+     {
+      "text": "Các Bộ: Quốc phòng, Công an, Nông nghiệp và Môi trường, Xây dựng, Công Thương, Giáo dục và Đào tạo, Y tế, Khoa học và Công nghệ",
+      "deadline": null
+     },
+     {
+      "text": "Thường trực Ban chỉ đạo phòng thủ dân sự quốc gia, các Bộ: Nông nghiệp và Môi trường, Quốc phòng, Công an và các bộ, ngành có liên quan, Chủ tịch Ủy ban nhân dân các...",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Theo dõi chặt chẽ bản tin dự báo, cảnh báo về mưa lớn, nguy cơ lũ, ngập lụt, lũ quét, sạt lở đất và thông tin kịp thời, đầy đủ cho các cấp chính quyền cơ sở và Nhân dân...",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Rà soát, kiểm tra, kịp thời phát hiện, chủ động cảnh báo, tổ chức di dời dân cư, nhất là người già, trẻ em, các đối tượng yếu thế ra khỏi các khu vực có nguy cơ xảy ra...",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: Tổ chức lực lượng canh gác, kiểm soát, cảnh báo, hướng dẫn giao thông",
+      "deadline": null
+     },
+     {
+      "text": "Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: tuyệt đối không để người dân đi lại qua ngầm tràn, khu vực bị ngập sâu, sạt lở hoặc có nguy cơ sạt lở nếu không bảo đảm an toàn",
+      "deadline": null
+     },
+     {
+      "text": "Bộ Nông nghiệp và Môi trường theo dõi chặt chẽ diễn biến thiên tai, mưa lũ, dự báo, thông tin kịp thời cho cơ quan chức năng và người dân biết để chủ động chỉ đạo, triển...",
+      "deadline": null
+     },
+     {
+      "text": "Các Bộ: Quốc phòng, Công an phối hợp với các địa phương chỉ đạo bố trí lực lượng, phương tiện tại các địa bàn trọng điểm có nguy cơ bị ngập sâu, chia cắt để sẵn sàng hỗ...",
+      "deadline": null
+     }
+    ]
+   }
+  }
+ ],
+ "llm": "http://127.0.0.1:8091",
+ "env": {
+  "code": {
+   "commit": "a8d97dc",
+   "dirty": false
+  },
+  "models": {
+   "trat-ocr": {
+    "version": "v8",
+    "parts": {
+     "recognizer": {
+      "path": "releases/trat-ocr/v8/recognizer.pth",
+      "md5": "cab7a7fa"
+     }
+    }
+   },
+   "trat-extract": {
+    "version": "v5",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v5/type",
+      "md5": "e658f078"
+     },
+     "fields": {
+      "path": "releases/trat-extract/v5/fields",
+      "md5": "212cfe0d"
+     }
+    }
+   },
+   "trat-classify": {
+    "version": "v6",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v4/type",
+      "md5": "e658f078"
+     },
+     "abstract": {
+      "path": "releases/trat-classify/v5/abstract",
+      "md5": "1fbd6373"
+     },
+     "field": {
+      "path": "releases/trat-classify/v6/field",
+      "md5": "94b030fd"
+     }
+    }
+   },
+   "trat-sign-layout": {
+    "version": "v6",
+    "parts": {
+     "initial": {
+      "path": "releases/trat-sign-layout/v2/initial.pkl",
+      "md5": "1914b0f3"
+     },
+     "zones": {
+      "path": "releases/trat-sign-layout/v6/zones.pt",
+      "md5": "6311f00b"
+     }
+    }
+   },
+   "trat-related": null
+  }
+ }
+}

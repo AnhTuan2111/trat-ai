@@ -1,0 +1,253 @@
+{
+ "cases": 8,
+ "max_cluster_estimate_s": 44,
+ "rows": [
+  {
+   "case": "219351",
+   "length": "SHORT",
+   "prompt_tokens": 976,
+   "completion_tokens": 188,
+   "seconds": 10.0,
+   "cluster_estimate_s": 24,
+   "holes": [],
+   "references": [
+    "10852/VPCP-KGVX",
+    "8631/VPCP-PL"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ",
+     "Lý do",
+     "Nội dung",
+     "Đề nghị"
+    ],
+    "body": "Căn cứ ý kiến chỉ đạo của Phó Thủ tướng Chính phủ về việc áp dụng cơ chế, chính sách chung cho các tuyến cao tốc giai đoạn 2026 - 2030.\n\nBộ Xây dựng tiếp thu ý kiến của các Bộ, ngành liên quan, rà soát các quy định pháp luật hiện hành để xác định các vướng mắc phát sinh trong quá trình áp dụng cơ chế, chính sách.\n\nĐối với các trường hợp cần áp dụng cơ chế đặc thù, cần phải tổng kết, đánh giá tác động và xây dựng quy trình ban hành chính sách theo đúng trình tự, thủ tục quy định."
+   }
+  },
+  {
+   "case": "219181",
+   "length": "SHORT",
+   "prompt_tokens": 685,
+   "completion_tokens": 239,
+   "seconds": 11.4,
+   "cluster_estimate_s": 28,
+   "holes": [],
+   "references": [
+    "7562/VPCP-CN",
+    "10083/VPCP-CN"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ yêu cầu của Phó Thủ tướng Chính phủ",
+     "Nội dung yêu cầu phối hợp hoàn thiện hồ sơ dự thảo Nghị định",
+     "Yêu cầu về tiến độ và chất lượng",
+     "Trách nhiệm của các Bộ, cơ quan liên quan"
+    ],
+    "body": "Căn cứ yêu cầu của Phó Thủ tướng Chính phủ về việc hoàn thiện hồ sơ dự thảo Nghị định sửa đổi các Nghị định hướng dẫn Luật Đầu tư theo phương thức đối tác công tư.\n\nĐể đảm bảo hồ sơ dự thảo Nghị định được hoàn thiện đầy đủ các nội dung theo quy định và đủ điều kiện trình Chính phủ, Văn phòng Chính phủ yêu cầu Bộ Tài chính và Bộ Tư pháp khẩn trương phối hợp thực hiện theo đúng quy chế làm việc của Chính phủ.\n\nCác Bộ, cơ quan liên quan cần chủ động rà soát, tổng hợp và phối hợp chặt chẽ để hoàn thiện hồ sơ dự thảo Nghị định theo đúng yêu cầu, đảm bảo tiến độ và chất lượng theo đúng thời hạn quy định."
+   }
+  },
+  {
+   "case": "220337",
+   "length": "SHORT",
+   "prompt_tokens": 692,
+   "completion_tokens": 257,
+   "seconds": 11.7,
+   "cluster_estimate_s": 30,
+   "holes": [],
+   "references": [
+    "7562/VPCP-CN",
+    "879/TTg-PL"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ yêu cầu của Thủ tướng Chính phủ",
+     "Nội dung triển khai",
+     "Yêu cầu đối với Bộ Khoa học và Công nghệ",
+     "Thời hạn hoàn thành",
+     "Tổ chức thực hiện"
+    ],
+    "body": "Căn cứ yêu cầu của Thủ tướng Chính phủ về việc triển khai kết luận của Bộ Chính trị về khai thác, quản trị và bảo vệ không gian tầm thấp.\n\nĐể thực hiện Kết luận 99-KL/TW, Văn phòng Chính phủ đề nghị Đảng ủy Bộ Khoa học và Công nghệ chỉ đạo Bộ hoàn thiện Nghị quyết ban hành Kế hoạch hành động thực hiện Kết luận 99-KL/TW.\n\nĐề nghị Đảng ủy Bộ Khoa học và Công nghệ khẩn trương chỉ đạo các đơn vị liên quan phối hợp để hoàn thiện Kế hoạch hành động theo đúng yêu cầu, trình Chính phủ xem xét, phê duyệt trước ngày 24/11/2026. Văn phòng Chính phủ sẽ theo dõi, đôn đốc quá trình thực hiện."
+   }
+  },
+  {
+   "case": "220205",
+   "length": "MEDIUM",
+   "prompt_tokens": 695,
+   "completion_tokens": 257,
+   "seconds": 11.9,
+   "cluster_estimate_s": 30,
+   "holes": [
+    "[15/11/2026]"
+   ],
+   "references": [
+    "7562/VPCP-CN",
+    "8082/VPCP-CN"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ và cơ sở để thực hiện",
+     "Nội dung yêu cầu đối với Bộ Xây dựng",
+     "Yêu cầu về nội dung cụ thể",
+     "Thời hạn hoàn thành và lưu ý quan trọng",
+     "Tổ chức thực hiện"
+    ],
+    "body": "Căn cứ các ý kiến chỉ đạo của lãnh đạo và các thành viên Chính phủ về việc hoàn thiện Chiến lược phát triển dịch vụ vận tải và Chương trình hành động chuyển đổi năng lượng xanh trong giao thông vận tải.\n\nGiao Bộ Xây dựng tiếp thu các ý kiến này, hoàn thiện hai dự thảo Quyết định và Báo cáo gửi Thủ tướng Chính phủ trước ngày [15/11/2026]. Trong quá trình hoàn thiện, cần lưu ý không quy định bắt buộc người dân phải chuyển sang sử dụng phương tiện điện.\n\nBộ Xây dựng chịu trách nhiệm về tính chính xác của thông tin và số liệu trong các báo cáo liên quan.\n\nVăn phòng Chính phủ thông báo để Bộ Xây dựng và các cơ quan liên quan biết và thực hiện./."
+   }
+  },
+  {
+   "case": "219755",
+   "length": "MEDIUM",
+   "prompt_tokens": 920,
+   "completion_tokens": 281,
+   "seconds": 13.4,
+   "cluster_estimate_s": 33,
+   "holes": [],
+   "references": [
+    "879/TTg-PL",
+    "10851/VPCP-KGVX"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ",
+     "Nội dung phương án nghỉ lễ, Tết",
+     "Yêu cầu triển khai thực hiện",
+     "Tổ chức thực hiện"
+    ],
+    "body": "Căn cứ các quy định hiện hành về việc nghỉ lễ, Tết và căn cứ vào tình hình thực tiễn, Văn phòng Chính phủ thống nhất phương án nghỉ lễ, Tết năm 2026 và năm 2027.\n\nPhương án nghỉ lễ, Tết được thống nhất bao gồm việc nghỉ 07 ngày Tết Âm lịch năm 2027, 04 ngày Quốc khánh năm 2027 và 01 ngày Ngày Văn hóa Việt Nam năm 2026.\n\nĐề nghị Bộ Nội vụ thông báo kịp thời nội dung phương án này đến các cơ quan, đơn vị trực thuộc để triển khai thực hiện. Các cơ quan, đơn vị liên quan cần chủ động bố trí lực lượng ứng trực để đảm bảo công tác quản lý, điều hành trong thời gian nghỉ.\n\nCác bộ, địa phương cần chủ động ổn định cung cầu hàng hóa, dịch vụ trong dịp nghỉ lễ, Tết để đảm bảo hoạt động kinh tế - xã hội diễn ra bình thường."
+   }
+  },
+  {
+   "case": "220088",
+   "length": "MEDIUM",
+   "prompt_tokens": 898,
+   "completion_tokens": 352,
+   "seconds": 16.7,
+   "cluster_estimate_s": 40,
+   "holes": [
+    "[giai đoạn cụ thể]"
+   ],
+   "references": [
+    "9636/VPCP-KGVX",
+    "10852/VPCP-KGVX"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ và sự thống nhất về phương án tổ chức",
+     "Kế hoạch triển khai và phân công trách nhiệm",
+     "Phối hợp thực hiện các nội dung chuyên môn",
+     "Yêu cầu về công tác tổ chức"
+    ],
+    "body": "Căn cứ vào chủ trương của Thủ tướng Chính phủ về việc tổ chức các hoạt động kỷ niệm “Ngày Văn hóa Việt Nam” giai đoạn [giai đoạn cụ thể] nhằm khơi dậy tinh thần yêu nước, phát huy sức mạnh văn hóa dân tộc, Văn phòng Chính phủ đề nghị thống nhất phương án tổ chức Chương trình nghệ thuật đặc biệt chào mừng Ngày Văn hóa Việt Nam năm 2026 theo hướng thiết thực, có chiều sâu và tạo dấu ấn mới.\n\nUBND thành phố Hà Nội xây dựng kế hoạch chi tiết và kịch bản cụ thể cho Chương trình. Các Bộ, ngành và Đài Truyền hình Việt Nam có trách nhiệm cử lãnh đạo tham gia Ban Tổ chức để phối hợp chặt chẽ về các nội dung chuyên môn như lực lượng tham gia, địa điểm tổ chức, công tác truyền hình và đảm bảo an ninh trật tự.\n\nĐề nghị các đơn vị liên quan khẩn trương triển khai các nội dung đã thống nhất, đảm bảo Chương trình được tổ chức trang trọng, hiệu quả, thể hiện được bản sắc văn hóa Việt Nam và phù hợp với định hướng đổi mới phương thức tổ chức.\n\nYêu cầu các đơn vị thực hiện nghiêm túc các nội dung đã được phân công để Chương trình được triển khai thành công tốt đẹp."
+   }
+  },
+  {
+   "case": "219146",
+   "length": "FULL",
+   "prompt_tokens": 993,
+   "completion_tokens": 316,
+   "seconds": 15.5,
+   "cluster_estimate_s": 37,
+   "holes": [],
+   "references": [
+    "10852/VPCP-KGVX",
+    "7562/VPCP-CN"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ và lý do",
+     "Nội dung truyền đạt ý kiến",
+     "Yêu cầu thực hiện",
+     "Tổ chức thực hiện",
+     "Kết luận"
+    ],
+    "body": "Căn cứ kết quả đấu tranh, triệt phá đường dây buôn lậu, trốn thuế, hối lộ, in trái phép hóa đơn tại Hải Phòng.\n\nThực hiện theo yêu cầu của Trưởng Ban Chỉ đạo quốc gia chống buôn lậu, Văn phòng Chính phủ truyền đạt ý kiến về công tác đấu tranh, xử lý các vụ việc nêu trên.\n\nBộ Công an và Ban Chỉ đạo Hải Phòng tiếp tục triển khai các biện pháp điều tra, xử lý các hành vi vi phạm theo quy định của pháp luật.\n\nĐồng thời, đề nghị Bộ Công an và Ban Chỉ đạo Hải Phòng chủ động đề xuất các hình thức khen thưởng đối với các tập thể, cá nhân có thành tích xuất sắc trong công tác đấu tranh, triệt phá.\n\nVăn phòng Thường trực theo dõi, tổng hợp tình hình và báo cáo kết quả thực hiện công tác này theo quy định.\n\nĐề nghị các đơn vị liên quan nghiêm túc triển khai các nội dung đã được truyền đạt để đảm bảo hiệu quả công tác.\n\nVăn phòng Chính phủ yêu cầu các đơn vị thực hiện theo đúng hướng dẫn."
+   }
+  },
+  {
+   "case": "219074",
+   "length": "FULL",
+   "prompt_tokens": 910,
+   "completion_tokens": 393,
+   "seconds": 18.2,
+   "cluster_estimate_s": 44,
+   "holes": [],
+   "references": [
+    "8871/VPCP-CN",
+    "10927/VPCP-QHĐP"
+   ],
+   "out": {
+    "outline": [
+     "Căn cứ triển khai Nghị quyết của Quốc hội",
+     "Tình hình triển khai Dự án",
+     "Yêu cầu đối với Bộ Xây dựng",
+     "Thẩm quyền và trách nhiệm của Bộ Xây dựng",
+     "Phương hướng hoàn thiện báo cáo",
+     "Tổ chức thực hiện"
+    ],
+    "body": "1. Căn cứ triển khai Nghị quyết của Quốc hội\n\nCăn cứ Nghị quyết của Quốc hội về việc triển khai Dự án cao tốc Quy Nhơn - Pleiku.\n\n2. Tình hình triển khai Dự án\n\nĐánh giá tình hình triển khai thực hiện Dự án cao tốc Quy Nhơn - Pleiku đến thời điểm hiện tại.\n\n3. Yêu cầu đối với Bộ Xây dựng\n\nYêu cầu Bộ trưởng Bộ Xây dựng tiếp thu ý kiến chỉ đạo của các thành viên Chính phủ và hoàn thiện Báo cáo tổng hợp về tình hình triển khai Dự án.\n\n4. Thẩm quyền và trách nhiệm của Bộ Xây dựng\n\nThừa ủy quyền cho Thủ tướng Chính phủ ký gửi Báo cáo đến Quốc hội, đồng thời chịu trách nhiệm toàn diện về tính chính xác của các số liệu được trình bày trong Báo cáo.\n\n5. Phương hướng hoàn thiện báo cáo\n\nĐề nghị Bộ Xây dựng rà soát, bổ sung các nội dung cần thiết để Báo cáo phản ánh đầy đủ, khách quan và chính xác tình hình thực hiện Dự án.\n\n6. Tổ chức thực hiện\n\nChỉ đạo các đơn vị liên quan phối hợp chặt chẽ để đảm bảo việc hoàn thiện Báo cáo được thực hiện kịp thời theo đúng tiến độ đề ra."
+   }
+  }
+ ],
+ "llm": "http://127.0.0.1:8091",
+ "env": {
+  "code": {
+   "commit": "a8d97dc",
+   "dirty": true
+  },
+  "models": {
+   "trat-ocr": {
+    "version": "v8",
+    "parts": {
+     "recognizer": {
+      "path": "releases/trat-ocr/v8/recognizer.pth",
+      "md5": "cab7a7fa"
+     }
+    }
+   },
+   "trat-extract": {
+    "version": "v5",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v5/type",
+      "md5": "e658f078"
+     },
+     "fields": {
+      "path": "releases/trat-extract/v5/fields",
+      "md5": "212cfe0d"
+     }
+    }
+   },
+   "trat-classify": {
+    "version": "v6",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v4/type",
+      "md5": "e658f078"
+     },
+     "abstract": {
+      "path": "releases/trat-classify/v5/abstract",
+      "md5": "1fbd6373"
+     },
+     "field": {
+      "path": "releases/trat-classify/v6/field",
+      "md5": "94b030fd"
+     }
+    }
+   },
+   "trat-sign-layout": {
+    "version": "v6",
+    "parts": {
+     "initial": {
+      "path": "releases/trat-sign-layout/v2/initial.pkl",
+      "md5": "1914b0f3"
+     },
+     "zones": {
+      "path": "releases/trat-sign-layout/v6/zones.pt",
+      "md5": "6311f00b"
+     }
+    }
+   },
+   "trat-related": null
+  }
+ }
+}
