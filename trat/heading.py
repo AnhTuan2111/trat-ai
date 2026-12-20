@@ -130,9 +130,8 @@ TITLES = ("PHÓ THỦ TƯỚNG", "THỦ TƯỚNG", "BỘ TRƯỞNG", "THỨ TRƯ
           "PHÓ CHÁNH VĂN PHÒNG", "CHÁNH VĂN PHÒNG", "PHÓ VỤ TRƯỞNG", "VỤ TRƯỞNG", "PHÓ CỤC TRƯỞNG", "CỤC TRƯỞNG",
           "PHÓ TRƯỞNG BAN", "TRƯỞNG BAN", "PHÓ TRƯỞNG PHÒNG", "TRƯỞNG PHÒNG", "PHÓ CHÁNH ÁN", "CHÁNH ÁN",
           "PHÓ VIỆN TRƯỞNG", "VIỆN TRƯỞNG", "PHÓ TỔNG KIỂM TOÁN", "TỔNG KIỂM TOÁN", "PHÓ CHÁNH THANH TRA",
-          "CHÁNH THANH TRA", "PHÓ TỔNG THANH TRA", "TỔNG THANH TRA", "TỔNG THƯ KÝ", "CHỦ TỊCH NƯỚC", "PHÓ CHỦ TỊCH NƯỚC", "TỔNG CỤC TRƯỞNG",
-          "PHÓ TỔNG CỤC TRƯỞNG", "HIỆU TRƯỞNG", "PHÓ HIỆU TRƯỞNG")
-_TITLE_WORDS = {w for t in TITLES for w in fold(t).split()}
+          "CHÁNH THANH TRA", "PHÓ TỔNG THANH TRA", "TỔNG THANH TRA", "TỔNG THƯ KÝ", "CHỦ TỊCH NƯỚC", "PHÓ CHỦ TỊCH NƯỚC",
+          "TỔNG CỤC TRƯỞNG", "PHÓ TỔNG CỤC TRƯỞNG", "HIỆU TRƯỞNG", "PHÓ HIỆU TRƯỞNG")
 
 
 SYLLABLE = re.compile(r"^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnpqrstvx])?[aeiouy]+(ch|ng|nh|[cmnpt])?$")
@@ -189,31 +188,19 @@ def clean_title(title: str) -> str:
     return best
 
 
-def _span(text: str, value: str) -> tuple[int, int] | None:
-    """Vị trí của value trong text, so theo từng chữ nên chịu được khác nhau về khoảng trắng và xuống dòng."""
-    words = value.split()
-    if len(words) < 3:
-        return None
-    head = re.search(r"\s+".join(map(re.escape, words[:6])), text)
-    if not head:
-        return None
-    tail = None
-    for m in re.finditer(r"\s+".join(map(re.escape, words[-6:])), text[head.start():]):
-        tail = m
-        break
-    return (head.start(), head.start() + tail.end()) if tail else None
-
-
 def fix_abstract(text: str, value: str) -> str:
     """Thêm chữ đầu trích yếu model bỏ sót: model đánh dấu theo token nên có khi lệch một chữ ở đầu ("định việc lập dự
     toán" thiếu "Quy"). Trích yếu mở bằng chữ thường mà chữ liền trước trên cùng dòng viết hoa chữ đầu thì thêm chữ đó.
 
     Phần cuối thì không nối: thử lấy nốt dòng và các dòng sau thì trên golden dataset hỏng nhiều văn bản hơn sửa được,
     vì OCR ghép chữ cột bên cạnh và con dấu vào cùng dòng."""
-    span = _span(text, value)
-    if not span or not value[:1].islower():
+    words = value.split()
+    if len(words) < 3 or not value[:1].islower():
         return value
-    start = span[0]
+    found = re.search(r"\s+".join(map(re.escape, words[:6])), text)  # chịu được khác nhau về khoảng trắng, xuống dòng
+    if not found:
+        return value
+    start = found.start()
     line_start = text.rfind("\n", 0, start) + 1
     before = text[line_start:start].split()
     if before and before[-1][:1].isupper() and before[-1].isalpha() and not _upper(before[-1]):
