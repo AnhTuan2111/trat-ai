@@ -37,6 +37,8 @@ python:
     - python -m scripts.test_fill
     # test phần chọn ứng viên của trat-related (issue #62), điểm giả lập nên không cần model
     - python -m scripts.test_related
+    # test luật hiểu câu hỏi tra cứu của trat-search (issue #63), không cần model
+    - python -m scripts.test_search
 
 web:
   stage: check

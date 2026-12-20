@@ -63,6 +63,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
+| `search.py` | luật của `trat-search`: đổi câu hỏi tra cứu thành loại sổ văn bản, bộ lọc, từ khoá; so khớp trên chữ đã bỏ dấu cùng độ dài với câu gốc |
 | `relatedmodel.py` | cross-encoder của `trat-related` chấm từng cặp (văn bản đang xem, ứng viên); `choose` lấy tối đa 5 ứng viên từ ngưỡng trở lên và loại quan hệ theo chữ đứng trước số ký hiệu |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 | `signzone.py` | nhãn vùng ký của trat-sign-layout (sign, seal, number, date, initial, ref, seam, mark, day, month, year, place, symbol); seam là dấu giáp lai, mark là dấu mức độ khẩn, mật; năm loại cuối là từng chỗ trống trên dòng số, dòng ngày (issue #54), chỉ trang khoanh tay mang `"slots": true` mới tính loss cho chúng; sáu loại đầu có trong model trước v5 |
@@ -114,6 +115,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
+| `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
 | `bench_related` | chấm trat-related: AP trên mọi cặp, độ chính xác và tỉ lệ bắt được ở ngưỡng `min_score`; `--tune` chọn lại ngưỡng trên val |
 | `bench_rag` | chấm chatbot hỏi đáp trên golden set `experiments/rag_gold_v1.jsonl`: kiểm tra câu trích, lập chỉ mục e5, recall@3 và recall@5 (có thể ghép BM25), lấy câu trả lời qua llama-server, cộng điểm chấm tay |
 | `rag_pairs` | chọn đoạn văn ngoài tập test và val (bỏ bản trùng văn bản test, chữ hỏng phông, biểu mẫu), gửi từng đoạn tới llama-server để sinh câu hỏi, in đoạn kèm câu hỏi để chấm tay |
@@ -123,6 +125,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`), rồi in các dòng của `docs/vision.md` còn ghi bản khác bản đang chạy |
 | `fill_defaults` | tính chỗ đặt mặc định của dòng số, dòng ngày từ golden dataset của trat-sign-layout, ghi `trat/fill_defaults.json` |
 | `test_fill` | test của `trat/fill.py`: tách chỗ trống, chữ ghi vào mỗi chỗ, ngày không có thật, ô đã có chữ chỉ ghi khi bấm Đổi, cả dòng khi thiếu dòng, mỗi gợi ý thể thức một ca có và một ca không; chạy trong CI |
+| `test_search` | test luật của trat-search: ngày tương đối qua mốc năm, loại sổ, tên cơ quan, người ký, câu không dấu; chạy trong CI |
 | `test_related` | test phần chọn ứng viên của trat-related với điểm giả lập: ngưỡng, tối đa 5 gợi ý, thứ tự, loại quan hệ, lý do; chạy trong CI |
 | `bench_fill` | chấm chỗ ghi số, ngày trên golden dataset của trat-sign-layout theo loại tệp và nguồn của ô (model, dòng chữ, mặc định) |
 | `bench_slots` | chấm từng chỗ trống ngày, tháng, năm, địa danh, ký hiệu trên `datasets/signlayout/slots.jsonl`: khung model đoán, và ô `trat/fill.py` dùng để ghi |
@@ -215,6 +218,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   nằm ở `model/related/related-bge-m3`, phát hành ở phần `model` của `trat-related`. Bảng từ vựng đã cắt còn token chữ
   Latin và token gặp trong văn bản tiếng Việt, tokenizer gốc giữ nguyên và id đổi qua `remap.npy`; weights lưu fp16,
   nạp lên chạy fp32 chiếm khoảng 1,7 GB RAM.
+- `trat-search` đổi câu hỏi tra cứu thành bộ lọc bằng luật (`trat/search.py`, issue #63), không dùng model học máy, vì
+  hệ thống chỉ chờ tác vụ này 15 giây. Ngày tương đối tính theo `today` hệ thống gửi; bộ lọc chỉ trả cho tiêu chí có
+  trong `criteria`; đơn vị, loại văn bản, độ khẩn chọn trong `values` của tiêu chí ấy; tên cơ quan, người ký, từ khoá
+  cắt từ câu gốc.
 - Tên loại trong danh mục so sau khi bỏ phần trong ngoặc (`provider.pick_type`): danh mục tách "Quyết định (cá biệt)"
   và "Quyết định (quy phạm)" thì chọn bản quy phạm khi số ký hiệu ở phần đầu có năm giữa hai dấu "/"
   ("12/2026/QĐ-UBND"), còn lại chọn bản cá biệt; trích yếu lúc soạn chưa có số nên luôn là bản cá biệt.

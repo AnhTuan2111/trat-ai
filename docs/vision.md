@@ -23,7 +23,7 @@ ghép từng tác vụ với mã và khuôn JSON của hệ thống được gi�
 | Thời hạn lưu trữ | một mục trong bảng thời hạn lưu trữ | text classifier hoặc so embedding | chưa làm |
 | Gợi ý nơi xử lý | đơn vị xử lý, chọn trong danh sách ứng viên cho sẵn | so độ giống embedding, xếp hạng | chưa làm |
 | Văn bản liên quan | văn bản liên quan và kiểu liên quan, chọn trong danh sách ứng viên | so độ giống embedding, xếp hạng | ngày 20/12/2026 có `trat-related` trong provider nhưng chưa phát hành: cross-encoder bge-reranker-v2-m3 train trên 160 văn bản gắn tay; bộ test 60 văn bản, 670 cặp gắn tay: AP 0,943, gợi ý đúng 62/74, bắt được 62/94 cặp liên quan (`experiments/scores/related_scores_v1.json`, issue #62) |
-| Hiểu câu hỏi tra cứu | bộ lọc và từ khoá rút ra từ câu hỏi tự nhiên | luật, language model nhỏ | chưa làm |
+| Hiểu câu hỏi tra cứu | bộ lọc và từ khoá rút ra từ câu hỏi tự nhiên | luật, language model nhỏ | ngày 20/12/2026 có `trat-search` trong provider nhưng chưa deploy: luật, không dùng model học máy; câu hỏi viết tay, lần chấm đầu đúng trọn 54/60 câu bộ test và 39/40 câu bộ test thứ hai (issue #63) |
 | Tóm tắt | tóm tắt 2-3 câu, ý chính, việc cần làm kèm thời hạn | language model nhỏ chạy CPU | chưa làm |
 | Gợi ý soạn thảo | dàn ý và phần thân của văn bản đi | language model nhỏ chạy CPU | chưa làm |
 

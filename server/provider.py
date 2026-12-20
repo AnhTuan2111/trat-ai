@@ -15,6 +15,7 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
                       của cơ quan (trat/fieldmodel.py)
     trat-related      cross-encoder bge-reranker-v2-m3 đã fine-tune chọn trong các ứng viên hệ thống gửi những văn bản cùng
                       vụ việc, cùng chủ đề cụ thể với văn bản đang xem (trat/relatedmodel.py)
+    trat-search       luật đổi câu hỏi tra cứu tự nhiên thành bộ lọc theo danh sách tiêu chí hệ thống gửi (trat/search.py)
     trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
                       (server/llm.py)
     trat-chat         Gemma 4 E2B qua llama.cpp trả lời câu hỏi hay trả tool_calls theo tools client gửi (server/llm.py)
@@ -29,6 +30,7 @@ import json
 import re
 import time
 import uuid
+from datetime import date
 from pathlib import Path
 
 from fastapi import APIRouter, Request
@@ -41,6 +43,7 @@ from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
+from trat.search import parse as parse_search
 from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
@@ -54,6 +57,7 @@ MODELS = {
     "trat-classify": "Gợi ý phân loại văn bản đi",
     "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
     "trat-related": "Gợi ý văn bản liên quan",
+    "trat-search": "Hiểu câu hỏi tra cứu",
     "trat-form": "Điền các trường của biểu mẫu",
     "trat-chat": "Trả lời câu hỏi, gọi công cụ của client",
 }
@@ -106,6 +110,15 @@ PIPELINES = {
                      "gắn tay, ghi trong report.json của model.",
                      "Loại quan hệ: văn bản đang xem nhắc số ký hiệu của ứng viên sau chữ “trả lời”, “thay thế”, "
                      "“sửa đổi”, “bổ sung” hay “căn cứ” thì lấy loại tương ứng; còn lại là RELATED."],
+    "trat-search": ["Không dùng model học máy: hệ thống chỉ chờ tác vụ này 15 giây, language model chạy CPU không kịp, "
+                    "nên Trát dùng luật và trả lời trong vài mili giây.",
+                    "Tìm các đoạn có nghĩa lọc: ngày (cả “tháng trước”, “quý 3”, “7 ngày qua”, tính theo today hệ thống "
+                    "gửi), số ký hiệu, người ký (“do ... ký”), cơ quan (sau “của”, “từ”, “gửi”, “trả lời”), đơn vị và "
+                    "loại văn bản, độ khẩn khớp danh mục trong criteria.",
+                    "Loại sổ văn bản lấy từ chữ quanh đó: “đến”, “nhận được” là văn bản đến; “đi”, “gửi”, “soạn” là văn "
+                    "bản đi; “nội bộ” đứng sau tên loại là văn bản nội bộ; không rõ thì null.",
+                    "Phần còn lại bỏ từ đệm (“tìm”, “các”, “về”...) thành từ khoá; có “nhắc đến”, “có nội dung”, “có chữ” "
+                    "thì tìm trong toàn văn. Tên cơ quan, người ký, từ khoá cắt từ câu gốc, giữ cách người hỏi viết."],
     "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
                   "nhắn user và điền các trường client mô tả.",
                   "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
@@ -682,8 +695,23 @@ def related(data: dict, images: list[Image.Image]) -> dict:
     return {"items": choose(doc, candidates, scores, threshold)}
 
 
+# ---- trat-search
+
+def search(data: dict, images: list[Image.Image]) -> dict:
+    """Bộ lọc tra cứu cho câu hỏi data["q"] (issue #63). today là ngày hệ thống gửi, thiếu hay sai dạng thì lấy ngày ở
+    máy chủ; criteria là các tiêu chí được phép, bộ lọc ngoài danh sách ấy không trả."""
+    q = (data.get("q") or "").strip()
+    if not q:
+        return {"kind": None, "filters": [], "keywords": None, "fullText": False}
+    try:
+        today = date.fromisoformat(str(data.get("today"))[:10])
+    except ValueError:
+        today = date.today()
+    return parse_search(q, today, data.get("criteria") or [])
+
+
 HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify,
-            "trat-related": related}
+            "trat-related": related, "trat-search": search}
 
 
 def warmup() -> None:

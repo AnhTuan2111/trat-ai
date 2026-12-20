@@ -1,0 +1,32 @@
+{
+ "split": "dev",
+ "questions": 40,
+ "exact": 1.0,
+ "kind": 1.0,
+ "filter_precision": 1.0,
+ "filter_recall": 1.0,
+ "keywords": 1.0,
+ "fullText": 1.0,
+ "counts": {
+  "exact": 40,
+  "kind": 40,
+  "keywords": 40,
+  "fullText": 40,
+  "tp": 86,
+  "fp": 0,
+  "fn": 0
+ },
+ "ms_per_question": 0.39,
+ "env": {
+  "code": {
+   "commit": "10e6e0b",
+   "dirty": true
+  },
+  "models": {
+   "trat-ocr": null,
+   "trat-extract": null,
+   "trat-classify": null,
+   "trat-sign-layout": null
+  }
+ }
+}
