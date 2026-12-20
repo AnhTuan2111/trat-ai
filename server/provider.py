@@ -47,7 +47,7 @@ from PIL import Image
 from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
-from trat.heading import org_names, signer_title
+from trat.heading import fix_abstract, org_names, signer_title
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
@@ -464,7 +464,8 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
             out["documentDate"] = suggested(f"{y}-{m}-{d}", confidence, f"Dòng ngày: {value}")
     if "summary" in found:
         value, confidence = found["summary"]
-        out["abstractText"] = suggested(" ".join(value.split()), confidence, "Dòng trích yếu dưới tên loại văn bản")
+        out["abstractText"] = suggested(fix_abstract(first, " ".join(value.split())), confidence,
+                                        "Dòng trích yếu dưới tên loại văn bản")
     if "signer" in found:
         value, confidence = found["signer"]
         out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký")

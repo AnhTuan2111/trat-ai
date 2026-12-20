@@ -5,6 +5,7 @@ phủ chỉ ghi cơ quan ban hành dạng rút gọn, không ghi chức vụ), n
 hay chữ OCR: Trát nối hai cột cùng hàng bằng " | ", hệ thống khác thì nối liền hay xuống dòng.
 """
 import re
+from difflib import SequenceMatcher
 
 from trat.docmodel import fold
 
@@ -30,7 +31,7 @@ HEADS = ("bo ", "cuc ", "so ", "uy ban", "ubnd", "hoi dong", "vu ", "vien ", "tr
          "thanh tra", "chi cuc", "mat tran", "hoi ", "quan khu", "bo tu lenh")
 # Đơn vị hành chính đứng sau "ỦY BAN NHÂN DÂN", "HỘI ĐỒNG NHÂN DÂN": luôn là phần xuống dòng của cùng một tên
 PLACES = ("tinh ", "thanh pho ", "huyen ", "quan ", "thi xa ", "xa ", "phuong ", "thi tran ", "dac khu ")
-PREFIX = re.compile(r"^\s*(tm|kt|tl|tuq|q|ttl)\s*\.", re.I)
+PREFIX = re.compile(r"^\s*((tm|kt|tl|tuq|q|ttl)\s*\.|(TM|KT|TL|TUQ|TTL)\s)", re.I)
 INNER_PREFIX = re.compile(r"\s(TM|KT|TL|TUQ|TTL)\s*\.")
 
 
@@ -120,4 +121,101 @@ def signer_title(text: str, name: str, window: int = 25) -> str | None:
             break
         if stop:
             break
-    return " ".join(title) or None
+    return clean_title(" ".join(title)) if title else None
+
+
+# chức vụ người ký hay gặp; dùng để nắn chữ OCR nhiễu ("THÓ THỦ TƯỚNG", "TH TRƯỞNG") về chức vụ gần nhất
+TITLES = ("PHÓ THỦ TƯỚNG", "THỦ TƯỚNG", "BỘ TRƯỞNG", "THỨ TRƯỞNG", "PHÓ CHỦ TỊCH", "CHỦ TỊCH", "PHÓ CHỦ NHIỆM",
+          "CHỦ NHIỆM", "PHÓ THỐNG ĐỐC", "THỐNG ĐỐC", "PHÓ TỔNG GIÁM ĐỐC", "TỔNG GIÁM ĐỐC", "PHÓ GIÁM ĐỐC", "GIÁM ĐỐC",
+          "PHÓ CHÁNH VĂN PHÒNG", "CHÁNH VĂN PHÒNG", "PHÓ VỤ TRƯỞNG", "VỤ TRƯỞNG", "PHÓ CỤC TRƯỞNG", "CỤC TRƯỞNG",
+          "PHÓ TRƯỞNG BAN", "TRƯỞNG BAN", "PHÓ TRƯỞNG PHÒNG", "TRƯỞNG PHÒNG", "PHÓ CHÁNH ÁN", "CHÁNH ÁN",
+          "PHÓ VIỆN TRƯỞNG", "VIỆN TRƯỞNG", "PHÓ TỔNG KIỂM TOÁN", "TỔNG KIỂM TOÁN", "PHÓ CHÁNH THANH TRA",
+          "CHÁNH THANH TRA", "PHÓ TỔNG THANH TRA", "TỔNG THANH TRA", "TỔNG THƯ KÝ", "CHỦ TỊCH NƯỚC", "PHÓ CHỦ TỊCH NƯỚC", "TỔNG CỤC TRƯỞNG",
+          "PHÓ TỔNG CỤC TRƯỞNG", "HIỆU TRƯỞNG", "PHÓ HIỆU TRƯỞNG")
+_TITLE_WORDS = {w for t in TITLES for w in fold(t).split()}
+
+
+SYLLABLE = re.compile(r"^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnpqrstvx])?[aeiouy]+(ch|ng|nh|[cmnpt])?$")
+
+
+def _noise(word: str) -> bool:
+    """Mẩu OCR không đọc thành một tiếng Việt được, như "NCH", "TH", "HH"."""
+    w = re.sub(r"\W", "", fold(word))
+    return not w or (len(w) <= 4 and not SYLLABLE.match(w))
+
+
+def _ratio(a: str, b: str) -> float:
+    return SequenceMatcher(None, fold(a), fold(b)).ratio()
+
+
+def clean_title(title: str) -> str:
+    """Nắn chức vụ OCR đọc nhiễu về chức vụ trong TITLES, giữ nguyên chức vụ dài ngoài danh sách.
+
+    Lần lượt: gộp chức vụ bị lặp ("CHỦ TỊCH CHỦ TỊCH"); chữ đã bỏ dấu trùng một chức vụ thì lấy dấu của chức vụ ấy
+    ("PHÓ THỦ TƯƠNG"); bỏ mẩu không thành tiếng ở hai đầu khi phần còn lại có một chức vụ ("BỘ TRƯỞNG NCH TH"); giống
+    một chức vụ từ 80% trở lên (theo chữ đã bỏ dấu) thì lấy chức vụ ấy ("THÓ THỦ TƯỚNG", "TH TRƯỞNG"). Chức vụ có thêm
+    chữ thật ("PHÓ CHỦ TỊCH THƯỜNG TRỰC", "CHÁNH THANH TRA TỈNH") thì giữ nguyên.
+    """
+    words = title.split()
+    half = len(words) // 2
+    if len(words) % 2 == 0 and half and words[:half] == words[half:]:
+        words = words[:half]
+    text = " ".join(words)
+    exact = next((t for t in TITLES if fold(t) == fold(text)), None)
+    if exact:
+        return exact
+    best = max(TITLES, key=lambda t: _ratio(t, text))
+    inside = [t for t in TITLES if f" {fold(t)} " in f" {fold(text)} "]
+    if inside and _ratio(best, text) >= 0.85 and len(fold(best)) > max(len(fold(t)) for t in inside):
+        return best  # "RHO THỦ TƯỚNG": chữ đầu là "PHÓ" đọc sai, đừng cắt đi rồi còn lại "THỦ TƯỚNG"
+    trimmed = list(words)
+    while trimmed and _noise(trimmed[0]):
+        trimmed.pop(0)
+    while trimmed and _noise(trimmed[-1]):
+        trimmed.pop()
+    if trimmed != words and any(f" {fold(t)} " in f" {fold(' '.join(trimmed))} " for t in TITLES):
+        text = " ".join(trimmed)
+        exact = next((t for t in TITLES if fold(t) == fold(text)), None)
+        if exact:
+            return exact
+    best = max(TITLES, key=lambda t: _ratio(t, text))
+    if _ratio(best, text) < 0.8:
+        return text
+    # đã chứa nguyên một chức vụ thì chỉ nắn khi chức vụ gần nhất dài hơn ("HPHÓ THỦ TƯỚNG" thành "PHÓ THỦ TƯỚNG"),
+    # để chữ thật đi kèm ("CHÁNH THANH TRA TỈNH", "GIÁM ĐỐC SỞ TƯ PHÁP") không bị cắt
+    inside = [t for t in TITLES if f" {fold(t)} " in f" {fold(text)} "]
+    if inside and len(fold(best)) <= max(len(fold(t)) for t in inside):
+        return text
+    return best
+
+
+def _span(text: str, value: str) -> tuple[int, int] | None:
+    """Vị trí của value trong text, so theo từng chữ nên chịu được khác nhau về khoảng trắng và xuống dòng."""
+    words = value.split()
+    if len(words) < 3:
+        return None
+    head = re.search(r"\s+".join(map(re.escape, words[:6])), text)
+    if not head:
+        return None
+    tail = None
+    for m in re.finditer(r"\s+".join(map(re.escape, words[-6:])), text[head.start():]):
+        tail = m
+        break
+    return (head.start(), head.start() + tail.end()) if tail else None
+
+
+def fix_abstract(text: str, value: str) -> str:
+    """Thêm chữ đầu trích yếu model bỏ sót: model đánh dấu theo token nên có khi lệch một chữ ở đầu ("định việc lập dự
+    toán" thiếu "Quy"). Trích yếu mở bằng chữ thường mà chữ liền trước trên cùng dòng viết hoa chữ đầu thì thêm chữ đó.
+
+    Phần cuối thì không nối: thử lấy nốt dòng và các dòng sau thì trên golden dataset hỏng nhiều văn bản hơn sửa được,
+    vì OCR ghép chữ cột bên cạnh và con dấu vào cùng dòng."""
+    span = _span(text, value)
+    if not span or not value[:1].islower():
+        return value
+    start = span[0]
+    line_start = text.rfind("\n", 0, start) + 1
+    before = text[line_start:start].split()
+    if before and before[-1][:1].isupper() and before[-1].isalpha() and not _upper(before[-1]):
+        return before[-1] + " " + value
+    return value
