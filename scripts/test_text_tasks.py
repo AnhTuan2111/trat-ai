@@ -61,6 +61,7 @@ def test_draft() -> None:
     body = draft.request(data)
     assert body["max_tokens"] == draft.MAX_TOKENS["FULL"]
     assert "Xét đề nghị." in body["messages"][0]["content"] and "Lưu" not in body["messages"][0]["content"]
+    assert draft.tidy("Trước ngày [24/11/2026], báo cáo [số liệu].", data) == "Trước ngày 24/11/2026, báo cáo [số liệu]."
     tidy = draft.tidy("Trình trước ngày [ngày cụ thể, ví dụ: 24/11/2026].\n\n[Tên người soạn] đề nghị.\n\n[số liệu]\n\n"
                       "[cơ quan soạn thảo] đề nghị Bộ báo cáo trước [ngày, ví dụ: 01/01/2027].", data)
     assert tidy == ("Trình trước ngày 24/11/2026.\n\nVăn phòng Chính phủ đề nghị Bộ báo cáo trước "

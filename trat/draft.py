@@ -80,6 +80,7 @@ def tidy(body: str, data: dict) -> str:
         return v if v and v in known else m.group(0)
 
     body = re.sub(r"\[[^\]]*?ví dụ:?\s*([^\]]+)\]", known_value, body)
+    body = re.sub(r"\[([^\]]+)\]", known_value, body)  # "[15/11/2026]" khi người soạn đã ghi ngày đó
     if data.get("orgName"):
         body = re.sub(r"\[(?:tên )?(?:cơ quan|đơn vị) (?:soạn thảo|ban hành|soạn)\]", data["orgName"], body, flags=re.I)
     paras = [p.strip() for p in re.split(r"\n\s*\n", body)]
