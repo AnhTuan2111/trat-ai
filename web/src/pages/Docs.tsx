@@ -154,6 +154,58 @@ const DOCS: Record<ModelId, ModelDoc> = {
   ]
 }`,
   },
+  'trat-summary': {
+    lead: 'Tóm tắt một văn bản cho lãnh đạo đọc nhanh: câu mở, nội dung chính, vài ý chính và các việc được giao kèm thời hạn.',
+    send: <>Gửi thông tin văn bản: <Mark>docType</Mark>, <Mark>symbolNumber</Mark>, <Mark>documentDate</Mark> (yyyy-MM-dd), <Mark>issuingOrg</Mark>, <Mark>abstract</Mark> và chữ của văn bản ở <Mark>text</Mark>. Câu mở dựng từ các trường này, nên trường nào trống thì câu mở thiếu phần ấy.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-summary",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"docType\\": \\"Công văn\\", \\"symbolNumber\\": \\"11066/VPCP-CN\\", \\"documentDate\\": \\"2026-10-30\\", \\"issuingOrg\\": \\"Văn phòng Chính phủ\\", \\"abstract\\": \\"V/v rà soát xử lý bất cập trong hoạt động thu phí điện tử đường bộ\\", \\"text\\": \\"...\\"}</du_lieu>"
+  }]
+}`,
+    receive: <>Câu mở và các việc được tách bằng luật từ chữ của văn bản, nên thời hạn luôn là ngày có ghi trong văn bản; nội dung chính và ý chính do Gemma 4 E2B viết. Gemma không trả lời được thì vẫn có câu mở và các việc.</>,
+    fields: [['summary', 'Câu mở cộng một hai câu nội dung chính, tối đa 600 ký tự'], ['keyPoints', 'Tối đa bốn ý chính'], ['actions', 'Tối đa tám việc, mỗi việc có text (cơ quan và việc, lấy nguyên chữ văn bản) và deadline (yyyy-MM-dd hay null); việc có thời hạn đứng trước']],
+    example: `{
+  "summary": "Công văn số 11066/VPCP-CN ngày 30/10/2026 của Văn phòng Chính phủ về rà soát xử lý bất cập trong hoạt động thu phí điện tử đường bộ. Bộ Xây dựng chủ trì phối hợp các bộ, cơ quan liên quan có giải pháp xử lý, báo cáo Thủ tướng Chính phủ trước ngày 15 tháng 11 năm 2026.",
+  "keyPoints": ["Đảm bảo chủ phương tiện được quyền lựa chọn dịch vụ thanh toán phí.", "Không làm tăng mức phí theo quy định pháp luật."],
+  "actions": [{"text": "Bộ Xây dựng chủ trì, phối hợp với các bộ, cơ quan ... báo cáo Thủ tướng Chính phủ trước ngày 15 tháng 11 năm 2026", "deadline": "2026-11-15"}]
+}`,
+  },
+  'trat-draft': {
+    lead: 'Gợi ý dàn ý và phần thân cho văn bản đi đang soạn, học cách viết từ văn bản tham khảo đã phát hành của cơ quan.',
+    send: <>Gửi <Mark>docType</Mark>, <Mark>abstract</Mark>, ý chính người soạn gõ ở <Mark>purpose</Mark>, độ dài ở <Mark>length</Mark> (SHORT, MEDIUM, FULL), <Mark>orgName</Mark>, <Mark>recipients</Mark> và văn bản tham khảo ở <Mark>references</Mark> (symbolNumber, abstract, text). Trát chỉ đọc văn bản tham khảo đầu tiên, phần thân cắt còn 1.500 ký tự.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-draft",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"docType\\": \\"Công văn\\", \\"abstract\\": \\"V/v hoàn thiện Kế hoạch hành động\\", \\"purpose\\": \\"Đề nghị Bộ Khoa học và Công nghệ hoàn thiện Kế hoạch, trình Chính phủ trước ngày 24/11/2026.\\", \\"length\\": \\"SHORT\\", \\"orgName\\": \\"Văn phòng Chính phủ\\", \\"recipients\\": [\\"Bộ Khoa học và Công nghệ\\"], \\"references\\": [{\\"symbolNumber\\": \\"...\\", \\"abstract\\": \\"...\\", \\"text\\": \\"...\\"}]}</du_lieu>"
+  }]
+}`,
+    receive: <>Thông tin người soạn phải tự điền mà ý chính chưa có (số văn bản, ngày) nằm trong ngoặc vuông, như <Mark>[số văn bản]</Mark>. Bản FULL viết tối đa 560 token để kịp 60 giây chờ.</>,
+    fields: [['outline', 'Dàn ý, 3-6 mục'], ['body', 'Phần thân, các đoạn cách nhau một dòng trống']],
+    example: `{
+  "outline": ["Căn cứ yêu cầu của Thủ tướng Chính phủ", "Nội dung đề nghị", "Thời hạn trình Chính phủ"],
+  "body": "Căn cứ yêu cầu của Thủ tướng Chính phủ về ...\n\nĐề nghị Đảng ủy Bộ Khoa học và Công nghệ ... trình Chính phủ trước ngày 24/11/2026."
+}`,
+  },
+  'trat-retention': {
+    lead: 'Gợi ý thời hạn lưu trữ cho một văn bản: chọn một mục trong Bảng thời hạn lưu trữ mà hệ thống gửi kèm.',
+    send: <>Gửi văn bản ở <Mark>doc</Mark> (<Mark>docType</Mark>, <Mark>field</Mark>, <Mark>abstract</Mark>, <Mark>issuingOrg</Mark>) và các mục ở <Mark>periods</Mark>: mỗi mục có <Mark>id</Mark>, <Mark>name</Mark>, <Mark>group</Mark>, <Mark>years</Mark>. Mục chung theo hình thức phải nằm trong nhóm có tên mở đầu bằng “Hồ sơ, tài liệu chung”.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-retention",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"doc\\": {\\"docType\\": \\"Thông tư\\", \\"abstract\\": \\"Quy định về giới hạn cấp tín dụng ...\\", \\"issuingOrg\\": \\"Ngân hàng Nhà nước Việt Nam\\"}, \\"periods\\": [{\\"id\\": \\"62\\", \\"name\\": \\"Hồ sơ về giới hạn cấp tín dụng\\", \\"group\\": \\"...\\", \\"years\\": 20}, ...]}</du_lieu>"
+  }]
+}`,
+    receive: <>Mục chuyên môn nêu đúng chủ đề được ưu tiên; không mục nào đủ gần thì Trát chọn mục chung theo hình thức văn bản (quy phạm, thông báo kết luận, công văn trao đổi, báo cáo, gửi để biết). Không có mục nào hợp thì <Mark>id</Mark> là null.</>,
+    fields: [['id', 'id của mục, chép từ periods, hay null'], ['reason', 'Vì sao chọn mục này'], ['confidence', '0-1; mục chung theo hình thức luôn 0,5']],
+    example: `{"id": "62", "reason": "Nội dung văn bản khớp mục “Hồ sơ về giới hạn cấp tín dụng.”", "confidence": 0.78}`,
+  },
   'trat-search': {
     lead: 'Đổi câu hỏi tra cứu tự nhiên, như “công văn đến của Bộ Tài chính tháng trước”, thành bộ lọc của màn Tra cứu. Trát dùng luật nên trả lời trong vài mili giây.',
     send: <>Gửi câu hỏi ở <Mark>q</Mark>, ngày hôm nay dạng yyyy-MM-dd ở <Mark>today</Mark> (để tính “tháng trước”, “quý 3”), và các tiêu chí lọc được ở <Mark>criteria</Mark>: mỗi tiêu chí có <Mark>key</Mark>, <Mark>type</Mark>, với loại CATALOG thì kèm danh mục ở <Mark>values</Mark>. Tiêu chí không gửi thì Trát không trả bộ lọc ấy.</>,
@@ -399,7 +451,7 @@ function Connect() {
   const config = `Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)
 Base URL       ${base}
 API key        key tạo ở trang API key
-Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-route, trat-form, trat-chat`
+Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-route, trat-summary, trat-draft, trat-retention, trat-form, trat-chat`
   return (
     <>
       <h1>Kết nối</h1>
@@ -433,7 +485,7 @@ Authorization: Bearer <key>
   return (
     <>
       <h1>Gửi request</h1>
-      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với bảy model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-route), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
+      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với mười model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-route, trat-summary, trat-draft, trat-retention), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
       <CodeBlock>{shape}</CodeBlock>
       <Section title="Đọc kết quả">
         <p className="text-[15px] leading-6">Kết quả nằm trong <Mark>choices[0].message.content</Mark>. Với bốn model đọc văn bản, đó là chuỗi JSON theo khuôn của từng model (xem mục Model ở cột trái), và tin nhắn system, nếu có, bị bỏ qua. trat-form trả JSON theo khuôn bạn gửi, còn trat-chat trả câu trả lời hay lời gọi công cụ.</p>

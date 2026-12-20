@@ -41,6 +41,7 @@ python:
     - python -m scripts.test_search
     # test phần chọn ứng viên của trat-route (issue #64), điểm giả lập nên không cần model
     - python -m scripts.test_route
+    - python -m scripts.test_text_tasks
 
 web:
   stage: check

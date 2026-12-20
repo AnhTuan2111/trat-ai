@@ -45,6 +45,7 @@ from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
+from trat import draft as drafting, retention as retaining, summary as summarizing
 from trat.routemodel import ROUTE_DIR, RouteModel
 from trat.route import ROUTE_MAX_SCORED, candidate_text, choose as choose_route, doc_text as route_doc_text
 from trat.search import parse as parse_search, words as fold_words
@@ -63,6 +64,9 @@ MODELS = {
     "trat-related": "Gợi ý văn bản liên quan",
     "trat-search": "Hiểu câu hỏi tra cứu",
     "trat-route": "Gợi ý nơi xử lý văn bản đến",
+    "trat-summary": "Tóm tắt văn bản, tách việc cần làm",
+    "trat-draft": "Gợi ý nội dung văn bản đi",
+    "trat-retention": "Gợi ý thời hạn lưu trữ",
     "trat-form": "Điền các trường của biểu mẫu",
     "trat-chat": "Trả lời câu hỏi, gọi công cụ của client",
 }
@@ -131,6 +135,20 @@ PIPELINES = {
                    "chỉ tốn khoảng 0,06 giây trên CPU.",
                    "Trả ba ứng viên điểm cao nhất: mục đầu là chủ trì, hai mục sau là phối hợp. Hơn 40 ứng viên thì "
                    "giữ 40 ứng viên có nhiều chữ chung với văn bản nhất trước khi chấm, để kịp 20 giây hệ thống chờ."],
+    "trat-summary": ["Câu mở (loại, số, ngày, cơ quan, trích yếu) dựng từ dữ liệu hệ thống gửi, không qua model.",
+                     "Việc cần làm và thời hạn tách bằng luật: phần giao việc của văn bản chỉ đạo chia mục “1.”, “a)”, "
+                     "“-”, mỗi mục mở bằng cơ quan thực hiện; thời hạn là ngày đứng sau “trước ngày”, “chậm nhất”. Lời "
+                     "việc lấy nguyên chữ của văn bản, nên không có ngày bịa.",
+                     "Gemma 4 E2B đọc bản rút gọn khoảng 4.000 ký tự (đầu văn bản cộng các đoạn có lời giao việc) rồi viết "
+                     "một hai câu nội dung chính và tối đa bốn ý chính, khoảng 150-210 token, để kịp 60 giây hệ thống chờ."],
+    "trat-draft": ["Gemma 4 E2B đọc trích yếu, ý chính người soạn đưa, độ dài cần viết và phần thân của văn bản tham "
+                   "khảo đầu tiên, cắt còn 1.500 ký tự, rồi viết dàn ý và phần thân.",
+                   "Số token tối đa theo độ dài, bản dài nhất 560 token, để kịp 60 giây hệ thống chờ.",
+                   "Thông tin model để trong ngoặc vuông mà người soạn đã ghi trong ý chính thì được điền thẳng vào."],
+    "trat-retention": ["Cross-encoder của trat-related chấm từng mục chuyên môn của Bảng thời hạn lưu trữ với trích yếu, "
+                       "trộn nửa nửa với điểm trùng từ có trọng số IDF; dùng chung model nên không tốn thêm RAM.",
+                       "Mục cao nhất đạt 0,5 thì chọn. Không mục nào đạt thì chọn mục chung theo hình thức văn bản: quy "
+                       "phạm, thông báo kết luận, công văn trao đổi, báo cáo, gửi để biết."],
     "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
                   "nhắn user và điền các trường client mô tả.",
                   "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
@@ -234,6 +252,9 @@ def chat_completions(body: dict, request: Request):
     data, images = read_request(body)
     try:
         output = HANDLERS[model](data or {}, images)
+    except llm.LlmError as e:
+        store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
+        return error(502, str(e))
     except Exception:
         store.add_call(key_id, model, round((time.time() - started) * 1000), 500)
         raise
@@ -746,9 +767,52 @@ def search(data: dict, images: list[Image.Image]) -> dict:
     return parse_search(q, today, data.get("criteria") or [])
 
 
+# ---- trat-summary, trat-draft, trat-retention
+
+def summary(data: dict, images: list[Image.Image]) -> dict:
+    """Tóm tắt văn bản (trat/summary.py). Câu mở và các việc dựng bằng luật; Gemma chỉ viết phần nội dung chính và ý
+    chính. llama.cpp không trả lời được thì vẫn trả câu mở và các việc, vì phần đó không cần model."""
+    body = summarizing.request(data)
+    written = None
+    if body:
+        try:
+            text, _ = llm.content(body)
+            written = json.loads(text)
+        except (llm.LlmError, ValueError):
+            written = None
+    return summarizing.finish(data, written)
+
+
+def draft(data: dict, images: list[Image.Image]) -> dict:
+    """Gợi ý dàn ý và phần thân văn bản đi (trat/draft.py). Lỗi llama.cpp thành lỗi 502, vì không có gì để gợi ý."""
+    body = drafting.request(data)
+    if not body:
+        return {"outline": [], "body": ""}
+    text, _ = llm.content(body)
+    return drafting.finish(data, text)
+
+
+def retention(data: dict, images: list[Image.Image]) -> dict:
+    """Chọn mục thời hạn lưu trữ (trat/retention.py), chấm bằng model của trat-related; model chưa có thì chỉ dùng
+    điểm trùng từ."""
+    doc = data.get("doc") or {}
+    periods = [p for p in data.get("periods") or [] if p.get("id") is not None and (p.get("name") or "").strip()]
+    if not periods:
+        return {"id": None, "reason": "Hệ thống không gửi mục thời hạn nào", "confidence": 0.0}
+    folder = related_dir()
+    scores = None
+    if (doc.get("abstract") or "").strip() and related_model.available(folder):
+        special = [i for i, p in enumerate(periods) if not retaining.is_general(p)]
+        got = related_model.scores(folder, retaining.query(doc), [retaining.period_text(periods[i]) for i in special])
+        scores = [0.0] * len(periods)
+        for i, s in zip(special, got):
+            scores[i] = s
+    return retaining.choose(doc, periods, scores)
+
+
 HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify,
             "trat-related": related, "trat-search": search,
-            "trat-route": route}
+            "trat-route": route, "trat-summary": summary, "trat-draft": draft, "trat-retention": retention}
 
 
 def warmup() -> None:

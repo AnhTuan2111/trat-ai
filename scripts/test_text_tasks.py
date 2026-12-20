@@ -1,0 +1,103 @@
+"""Test cho trat/summary.py, trat/draft.py, trat/retention.py: luật tách việc và thời hạn, câu mở, cắt độ dài, dọn ô
+trống của bản nháp, đọc JSON bị cắt, chọn mục thời hạn lưu trữ với điểm giả lập. Không cần model.
+Chạy: python -m scripts.test_text_tasks
+"""
+from trat import draft, retention, summary
+
+LETTER = """VĂN PHÒNG CHÍNH PHỦ
+Số: 1234/VPCP-CN
+Hà Nội, ngày 20 tháng 8 năm 2026
+Kính gửi: Các Bộ: Xây dựng, Tài chính, Công an.
+Xét báo cáo của Bộ Xây dựng tại văn bản số 80/BXD-VT ngày 17 tháng 8 năm 2026 về sự cố chuyến bay, Phó Thủ tướng
+Chính phủ có ý kiến như sau:
+1. Bộ Xây dựng chủ trì, phối hợp với Bộ Tài chính rà soát toàn diện quy trình khai thác, bảo dưỡng tàu bay, báo cáo
+Thủ tướng Chính phủ trước ngày 15 tháng 9 năm 2026.
+2. Bộ Công an theo chức năng, nhiệm vụ được giao, phối hợp với Bộ Xây dựng xác minh thông tin cần thiết phục vụ bảo đảm
+an ninh hàng không.
+3. Ghi nhận và đánh giá cao Bộ Xây dựng đã chủ động thực hiện các biện pháp xử lý ban đầu, báo cáo kịp thời sự cố.
+Văn phòng Chính phủ thông báo để các Bộ biết, thực hiện./.
+Nơi nhận:
+- Như trên;
+- Lưu: VT."""
+
+
+def test_clean_and_actions() -> None:
+    text = summary.clean(LETTER)
+    assert "Nơi nhận" not in text and "Lưu: VT" not in text
+    assert "bảo dưỡng tàu bay, báo cáo Thủ tướng" in text  # dòng bị ngắt được nối lại
+    found = summary.actions(text)
+    assert [a["deadline"] for a in found] == ["2026-09-15", None], found
+    assert found[0]["who"] == "Bộ Xây dựng" and found[1]["who"].startswith("Bộ Công an"), found
+    assert not any("Ghi nhận" in a["text"] for a in found)  # lời khen không phải việc
+    assert summary.deadlines("có hiệu lực trước ngày 01 tháng 10 năm 2026", 2026) == []
+    assert summary.deadlines("báo cáo trước 11 giờ ngày 24 tháng 8 năm 2026", 2026) == ["2026-08-24"]
+    assert summary.deadlines("gửi trước ngày 10 tháng 11", 2026) == ["2026-11-10"]
+    assert summary.deadlines("chậm nhất ngày 31/12/2026", None) == ["2026-12-31"]
+
+
+def test_opening_and_fit() -> None:
+    doc = {"docType": "Công văn", "symbolNumber": "1234/VPCP-CN", "documentDate": "2026-08-20",
+           "issuingOrg": "Văn phòng Chính phủ", "abstract": "V/v tăng cường an toàn hàng không", "text": LETTER}
+    head = summary.opening(doc)
+    assert head == "Công văn số 1234/VPCP-CN ngày 20/08/2026 của Văn phòng Chính phủ về tăng cường an toàn hàng không."
+    assert summary.show_date("22-09-2026") == "22/09/2026"
+    out = summary.fit(head, "Công văn số 1234/VPCP-CN của Văn phòng Chính phủ về tăng cường an toàn hàng không. "
+                            "Bộ Xây dựng rà soát quy trình khai thác.")
+    assert out == head + " Bộ Xây dựng rà soát quy trình khai thác.", out  # câu nhắc lại câu mở bị bỏ
+    assert len(summary.fit(head, "Câu dài. " * 200)) <= summary.SUMMARY_MAX
+    res = summary.finish(doc, {"summary": "Bộ Xây dựng rà soát.", "keyPoints": [", ", "Bộ Xây dựng rà soát quy trình."]})
+    assert res["keyPoints"] == ["Bộ Xây dựng rà soát quy trình."], res
+    assert res["actions"][0] == {"text": "Bộ Xây dựng chủ trì, phối hợp với Bộ Tài chính rà soát toàn diện quy trình "
+                                         "khai thác, bảo dưỡng tàu bay, báo cáo Thủ tướng Chính phủ trước ngày 15 tháng "
+                                         "9 năm 2026", "deadline": "2026-09-15"}, res["actions"][0]
+    assert summary.finish(doc, None)["summary"] == head
+    assert summary.request({"text": "ngắn"}) is None
+
+
+def test_draft() -> None:
+    data = {"docType": "Công văn", "abstract": "V/v hoàn thiện Kế hoạch", "orgName": "Văn phòng Chính phủ",
+            "purpose": "Giao Bộ Khoa học và Công nghệ trình trước ngày 24/11/2026.", "length": "FULL",
+            "references": [{"symbolNumber": "1/VPCP", "abstract": "x", "text": "Kính gửi: Bộ A.\nXét đề nghị.\nNơi nhận:\n- Lưu"}]}
+    body = draft.request(data)
+    assert body["max_tokens"] == draft.MAX_TOKENS["FULL"]
+    assert "Xét đề nghị." in body["messages"][0]["content"] and "Lưu" not in body["messages"][0]["content"]
+    tidy = draft.tidy("Trình trước ngày [ngày cụ thể, ví dụ: 24/11/2026].\n\n[Tên người soạn] đề nghị.\n\n[số liệu]\n\n"
+                      "[cơ quan soạn thảo] đề nghị Bộ báo cáo trước [ngày, ví dụ: 01/01/2027].", data)
+    assert tidy == ("Trình trước ngày 24/11/2026.\n\nVăn phòng Chính phủ đề nghị Bộ báo cáo trước "
+                    "[ngày, ví dụ: 01/01/2027]."), tidy
+    cut = draft.finish(data, '{"outline": ["Căn cứ", "Nội dung"], "body": "Căn cứ đề nghị. Bộ hoàn thiện kế ho')
+    assert cut == {"outline": ["Căn cứ", "Nội dung"], "body": "Căn cứ đề nghị."}, cut
+    assert draft.request({"length": "SHORT"}) is None
+
+
+PERIODS = [
+    {"id": "1.1", "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+     "name": "Tập văn bản gửi chung đến cơ quan, đơn vị, tổ chức: Chủ trương, đường lối của Đảng và pháp luật của Nhà nước."},
+    {"id": "1.2", "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+     "name": "Tập văn bản gửi chung đến cơ quan, đơn vị, tổ chức: Gửi để biết."},
+    {"id": "24.1", "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+     "name": "Công văn trao đổi công tác chuyên môn, nghiệp vụ: Của Ngân hàng Nhà nước."},
+    {"id": "24.3", "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+     "name": "Công văn trao đổi công tác chuyên môn, nghiệp vụ: Của các cơ quan, tổ chức gửi đến Ngân hàng Nhà nước."},
+    {"id": "62", "group": "Hồ sơ, tài liệu về tín dụng", "name": "Hồ sơ về giới hạn cấp tín dụng."},
+]
+
+
+def test_retention() -> None:
+    credit = {"docType": "Thông tư", "issuingOrg": "Ngân hàng Nhà nước Việt Nam",
+              "abstract": "Sửa đổi, bổ sung một số điều của Thông tư số 22/2019/TT-NHNN quy định giới hạn cấp tín dụng"}
+    assert retention.query(credit) == "quy định giới hạn cấp tín dụng"
+    assert retention.choose(credit, PERIODS, [0, 0, 0, 0, 0.9])["id"] == "62"
+    assert retention.choose(credit, PERIODS, [0, 0, 0, 0, 0.1])["id"] == "1.1"  # điểm thấp thì theo hình thức
+    letter = {"docType": "Công văn", "issuingOrg": "Bộ Tài chính", "abstract": "V/v xin ý kiến dự thảo"}
+    assert retention.choose(letter, PERIODS, [0, 0, 0, 0, 0.1])["id"] == "24.3"
+    letter["issuingOrg"] = "Ngân hàng Nhà nước Việt Nam"
+    assert retention.choose(letter, PERIODS, None)["id"] == "24.1"
+    assert retention.choose({"docType": "Tờ trình"}, PERIODS[4:], [0.1])["id"] is None
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("qua", name)

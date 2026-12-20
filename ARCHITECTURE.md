@@ -66,6 +66,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `search.py` | luật của `trat-search`: đổi câu hỏi tra cứu thành loại sổ văn bản, bộ lọc, từ khoá; so khớp trên chữ đã bỏ dấu cùng độ dài với câu gốc |
 | `route.py` | phần chọn của `trat-route`: ghép câu văn bản đến và câu ứng viên, lấy ba ứng viên điểm cao nhất, mục đầu chủ trì |
 | `routemodel.py` | bi-encoder e5-base của `trat-route`: mã hoá văn bản đến và từng ứng viên thành vector, điểm là softmax của cosine; giữ vector ứng viên trong bộ nhớ đệm theo chữ mô tả |
+| `summary.py` | phần luật của `trat-summary`: dọn chữ văn bản, rút gọn cho Gemma, câu mở dựng từ dữ liệu hệ thống gửi, tách việc cần làm và thời hạn bằng luật, ghép kết quả không quá 600 ký tự |
+| `draft.py` | phần luật của `trat-draft`: cắt phần thân văn bản tham khảo, lời gọi Gemma theo độ dài, điền ô trống model để mà người soạn đã ghi, đọc JSON bị cắt |
+| `retention.py` | phần chọn của `trat-retention`: trộn điểm cross-encoder với điểm trùng từ IDF trên mục chuyên môn, không đạt ngưỡng thì chọn mục chung theo hình thức văn bản, tìm theo tên mục |
 | `relatedmodel.py` | cross-encoder của `trat-related` chấm từng cặp (văn bản đang xem, ứng viên); `choose` lấy tối đa 5 ứng viên từ ngưỡng trở lên và loại quan hệ theo chữ đứng trước số ký hiệu |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 | `signzone.py` | nhãn vùng ký của trat-sign-layout (sign, seal, number, date, initial, ref, seam, mark, day, month, year, place, symbol); seam là dấu giáp lai, mark là dấu mức độ khẩn, mật; năm loại cuối là từng chỗ trống trên dòng số, dòng ngày (issue #54), chỉ trang khoanh tay mang `"slots": true` mới tính loss cho chúng; sáu loại đầu có trong model trước v5 |
@@ -120,6 +123,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
 | `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
 | `bench_route` | chấm trat-route trên bộ nhãn tự gắn ở `datasets/route`: phòng chủ trì đứng đầu, nằm trong ba mục, số phòng đã gắn nằm trong ba mục |
+| `bench_summary` | đo trat-summary qua llama.cpp trên văn bản gắn tay ở `datasets/summary`: thời hạn đúng, sai, sót, số token, thời gian; câu chữ đọc bằng mắt trong tệp kết quả |
+| `bench_draft` | đo trat-draft qua llama.cpp trên tám ca ở `datasets/draft`: số token, thời gian, ô trống còn lại; bản nháp đọc bằng mắt |
+| `bench_retention` | chấm trat-retention trên bộ nhãn tự gắn ở `datasets/retention`, gửi 80 mục đầu bảng như hệ thống hay cả bảng |
 | `bench_related` | chấm trat-related: AP trên mọi cặp, độ chính xác và tỉ lệ bắt được ở ngưỡng `min_score`; `--tune` chọn lại ngưỡng trên val |
 | `bench_rag` | chấm chatbot hỏi đáp trên golden set `experiments/rag_gold_v1.jsonl`: kiểm tra câu trích, lập chỉ mục e5, recall@3 và recall@5 (có thể ghép BM25), lấy câu trả lời qua llama-server, cộng điểm chấm tay |
 | `rag_pairs` | chọn đoạn văn ngoài tập test và val (bỏ bản trùng văn bản test, chữ hỏng phông, biểu mẫu), gửi từng đoạn tới llama-server để sinh câu hỏi, in đoạn kèm câu hỏi để chấm tay |
@@ -131,6 +137,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `test_fill` | test của `trat/fill.py`: tách chỗ trống, chữ ghi vào mỗi chỗ, ngày không có thật, ô đã có chữ chỉ ghi khi bấm Đổi, cả dòng khi thiếu dòng, mỗi gợi ý thể thức một ca có và một ca không; chạy trong CI |
 | `test_search` | test luật của trat-search: ngày tương đối qua mốc năm, loại sổ, tên cơ quan, người ký, câu không dấu; chạy trong CI |
 | `test_route` | test phần chọn của trat-route với điểm giả lập: câu ghép, thứ tự, vai trò, độ tin cậy, lịch sử chủ trì; chạy trong CI |
+| `test_text_tasks` | test phần luật của trat-summary, trat-draft, trat-retention: tách việc, thời hạn, câu mở, cắt độ dài, ô trống, JSON bị cắt, chọn mục với điểm giả lập; chạy trong CI |
 | `test_related` | test phần chọn ứng viên của trat-related với điểm giả lập: ngưỡng, tối đa 5 gợi ý, thứ tự, loại quan hệ, lý do; chạy trong CI |
 | `bench_fill` | chấm chỗ ghi số, ngày trên golden dataset của trat-sign-layout theo loại tệp và nguồn của ô (model, dòng chữ, mặc định) |
 | `bench_slots` | chấm từng chỗ trống ngày, tháng, năm, địa danh, ký hiệu trên `datasets/signlayout/slots.jsonl`: khung model đoán, và ô `trat/fill.py` dùng để ghi |
@@ -231,6 +238,17 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   0,3 giây mỗi ứng viên có chức năng nhiệm vụ dài. Trả ba ứng viên điểm cao nhất, mục đầu là chủ trì; hơn 40 ứng viên
   thì giữ 40 ứng viên có nhiều chữ chung với văn bản nhất trước khi chấm. Model nằm ở `model/route/route-e5-base-v1`,
   phát hành ở phần `model` của `trat-route`; weights lưu fp16 khoảng 560 MB, nạp lên chạy fp32.
+- `trat-summary` tóm tắt văn bản (`trat/summary.py`, issue #65). Câu mở ("<loại> số ... ngày ... của ... về ...") dựng
+  từ dữ liệu hệ thống gửi; việc cần làm và thời hạn tách bằng luật từ các mục "1.", "a)", "-" mở bằng cơ quan thực
+  hiện, nên thời hạn luôn là ngày có trong văn bản. Gemma 4 E2B (pod `trat-llm`, qua `server/llm.py`) chỉ đọc bản rút
+  gọn khoảng 4.000 ký tự và viết một hai câu nội dung chính cùng tối đa bốn ý chính. llama.cpp lỗi thì vẫn trả câu mở
+  và các việc.
+- `trat-draft` gợi ý dàn ý và phần thân văn bản đi bằng Gemma 4 E2B (`trat/draft.py`, issue #65): đọc phần thân văn
+  bản tham khảo đầu tiên cắt còn 1.500 ký tự, số token tối đa theo độ dài, bản FULL 560 token để kịp 60 giây hệ thống
+  chờ.
+- `trat-retention` chọn mục thời hạn lưu trữ (`trat/retention.py`, issue #65) bằng model của `trat-related`: chấm các
+  mục chuyên môn, trộn nửa nửa với điểm trùng từ IDF, đạt 0,5 thì chọn; không đạt thì chọn mục chung trong nhóm "Hồ
+  sơ, tài liệu chung" theo loại văn bản và nơi ban hành, tìm mục theo tên chứ không theo mã.
 - `trat-search` đổi câu hỏi tra cứu thành bộ lọc bằng luật (`trat/search.py`, issue #63), không dùng model học máy, vì
   hệ thống chỉ chờ tác vụ này 15 giây. Ngày tương đối tính theo `today` hệ thống gửi; bộ lọc chỉ trả cho tiêu chí có
   trong `criteria`; đơn vị, loại văn bản, độ khẩn chọn trong `values` của tiêu chí ấy; tên cơ quan, người ký, từ khoá
