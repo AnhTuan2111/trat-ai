@@ -55,6 +55,12 @@ def test_org_from_symbol() -> None:
     assert strip_stamp("GỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ\nNGHỊ ĐỊNH") == "NGHỊ ĐỊNH"
 
 
+def test_to_date() -> None:
+    from trat.docmodel import to_date
+    assert to_date("ngày 03 tháng ..6 năm 2013") == "03-06-2013"  # chấm dẫn của ô viết tay
+    assert to_date("ngày 1 tháng 13 năm 2020") == ""  # tháng vô lý thì bỏ, đừng trả ngày sai
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

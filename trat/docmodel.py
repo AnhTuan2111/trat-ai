@@ -167,8 +167,11 @@ def extract(probs, offsets, text: str) -> dict[str, tuple[str, float]]:
 def to_date(span: str) -> str:
     """"ngày 05 tháng 9 năm 2025" thành "05-09-2025"; không đọc được thì chuỗi rỗng. Chữ "ngày" có thể thiếu, vì model
     đôi khi gắn nhãn đoạn ngày bắt đầu từ con số."""
-    m = re.search(r"(?:ngay\s*)?(\d{1,2})\s*thang\s*(\d{1,2})\s*nam\s*(\d{4})", fold(span))
-    return f"{int(m[1]):02d}-{int(m[2]):02d}-{m[3]}" if m else ""
+    # OCR hay chèn chấm dẫn của ô viết tay ("tháng ..6") và đọc "năm" thành "ăn": vẫn nhận, nhưng ngày, tháng vô lý thì bỏ
+    m = re.search(r"(?:ngay\s*)?[.…\s]*(\d{1,2})[.…\s]*thang[.…\s]*(\d{1,2})[.…\s]*n?am[.…\s]*(\d{4})", fold(span))
+    if not m or not (1 <= int(m[1]) <= 31 and 1 <= int(m[2]) <= 12):
+        return ""
+    return f"{int(m[1]):02d}-{int(m[2]):02d}-{m[3]}"
 
 
 class DocModels:
