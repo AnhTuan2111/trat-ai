@@ -57,7 +57,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `textlines.py` | ghép các dòng OCR cùng hàng thành chữ của trang theo thứ tự trên trang |
 | `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký |
-| `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký |
+| `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký; bỏ chữ của dấu "ĐẾN" khỏi phần đầu bản OCR; nắn chức vụ OCR đọc nhiễu về chức vụ chuẩn |
 | `provenance.py` | `snapshot()` ghi bản đang dùng của từng model `trat-*` kèm md5 weights và commit vào tệp kết quả chấm; `compare()` tìm chỗ hai lần chấm khác môi trường |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
@@ -266,7 +266,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   dòng tên loại; `provider.has_format`): bản scan ký số chỉ có lớp text là vài dòng thông tin chữ ký.
 - Cơ quan ban hành, cơ quan chủ quản và chức vụ người ký của `trat-extract` đọc bằng luật trong `trat/heading.py`, không
   qua model: tên cơ quan là các dòng in hoa ở cột trái phần đầu, trước dòng số ký hiệu; chức vụ là các dòng in hoa ngay
-  trên họ tên người ký, sau dòng "KT.", "TM.", "TL.".
+  trên họ tên người ký, sau dòng "KT.", "TM.", "TL."; chức vụ OCR đọc nhiễu ("PHÓ NHỦ TƯỚNG") được nắn về chức vụ gần
+  nhất trong danh sách `TITLES` (issue #66).
+- Trước khi đưa phần đầu bản OCR cho model, `trat-extract` bỏ chữ của dấu "ĐẾN" (Số, Ngày, Giờ) và dấu Cổng Thông tin
+  điện tử Chính phủ (`heading.strip_stamp`), vì dấu đóng đè lên trích yếu làm model bỏ trống trích yếu (issue #66).
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
   thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small`, `model/related/related-bge-m3`, `model/route/route-e5-base-v1` và
