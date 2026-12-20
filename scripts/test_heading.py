@@ -2,7 +2,7 @@
 Các chuỗi đầu vào lấy từ kết quả trat-extract trên golden dataset (khối ký của bản scan).
 Chạy: python -m scripts.test_heading
 """
-from trat.heading import clean_title, fix_abstract, signer_title, strip_stamp
+from trat.heading import clean_title, fix_abstract, org_from_symbol, signer_title, strip_stamp
 
 
 def test_clean_title() -> None:
@@ -43,6 +43,16 @@ def test_strip_stamp() -> None:
             "ĐẾN Số: 88515 Ngày: 14/5 Quy định chi tiết một số điều NGHỊ ĐỊNH")
     assert strip_stamp(text) == ("Số: 421/QĐ-TTg | Hà Nội, ngày 08 tháng 3 năm 2013\nQUYẾT ĐỊNH\n"
                                  "Tặng Cờ thi đua của Chính phủ\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều"), strip_stamp(text)
+
+
+def test_org_from_symbol() -> None:
+    assert org_from_symbol("13/VBHN-BQP") == "BỘ QUỐC PHÒNG"
+    assert org_from_symbol("32/2026/NĐ-CP") == "CHÍNH PHỦ"
+    assert org_from_symbol("24/2026/QH16") == "QUỐC HỘI"
+    assert org_from_symbol("12/QĐ-UBND") is None  # UBND tỉnh nào thì phần viết tắt không nói: không đoán
+    assert org_from_symbol("15/2026/TT-NHNN") == "NGÂN HÀNG NHÀ NƯỚC VIỆT NAM"
+    assert org_from_symbol(None) is None
+    assert strip_stamp("GỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ\nNGHỊ ĐỊNH") == "NGHỊ ĐỊNH"
 
 
 if __name__ == "__main__":

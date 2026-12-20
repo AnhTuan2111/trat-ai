@@ -211,7 +211,7 @@ def fix_abstract(text: str, value: str) -> str:
 # Dấu "ĐẾN" cơ quan nhận đóng lên văn bản đến (Số, Ngày, Giờ, Chuyển, Lưu hồ sơ số) và dấu của Cổng Thông tin điện tử
 # Chính phủ nằm đè lên phần đầu trang, nên OCR đọc lẫn vào giữa các dòng trích yếu và dòng số, ngày.
 _STAMP = [
-    re.compile(r"C[ỔO]NG\s+TH[ÔÓO]NG\s+TIN\s+[ĐD]I[ỆE]N\s+T[ỬU]\s+CH[ÍI]NH\s+PH[ỦU]", re.I),
+    re.compile(r"[CG][ỔO]NG\s+TH[ÔÓO]NG\s+TIN\s+[ĐD]I[ỆE]N\s+T[ỬU]\s+CH[ÍI]NH\s+PH[ỦU]", re.I),
     re.compile(r"(?<!\w)[ĐB][ẾE]N\b[\s:.,]*(?:(?:Số|Giờ|Ngày|Chuyển)\s*[:.]?\s*[\w./…,;-]*\s*)+"),
     re.compile(r"(?<!\w)(?:Giờ|Chuyển|Lưu hồ sơ số)\s*:\s*[\w./…,;-]*"),
     re.compile(r"(?<!\w)Ngày\s*:\s*\d{1,2}\s*/[\d./…]*"),
@@ -249,3 +249,27 @@ def strip_stamp(text: str) -> str:
         elif not line.strip():
             out.append(line)
     return "\n".join(out)
+
+
+# Phần viết tắt cuối số ký hiệu ("13/VBHN-BQP", "32/2026/NĐ-CP") ứng với cơ quan ban hành; dùng khi không đọc được dòng
+# tên cơ quan ở góc trái, như văn bản hợp nhất in quốc hiệu ở đầu trang mà không in tên cơ quan
+ISSUER_CODES = {
+    "QH": "QUỐC HỘI", "CP": "CHÍNH PHỦ", "TTG": "THỦ TƯỚNG CHÍNH PHỦ", "VPCP": "VĂN PHÒNG CHÍNH PHỦ", "VPQH": "VĂN PHÒNG QUỐC HỘI",
+    "UBTVQH": "ỦY BAN THƯỜNG VỤ QUỐC HỘI", "BQP": "BỘ QUỐC PHÒNG", "BCA": "BỘ CÔNG AN", "BTC": "BỘ TÀI CHÍNH",
+    "BNG": "BỘ NGOẠI GIAO", "BNV": "BỘ NỘI VỤ", "BTP": "BỘ TƯ PHÁP", "BCT": "BỘ CÔNG THƯƠNG", "BXD": "BỘ XÂY DỰNG",
+    "BYT": "BỘ Y TẾ", "BGDĐT": "BỘ GIÁO DỤC VÀ ĐÀO TẠO", "BKHCN": "BỘ KHOA HỌC VÀ CÔNG NGHỆ",
+    "BVHTTDL": "BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH", "BNNMT": "BỘ NÔNG NGHIỆP VÀ MÔI TRƯỜNG",
+    "BDTTG": "BỘ DÂN TỘC VÀ TÔN GIÁO", "NHNN": "NGÂN HÀNG NHÀ NƯỚC VIỆT NAM", "TTCP": "THANH TRA CHÍNH PHỦ",
+    "BTNMT": "BỘ TÀI NGUYÊN VÀ MÔI TRƯỜNG", "BNNPTNT": "BỘ NÔNG NGHIỆP VÀ PHÁT TRIỂN NÔNG THÔN",
+    "BLĐTBXH": "BỘ LAO ĐỘNG - THƯƠNG BINH VÀ XÃ HỘI", "BGTVT": "BỘ GIAO THÔNG VẬN TẢI",
+    "BKHĐT": "BỘ KẾ HOẠCH VÀ ĐẦU TƯ", "BTTTT": "BỘ THÔNG TIN VÀ TRUYỀN THÔNG", "KTNN": "KIỂM TOÁN NHÀ NƯỚC",
+}
+
+
+def org_from_symbol(symbol: str | None) -> str | None:
+    """Cơ quan ban hành suy từ phần viết tắt cuối số ký hiệu; phần viết tắt không có trong ISSUER_CODES thì None."""
+    if not symbol:
+        return None
+    code = re.split(r"[-/]", symbol.strip().upper())[-1]
+    code = re.sub(r"\d+$", "", code)  # "QH15" thành "QH"
+    return ISSUER_CODES.get(code)

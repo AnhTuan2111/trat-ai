@@ -47,7 +47,7 @@ from PIL import Image
 from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
-from trat.heading import fix_abstract, org_names, signer_title, strip_stamp
+from trat.heading import fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
@@ -481,7 +481,12 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
             out["signerTitle"] = suggested(title, min(confidence, 0.8), "Dòng chức vụ ngay trên họ tên người ký")
     issuing, parent = org_names(first)
     if issuing:
+        issuing = re.sub(r"^[\d\W_]+", "", issuing) or None  # OCR đọc lẫn số trang, dấu câu trước tên ("12, THỦ TƯỚNG")
+    if issuing:
         out["issuingOrgName"] = suggested(issuing, 0.8, "Tên cơ quan ở góc trên bên trái, dòng cuối trước số ký hiệu")
+    elif out["symbolNumber"]:
+        from_symbol = org_from_symbol(out["symbolNumber"]["value"])
+        out["issuingOrgName"] = suggested(from_symbol, 0.6, "Suy từ phần viết tắt của số ký hiệu")
     if parent:
         out["parentOrgName"] = suggested(parent, 0.7, "Tên cơ quan ở góc trên bên trái, dòng trên tên cơ quan ban hành")
     out["docType"] = doc_type("trat-extract", first, last, catalog(data, "docTypes"), "Phân loại theo nội dung và thể thức")
