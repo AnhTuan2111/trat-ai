@@ -18,6 +18,11 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
     trat-route        bi-encoder e5-base đã fine-tune xếp các đơn vị, cán bộ hệ thống gửi theo mức khớp chức năng nhiệm vụ
                       với văn bản đến, gợi ý nơi chủ trì và phối hợp (trat/route.py, trat/routemodel.py)
     trat-search       luật đổi câu hỏi tra cứu tự nhiên thành bộ lọc theo danh sách tiêu chí hệ thống gửi (trat/search.py)
+    trat-summary      câu mở và việc cần làm, thời hạn tách bằng luật; Gemma 4 E2B viết nội dung chính và ý chính
+                      (trat/summary.py)
+    trat-draft        Gemma 4 E2B viết dàn ý và phần thân văn bản đi, học cách viết từ văn bản tham khảo (trat/draft.py)
+    trat-retention    cross-encoder của trat-related chọn mục thời hạn lưu trữ chuyên môn, không đủ gần thì chọn mục chung
+                      theo hình thức văn bản (trat/retention.py)
     trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
                       (server/llm.py)
     trat-chat         Gemma 4 E2B qua llama.cpp trả lời câu hỏi hay trả tool_calls theo tools client gửi (server/llm.py)
@@ -803,6 +808,9 @@ def retention(data: dict, images: list[Image.Image]) -> dict:
     scores = None
     if (doc.get("abstract") or "").strip() and related_model.available(folder):
         special = [i for i, p in enumerate(periods) if not retaining.is_general(p)]
+        if len(special) > retaining.MAX_SCORED:  # bảng dài: chỉ chấm các mục có nhiều chữ chung nhất, cho kịp 20 giây
+            lex = retaining.lexical(retaining.query(doc), periods)
+            special = sorted(special, key=lambda i: -lex[i])[:retaining.MAX_SCORED]
         got = related_model.scores(folder, retaining.query(doc), [retaining.period_text(periods[i]) for i in special])
         scores = [0.0] * len(periods)
         for i, s in zip(special, got):

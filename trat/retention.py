@@ -9,8 +9,8 @@ sơ, tài liệu chung" và xếp theo hình thức, nơi gửi ("Công văn tra
 chung: Chủ trương, đường lối ... pháp luật"). Lời nhắc của hệ thống dặn ưu tiên mục chuyên môn, chỉ dùng mục chung khi
 không mục nào nêu đúng chủ đề. Trát làm theo hai bước:
 
-1. Chấm mọi mục chuyên môn bằng cross-encoder của trat-related (trat/relatedmodel.py) trộn nửa nửa với điểm trùng từ
-   có trọng số IDF; mục cao nhất đạt MIN_SCORE thì chọn.
+1. Chấm các mục chuyên môn bằng cross-encoder của trat-related (trat/relatedmodel.py), tối đa MAX_SCORED mục có nhiều
+   chữ chung nhất, trộn nửa nửa với điểm trùng từ có trọng số IDF; mục cao nhất đạt MIN_SCORE thì chọn.
 2. Không mục nào đạt thì chọn mục chung theo hình thức: văn bản quy phạm hay quyết định ban hành quy định thì mục "Chủ
    trương, đường lối ... pháp luật", thông báo kết luận thì mục thông báo kết luận, công văn thì mục công văn trao đổi
    (của Ngân hàng Nhà nước hay của cơ quan khác gửi đến), báo cáo thì mục báo cáo, còn lại mục "Gửi để biết". Mục chung
@@ -24,6 +24,9 @@ import re
 
 MIN_SCORE = 0.5
 LEX_WEIGHT = 0.5
+# Số mục chuyên môn tối đa đem chấm bằng cross-encoder. Chấm 44 mục mất 6-9 giây trên CPU laptop; trên cả bảng 321 mục
+# của Văn bản hợp nhất 88/2026, chỉ chấm 30 mục trùng từ cao nhất cho kết quả như chấm hết (đo trên 45 văn bản NHNN).
+MAX_SCORED = 40
 STOP = set("của và các về cho trong với đối theo tại được có một số điều thông tư quy định sửa đổi bổ sung hướng dẫn "
            "ngân hàng nhà nước việt nam hồ sơ tài liệu tổ chức tín dụng chi nhánh nước ngoài việc là những từ đến này "
            "năm".split())
