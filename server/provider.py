@@ -15,6 +15,8 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
                       của cơ quan (trat/fieldmodel.py)
     trat-related      cross-encoder bge-reranker-v2-m3 đã fine-tune chọn trong các ứng viên hệ thống gửi những văn bản cùng
                       vụ việc, cùng chủ đề cụ thể với văn bản đang xem (trat/relatedmodel.py)
+    trat-route        cross-encoder của trat-related xếp các đơn vị, cán bộ hệ thống gửi theo mức khớp chức năng nhiệm vụ
+                      với văn bản đến, gợi ý nơi chủ trì và phối hợp (trat/route.py)
     trat-search       luật đổi câu hỏi tra cứu tự nhiên thành bộ lọc theo danh sách tiêu chí hệ thống gửi (trat/search.py)
     trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
                       (server/llm.py)
@@ -43,7 +45,8 @@ from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
-from trat.search import parse as parse_search
+from trat.route import ROUTE_MAX_SCORED, candidate_text, choose as choose_route, doc_text as route_doc_text
+from trat.search import parse as parse_search, words as fold_words
 from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
@@ -58,6 +61,7 @@ MODELS = {
     "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
     "trat-related": "Gợi ý văn bản liên quan",
     "trat-search": "Hiểu câu hỏi tra cứu",
+    "trat-route": "Gợi ý nơi xử lý văn bản đến",
     "trat-form": "Điền các trường của biểu mẫu",
     "trat-chat": "Trả lời câu hỏi, gọi công cụ của client",
 }
@@ -119,6 +123,13 @@ PIPELINES = {
                     "bản đi; “nội bộ” đứng sau tên loại là văn bản nội bộ; không rõ thì null.",
                     "Phần còn lại bỏ từ đệm (“tìm”, “các”, “về”...) thành từ khoá; có “nhắc đến”, “có nội dung”, “có chữ” "
                     "thì tìm trong toàn văn. Tên cơ quan, người ký, từ khoá cắt từ câu gốc, giữ cách người hỏi viết."],
+    "trat-route": ["Hệ thống gửi văn bản đến cùng các đơn vị hay cán bộ người dùng đang chọn ở bước phân phối, giao "
+                   "việc; mỗi ứng viên kèm chức năng nhiệm vụ do quản trị cơ quan khai.",
+                   "Cross-encoder của trat-related đọc văn bản (loại, cơ quan gửi, trích yếu) cùng tên và chức năng nhiệm "
+                   "vụ của từng ứng viên trong một lượt rồi cho điểm; dùng chung model với trat-related nên không tốn "
+                   "thêm RAM.",
+                   "Trả ba ứng viên điểm cao nhất: mục đầu là chủ trì, hai mục sau là phối hợp. Hơn 40 ứng viên thì "
+                   "giữ 40 ứng viên có nhiều chữ chung với văn bản nhất trước khi chấm, để kịp 20 giây hệ thống chờ."],
     "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
                   "nhắn user và điền các trường client mô tả.",
                   "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
@@ -695,6 +706,25 @@ def related(data: dict, images: list[Image.Image]) -> dict:
     return {"items": choose(doc, candidates, scores, threshold)}
 
 
+# ---- trat-route
+
+def route(data: dict, images: list[Image.Image]) -> dict:
+    """Gợi ý nơi chủ trì, phối hợp cho văn bản đến (issue #64), chấm bằng model của trat-related. Model chưa có hay
+    không có ứng viên thì trả danh sách rỗng."""
+    doc = data.get("doc") or {}
+    candidates = [c for c in data.get("candidates") or [] if c.get("id") is not None and (c.get("name") or "").strip()]
+    folder = related_dir()
+    query = route_doc_text(doc)
+    if not candidates or not query or not related_model.available(folder):
+        return {"items": []}
+    pool = len(candidates)
+    if pool > ROUTE_MAX_SCORED:
+        words = set(fold_words(query))
+        candidates = sorted(candidates, key=lambda c: -len(words & set(fold_words(candidate_text(c)))))[:ROUTE_MAX_SCORED]
+    scores = related_model.scores(folder, query, [candidate_text(c) for c in candidates])
+    return {"items": choose_route(candidates, scores, data.get("history"), pool)}
+
+
 # ---- trat-search
 
 def search(data: dict, images: list[Image.Image]) -> dict:
@@ -711,7 +741,8 @@ def search(data: dict, images: list[Image.Image]) -> dict:
 
 
 HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify,
-            "trat-related": related, "trat-search": search}
+            "trat-related": related, "trat-search": search,
+            "trat-route": route}
 
 
 def warmup() -> None:

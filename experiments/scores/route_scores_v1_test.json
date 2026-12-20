@@ -1,0 +1,76 @@
+{
+ "split": "test",
+ "cases": 61,
+ "top1": 0.541,
+ "top3": 0.8033,
+ "gold_in_top3": 0.7831,
+ "counts": {
+  "top1": 33,
+  "top3": 49,
+  "found": 65,
+  "gold": 83
+ },
+ "s_per_case": 2.21,
+ "model": "C:\\tmp\\wt-route\\model\\related\\related-bge-m3",
+ "env": {
+  "code": {
+   "commit": "09e3328",
+   "dirty": true
+  },
+  "models": {
+   "trat-ocr": {
+    "version": "v8",
+    "parts": {
+     "recognizer": {
+      "path": "releases/trat-ocr/v8/recognizer.pth",
+      "md5": "cab7a7fa"
+     }
+    }
+   },
+   "trat-extract": {
+    "version": "v5",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v5/type",
+      "md5": "e658f078"
+     },
+     "fields": {
+      "path": "releases/trat-extract/v5/fields",
+      "md5": "212cfe0d"
+     }
+    }
+   },
+   "trat-classify": {
+    "version": "v6",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v4/type",
+      "md5": "e658f078"
+     },
+     "abstract": {
+      "path": "releases/trat-classify/v5/abstract",
+      "md5": "1fbd6373"
+     },
+     "field": {
+      "path": "releases/trat-classify/v6/field",
+      "md5": "94b030fd"
+     }
+    }
+   },
+   "trat-sign-layout": {
+    "version": "v6",
+    "parts": {
+     "initial": {
+      "path": "releases/trat-sign-layout/v2/initial.pkl",
+      "md5": "1914b0f3"
+     },
+     "zones": {
+      "path": "releases/trat-sign-layout/v6/zones.pt",
+      "md5": "6311f00b"
+     }
+    }
+   },
+   "trat-related": null
+  }
+ }
+}

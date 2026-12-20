@@ -39,6 +39,8 @@ python:
     - python -m scripts.test_related
     # test luật hiểu câu hỏi tra cứu của trat-search (issue #63), không cần model
     - python -m scripts.test_search
+    # test phần chọn ứng viên của trat-route (issue #64), điểm giả lập nên không cần model
+    - python -m scripts.test_route
 
 web:
   stage: check

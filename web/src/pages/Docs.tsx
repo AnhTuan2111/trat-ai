@@ -134,6 +134,26 @@ const DOCS: Record<ModelId, ModelDoc> = {
   ]
 }`,
   },
+  'trat-route': {
+    lead: 'Gợi ý đơn vị hay cán bộ chủ trì, phối hợp xử lý một văn bản đến, chọn trong các ứng viên người dùng đang chọn ở bước phân phối hay giao việc.',
+    send: <>Gửi văn bản đến ở <Mark>doc</Mark> (trích yếu, cơ quan gửi, loại) và các ứng viên ở <Mark>candidates</Mark>: mỗi ứng viên có <Mark>id</Mark>, <Mark>type</Mark> (UNIT hay USER), <Mark>name</Mark>, chức năng nhiệm vụ ở <Mark>duties</Mark>; cán bộ thêm <Mark>title</Mark>, <Mark>unit</Mark>. Số lần ứng viên từng chủ trì văn bản của cùng cơ quan gửi đặt ở <Mark>history</Mark>.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-route",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"doc\\": {\\"abstract\\": \\"Hướng dẫn hoàn thuế giá trị gia tăng\\", \\"issuingOrg\\": \\"Bộ Tài chính\\", \\"docType\\": \\"Thông tư\\"}, \\"candidates\\": [{\\"id\\": \\"u03\\", \\"type\\": \\"UNIT\\", \\"name\\": \\"Phòng Kế hoạch - Tài chính\\", \\"duties\\": \\"Quản lý tài chính, thuế...\\"}, ...], \\"history\\": []}</du_lieu>"
+  }]
+}`,
+    receive: <>Tối đa ba ứng viên ở <Mark>items</Mark>, điểm cao đứng trước: mục đầu là chủ trì, các mục sau là phối hợp. Chức năng nhiệm vụ khai càng rõ thì gợi ý càng đúng; ứng viên không có chức năng nhiệm vụ chỉ được chấm theo tên.</>,
+    fields: [['id', 'id của ứng viên, chép từ candidates'], ['role', 'PRIMARY (chủ trì) hay COORDINATE (phối hợp)'], ['reason', 'Vì sao gợi ý, tối đa 160 ký tự'], ['confidence', 'Phần điểm của ứng viên trên tổng điểm các ứng viên, 0-1']],
+    example: `{
+  "items": [
+    {"id": "u03", "role": "PRIMARY", "reason": "Chức năng nhiệm vụ khớp nội dung văn bản nhất trong 12 ứng viên", "confidence": 0.71},
+    {"id": "u04", "role": "COORDINATE", "reason": "Chức năng nhiệm vụ khớp nội dung văn bản, xếp thứ 2 trong 12 ứng viên", "confidence": 0.12}
+  ]
+}`,
+  },
   'trat-search': {
     lead: 'Đổi câu hỏi tra cứu tự nhiên, như “công văn đến của Bộ Tài chính tháng trước”, thành bộ lọc của màn Tra cứu. Trát dùng luật nên trả lời trong vài mili giây.',
     send: <>Gửi câu hỏi ở <Mark>q</Mark>, ngày hôm nay dạng yyyy-MM-dd ở <Mark>today</Mark> (để tính “tháng trước”, “quý 3”), và các tiêu chí lọc được ở <Mark>criteria</Mark>: mỗi tiêu chí có <Mark>key</Mark>, <Mark>type</Mark>, với loại CATALOG thì kèm danh mục ở <Mark>values</Mark>. Tiêu chí không gửi thì Trát không trả bộ lọc ấy.</>,
@@ -379,7 +399,7 @@ function Connect() {
   const config = `Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)
 Base URL       ${base}
 API key        key tạo ở trang API key
-Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-form, trat-chat`
+Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-route, trat-form, trat-chat`
   return (
     <>
       <h1>Kết nối</h1>
@@ -413,7 +433,7 @@ Authorization: Bearer <key>
   return (
     <>
       <h1>Gửi request</h1>
-      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với sáu model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
+      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với bảy model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-search, trat-route), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
       <CodeBlock>{shape}</CodeBlock>
       <Section title="Đọc kết quả">
         <p className="text-[15px] leading-6">Kết quả nằm trong <Mark>choices[0].message.content</Mark>. Với bốn model đọc văn bản, đó là chuỗi JSON theo khuôn của từng model (xem mục Model ở cột trái), và tin nhắn system, nếu có, bị bỏ qua. trat-form trả JSON theo khuôn bạn gửi, còn trat-chat trả câu trả lời hay lời gọi công cụ.</p>

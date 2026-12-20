@@ -10,7 +10,7 @@ export type FileItem = {
   created: number
 }
 
-export type ModelId = 'trat-ocr' | 'trat-extract' | 'trat-classify' | 'trat-sign-layout' | 'trat-related' | 'trat-search' | 'trat-form' | 'trat-chat'
+export type ModelId = 'trat-ocr' | 'trat-extract' | 'trat-classify' | 'trat-sign-layout' | 'trat-related' | 'trat-search' | 'trat-route' | 'trat-form' | 'trat-chat'
 
 // điểm của một phiên bản trên từng loại chữ đầu vào: trường -> [số đúng, tổng], theo scripts/bench_doc.py
 export type Bench = Record<string, Record<string, [number, number]>>
