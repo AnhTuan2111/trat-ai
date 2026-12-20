@@ -34,6 +34,7 @@ from transformers import AutoModelForSequenceClassification, AutoModelForTokenCl
 
 from trat import docmodel
 from trat.docmodel import FIELDS, LABELS, fold, to_date
+from trat.heading import strip_stamp
 
 BASE = "model/bamibert"
 MIN_DOCS = 8
@@ -60,7 +61,7 @@ def find_date(date: str, folded: str) -> tuple[int, int] | None:
     return match.span() if match else None
 
 
-def load(folder: Path, text_dir: Path | None = None):
+def load(folder: Path, text_dir: Path | None = None, strip: bool = False):
     meta = {}
     for line in (folder / "meta.jsonl").read_text(encoding="utf-8").splitlines():
         try:
@@ -72,6 +73,8 @@ def load(folder: Path, text_dir: Path | None = None):
     for path in sorted((text_dir or folder / "text").glob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         if doc["docid"] in meta and doc["first"].strip():
+            if strip:  # máy chủ bỏ chữ dấu "ĐẾN" khỏi phần đầu trước khi gọi model (issue #66), train cũng vậy
+                doc["first"] = strip_stamp(doc["first"])
             docs.append({**doc, "meta": meta[doc["docid"]]})
     return docs
 
@@ -189,6 +192,8 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--lr", type=float, default=3e-5)
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--base", default=BASE, help="model khởi đầu; mặc định BamiBERT gốc, đưa model cũ vào để train tiếp")
+    parser.add_argument("--strip-stamp", action="store_true", help="bỏ chữ dấu ĐẾN khỏi phần đầu như máy chủ")
     parser.add_argument("--text", type=Path, help="thư mục chữ do scripts.doc_text ghi, mặc định <thư mục>/text")
     args = parser.parse_args()
     random.seed(0)
@@ -199,7 +204,7 @@ def main() -> None:
         model, report = train_abstract(args, tokenizer, device)
         save(args, model, tokenizer, report)
         return
-    docs = load(args.folder, args.text)
+    docs = load(args.folder, args.text, args.strip_stamp)
     parts = split(args.folder, docs)
     part_of = {docid: name for name, ids in parts.items() for docid in ids}
     items = {"train": [], "val": [], "test": []}
@@ -251,7 +256,7 @@ def main() -> None:
             if part != "train" or (found["number"] and found["date"]):
                 items[part].append(item)
         report["aligned"] = {f: f"{n}/{len(docs)}" for f, n in aligned.items()}
-        model = AutoModelForTokenClassification.from_pretrained(BASE, num_labels=len(LABELS))
+        model = AutoModelForTokenClassification.from_pretrained(args.base, num_labels=len(LABELS))
 
         def field_score(model, val):
             preds = predict_logits(model, val, device)
