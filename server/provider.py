@@ -47,7 +47,7 @@ from PIL import Image
 from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
-from trat.heading import fix_abstract, org_names, signer_title
+from trat.heading import fix_abstract, org_names, signer_title, strip_stamp
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
@@ -448,7 +448,13 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     if not has_format(text, catalog(data, "docTypes")):
         return empty
     first, last = split_text(text)
+    raw_first, first = first, strip_stamp(first)  # dấu "ĐẾN" OCR đọc lẫn vào trích yếu thì model bỏ trống trích yếu
     found = {f: v for f, v in docs.fields(fields_dir(), first, last).items() if v[1] >= MIN_CONFIDENCE}
+    if "signer" not in found and raw_first != first:
+        # bỏ dấu làm đổi chữ model đọc, có khi tên người ký đang sát ngưỡng thì rơi xuống dưới; đọc lại trên chữ gốc
+        again = docs.fields(fields_dir(), raw_first, last).get("signer")
+        if again and again[1] >= MIN_CONFIDENCE:
+            found["signer"] = again
     out = dict(empty)
     if "number" in found:
         value, confidence = found["number"]

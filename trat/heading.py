@@ -206,3 +206,46 @@ def fix_abstract(text: str, value: str) -> str:
     if before and before[-1][:1].isupper() and before[-1].isalpha() and not _upper(before[-1]):
         return before[-1] + " " + value
     return value
+
+
+# Dấu "ĐẾN" cơ quan nhận đóng lên văn bản đến (Số, Ngày, Giờ, Chuyển, Lưu hồ sơ số) và dấu của Cổng Thông tin điện tử
+# Chính phủ nằm đè lên phần đầu trang, nên OCR đọc lẫn vào giữa các dòng trích yếu và dòng số, ngày.
+_STAMP = [
+    re.compile(r"C[ỔO]NG\s+TH[ÔÓO]NG\s+TIN\s+[ĐD]I[ỆE]N\s+T[ỬU]\s+CH[ÍI]NH\s+PH[ỦU]", re.I),
+    re.compile(r"(?<!\w)[ĐB][ẾE]N\b[\s:.,]*(?:(?:Số|Giờ|Ngày|Chuyển)\s*[:.]?\s*[\w./…,;-]*\s*)+"),
+    re.compile(r"(?<!\w)(?:Giờ|Chuyển|Lưu hồ sơ số)\s*:\s*[\w./…,;-]*"),
+    re.compile(r"(?<!\w)Ngày\s*:\s*\d{1,2}\s*/[\d./…]*"),
+    re.compile(r"(?<!\w)T?TĐT(?:\s*\(\d\))?[.…]*(?!\w)"),
+]
+
+
+_TYPE_TAIL = re.compile(r"\s(QUYẾT ĐỊNH|NGHỊ ĐỊNH|NGHỊ QUYẾT|THÔNG TƯ|CHỈ THỊ|CÔNG ĐIỆN|THÔNG BÁO|KẾ HOẠCH|BÁO CÁO|"
+                        r"TỜ TRÌNH|QUY ĐỊNH|QUY CHẾ|HƯỚNG DẪN|LUẬT|PHÁP LỆNH)\s*$")
+
+
+def strip_stamp(text: str) -> str:
+    """Bỏ chữ của dấu "ĐẾN" và dấu Cổng Thông tin điện tử Chính phủ khỏi phần đầu văn bản đã OCR.
+
+    Chỉ bỏ "Số:" khi nó đi sau chữ "ĐẾN", để dòng số ký hiệu ("Số: 421/QĐ-TTg") còn nguyên. Mẩu cột ngăn bởi " | " mà
+    bỏ dấu xong không còn gì thì bỏ luôn, dòng trống thì bỏ."""
+    out = []
+    for line in text.split("\n"):
+        parts = []
+        for part in line.split(" | "):
+            for pat in _STAMP:
+                part = pat.sub(" ", part)
+            part = " ".join(part.split())
+            if part and re.search(r"\w\w", part):
+                parts.append(part)
+        if parts:
+            joined = " | ".join(parts)
+            # OCR ghép tên loại văn bản in hoa ở cột phải vào cuối dòng trích yếu ("Quy định chi tiết ... NGHỊ ĐỊNH"):
+            # tách tên loại lên dòng riêng đứng trước, như bố cục thật
+            m = _TYPE_TAIL.search(joined)
+            if m and m.start() > 0 and not _upper(joined[:m.start()]):
+                out.extend([m.group(1), joined[:m.start()].rstrip(" |")])
+            else:
+                out.append(joined)
+        elif not line.strip():
+            out.append(line)
+    return "\n".join(out)

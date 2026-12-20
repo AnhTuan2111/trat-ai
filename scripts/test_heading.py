@@ -2,7 +2,7 @@
 Các chuỗi đầu vào lấy từ kết quả trat-extract trên golden dataset (khối ký của bản scan).
 Chạy: python -m scripts.test_heading
 """
-from trat.heading import clean_title, fix_abstract, signer_title
+from trat.heading import clean_title, fix_abstract, signer_title, strip_stamp
 
 
 def test_clean_title() -> None:
@@ -36,6 +36,14 @@ def test_fix_abstract() -> None:
     assert got == "Quy định việc lập dự toán, quản lý, sử dụng kinh phí công tác cải cách hành chính", got
     assert fix_abstract("V/v thực hiện chính sách\nKính gửi: Bộ A", "V/v thực hiện chính sách") == "V/v thực hiện chính sách"
     assert fix_abstract("không có", "về việc gì đó khác hẳn") == "về việc gì đó khác hẳn"
+
+def test_strip_stamp() -> None:
+    text = ("Số: 421/QĐ-TTg | Hà Nội, ngày 08 tháng 3 năm 2013\nCỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ | QUYẾT ĐỊNH\n"
+            "ĐẾN Số: 1947; Ngày: 11/3... Tặng Cờ thi đua của Chính phủ\nTTĐT\n"
+            "ĐẾN Số: 88515 Ngày: 14/5 Quy định chi tiết một số điều NGHỊ ĐỊNH")
+    assert strip_stamp(text) == ("Số: 421/QĐ-TTg | Hà Nội, ngày 08 tháng 3 năm 2013\nQUYẾT ĐỊNH\n"
+                                 "Tặng Cờ thi đua của Chính phủ\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều"), strip_stamp(text)
+
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
