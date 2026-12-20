@@ -21,6 +21,7 @@ const BASES: Base[] = [
   { name: 'VietOCR vgg_seq2seq', by: 'pbcquoc/vietocr', license: 'Apache-2.0', url: 'https://github.com/pbcquoc/vietocr', models: ['trat-ocr'], note: 'Đọc chữ tiếng Việt từng dòng; Trát train thêm trên dòng chữ văn bản hành chính và chữ viết tay.' },
   { name: 'BamiBERT', by: 'Qualcomm AI Research', license: 'BSD 3-Clause Clear và Qualcomm RAIL', url: 'https://huggingface.co/Qualcomm-AI-Research/BamiBERT', models: ['trat-extract', 'trat-classify'], note: 'Model ngôn ngữ tiếng Việt cỡ base; Trát train hai bản, một bản trích thông tin, một bản phân loại.' },
   { name: 'multilingual-e5-small', by: 'intfloat', license: 'MIT', url: 'https://huggingface.co/intfloat/multilingual-e5-small', models: ['trat-classify'], note: 'So nghĩa trích yếu với tên lĩnh vực; Trát train thêm trên cặp trích yếu, lĩnh vực.' },
+  { name: 'bge-reranker-v2-m3', by: 'BAAI', license: 'Apache-2.0', url: 'https://huggingface.co/BAAI/bge-reranker-v2-m3', models: ['trat-related'], note: 'Cross-encoder đọc hai văn bản cùng lúc rồi chấm mức liên quan; Trát train thêm trên cặp văn bản gắn nhãn tay và cắt bảng từ vựng còn chữ Latin.' },
   { name: 'ConvNeXt-Tiny (ImageNet)', by: 'torchvision', license: 'BSD-3-Clause', url: 'https://download.pytorch.org/models/convnext_tiny-983f1562.pth', models: ['trat-sign-layout'], note: 'Phần nhìn ảnh của model tìm vùng ký; Trát gắn thêm đầu DETR rồi train trên trang văn bản đã ký.' },
   { name: 'Gemma 4 E2B (GGUF Q4_K_M)', by: 'Google DeepMind', license: 'Apache-2.0', url: 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF', models: ['trat-form', 'trat-chat'], note: 'Language model đọc hiểu tiếng Việt, dùng nguyên bản, chạy bằng llama.cpp trên CPU.' },
 ]
@@ -107,6 +108,30 @@ const DOCS: Record<ModelId, ModelDoc> = {
   "urgency": {"value": "Thường", "confidence": 0.6, "reason": "Không thấy dấu mức khẩn, mức mật"},
   "secrecy": {"value": "Thường", "confidence": 0.6, "reason": "Không thấy dấu mức khẩn, mức mật"},
   "abstractText": null
+}`,
+  },
+  'trat-related': {
+    lead: 'Chọn trong danh sách ứng viên bạn gửi những văn bản cùng vụ việc, cùng chủ đề cụ thể với văn bản đang xem. Văn bản được nhắc số ký hiệu thì hệ thống của bạn tự tìm; ứng viên là các văn bản có trích yếu giống nhất mà chưa chắc cùng việc.',
+    send: <>Gửi văn bản đang xem ở <Mark>doc</Mark> (<Mark>abstract</Mark> trích yếu, <Mark>issuingOrg</Mark> cơ quan, <Mark>text</Mark> đoạn đầu nội dung) và các ứng viên ở <Mark>candidates</Mark>, mỗi ứng viên có <Mark>id</Mark>, <Mark>symbolNumber</Mark>, <Mark>abstract</Mark>, <Mark>org</Mark>. Ứng viên không có trích yếu thì Trát bỏ qua.</>,
+    request: `POST /v1/chat/completions
+{
+  "model": "trat-related",
+  "messages": [{
+    "role": "user",
+    "content": "<du_lieu>{\\"doc\\": {\\"abstract\\": \\"V/v đẩy nhanh tiến độ xử lý nhà, đất dôi dư ...\\", \\"issuingOrg\\": \\"Thủ tướng Chính phủ\\", \\"text\\": \\"...\\"}, \\"candidates\\": [{\\"id\\": \\"...\\", \\"symbolNumber\\": \\"39/CĐ-TTg\\", \\"abstract\\": \\"...\\", \\"org\\": \\"Thủ tướng Chính phủ\\"}]}</du_lieu>"
+  }]
+}`,
+    receive: <>Danh sách <Mark>items</Mark>, tối đa 5 mục, mức liên quan cao đứng trước. Không ứng viên nào đủ chắc thì danh sách rỗng.</>,
+    fields: [['id', 'id của ứng viên, như bạn gửi'], ['linkType', 'REPLY, REPLACE, AMEND, BASIS khi văn bản đang xem nhắc số ký hiệu của ứng viên sau chữ trả lời, thay thế, sửa đổi, căn cứ; còn lại RELATED'], ['reason', 'Lý do ngắn, tối đa 160 ký tự'], ['confidence', 'Mức liên quan 0-1 do model chấm']],
+    example: `{
+  "items": [
+    {
+      "id": "7302b085-8da8-5f1c-9f90-f298c7644e3e",
+      "linkType": "RELATED",
+      "reason": "Cùng vụ việc, chủ đề theo trích yếu (độ liên quan 1,00)",
+      "confidence": 1.0
+    }
+  ]
 }`,
   },
   'trat-form': {
@@ -329,7 +354,7 @@ function Connect() {
   const config = `Nhà cung cấp   Tùy chỉnh (chuẩn API của OpenAI)
 Base URL       ${base}
 API key        key tạo ở trang API key
-Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-form, trat-chat`
+Model          trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related, trat-form, trat-chat`
   return (
     <>
       <h1>Kết nối</h1>
@@ -363,7 +388,7 @@ Authorization: Bearer <key>
   return (
     <>
       <h1>Gửi request</h1>
-      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với bốn model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
+      <p className="text-base leading-[26px]">Mọi request gửi tới <Mark>/v1/chat/completions</Mark>. Với năm model đọc văn bản (trat-ocr, trat-extract, trat-classify, trat-sign-layout, trat-related), request là một tin nhắn user: dữ liệu của tác vụ là một JSON đặt giữa thẻ <Mark>{'<du_lieu>'}</Mark> và <Mark>{'</du_lieu>'}</Mark>, ảnh trang (nếu model cần) gửi kèm dạng <Mark>image_url</Mark>. trat-form và trat-chat thì nhận cuộc trò chuyện như gọi một model thường, xem mục của từng model.</p>
       <CodeBlock>{shape}</CodeBlock>
       <Section title="Đọc kết quả">
         <p className="text-[15px] leading-6">Kết quả nằm trong <Mark>choices[0].message.content</Mark>. Với bốn model đọc văn bản, đó là chuỗi JSON theo khuôn của từng model (xem mục Model ở cột trái), và tin nhắn system, nếu có, bị bỏ qua. trat-form trả JSON theo khuôn bạn gửi, còn trat-chat trả câu trả lời hay lời gọi công cụ.</p>

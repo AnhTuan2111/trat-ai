@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Gợi ý đúng",
+  "value": 0.8378,
+  "detail": "62/74 gợi ý là văn bản liên quan, 60 văn bản test"
+ },
+ {
+  "name": "Bắt được văn bản liên quan",
+  "value": 0.6596,
+  "detail": "62/94 cặp liên quan; mỗi văn bản gợi ý tối đa 5"
+ },
+ {
+  "name": "Xếp hạng (AP)",
+  "value": 0.9427,
+  "detail": "670 cặp gắn tay, không cần ngưỡng"
+ }
+]

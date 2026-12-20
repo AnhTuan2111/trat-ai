@@ -35,6 +35,8 @@ python:
     # test của phần ghi số, ngày (issue #52) chỉ cần Pillow, không cần model
     - pip install --quiet --retries 5 --timeout 60 pillow==10.2.0
     - python -m scripts.test_fill
+    # test phần chọn ứng viên của trat-related (issue #62), điểm giả lập nên không cần model
+    - python -m scripts.test_related
 
 web:
   stage: check

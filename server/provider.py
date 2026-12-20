@@ -13,6 +13,8 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
     trat-extract      BamiBERT lấy số ký hiệu, ngày, trích yếu, người ký và phân loại loại văn bản (trat/docmodel.py)
     trat-classify     BamiBERT phân loại loại văn bản trên trích yếu và dự thảo; e5-small gợi ý lĩnh vực trong danh sách
                       của cơ quan (trat/fieldmodel.py)
+    trat-related      cross-encoder bge-reranker-v2-m3 đã fine-tune chọn trong các ứng viên hệ thống gửi những văn bản cùng
+                      vụ việc, cùng chủ đề cụ thể với văn bản đang xem (trat/relatedmodel.py)
     trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
                       (server/llm.py)
     trat-chat         Gemma 4 E2B qua llama.cpp trả lời câu hỏi hay trả tool_calls theo tools client gửi (server/llm.py)
@@ -38,6 +40,7 @@ from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, s
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
+from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
@@ -50,6 +53,7 @@ MODELS = {
     "trat-extract": "Trích thông tin văn bản đến",
     "trat-classify": "Gợi ý phân loại văn bản đi",
     "trat-sign-layout": "Gợi ý vị trí ký, đóng dấu",
+    "trat-related": "Gợi ý văn bản liên quan",
     "trat-form": "Điền các trường của biểu mẫu",
     "trat-chat": "Trả lời câu hỏi, gọi công cụ của client",
 }
@@ -93,6 +97,15 @@ PIPELINES = {
                          "chữ đang có (bản scan thì OCR quanh ô), dựng chữ sẽ ghi với số 0 theo Nghị định 30 và gợi ý chỗ "
                          "lệch thể thức. Văn bản không có dòng số hay dòng ngày thì đặt cả dòng ở chỗ Nghị định 30 quy "
                          "định để người dùng kéo tới chỗ cần ghi."],
+    "trat-related": ["Hệ thống tự tìm văn bản được nhắc số ký hiệu; phần còn lại nó gửi tới 12 ứng viên có trích yếu "
+                     "giống văn bản đang xem nhất, và Trát chọn trong số đó.",
+                     "Cross-encoder bge-reranker-v2-m3 bản đã train đọc trích yếu và cơ quan của văn bản đang xem cùng "
+                     "với từng ứng viên trong một lượt, rồi cho điểm 0-1 mức cùng vụ việc, cùng chủ đề cụ thể. Đọc chung "
+                     "một lượt nên model tách được hai văn bản chỉ giống chữ với hai văn bản cùng một việc.",
+                     "Chọn tối đa 5 ứng viên có điểm từ ngưỡng trở lên, điểm cao đứng trước; ngưỡng chọn trên tập val "
+                     "gắn tay, ghi trong report.json của model.",
+                     "Loại quan hệ: văn bản đang xem nhắc số ký hiệu của ứng viên sau chữ “trả lời”, “thay thế”, "
+                     "“sửa đổi”, “bổ sung” hay “căn cứ” thì lấy loại tương ứng; còn lại là RELATED."],
     "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
                   "nhắn user và điền các trường client mô tả.",
                   "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
@@ -116,6 +129,7 @@ docs = DocModels()
 zone_models = ZoneModels()
 ZONES_PATH = Path(__file__).resolve().parent.parent / "model" / "signzone"
 field_model = FieldModel()
+related_model = RelatedModel()
 # đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
 MIN_CONFIDENCE = 0.5
 engine = None  # server/main.py gán Engine vào đây, để trang Chạy thử và /v1 dùng chung model đã nạp
@@ -648,7 +662,28 @@ def fill_info(data: dict, pages: list[dict], images: list[Image.Image], zones: l
     return found
 
 
-HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify}
+# ---- trat-related
+
+def related_dir() -> Path:
+    return releases.path("trat-related", "model") or RELATED_DIR
+
+
+def related(data: dict, images: list[Image.Image]) -> dict:
+    """Chọn trong data["candidates"] những văn bản liên quan tới data["doc"] (issue #62). Model chưa có, văn bản đang xem
+    không có trích yếu hay không có ứng viên thì trả danh sách rỗng, vì gợi ý sai tốn công người sửa hơn là để trống."""
+    doc = data.get("doc") or {}
+    candidates = [c for c in data.get("candidates") or [] if c.get("id") is not None and (c.get("abstract") or "").strip()]
+    folder = related_dir()
+    if not candidates or not (doc.get("abstract") or "").strip() or not related_model.available(folder):
+        return {"items": []}
+    scores = related_model.scores(folder, doc_text(doc.get("abstract"), doc.get("issuingOrg")),
+                                  [doc_text(c.get("abstract"), c.get("org")) for c in candidates])
+    threshold = related_model.settings(folder).get("min_score", 0.5)
+    return {"items": choose(doc, candidates, scores, threshold)}
+
+
+HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": extract, "trat-classify": classify,
+            "trat-related": related}
 
 
 def warmup() -> None:
@@ -659,6 +694,8 @@ def warmup() -> None:
             docs.fields(fields_dir(), "Số: 1/QĐ-UBND")
         if field_model.available(field_dir()):
             field_model.scores(field_dir(), ["Báo cáo"], ["Tín dụng"])
+        if related_model.available(related_dir()):
+            related_model.scores(related_dir(), "Báo cáo tín dụng (Ngân hàng)", ["Kế hoạch tín dụng (Ngân hàng)"])
         zone_models.net(zones_path())
         zone_models.scorer(initial_path())
         engine.detector()

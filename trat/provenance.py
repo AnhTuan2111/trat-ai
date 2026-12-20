@@ -17,7 +17,7 @@ from pathlib import Path
 from server import releases
 from server.releases import MODEL
 
-MODELS = ("trat-ocr", "trat-extract", "trat-classify", "trat-sign-layout")
+MODELS = ("trat-ocr", "trat-extract", "trat-classify", "trat-sign-layout", "trat-related")
 
 
 def digest(path: Path) -> str:

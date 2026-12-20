@@ -22,7 +22,7 @@ ghép từng tác vụ với mã và khuôn JSON của hệ thống được gi�
 | Phân loại | loại văn bản, lĩnh vực, độ khẩn, độ mật, trích yếu | text classifier | chạy được, `trat-classify` v6: loại văn bản bằng BamiBERT, lĩnh vực bằng e5-small, độ khẩn, độ mật theo luật; chưa gợi ý trích yếu; golden dataset loại văn bản 85/110 khi chỉ có trích yếu (`experiments/scores/classify_scores_v6.json`) |
 | Thời hạn lưu trữ | một mục trong bảng thời hạn lưu trữ | text classifier hoặc so embedding | chưa làm |
 | Gợi ý nơi xử lý | đơn vị xử lý, chọn trong danh sách ứng viên cho sẵn | so độ giống embedding, xếp hạng | chưa làm |
-| Văn bản liên quan | văn bản liên quan và kiểu liên quan, chọn trong danh sách ứng viên | so độ giống embedding, xếp hạng | chưa có trong provider; mới đo thử e5-small (`experiments/scores/related_*.json`) |
+| Văn bản liên quan | văn bản liên quan và kiểu liên quan, chọn trong danh sách ứng viên | so độ giống embedding, xếp hạng | ngày 20/12/2026 có `trat-related` trong provider nhưng chưa phát hành: cross-encoder bge-reranker-v2-m3 train trên 160 văn bản gắn tay; bộ test 60 văn bản, 670 cặp gắn tay: AP 0,943, gợi ý đúng 62/74, bắt được 62/94 cặp liên quan (`experiments/scores/related_scores_v1.json`, issue #62) |
 | Hiểu câu hỏi tra cứu | bộ lọc và từ khoá rút ra từ câu hỏi tự nhiên | luật, language model nhỏ | chưa làm |
 | Tóm tắt | tóm tắt 2-3 câu, ý chính, việc cần làm kèm thời hạn | language model nhỏ chạy CPU | chưa làm |
 | Gợi ý soạn thảo | dàn ý và phần thân của văn bản đi | language model nhỏ chạy CPU | chưa làm |
