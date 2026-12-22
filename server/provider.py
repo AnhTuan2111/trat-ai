@@ -15,8 +15,8 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
                       của cơ quan (trat/fieldmodel.py)
     trat-related      cross-encoder bge-reranker-v2-m3 đã fine-tune chọn trong các ứng viên hệ thống gửi những văn bản cùng
                       vụ việc, cùng chủ đề cụ thể với văn bản đang xem (trat/relatedmodel.py)
-    trat-route        cross-encoder của trat-related xếp các đơn vị, cán bộ hệ thống gửi theo mức khớp chức năng nhiệm vụ
-                      với văn bản đến, gợi ý nơi chủ trì và phối hợp (trat/route.py)
+    trat-route        bi-encoder e5-base đã fine-tune xếp các đơn vị, cán bộ hệ thống gửi theo mức khớp chức năng nhiệm vụ
+                      với văn bản đến, gợi ý nơi chủ trì và phối hợp (trat/route.py, trat/routemodel.py)
     trat-search       luật đổi câu hỏi tra cứu tự nhiên thành bộ lọc theo danh sách tiêu chí hệ thống gửi (trat/search.py)
     trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
                       (server/llm.py)
@@ -45,6 +45,7 @@ from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.heading import org_names, signer_title
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
+from trat.routemodel import ROUTE_DIR, RouteModel
 from trat.route import ROUTE_MAX_SCORED, candidate_text, choose as choose_route, doc_text as route_doc_text
 from trat.search import parse as parse_search, words as fold_words
 from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
@@ -125,9 +126,9 @@ PIPELINES = {
                     "thì tìm trong toàn văn. Tên cơ quan, người ký, từ khoá cắt từ câu gốc, giữ cách người hỏi viết."],
     "trat-route": ["Hệ thống gửi văn bản đến cùng các đơn vị hay cán bộ người dùng đang chọn ở bước phân phối, giao "
                    "việc; mỗi ứng viên kèm chức năng nhiệm vụ do quản trị cơ quan khai.",
-                   "Cross-encoder của trat-related đọc văn bản (loại, cơ quan gửi, trích yếu) cùng tên và chức năng nhiệm "
-                   "vụ của từng ứng viên trong một lượt rồi cho điểm; dùng chung model với trat-related nên không tốn "
-                   "thêm RAM.",
+                   "Bi-encoder e5-base đã fine-tune biến văn bản (loại, cơ quan gửi, trích yếu) và tên, chức năng nhiệm "
+                   "vụ của từng ứng viên thành vector rồi so; vector của ứng viên giữ lại cho lần sau, nên mỗi văn bản "
+                   "chỉ tốn khoảng 0,06 giây trên CPU.",
                    "Trả ba ứng viên điểm cao nhất: mục đầu là chủ trì, hai mục sau là phối hợp. Hơn 40 ứng viên thì "
                    "giữ 40 ứng viên có nhiều chữ chung với văn bản nhất trước khi chấm, để kịp 20 giây hệ thống chờ."],
     "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
@@ -154,6 +155,7 @@ zone_models = ZoneModels()
 ZONES_PATH = Path(__file__).resolve().parent.parent / "model" / "signzone"
 field_model = FieldModel()
 related_model = RelatedModel()
+route_model = RouteModel()
 # đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
 MIN_CONFIDENCE = 0.5
 engine = None  # server/main.py gán Engine vào đây, để trang Chạy thử và /v1 dùng chung model đã nạp
@@ -708,20 +710,24 @@ def related(data: dict, images: list[Image.Image]) -> dict:
 
 # ---- trat-route
 
+def route_dir() -> Path:
+    return releases.path("trat-route", "model") or ROUTE_DIR
+
+
 def route(data: dict, images: list[Image.Image]) -> dict:
-    """Gợi ý nơi chủ trì, phối hợp cho văn bản đến (issue #64), chấm bằng model của trat-related. Model chưa có hay
-    không có ứng viên thì trả danh sách rỗng."""
+    """Gợi ý nơi chủ trì, phối hợp cho văn bản đến (issue #64), chấm bằng bi-encoder (trat/routemodel.py). Model chưa
+    có hay không có ứng viên thì trả danh sách rỗng."""
     doc = data.get("doc") or {}
     candidates = [c for c in data.get("candidates") or [] if c.get("id") is not None and (c.get("name") or "").strip()]
-    folder = related_dir()
+    folder = route_dir()
     query = route_doc_text(doc)
-    if not candidates or not query or not related_model.available(folder):
+    if not candidates or not query or not route_model.available(folder):
         return {"items": []}
     pool = len(candidates)
     if pool > ROUTE_MAX_SCORED:
         words = set(fold_words(query))
         candidates = sorted(candidates, key=lambda c: -len(words & set(fold_words(candidate_text(c)))))[:ROUTE_MAX_SCORED]
-    scores = related_model.scores(folder, query, [candidate_text(c) for c in candidates])
+    scores = route_model.scores(folder, query, [candidate_text(c) for c in candidates])
     return {"items": choose_route(candidates, scores, data.get("history"), pool)}
 
 

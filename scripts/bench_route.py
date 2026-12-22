@@ -10,7 +10,8 @@ test chỉ chấm.
     top3          phòng chủ trì nằm trong ba mục trả về
     gold_in_top3  số phòng (chủ trì và phối hợp) nằm trong ba mục trả về, trên tổng số phòng đã gắn
 
-    python -m scripts.bench_route --split test --out experiments/scores/route_scores_v1.json
+    python -m scripts.bench_route --split test --out experiments/scores/route_scores_v2.json
+    python -m scripts.bench_route --split test --cross     # cross-encoder của trat-related, bản trước, để so
 """
 import argparse
 import json
@@ -20,6 +21,7 @@ from pathlib import Path
 from trat.provenance import snapshot
 from trat.relatedmodel import RELATED_DIR, RelatedModel
 from trat.route import candidate_text, choose, doc_text
+from trat.routemodel import ROUTE_DIR, RouteModel
 
 DATA = Path("datasets/route")
 
@@ -27,14 +29,16 @@ DATA = Path("datasets/route")
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, default=DATA)
-    parser.add_argument("--model", type=Path, default=RELATED_DIR)
+    parser.add_argument("--model", type=Path)
+    parser.add_argument("--cross", action="store_true", help="chấm bằng cross-encoder của trat-related như bản v1")
     parser.add_argument("--split", default="test")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     units = json.loads((args.data / "units.json").read_text(encoding="utf-8"))
     cases = [json.loads(line) for line in (args.data / "cases.jsonl").open(encoding="utf-8")]
     cases = [c for c in cases if c["split"] == args.split]
-    model = RelatedModel()
+    model = RelatedModel() if args.cross else RouteModel()
+    args.model = args.model or (RELATED_DIR if args.cross else ROUTE_DIR)
     top1 = top3 = found = total = 0
     started = time.time()
     for case in cases:

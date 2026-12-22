@@ -1,19 +1,20 @@
 """Gợi ý nơi xử lý văn bản đến cho tác vụ trat-route (issue #64).
 
 Hệ thống quản lý văn bản gửi văn bản đến (trích yếu, cơ quan gửi, loại) cùng các ứng viên người dùng đang chọn ở bước
-phân phối hay giao việc: đơn vị kèm chức năng nhiệm vụ, hay cán bộ kèm chức danh, đơn vị, nhiệm vụ. Trát chấm từng cặp
-(văn bản, ứng viên) bằng cross-encoder của trat-related (trat/relatedmodel.py) rồi trả tối đa ba ứng viên khớp nhất:
-mục đầu là chủ trì, các mục sau là phối hợp. Dùng chung model với trat-related nên pod không tốn thêm RAM.
+phân phối hay giao việc: đơn vị kèm chức năng nhiệm vụ, hay cán bộ kèm chức danh, đơn vị, nhiệm vụ. Trát chấm mức khớp
+giữa văn bản và từng ứng viên bằng bi-encoder (trat/routemodel.py) rồi trả tối đa ba ứng viên khớp nhất: mục đầu là chủ
+trì, các mục sau là phối hợp.
 
 server/provider.py gọi các hàm ở đây; scripts/bench_route.py chấm trên bộ nhãn tự gắn ở datasets/route.
 """
 MAX_ITEMS = 3
-# hệ thống gửi tới 80 ứng viên và chờ 20 giây; chấm 12 ứng viên mất khoảng 2 giây trên CPU laptop
+# hệ thống gửi tới 80 ứng viên và chờ 20 giây; lần đầu gặp một danh sách, bi-encoder mã hoá mỗi ứng viên có chức năng
+# nhiệm vụ dài mất khoảng 0,3 giây trên CPU laptop, nên giữ 40 ứng viên để lần đầu vẫn kịp
 ROUTE_MAX_SCORED = 40
 
 
 def doc_text(doc: dict) -> str:
-    """Văn bản đến thành một câu cho cross-encoder: "<loại> của <cơ quan gửi>: <trích yếu>"; thiếu phần nào thì bỏ."""
+    """Văn bản đến thành một câu cho model: "<loại> của <cơ quan gửi>: <trích yếu>"; thiếu phần nào thì bỏ."""
     head = " của ".join(x for x in ((doc.get("docType") or "").strip(), (doc.get("issuingOrg") or "").strip()) if x)
     abstract = (doc.get("abstract") or "").strip()
     return f"{head}: {abstract}" if head and abstract else head or abstract

@@ -64,7 +64,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
 | `search.py` | luật của `trat-search`: đổi câu hỏi tra cứu thành loại sổ văn bản, bộ lọc, từ khoá; so khớp trên chữ đã bỏ dấu cùng độ dài với câu gốc |
-| `route.py` | phần chọn của `trat-route`: ghép câu văn bản đến và câu ứng viên cho cross-encoder của trat-related, lấy ba ứng viên điểm cao nhất, mục đầu chủ trì |
+| `route.py` | phần chọn của `trat-route`: ghép câu văn bản đến và câu ứng viên, lấy ba ứng viên điểm cao nhất, mục đầu chủ trì |
+| `routemodel.py` | bi-encoder e5-base của `trat-route`: mã hoá văn bản đến và từng ứng viên thành vector, điểm là softmax của cosine; giữ vector ứng viên trong bộ nhớ đệm theo chữ mô tả |
 | `relatedmodel.py` | cross-encoder của `trat-related` chấm từng cặp (văn bản đang xem, ứng viên); `choose` lấy tối đa 5 ứng viên từ ngưỡng trở lên và loại quan hệ theo chữ đứng trước số ký hiệu |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
 | `signzone.py` | nhãn vùng ký của trat-sign-layout (sign, seal, number, date, initial, ref, seam, mark, day, month, year, place, symbol); seam là dấu giáp lai, mark là dấu mức độ khẩn, mật; năm loại cuối là từng chỗ trống trên dòng số, dòng ngày (issue #54), chỉ trang khoanh tay mang `"slots": true` mới tính loss cho chúng; sáu loại đầu có trong model trước v5 |
@@ -115,6 +116,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
+| `train_route` | fine-tune multilingual-e5-base thành bi-encoder trên 908 công văn gắn bộ chủ trì ở `datasets/route/gov`, chọn epoch theo dev cấp bộ cộng dev bộ 12 phòng ngân hàng |
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
 | `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
 | `bench_route` | chấm trat-route trên bộ nhãn tự gắn ở `datasets/route`: phòng chủ trì đứng đầu, nằm trong ba mục, số phòng đã gắn nằm trong ba mục |
@@ -221,10 +223,14 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   nằm ở `model/related/related-bge-m3`, phát hành ở phần `model` của `trat-related`. Bảng từ vựng đã cắt còn token chữ
   Latin và token gặp trong văn bản tiếng Việt, tokenizer gốc giữ nguyên và id đổi qua `remap.npy`; weights lưu fp16,
   nạp lên chạy fp32 chiếm khoảng 1,7 GB RAM.
-- `trat-route` gợi ý nơi xử lý văn bản đến (issue #64) bằng chính model của `trat-related`, không nạp thêm model.
-  `trat/route.py` ghép "<loại> của <cơ quan gửi>: <trích yếu>" với "<tên>: <chức năng nhiệm vụ>" của từng ứng viên
-  hệ thống gửi, trả ba ứng viên điểm cao nhất, mục đầu là chủ trì; hơn 40 ứng viên thì giữ 40 ứng viên có nhiều chữ
-  chung với văn bản nhất trước khi chấm.
+- `trat-route` gợi ý nơi xử lý văn bản đến (issue #64). `trat/route.py` ghép "<loại> của <cơ quan gửi>: <trích yếu>"
+  và "<tên>: <chức năng nhiệm vụ>" của từng ứng viên hệ thống gửi; `trat/routemodel.py` mã hoá hai phía thành vector
+  bằng bi-encoder multilingual-e5-base đã fine-tune (`scripts/train_route.py`), điểm là softmax của cosine chia nhiệt
+  độ 0,05, nên các ứng viên cộng lại bằng 1. Vector ứng viên giữ trong bộ nhớ đệm theo chữ mô tả, nên mỗi văn bản chỉ
+  mã hoá trích yếu, khoảng 0,06 giây trên CPU laptop; lần đầu gặp một danh sách thì mã hoá thêm các ứng viên, khoảng
+  0,3 giây mỗi ứng viên có chức năng nhiệm vụ dài. Trả ba ứng viên điểm cao nhất, mục đầu là chủ trì; hơn 40 ứng viên
+  thì giữ 40 ứng viên có nhiều chữ chung với văn bản nhất trước khi chấm. Model nằm ở `model/route/route-e5-base-v1`,
+  phát hành ở phần `model` của `trat-route`; weights lưu fp16 khoảng 560 MB, nạp lên chạy fp32.
 - `trat-search` đổi câu hỏi tra cứu thành bộ lọc bằng luật (`trat/search.py`, issue #63), không dùng model học máy, vì
   hệ thống chỉ chờ tác vụ này 15 giây. Ngày tương đối tính theo `today` hệ thống gửi; bộ lọc chỉ trả cho tiêu chí có
   trong `criteria`; đơn vị, loại văn bản, độ khẩn chọn trong `values` của tiêu chí ấy; tên cơ quan, người ký, từ khoá
@@ -245,8 +251,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   trên họ tên người ký, sau dòng "KT.", "TM.", "TL.".
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.
   `scripts/release.py` ghi tệp này; máy chủ đọc lại ở request sau và nạp model mới, không cần restart. Chưa có tệp
-  thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small`, `model/related/related-bge-m3` và model
-  VietOCR trong cài đặt
+  thì dùng `model/doc/type`, `model/doc/fields`, `model/field/field-e5-small`, `model/related/related-bge-m3`, `model/route/route-e5-base-v1` và
+  model VietOCR trong cài đặt
   `default_model`.
 - Mỗi phiên bản mang điểm cho bảng điểm của trang Model: `bench` theo dạng của `scripts/bench_doc.py` (trat-extract), hay
   `scores` là các dòng `{name, value, detail}`, value 0-1, cao là tốt (trat-ocr, trat-classify, trat-sign-layout,
