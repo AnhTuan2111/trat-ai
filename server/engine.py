@@ -213,6 +213,36 @@ class Engine:
                     crops[i] = flipped
                 if abs(p180 - 0.5) >= ORIENT_SURE:
                     del flips[i]
+        straight_sure = float(os.environ.get("TRAT_STRAIGHT_FLIP", "0"))
+        if straight_sure > 0:
+            # lab: dòng thẳng lộn ngược (báo gập, chồng tờ) chỉ lật khi model đoán chiều dòng rất chắc
+            idx = [i for i, t in enumerate(tilts) if not t]
+            timings["straight_flipped"] = 0
+            straight = self.line_orientation([crops[i] for i in idx])
+            for i, p180 in zip(idx, straight):
+                if p180 >= straight_sure:
+                    # dòng thẳng model nghi lộn ngược: đọc cả hai chiều, lấy bản VietOCR tự tin hơn (như dòng nghiêng phân vân)
+                    flips[i] = crops[i].rotate(180)
+                    timings["straight_flipped"] += 1
+        if os.environ.get("TRAT_VERTICAL", "0") == "1":
+            # lab: dòng chữ chạy dọc (gáy sách, cột báo, chữ dọc trên banner) ra khung thẳng mà cao hơn rộng; đọc thêm
+            # hai bản quay 90 và 270 độ, bản quay nào tự tin cao và hơn hẳn bản nguyên thì lấy
+            tall = [i for i, t in enumerate(tilts) if not t and crops[i].height > 1.5 * crops[i].width
+                    and crops[i].height > 60]
+            timings["vertical"] = 0
+            if tall:
+                turned = [(i, d, crops[i].rotate(d, expand=True)) for i in tall for d in (90, 270)]
+                vt, vs = recognizer.predict_batch([crops[i] for i in tall] + [c for _, _, c in turned], return_prob=True)
+                base = {i: (0.0 if _looping(t) else float(s)) for i, t, s in zip(tall, vt[:len(tall)], vs[:len(tall)])}
+                best = {}
+                for (i, d, c), t, s in zip(turned, vt[len(tall):], vs[len(tall):]):
+                    s = 0.0 if _looping(t) else float(s)
+                    if s >= 0.7 and s >= base[i] + 0.2 and s > best.get(i, (0.0, None))[0]:
+                        best[i] = (s, c)
+                for i, (_, c) in best.items():
+                    crops[i] = c
+                    flips.pop(i, None)
+                timings["vertical"] = len(best)
         # predict_batch chỉ gom các dòng cùng chiều rộng sau khi co về chiều cao chuẩn, nên chữ ra giống hệt đọc từng dòng
         # (đo 91/91 dòng); đệm trắng cho các dòng khác rộng vào chung lô thì model đọc thêm "- - -" ở phần đệm
         clock = time.perf_counter()

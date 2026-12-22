@@ -10,6 +10,8 @@ gốc, để nơi gọi trả khung dòng theo ảnh người dùng gửi.
 """
 from dataclasses import dataclass, field
 
+import os
+
 import cv2
 import numpy as np
 from PIL import Image
@@ -134,6 +136,23 @@ def _same_paper_outside(rgb: np.ndarray, gray: np.ndarray, quad_small: np.ndarra
     if outside.sum() < 50 or inside.sum() < 50:
         return False  # tứ giác sát mép ảnh, không còn nền ngoài để so
     return float(np.linalg.norm(np.median(lab[outside], 0) - np.median(lab[inside], 0))) < 8
+
+
+def _text_outside(rgb: np.ndarray, quad: np.ndarray, detect) -> float:
+    """Phần độ dài dòng chữ (theo khung dò dòng trên ảnh thu nhỏ) có tâm nằm ngoài tứ giác."""
+    scale = min(1.0, ESTIMATE_SIDE / max(rgb.shape[:2]))
+    small = cv2.resize(rgb, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) if scale < 1 else rgb
+    q = (np.asarray(quad) * scale).astype(np.float32)
+    inside = outside = 0.0
+    for p in detect(small):
+        p = np.asarray(p, np.float64)
+        length = float(np.linalg.norm(p[1] - p[0]))
+        c = p.mean(0)
+        if cv2.pointPolygonTest(q, (float(c[0]), float(c[1])), False) < 0:
+            outside += length
+        else:
+            inside += length
+    return outside / max(1.0, inside + outside)
 
 
 def warp_page(rgb: np.ndarray, quad: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -396,6 +415,13 @@ def estimate_perspective(rgb: np.ndarray, detect, turned: bool = False) -> Persp
             far = abs(vp_v[2]) < 1e-9 or np.linalg.norm(vp_v[:2] / vp_v[2] - center[:2]) > diag
             if agree_v < 3 or not far:
                 vp_v = None
+            limit = float(os.environ.get("TRAT_VFAR", "0"))
+            if vp_v is not None and limit > 0:
+                # lab: dòng chữ song song hẳn (điểm chụm ngang rất xa) mà đường dọc chụm gần: hay gặp ở poster, ảnh
+                # chụp màn hình phẳng, đường dọc lấy từ lề chữ căn giữa hay khung bo tròn
+                h_far = abs(vp_h[2]) < 1e-9 or np.linalg.norm(vp_h[:2] / vp_h[2] - center[:2]) > 100 * diag
+                if h_far and abs(vp_v[2]) > 1e-9 and np.linalg.norm(vp_v[:2] / vp_v[2] - center[:2]) < limit * diag:
+                    vp_v = None
     if vp_v is None:
         # không có đường dọc nào: coi các đường dọc vuông góc với hướng chữ, chỉ sửa được độ chụm theo phương ngang
         direction = np.array([vp_h[0] - vp_h[2] * small.shape[1] / 2, vp_h[1] - vp_h[2] * small.shape[0] / 2])
@@ -543,6 +569,11 @@ def prepare(image: Image.Image, find_sheet: bool = True, deskew: bool = True, or
     page = False
     if find_sheet:
         quad = find_page(rgb)
+        guard = float(os.environ.get("TRAT_PAGE_GUARD", "0"))
+        if quad is not None and detect is not None and guard > 0 and _text_outside(rgb, quad, detect) >= guard:
+            # lab: còn chữ ngoài tứ giác (poster, ảnh màn hình có khung, tứ giác giữa trang) thì không cắt theo nó
+            steps.append("page rejected")
+            quad = None
         if quad is not None:
             rgb, back = warp_page(rgb, quad)
             to_page = to_page @ back
