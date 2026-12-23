@@ -85,6 +85,10 @@ spec:
             # 6 thread là chỗ sinh token nhanh nhất đo được trên CPU: thêm thread nữa thì chậm lại vì nghẽn băng thông RAM
             - --threads
             - "6"
+            # riêng phần đọc lời nhắc thì bị chặn ở sức tính chứ không ở băng thông RAM, nên thêm thread là nhanh thêm: cùng một
+            # tờ khai 1.580 token, 6 thread mất 17 giây, 12 thread mất 10 giây (đo trên cụm ngày 23/12/2026)
+            - --threads-batch
+            - "12"
             # đọc template Jinja của model, cần cho tool calling của trat-chat
             - --jinja
           ports:
@@ -95,12 +99,12 @@ spec:
               value: Asia/Ho_Chi_Minh
           resources:
             requests:
-              cpu: "2"
+              cpu: "4"
               memory: 4Gi
             limits:
-              # trần CPU của namespace là 15 nhân, Deployment trat lấy 6; pod này để 5900m vì thêm nhân không nhanh
-              # hơn (xem đầu tệp)
-              cpu: "5900m"
+              # trần CPU của namespace là 24 nhân, chia đôi cho pod này và Deployment trat; 12 nhân chỉ dùng lúc đọc lời nhắc,
+              # lúc sinh token dùng 6 (xem --threads)
+              cpu: "12"
               memory: 5Gi   # tệp model 2,9 GiB nạp bằng mmap, cộng bộ nhớ context và phần dôi của llama.cpp
           # nạp model mất khoảng một phút, nên chờ tới 5 phút trước khi coi là hỏng
           startupProbe:

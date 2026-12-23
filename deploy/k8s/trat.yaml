@@ -64,21 +64,21 @@ spec:
             # paddle và torch mở số thread bằng số lõi của cả node, không nhìn limits.cpu bên dưới; nhiều thread giành
             # ít CPU thì một trang đọc rất lâu, nên đặt bằng limits.cpu
             - name: OMP_NUM_THREADS
-              value: "6"
+              value: "12"
             - name: MKL_NUM_THREADS
-              value: "6"
+              value: "12"
             - name: OPENBLAS_NUM_THREADS
-              value: "6"
+              value: "12"
             # máy chủ llama.cpp chạy model của trat-form, trat-chat (server/llm.py, deploy/k8s/trat-llm.yaml)
             - name: TRAT_LLM_URL
               value: http://trat-llm:8080
           resources:
             requests:            # phần node giữ chắc cho pod; lúc rảnh Trát gần như không dùng CPU
-              cpu: "1"
+              cpu: "3"
               memory: 2Gi
-            limits:              # khi đọc trang dùng tới 6 CPU; nạp đủ model của mười tác vụ chiếm khoảng 5 GB RAM
-              cpu: "6"
-              memory: 6Gi
+            limits:              # khi đọc trang dùng hết 12 CPU; nạp đủ model của mười tác vụ chiếm khoảng 5 GB RAM
+              cpu: "12"
+              memory: 8Gi
           volumeMounts:
             - { name: data, mountPath: /app/model, subPath: model }
             - { name: data, mountPath: /app/app_data, subPath: app_data }
