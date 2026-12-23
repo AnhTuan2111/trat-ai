@@ -86,8 +86,8 @@ trung vị 13,5 giây, `trat-classify` 2,9 giây, `trat-sign-layout` 0,1 giây, 
 
 ## Tốc độ trên cụm
 
-23/12/2026, gọi `/v1` ngay trong pod `trat` (Xeon E5-2680 v4), mỗi việc một tới bốn lần nên là số ước chừng (issue #67). Pod vừa
-khởi động thì lần gọi đầu còn phải nạp model, riêng OCR mất 58 giây:
+23/12/2026, gọi `/v1` ngay trong pod `trat` (Xeon E5-2680 v4), mỗi việc một tới bốn lần nên là số ước chừng (issue #67). Từ bản
+`c2c89db`, pod nạp và chạy thử model trước khi nhận request (127 giây), nên trang OCR đầu tiên mất 15,5 giây thay vì 58:
 
 | Việc | Giới hạn 6 CPU, mã cũ | Giới hạn 12 CPU, mã cũ | Giới hạn 12 CPU, mã mới |
 |---|---|---|---|
