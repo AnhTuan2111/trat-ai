@@ -304,10 +304,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   Model và dữ liệu không nằm trong image.
 - Trát chạy trên Kubernetes theo `deploy/k8s/trat.yaml`: một PVC Longhorn giữ `model/`, `app_data/` và các thư mục
   dữ liệu ở mục dưới, gắn vào đúng chỗ bằng `subPath`, nên dựng lại pod không mất gì. Deployment một replica,
-  `Recreate`, vì SQLite và khoá dùng chung model chỉ cho một tiến trình. Ingress nhận tên miền. Tệp là khuôn có
+  `RollingUpdate`: pod mới lên cùng node với pod cũ, nạp xong model rồi pod cũ mới tắt, nên deploy không làm gián đoạn. Ingress nhận tên miền. Tệp là khuôn có
   `${TRAT_HOST}`, `${TRAT_IMAGE}`, người quản trị apply bằng tay lần đầu hay khi tệp đổi.
 - Lúc khởi động, `provider.warmup` nạp model, cho OCR đọc thử một trang tự vẽ và chạy thử các model đọc chữ. Trong lúc đó
-  `/api/health` trả 503 nên Kubernetes chưa chuyển request nào vào pod; nạp quá 240 giây thì vẫn báo sẵn sàng.
+  `/api/health` trả 503 nên Kubernetes chưa chuyển request nào vào pod; nạp quá 540 giây thì vẫn báo sẵn sàng.
 - `deploy/k8s/trat-llm.yaml` chạy llama.cpp với Gemma 4 E2B cho `trat-form`, `trat-chat`: initContainer tải tệp GGUF
   từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động, vì quota storage của namespace không cho thêm PVC.
   `deploy/llm/Dockerfile` là cách đóng model vào image, chưa dùng vì chưa đẩy được image này lên registry.
