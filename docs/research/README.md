@@ -97,7 +97,7 @@ số ước chừng (issue #67):
 | Trích thông tin | 4,7 giây | 2,8 giây | không đổi mã |
 
 - Mã mới đọc golden ảnh xấu 61 trang ra chữ giống hệt mã cũ (1.108/1.565 dòng đúng trọn). Bộ 182 trang ảnh web thì 3 trang ra
-  chữ khác, đúng trọn 2.627/3.060 dòng so với 2.626; ba trang ấy có bước đo phối cảnh cho kết quả khác khi đo trên ảnh đã phóng.
+  chữ khác, đúng trọn 2.627/3.060 dòng so với 2.626. Có lẽ do phối cảnh nay đo từ khung dòng tìm trên ảnh lớn, nhưng chưa xem riêng ba trang ấy.
 - Mọi node của cụm đều không báo AVX2 trong `/proc/cpuinfo` dù hai dòng CPU này có hỗ trợ, tức máy ảo đang che tập lệnh ấy.
   Khi đó torch chạy ở mức `DEFAULT`, phần CNN của VietOCR mất khoảng 0,5 giây mỗi dòng trên một nhân. Bật AVX2 cho máy ảo có
   lẽ nhanh hơn nhiều, nhưng chưa đo.
