@@ -33,7 +33,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
    độ ảnh gửi vào.
 3. **Tìm dòng chữ.** Trước khi tìm dòng, `server/engine.py` bỏ mực màu (`trat/ink.py`, lấy kênh sáng nhất trong R, G, B)
    ở phần trang từ 35% trở xuống, để dấu đỏ đè lên tên người ký không làm bước tìm dòng cắt mất chữ đầu; phần trên giữ
-   ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng. Khung nghiêng hơn
+   ảnh gốc vì số và ngày đọc kém đi khi bỏ mực. PaddleOCR `PP-OCRv6_small_det` tìm khung từng dòng, chạy bằng ONNX
+   Runtime (`engine.onnx_options`), không có tệp ONNX thì chạy bằng Paddle. Khung nghiêng hơn
    10 độ (dấu đóng chéo như "HỎA TỐC") được xoay thẳng bằng phép biến đổi phối cảnh rồi mới đọc (`PP-LCNet_x1_0_textline_ori`
    quyết dòng ấy xuôi hay ngược, phân vân thì VietOCR đọc cả hai chiều), và đứng riêng một
    hàng khi `trat/textlines.py` ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của

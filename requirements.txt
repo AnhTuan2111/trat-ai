@@ -5,6 +5,8 @@
 paddlepaddle==3.2.2
 paddleocr==3.7.0
 paddlex==3.7.2
+# chạy model tìm dòng và đoán chiều dòng của PaddleOCR: trên CPU không có AVX2 nhanh hơn Paddle khoảng 15 lần (issue #67)
+onnxruntime==1.32.0
 vietocr==0.3.13
 numpy<2
 opencv-python-headless==4.11.0.86

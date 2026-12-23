@@ -1,12 +1,14 @@
 """Gọi model: đọc chữ cả trang, tìm chỗ điền số và ngày, tìm con dấu.
 
-Các model nạp một lần rồi giữ trong bộ nhớ. PaddlePaddle và VietOCR không chạy an toàn khi nhiều request cùng gọi,
-nên mọi lần chạy đi qua một khoá: request sau đợi request trước xong.
+Các model nạp một lần rồi giữ trong bộ nhớ. Engine.lock cho tối đa hai trang chạy cùng lúc, request sau đợi có chỗ; các model của
+PaddleOCR không chạy được từ nhiều luồng nên đi qua khoá riêng, Engine.paddle.
 """
+import importlib.util
 import os
 import re
 import threading
 import time
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -105,6 +107,18 @@ def _looping(text: str) -> bool:
     return REPEAT.search(text) is not None or re.search(r"([^\w\s.])\1{3,}", text) is not None
 
 
+def onnx_options(name: str) -> dict:
+    """Tham số để PaddleOCR chạy model bằng ONNX Runtime thay cho Paddle, {} khi chưa có tệp ONNX hay thư viện.
+
+    Máy ảo của cụm không có AVX2, Paddle khi ấy chạy đường rất chậm: model tìm dòng mất 1,96 giây, ONNX Runtime 0,13 giây trên cùng 12
+    nhân (24/12/2026), khung dòng giống hệt trên 16 trang thử. Tệp ONNX là bản PaddleOCR phát hành, nằm cạnh bản Paddle trong
+    model/paddlex/official_models/<tên>_onnx; máy có mạng thì gọi một lần với engine="onnxruntime" là tự tải về."""
+    folder = Path(os.environ["PADDLE_PDX_CACHE_HOME"]) / "official_models" / f"{name}_onnx"
+    if os.environ.get("TRAT_ONNX", "1") == "0" or not (folder / "inference.onnx").exists() or importlib.util.find_spec("onnxruntime") is None:
+        return {}
+    return {"engine": "onnxruntime", "model_dir": str(folder), "engine_config": {"intra_op_num_threads": cpu_threads()}}
+
+
 class Engine:
     def __init__(self):
         # Hai trang cùng lúc: trang sau được nắn, tìm dòng trong lúc trang trước đọc chữ, vì không bước nào dùng hết các nhân. Máy ít nhân
@@ -115,7 +129,7 @@ class Engine:
         self._layout = None
         self._line_ori = None
         self._recognizers: dict[str | None, object] = {}
-        self._readers: Pool | None = None
+        self._pools: dict[tuple[int, int], Pool] = {}
         self._lite: tuple[str, object] | None = None
         self.timings: dict = {}
         # nơi hỏi đường dẫn model đọc lượt đầu (trat/litereader.py) của bản đang chạy; server/provider.py đặt lại
@@ -131,15 +145,22 @@ class Engine:
             self._lite = (str(path), LiteReader(path))
         return self._lite[1]
 
+    def _pool(self, jobs: int, most: int = 12) -> Pool:
+        """Nhóm luồng cho chừng ấy dòng: nhiều dòng thì mỗi dòng một nhân, còn vài dòng thì mỗi dòng tới bốn nhân, vì lúc đó cả trang chỉ
+        chờ dòng lâu nhất."""
+        threads = max(1, min(4, cpu_threads() // max(1, jobs)))
+        key = (max(1, min(most, cpu_threads() // threads)), threads)
+        if key not in self._pools:
+            self._pools[key] = Pool(*key)
+        return self._pools[key]
+
     def read_fast(self, recognizer, crops: list[Image.Image]) -> tuple[list[str], list[float]]:
         """Model nhỏ đọc mọi dòng, dòng nào nó chắc dưới ngưỡng thì VietOCR đọc lại. Không có model nhỏ thì VietOCR đọc cả."""
         lite = self.lite()
         if lite is None or not crops:
             self.timings["reread"] = len(crops)
             return self.read(recognizer, crops)
-        if self._readers is None:
-            self._readers = Pool(min(8, cpu_threads()), threads=1)
-        found = self._readers.map(lite.read, crops)
+        found = self._pool(len(crops)).map(lite.read, crops)
         texts, scores = [t for t, _ in found], [s for _, s in found]
         doubt = [i for i, (text, score) in enumerate(found) if score < lite.sure or not text]
         self.timings["reread"] = len(doubt)
@@ -150,20 +171,18 @@ class Engine:
     def read(self, recognizer, crops: list[Image.Image]) -> tuple[list[str], list[float]]:
         """Đọc các ảnh dòng, trả chữ và độ tin cậy theo thứ tự đưa vào.
 
-        Mỗi nhân đọc trọn một dòng, tối đa 8 dòng cùng lúc (trat/threads.py); đo trên cụm thì 12 dòng cùng lúc không nhanh
-        hơn 8. TRAT_READ_WORKERS=1 quay về cách đọc lần lượt để bench so sánh."""
-        workers = int(os.environ.get("TRAT_READ_WORKERS", "0")) or min(8, cpu_threads())
+        Mỗi nhân đọc trọn một dòng, tối đa 12 dòng cùng lúc (trat/threads.py); trang nhiều dòng thì 12 không nhanh hơn 8, nhưng trang còn 9 tới
+        12 dòng phải đọc lại thì xong trong một đợt thay vì hai. TRAT_READ_WORKERS=1 quay về cách đọc lần lượt để bench so sánh."""
+        workers = int(os.environ.get("TRAT_READ_WORKERS", "0")) or min(12, cpu_threads())
         if not crops:
             return [], []
         if workers == 1 or len(crops) == 1:
             texts, scores = recognizer.predict_batch(crops, return_prob=True)
             return list(texts), list(scores)
-        if self._readers is None:
-            self._readers = Pool(workers, threads=1)
         # dòng dài đọc trước, để cuối trang không còn một nhân kéo nốt dòng dài trong lúc các nhân khác ngồi chờ
         order = sorted(range(len(crops)), key=lambda i: -crops[i].width / max(1, crops[i].height))
         texts, scores = [""] * len(crops), [0.0] * len(crops)
-        found = self._readers.map(lambda i: recognizer.predict_batch([crops[i]], return_prob=True), order)
+        found = self._pool(len(crops), workers).map(lambda i: recognizer.predict_batch([crops[i]], return_prob=True), order)
         for i, (text, score) in zip(order, found):
             texts[i], scores[i] = text[0], score[0]
         return texts, scores
@@ -186,8 +205,8 @@ class Engine:
             # TRAT_DET_DIR: thư mục model dò dòng đã export (inference.json, inference.pdiparams, inference.yml) để
             # bench một bản fine-tune mà không đè bản gốc trong model/paddlex; để trống thì dùng bản gốc PP-OCRv6_small_det
             det_dir = os.environ.get("TRAT_DET_DIR") or None
-            self._detector = TextDetection(model_name="PP-OCRv6_small_det", model_dir=det_dir, device="cpu",
-                                           cpu_threads=cpu_threads())
+            options = ({} if det_dir else onnx_options("PP-OCRv6_small_det")) or {"model_dir": det_dir, "cpu_threads": cpu_threads()}
+            self._detector = TextDetection(model_name="PP-OCRv6_small_det", device="cpu", **options)
         return self._detector
 
     def line_orientation(self, crops: list[Image.Image]) -> list[float]:
@@ -200,8 +219,8 @@ class Engine:
             return [0.5] * len(crops)
         if self._line_ori is None:
             from paddleocr import TextLineOrientationClassification
-            self._line_ori = TextLineOrientationClassification(model_name="PP-LCNet_x1_0_textline_ori", device="cpu",
-                                                               cpu_threads=cpu_threads())
+            options = onnx_options("PP-LCNet_x1_0_textline_ori") or {"cpu_threads": cpu_threads()}
+            self._line_ori = TextLineOrientationClassification(model_name="PP-LCNet_x1_0_textline_ori", device="cpu", **options)
         images = [np.ascontiguousarray(np.array(c.convert("RGB"))[:, :, ::-1]) for c in crops]
         with self.paddle:
             found = list(self._line_ori.predict(images, batch_size=len(crops)))
@@ -405,9 +424,7 @@ class Engine:
             return False  # nhiều khung đứng: trang có thể đang nằm dọc
         wide = sorted(wide, key=lambda b: b[0] - b[2])[:12]
         crops = [image.crop((b[0], max(0.0, b[1] - (b[3] - b[1]) * LINE_PAD), b[2], b[3] + (b[3] - b[1]) * LINE_PAD)) for b in wide]
-        if self._readers is None:
-            self._readers = Pool(min(8, cpu_threads()), threads=1)
-        return sum(score >= 0.9 for _, score in self._readers.map(lite.read, crops)) >= 4
+        return sum(score >= 0.9 for _, score in self._pool(len(crops)).map(lite.read, crops)) >= 4
 
     def _upright(self, prepared, recognizer, image, polys):
         """Quay trang đã nắn nghiêng về chiều đọc, sửa luôn prepared.image, prepared.to_page, prepared.steps; trả ảnh

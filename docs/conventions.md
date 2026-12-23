@@ -24,7 +24,7 @@
 ## Cấu hình
 
 - Cấu hình ở máy nằm trong `.env`, chép từ `.env.example`. Cấu hình CI nằm trong CI/CD variables, cùng tên biến.
-- Model nằm hết trong `model/` (git-ignore): `model/paddlex/` cho PaddleOCR, `model/vietocr/` cho VietOCR, `model/doc/`
+- Model nằm hết trong `model/` (git-ignore): `model/paddlex/` cho PaddleOCR (hai thư mục `*_onnx` trong đó để chạy bằng ONNX Runtime), `model/vietocr/` cho VietOCR, `model/doc/`
   và `model/bamibert/` cho BamiBERT, `model/field/`, `model/embed/` cho e5-small, `model/signzone/` cho model tìm vùng
   ký. Bản đã phát hành nằm ở `model/releases/`, ghi trong `model/releases.json`. Gemma 4 E2B của `trat-form`,
   `trat-chat` không nằm ở đây: pod `trat-llm` tải nó từ Hugging Face mỗi lần khởi động
