@@ -60,6 +60,7 @@ web:
 
 build:
   stage: build
+  retry: 2  # máy runner hay mất mạng ra Docker Hub, registry trong chốc lát
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "merge_request_event"
   tags: [$BUILD_RUNNER_TAG]
@@ -96,6 +97,7 @@ build:
 
 deploy:
   stage: deploy
+  retry: 2  # máy runner hay mất mạng ra Docker Hub, registry trong chốc lát
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "merge_request_event"
   needs: [build]
