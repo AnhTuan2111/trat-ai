@@ -38,8 +38,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
    quyết dòng ấy xuôi hay ngược, phân vân thì VietOCR đọc cả hai chiều), và đứng riêng một
    hàng khi `trat/textlines.py` ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của
    PP-OCRv6 bám sát nét chữ nên hay cắt mất dấu thanh ("hướng" còn "huớng"); `scripts/pdf_lines.py` nới cùng mức ấy.
-4. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung, tối đa 8 khung cùng lúc, mỗi khung một nhân
-   (`trat/threads.py`). `trat/recognizer.py` lưu cấu hình và weights gốc vào
+4. **Đọc chữ trong dòng.** Model nhỏ `trat/litereader.py` đọc mọi dòng trước, mỗi dòng vài chục phần nghìn giây; dòng nào nó gán
+   cho chuỗi chữ xác suất dưới ngưỡng (`sure` trong tệp weights) thì VietOCR `vgg_seq2seq` đọc lại, tối đa 8 khung cùng lúc, mỗi
+   khung một nhân (`trat/threads.py`). Trên bản scan rõ khoảng ba phần tư số dòng chỉ cần model nhỏ. Bản `trat-ocr` không kèm phần
+   `lite` thì VietOCR đọc cả. Model nhỏ đọc rất chắc ít nhất bốn dòng dài thì trang đang xuôi, khỏi đoán chiều trang. `trat/recognizer.py` lưu cấu hình và weights gốc vào
    `model/vietocr/base/` ngay lần đầu, từ đó không tải gì khi chạy. Bản fine-tune nằm ở `model/vietocr/`.
    Cạnh mỗi tệp `<tên>.pth` có tệp `<tên>.pth.json` ghi các dataset đã dùng để train.
 5. **Luật bố cục.** `trat/layout_rules.py` lấy Quốc hiệu làm mốc để tìm dòng số ("Số: .../...") và dòng ngày ("<địa
@@ -64,6 +66,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `provenance.py` | `snapshot()` ghi bản đang dùng của từng model `trat-*` kèm md5 weights và commit vào tệp kết quả chấm; `compare()` tìm chỗ hai lần chấm khác môi trường |
 | `threads.py` | chạy nhiều việc nhỏ của torch cùng lúc, mỗi việc một hai nhân (đọc dòng, chấm cặp văn bản); số nhân lấy từ `OMP_NUM_THREADS` |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
+| `litereader.py` | model đọc dòng cỡ nhỏ (CNN nhẹ, attention, CTC), đọc lượt đầu cho `trat-ocr`; trả chữ kèm xác suất của cả chuỗi chữ để biết dòng nào phải đưa VietOCR đọc lại |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
 | `fieldmodel.py` | e5-small chấm độ gần giữa trích yếu và từng tên lĩnh vực, giữ sẵn vector các tên đã gặp |
@@ -125,6 +128,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
 | `train_route` | fine-tune multilingual-e5-base thành bi-encoder trên 908 công văn gắn bộ chủ trì (`datasets/route/gov`) và 442 văn bản gắn phòng chủ trì trong 12 phòng của một ngân hàng (`datasets/route/dept`), chọn epoch theo dev cấp bộ cộng dev cấp phòng |
 | `form_synth` | sinh chữ của tờ khai hoạt động báo chí theo mẫu 01/BC-BNG kèm nhãn từng trường: song ngữ hay không, dạng bảng hay từng người, lẫn lỗi OCR hay gặp |
+| `train_lite` | train model đọc dòng cỡ nhỏ `trat/litereader.py`; `--init` học tiếp, `--more` trộn thêm bộ dòng tự sinh, `--wide` bản lớn hơn |
+| `synth_lines` | sinh ảnh dòng chữ cho loại dữ liệu train còn thiếu: email, số quốc tế, tên nước ngoài, ký tự hiếm |
 | `train_form` | fine-tune multilingual-e5-small gắn nhãn từng trường trên tờ khai do `form_synth` sinh |
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
 | `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
@@ -330,6 +335,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   dữ liệu ở mục dưới, gắn vào đúng chỗ bằng `subPath`, nên dựng lại pod không mất gì. Deployment một replica,
   `RollingUpdate`: pod mới lên cùng node với pod cũ, nạp xong model rồi pod cũ mới tắt, nên deploy không làm gián đoạn. Ingress nhận tên miền. Tệp là khuôn có
   `${TRAT_HOST}`, `${TRAT_IMAGE}`, người quản trị apply bằng tay lần đầu hay khi tệp đổi.
+- Hai trang được đọc gối đầu nhau (`Engine.lock`): trang sau nắn và tìm dòng trong lúc trang trước đọc chữ; chỗ gọi PaddlePaddle đi qua
+  khoá riêng `Engine.paddle` vì thư viện này không chạy được từ nhiều luồng.
 - Lúc khởi động, `provider.warmup` nạp model, cho OCR đọc thử một trang tự vẽ và chạy thử các model đọc chữ. Trong lúc đó
   `/api/health` trả 503 nên Kubernetes chưa chuyển request nào vào pod; nạp quá 540 giây thì vẫn báo sẵn sàng.
 - `deploy/k8s/trat-llm.yaml` chạy llama.cpp với Gemma 4 E2B cho `trat-form`, `trat-chat`: initContainer tải tệp GGUF
