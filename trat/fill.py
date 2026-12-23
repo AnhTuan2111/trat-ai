@@ -765,13 +765,14 @@ def slot_zone(zones: list[dict], key: str, first_page: int, near: list[float] | 
 def model_date_slots(slots: dict, zones: list[dict], first_page: int, near: list[float] | None) -> dict:
     """Bản scan, ảnh: OCR không cho toạ độ từng chữ nên ô ước theo tỉ lệ ký tự hay lệch; model có ô ngày, tháng, năm, địa
     danh thì lấy khoảng ngang theo ô của model, chữ đang có và cờ đã điền vẫn theo OCR. Ô OCR không tìm ra thì dựng từ ô
-    model. Năm in dở ("20…") giữ mép trái theo OCR để không ghi đè phần đã in."""
+    model. Ô năm OCR đã tìm ra thì giữ nguyên: khung năm của model hay trùm cả chữ in "năm 20", lấy theo nó thì số năm đè
+    lên chữ in (golden 24/12/2026, bản scan và ảnh: 15/47 ô năm đúng chỗ)."""
     for key, align in SLOT_ALIGN.items():
         z = slot_zone(zones, key, first_page, near)
-        if not z:
+        s = slots.get(key)
+        if not z or (key == "YEAR" and s is not None):
             continue
         x0, y0, x1, y1 = z["box"]
-        s = slots.get(key)
         if s is None:
             fake = Row("", [x0, y0 + 0.15, x1, y1 - 0.15], baseline=y1 - 0.25 * (y1 - y0))
             slots[key] = slot([x0, 0, x1, 0], fake, "", False, align, grow=key in ("YEAR", "PLACE"))
@@ -779,9 +780,7 @@ def model_date_slots(slots: dict, zones: list[dict], first_page: int, near: list
             if key == "PLACE":
                 slots[key]["comma"] = False
             continue
-        if not (key == "YEAR" and s["prefix"]):
-            s["box"][0] = round(x0, 2)
-        s["box"][2] = round(max(x1, s["box"][2]) if key == "YEAR" else x1, 2)
+        s["box"][0], s["box"][2] = round(x0, 2), round(x1, 2)
         s["model"] = True
     return slots
 

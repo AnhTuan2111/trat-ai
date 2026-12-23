@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Đặt đúng chữ ký",
+  "value": 0.8984,
+  "detail": "115/128 văn bản (v6: 114/128)"
+ },
+ {
+  "name": "Khung chữ ký",
+  "value": 0.9441,
+  "detail": "135/143 khung, báo nhầm 4 (v6: 132/143, nhầm 2)"
+ },
+ {
+  "name": "Khung con dấu",
+  "value": 0.876,
+  "detail": "106/121 khung, báo nhầm 3 (v6: 101/121, nhầm 2)"
+ },
+ {
+  "name": "Khung ô số",
+  "value": 0.9524,
+  "detail": "60/63 khung, báo nhầm 1 (v6: 57/63, nhầm 1)"
+ },
+ {
+  "name": "Khung ô ngày",
+  "value": 0.7634,
+  "detail": "71/93 khung, báo nhầm 15 (v6: 73/93, nhầm 14)"
+ },
+ {
+  "name": "Khung ký nháy",
+  "value": 0.5909,
+  "detail": "13/22 khung, báo nhầm 2 (v6: 13/22, nhầm 1)"
+ },
+ {
+  "name": "Điền ngày đúng ô, bản scan và ảnh",
+  "value": 0.8511,
+  "detail": "40/47 trang (v6: 4/47)"
+ },
+ {
+  "name": "Điền tháng đúng ô, bản scan và ảnh",
+  "value": 0.8723,
+  "detail": "41/47 trang (v6: 6/47)"
+ },
+ {
+  "name": "Điền năm đúng ô, bản scan và ảnh",
+  "value": 0.8298,
+  "detail": "39/47 trang (v6: 4/47)"
+ },
+ {
+  "name": "Điền địa danh đúng ô, bản scan và ảnh",
+  "value": 0.913,
+  "detail": "42/46 trang (v6: 5/46)"
+ }
+]
