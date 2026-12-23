@@ -28,7 +28,7 @@ def read(path: Path):
 def requests(folder: Path, task: str):
     """Từng cặp (id ca, dữ liệu gửi đi)."""
     cases = read(folder / "cases.json")
-    if task == "search":
+    if task.startswith("search"):  # search_b là bộ câu hỏi để dành, cùng khuôn
         for i, case in enumerate(cases["cases"]):
             yield str(i), {"q": case["q"], **{k: cases[k] for k in ("today", "kinds", "criteria")}}
         return
