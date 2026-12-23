@@ -74,7 +74,12 @@ build:
         --tag "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
         --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
         .
-    - docker push "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
+    # registry có lúc trả 502 giữa chừng; layer đã lên rồi thì lần đẩy sau bỏ qua, nên thử lại là đi tiếp
+    - |
+      n=0
+      until docker push --quiet "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"; do
+        n=$((n + 1)); [ "$n" -lt 60 ] || exit 1; echo "đẩy lại lần $n"; sleep 3
+      done
     # Trát chạy trên cụm, máy build không cần giữ image; build cache của BuildKit vẫn còn nên lần build sau vẫn nhanh
     - docker rmi "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA" || true
 
