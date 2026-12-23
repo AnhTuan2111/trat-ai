@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Gợi ý đúng",
+  "value": 0.94,
+  "detail": "golden 60 văn bản, đo trên cụm: 47/50 gợi ý là văn bản liên quan (v1: 47/65). Luật bỏ quyết định khen thưởng trùng trích yếu viết sau khi xem lỗi của v1 trên chính bộ này"
+ },
+ {
+  "name": "Bắt được văn bản liên quan",
+  "value": 0.7581,
+  "detail": "golden: 47/62 văn bản liên quan được gợi ý, mỗi văn bản tính tối đa 5"
+ },
+ {
+  "name": "Im lặng khi không có văn bản liên quan",
+  "value": 0.931,
+  "detail": "golden: 27/29 văn bản (v1: 24/29)"
+ }
+]
