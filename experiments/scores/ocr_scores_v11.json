@@ -1,0 +1,27 @@
+[
+ {
+  "name": "Bản scan rõ: dòng đúng trọn",
+  "value": 0.9202,
+  "detail": "golden 476 dòng cắt sẵn từ văn bản đã ban hành: 438/476 (v9: 436); model nhỏ tự đọc 399 dòng, VietOCR đọc lại 77"
+ },
+ {
+  "name": "Bản scan rõ: ký tự đúng",
+  "value": 0.9973,
+  "detail": "golden 476 dòng: sai 0,27% ký tự (v9: 0,28%)"
+ },
+ {
+  "name": "Ảnh chụp, scan xấu: dòng đúng trọn",
+  "value": 0.7272,
+  "detail": "golden 61 trang chụp nghiêng, mờ, scan bẩn, tính cả nắn trang và tìm dòng: 1.138/1.565 (v9: 1.113 trên cùng bộ nhãn)"
+ },
+ {
+  "name": "Ảnh chụp, scan xấu: ký tự đúng",
+  "value": 0.9578,
+  "detail": "golden 61 trang: sai 4,22% ký tự (v9: 4,27%)"
+ },
+ {
+  "name": "Tờ khai scan: trường điền đúng từ chữ OCR",
+  "value": 0.9803,
+  "detail": "12 tờ khai, 25 trang: chữ do bản này đọc thì trat-form điền đúng 846/863 trường (chữ của v10: 838); trong 18 email còn sai một, chữ của v9 thì sai 11"
+ }
+]

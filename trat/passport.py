@@ -6,6 +6,7 @@ quốc tịch lấy từ chữ nằm dưới hay sau nhãn "Surname", "Date of i
 đi đường khác.
 """
 import re
+from difflib import SequenceMatcher
 
 from trat.formmodel import country_code, dates, fold
 
@@ -77,10 +78,12 @@ def mrz(text: str, year_now: int = 2026) -> dict:
 
 def _date(text: str) -> str | None:
     t = fold(text)
-    m = re.search(r"\b(\d{1,2})[\s./-]*([a-z]{3,9})[\s./-]*(?:[a-z]{3,9}[\s./-]*)?(\d{4}|\d{2})\b", t)
+    m = re.search(r"\b(\d{1,2})[\s./-]*([a-z]{3,9})[\s./-]*(?:[il][\s./-]+)?(?:[a-z]{3,9}[\s./-]*)?(\d{4}|\d{2})\b", t)
     if m and m[2][:3] in MONTH:
-        year = int(m[3]) if len(m[3]) == 4 else None
-        return f"{year}-{MONTH[m[2][:3]]:02d}-{int(m[1]):02d}" if year else None
+        year = int(m[3])
+        if year < 100:  # hộ chiếu Pháp, Đức ghi năm hai chữ số: "06 AUG / AOÛT 22"; hộ chiếu có hạn mười năm nên năm xa nhất cũng chỉ hơn chục năm tới
+            year += 2000 if year <= 41 else 1900
+        return f"{year}-{MONTH[m[2][:3]]:02d}-{int(m[1]):02d}"
     m = re.search(r"\b(\d{4})[\s./-](\d{2})[\s./-](\d{2})\b", t)
     if m:
         return f"{m[1]}-{m[2]}-{m[3]}" if 1 <= int(m[2]) <= 12 else None
@@ -112,8 +115,8 @@ def _pieces(text: str) -> list[tuple[str | None, str]]:
             name, at = fold(cell), 0
             for run in re.finditer(rf"(?:(?:{WORDS.pattern})\s*)+", name):
                 label = next((k for k, pattern in LABELS.items() if re.search(pattern, run[0])), None)
-                if not re.search(r"[a-z]", run[0]):
-                    continue  # chỉ là dấu chấm, gạch chéo nằm giữa giá trị
+                if not label and not set(re.findall(r"[a-z]+", run[0])) - {"de", "du", "of", "no", "d"}:
+                    continue  # dấu chấm, gạch chéo nằm giữa giá trị, hay tiếng đệm của họ như "DE VRIES"
                 out.append((None, cell[at:run.start()]))
                 out.append((label or "other", run[0]))
                 at = run.end()
@@ -162,6 +165,14 @@ def printed(text: str) -> dict[str, str]:
     return found
 
 
+def _best(shown: str | None, coded: str | None) -> str | None:
+    """Tên in trên trang giữ được dấu nên lấy trước; nhưng OCR làm rơi mất chữ lạ ("WINIEWSKI" thay vì "WIŚNIEWSKI") thì tên trong mã máy, viết
+    không dấu, đáng tin hơn."""
+    if shown and coded and len(coded) > len(shown) and SequenceMatcher(None, fold(shown), fold(coded)).ratio() >= 0.75:
+        return coded
+    return shown or coded
+
+
 def read(text: str) -> dict | None:
     """Một phần tử members của khuôn tờ khai; None khi chữ không phải trang hộ chiếu hay đọc không đủ."""
     name = fold(text)
@@ -173,7 +184,7 @@ def read(text: str) -> dict | None:
     number, shown = code.get("number"), seen.get("number")
     if shown and (not number or number.rstrip("0") == shown.rstrip("0")):
         number = shown  # OCR đọc "<" ở cuối thành "0" thì số kiểm tra vẫn khớp, vì cả hai cùng tính là 0
-    surname, given = seen.get("surname") or code.get("surname"), seen.get("given") or code.get("given")
+    surname, given = (_best(seen.get(k), code.get(k)) for k in ("surname", "given"))
     nation = CODE2.get(code.get("nation3", "")) or _nation(seen.get("nation", "")) or CODE2.get(code.get("issuer", ""))
     parts = [surname, given] if nation in SURNAME_FIRST else [given, surname]
     full = seen.get("full") or " ".join(p for p in parts if p) or None
