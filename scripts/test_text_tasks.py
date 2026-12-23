@@ -139,8 +139,8 @@ def test_draft_by_points() -> None:
     swapped = "Bộ Công an hoàn thành việc giải phóng mặt bằng tại tỉnh Nghệ An trước ngày 30/6/2027."
     body = draft.finish(data, json.dumps({"points": [good, swapped]}))["body"].split("\n\n")
     assert body[0] == "Văn phòng Chính phủ truyền đạt ý kiến của Phó Thủ tướng Nguyễn Văn A về việc tháo gỡ khó khăn dự án hồ chứa như sau:", body
-    assert body[1] == good + " Bộ Công an điều tra.", body
-    assert body[2] == "UBND tỉnh Nghệ An hoàn thành việc giải phóng mặt bằng trước 30/6/2027.", body  # giao nhầm cơ quan thì lấy lại câu gốc
+    assert body[1:3] == [good, "Bộ Công an điều tra."], body
+    assert body[3] == "UBND tỉnh Nghệ An hoàn thành việc giải phóng mặt bằng trước 30/6/2027.", body  # giao nhầm cơ quan thì lấy lại câu gốc
     assert not draft.faithful("Bộ Y tế đã báo cáo tình hình.", "Bộ Y tế báo cáo tình hình", "")
     assert not draft.faithful("Báo cáo trước ngày 16/9/2025.", "Báo cáo trước 15/9/2025", "")
 

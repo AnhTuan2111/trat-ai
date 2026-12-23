@@ -268,18 +268,17 @@ def _join(data: dict, out: dict, head: str, parts: list[str], raw: str) -> dict:
     body: list[str] = []
     short = False
     for part in parts:
+        plain = re.sub(r"\blo (?=\w)", "phụ trách ", part)  # "Bộ Công Thương lo gian hàng": chữ nói, không dùng trong văn bản
         if len(part.split()) <= KEEP:
-            # câu ngắn đi chung đoạn với câu trước, để bản nháp khỏi vụn thành từng dòng
-            if body and not short:
-                body[-1] += " " + sentence(part)
-            elif body:
-                body[-1] += " " + sentence(part)
+            # ý ngắn mà nói tiếp ý trước (mở bằng chữ thường, không có cơ quan riêng) thì đi chung đoạn, để bản nháp khỏi vụn
+            if body and (plain[:1].islower() or len(part.split()) <= 4):
+                body[-1] += " " + sentence(plain)
             else:
-                body.append(sentence(part))
-                short = True  # ý đầu ngắn thì chờ ý sau vào chung đoạn
+                body.append(sentence(plain))
+                short = len(body) == 1 and len(part.split()) <= 6  # ý đầu chỉ vài chữ thì chờ ý sau vào chung đoạn
             continue
         text = " ".join(str(next(ready, "")).split())
-        text = sentence(text if text and faithful(text, part, data.get("orgName") or "") else part)
+        text = sentence(text if text and faithful(text, part, data.get("orgName") or "") else plain)
         if short:
             body[-1] += " " + text
             short = False
