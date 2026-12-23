@@ -86,15 +86,15 @@ trung vị 13,5 giây, `trat-classify` 2,9 giây, `trat-sign-layout` 0,1 giây, 
 
 ## Tốc độ trên cụm
 
-23/12/2026, đo ngay trong pod `trat` (Xeon E5-2680 v4) và `trat-llm` (Xeon Gold 6138), mỗi việc gọi một tới ba lần nên là
-số ước chừng (issue #67):
+23/12/2026, gọi `/v1` ngay trong pod `trat` (Xeon E5-2680 v4), mỗi việc một tới bốn lần nên là số ước chừng (issue #67). Pod vừa
+khởi động thì lần gọi đầu còn phải nạp model, riêng OCR mất 58 giây:
 
 | Việc | Giới hạn 6 CPU, mã cũ | Giới hạn 12 CPU, mã cũ | Giới hạn 12 CPU, mã mới |
 |---|---|---|---|
-| OCR một trang 45 dòng | 29,5 giây | 19-21 giây | 13,5 giây |
-| Văn bản liên quan, 12 ứng viên | 15-32 giây | 9,5-19,5 giây | 4-10 giây |
-| Thời hạn lưu trữ, 80 mục | 52-55 giây | chưa đo | 4-7 giây |
-| Trích thông tin | 4,7 giây | 2,8 giây | không đổi mã |
+| OCR một trang 45 dòng | 29,5 giây | 19-21 giây | 14-15 giây |
+| Văn bản liên quan, 12 ứng viên | 15-32 giây | 9,5-19,5 giây | 5-12 giây |
+| Thời hạn lưu trữ, 80 mục | 52-55 giây | chưa đo | 4-6 giây |
+| Trích thông tin (mã không đổi) | 4,7 giây | 2,8 giây | 3,5-5,6 giây |
 
 - Mã mới đọc golden ảnh xấu 61 trang ra chữ giống hệt mã cũ (1.108/1.565 dòng đúng trọn). Bộ 182 trang ảnh web thì 3 trang ra
   chữ khác, đúng trọn 2.627/3.060 dòng so với 2.626. Có lẽ do phối cảnh nay đo từ khung dòng tìm trên ảnh lớn, nhưng chưa xem riêng ba trang ấy.
