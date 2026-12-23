@@ -2,6 +2,8 @@
 trống của bản nháp, đọc JSON bị cắt, chọn mục thời hạn lưu trữ với điểm giả lập. Không cần model.
 Chạy: python -m scripts.test_text_tasks
 """
+import json
+
 from trat import draft, retention, summary
 
 LETTER = """VĂN PHÒNG CHÍNH PHỦ
@@ -55,8 +57,9 @@ def test_opening_and_fit() -> None:
 
 
 def test_draft() -> None:
-    data = {"docType": "Công văn", "abstract": "V/v hoàn thiện Kế hoạch", "orgName": "Văn phòng Chính phủ",
-            "purpose": "Giao Bộ Khoa học và Công nghệ trình trước ngày 24/11/2026.", "length": "FULL",
+    # không có ý chính thì model viết cả bài theo trích yếu và văn bản tham khảo
+    data = {"docType": "Công văn", "abstract": "V/v hoàn thiện Kế hoạch trước ngày 24/11/2026", "orgName": "Văn phòng Chính phủ",
+            "purpose": "", "length": "FULL",
             "references": [{"symbolNumber": "1/VPCP", "abstract": "x", "text": "Kính gửi: Bộ A.\nXét đề nghị.\nNơi nhận:\n- Lưu"}]}
     body = draft.request(data)
     assert body["max_tokens"] == draft.MAX_TOKENS["FULL"]
@@ -122,6 +125,24 @@ def test_draft_leaves_reference_out() -> None:
     body = "\n\n".join([kept[0], "Cần xây dựng Thông tư liên tịch với Bộ Giáo dục và Đào tạo.", "Hoàn thành trong năm 2014.", kept[1],
                         "Nơi nhận: Bộ Tài chính"])
     assert draft.tidy(body, data).split("\n\n") == kept
+
+
+def test_draft_by_points() -> None:
+    data = {"docType": "Công văn", "abstract": "V/v tháo gỡ khó khăn dự án hồ chứa", "orgName": "Văn phòng Chính phủ", "length": "MEDIUM",
+            "purpose": "Phó Thủ tướng Nguyễn Văn A: Bộ Tài chính cân đối 850 tỷ đồng còn thiếu, báo cáo Phó Thủ tướng trước ngày 28/02/2027; "
+                       "Bộ Công an điều tra; UBND tỉnh Nghệ An hoàn thành việc giải phóng mặt bằng trước 30/6/2027."}
+    head, parts = draft.points(data["purpose"])
+    assert head == "Phó Thủ tướng Nguyễn Văn A" and len(parts) == 3, (head, parts)
+    asked = draft.request(data)["messages"][0]["content"]
+    assert "Bộ Công an điều tra" not in asked  # ý ngắn giữ nguyên, không đưa cho model
+    good = "Bộ Tài chính cân đối số kinh phí 850 tỷ đồng còn thiếu và báo cáo Phó Thủ tướng trước ngày 28 tháng 02 năm 2027."
+    swapped = "Bộ Công an hoàn thành việc giải phóng mặt bằng tại tỉnh Nghệ An trước ngày 30/6/2027."
+    body = draft.finish(data, json.dumps({"points": [good, swapped]}))["body"].split("\n\n")
+    assert body[0] == "Văn phòng Chính phủ truyền đạt ý kiến của Phó Thủ tướng Nguyễn Văn A về việc tháo gỡ khó khăn dự án hồ chứa như sau:", body
+    assert body[1] == good + " Bộ Công an điều tra.", body
+    assert body[2] == "UBND tỉnh Nghệ An hoàn thành việc giải phóng mặt bằng trước 30/6/2027.", body  # giao nhầm cơ quan thì lấy lại câu gốc
+    assert not draft.faithful("Bộ Y tế đã báo cáo tình hình.", "Bộ Y tế báo cáo tình hình", "")
+    assert not draft.faithful("Báo cáo trước ngày 16/9/2025.", "Báo cáo trước 15/9/2025", "")
 
 
 if __name__ == "__main__":
