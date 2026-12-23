@@ -227,7 +227,7 @@ def fix_abstract(text: str, value: str) -> str:
 # Dấu "ĐẾN" cơ quan nhận đóng lên văn bản đến (Số, Ngày, Giờ, Chuyển, Lưu hồ sơ số) và dấu của Cổng Thông tin điện tử
 # Chính phủ nằm đè lên phần đầu trang, nên OCR đọc lẫn vào giữa các dòng trích yếu và dòng số, ngày.
 _STAMP = [
-    re.compile(r"[CG][ỔO]NG\s+TH[ÔÓO]NG\s+TIN\s+[ĐD]I[ỆE]N\s+T[ỬU]\s+CH[ÍI]NH\s+PH[ỦU]", re.I),
+    re.compile(r"[CG]\w{1,2}NG\s+TH\w{1,2}NG\s+T[IÍ]N\s+[ĐD]I\w[NM]\s+T\w{1,2}\s+CH\w{1,2}NH\s+PH\w", re.I),
     re.compile(r"(?<!\w)[ĐB][ẾE]N\b[\s:.,]*(?:(?:Số|Giờ|Ngày|Chuyển)\s*[:.]?\s*[\w./…,;-]*\s*)+"),
     re.compile(r"(?<!\w)(?:Giờ|Chuyển|Lưu hồ sơ số)\s*:\s*[\w./…,;-]*"),
     re.compile(r"(?<!\w)Ngày\s*:\s*\d{1,2}\s*/[\d./…]*"),
@@ -289,3 +289,47 @@ def org_from_symbol(symbol: str | None) -> str | None:
     code = re.split(r"[-/]", symbol.strip().upper())[-1]
     code = re.sub(r"\d+$", "", code)  # "QH15" thành "QH"
     return ISSUER_CODES.get(code)
+
+
+_KINDS = re.compile(r"^(?:QUYẾT ĐỊNH|NGHỊ ĐỊNH|NGHỊ QUYẾT|THÔNG TƯ(?: LIÊN TỊCH)?|CHỈ THỊ|CÔNG ĐIỆN|THÔNG BÁO|KẾ HOẠCH|BÁO CÁO|TỜ TRÌNH|HƯỚNG DẪN|LUẬT)$")
+_DATE_LINE = re.compile(r"\s*(?:(?-i:[A-ZĐ])[\w.]*(?: (?-i:[A-ZĐ])[\w.]*){0,4}\s*,\s*)?ng[àa]y\s*[\d.… ]*\s*th[áaảã]ng\s*[\d.… ]*\s*n[ăa]m\s*[\d.… ]*$", re.I)
+_BODY = re.compile(r"^\W*(?:Kính gửi|Căn cứ|Xét |Theo |Thực hiện|Ngày \d|Điều \d|Chương |Trong |Để |Nơi nhận|(?:Thông tư|Nghị định|Quyết định|Nghị quyết|Luật)(?: liên tịch)? số |\d{1,2}[.)] |Tại )")
+
+
+def abstract_by_rule(text: str) -> str | None:
+    """Trích yếu đọc theo vị trí, dùng khi model không tìm ra: công văn thì các dòng từ "V/v" tới "Kính gửi", văn bản có tên loại
+    thì các dòng ngay dưới tên loại. OCR ghép địa danh, ngày tháng ở cột phải và dấu đến vào cùng dòng nên phải gỡ ra trước."""
+    lines = [" ".join(line.split()) for line in strip_stamp(text).splitlines()[:40]]
+    start = next((i for i, line in enumerate(lines[:20]) if re.match(r"\W{0,3}V/v\b", line, re.I)), None)
+    letter = start is not None
+    if start is None:
+        kind = next((i for i, line in enumerate(lines[:20]) if _KINDS.match(line.strip(" .:"))), None)
+        if kind is None:
+            return None
+        start = kind + 1
+    out: list[str] = []
+    for line in lines[start:start + 9]:
+        left, _, right = line.partition(" | ")
+        part = re.sub(r"_{3,}.*$", "", _DATE_LINE.sub("", left if letter else f"{left} {right}".strip())).strip(" |")
+        part = re.sub(r"\s*\S*\s*\b(?:Ngày|Số|Giờ)\s*:?[\s.\d/]*$", "", part.split("Kính gửi")[0]) if re.search(r"Kính gửi|:[\s.\d/]*$", part) else part
+        if not part:
+            if "Kính gửi" in line:
+                break
+            if line or not out:
+                continue
+            break
+        if _BODY.match(part) or re.match(r"(?:Số|ĐẾN)\b", part):
+            break
+        if _upper(part) and len(_letters(part)) >= 2:
+            if out and len(part.split()) > 2:
+                break  # tên cơ quan, người ban hành in hoa ở dưới trích yếu
+            continue  # mẩu dấu "HỎA TỐC", chữ rác của con dấu
+        if out and len(part) <= 5 and not part.rstrip(".,").islower():
+            continue  # mẩu dấu đến còn sót ("S150", "Ố")
+        out.append(part)
+        after = lines[lines.index(line, start) + 1:][:1]
+        if "Kính gửi" in line or (part.endswith(".") and not (after and (after[0][:1].islower() or after[0][:1].isdigit()))):
+            break
+    value = re.sub(r"(?<=\w)- (?=[A-ZĐ])", "-", " ".join(out)).strip(" ;,|")
+    return value if len(value.split()) >= 4 else None
+

@@ -61,6 +61,22 @@ def test_to_date() -> None:
     assert to_date("ngày 1 tháng 13 năm 2020") == ""  # tháng vô lý thì bỏ, đừng trả ngày sai
 
 
+def test_abstract_by_rule() -> None:
+    from trat.heading import abstract_by_rule
+    letter = ("Số: 90/TTg-KTN\nV/v bồi thường, hỗ trợ đất ven hồ Hà Nội, ngày 21 tháng 6 năm 2026\ncông trình thủy điện An Hòa-\nKim Sơn\n"
+              "ĐẾN Số: 51 Ngày: 24/6..... Kính gửi:\n- Bộ Tư pháp;")
+    assert abstract_by_rule(letter) == "V/v bồi thường, hỗ trợ đất ven hồ công trình thủy điện An Hòa-Kim Sơn", abstract_by_rule(letter)
+    decision = "Số: 20/QĐ-TTg | Hà Nội, ngày 13 tháng 9 năm 2026\nQUYẾT ĐỊNH\nVề việc phê duyệt Phương án cắt giảm\nthủ tục hành chính\nTHỦ TƯỚNG CHÍNH PHỦ\nCăn cứ Luật Tổ chức Chính phủ;"
+    assert abstract_by_rule(decision) == "Về việc phê duyệt Phương án cắt giảm thủ tục hành chính"
+    assert abstract_by_rule("Danh sách đại biểu dự họp\n1. Nguyễn Văn A") is None
+
+
+def test_deputy_title() -> None:
+    from trat.heading import signer_title
+    block = "Nơi nhận: | KT. BỘ TRƯỞNG\n- Như trên;\nCH\n- Lưu: VT. | Nguyễn Văn An"
+    assert signer_title(block, "Nguyễn Văn An") == "THỨ TRƯỞNG"  # dấu che mất dòng chức vụ
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
