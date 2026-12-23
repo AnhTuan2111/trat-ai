@@ -56,6 +56,12 @@ def doc_year(text: str) -> int | None:
     return int(m[1]) if m else None
 
 
+def doc_date(text: str) -> str | None:
+    """Ngày của văn bản, yyyy-MM-dd, lấy cùng dòng với doc_year."""
+    m = re.search(r"ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})", text[:1500])
+    return _iso(m[3], m[2], m[1]) if m else None
+
+
 def condense(text: str, budget: int = CONTEXT_CHARS) -> str:
     """Đầu văn bản tới hết đoạn mở, rồi các đoạn có lời giao việc hay thời hạn theo thứ tự gốc, tới khi đủ budget ký tự.
 
@@ -107,6 +113,16 @@ DEADLINE = re.compile(
     r"trình [^;.]{0,80}?trước ngày|(?<!hiệu lực )trước)\s+(?:\d{1,2}\s+giờ(?:\s+\d{1,2}\s+phút)?\s+)?(?:ngày\s+)?"
     r"(\d{1,2})\s+tháng\s+(\d{1,2})(?:\s+năm\s+(\d{4}))?", re.I)
 DEADLINE_SLASH = re.compile(r"(?<!hiệu lực )(?:trước(?: ngày)?|chậm nhất(?: ngày)?)\s+(\d{1,2})/(\d{1,2})/(\d{4})", re.I)
+# "hoàn thành trong ngày 20 tháng 5 năm 2026", "gửi Bộ Tài chính chậm nhất vào ngày 23/5/2026". Phải có lời giao việc đứng
+# trước, vì "diễn ra trong ngày 20 tháng 5" là ngày của sự kiện
+DEADLINE_IN = re.compile(
+    r"\b(?:hoàn thành|hoàn thiện|gửi|trình|báo cáo|cung cấp|xong|chậm nhất|muộn nhất)\b[^;.\n]{0,90}?"
+    r"\b(?:trong|vào|là|đến|tới)\s+(?:hết\s+)?ngày\s+(\d{1,2})(?:/|\s+tháng\s+)(\d{1,2})(?:(?:/|\s+năm\s+)(\d{4}))?(?![\d/])", re.I)
+# "trước ngày Quốc khánh 02/9/2025", "trước ngày 15/9": mốc có tên, hay thiếu năm
+DEADLINE_NAMED = re.compile(r"(?<!hiệu lực )trước (?:ngày |dịp )(?:(?-i:[A-ZĐ])[^\d\n;.,]{2,40}\s+\(?)?"
+                            r"(\d{1,2})/(\d{1,2})(?:/(\d{4}))?(?![\d/])", re.I)
+# "Thủ tướng Chính phủ yêu cầu Bộ trưởng Bộ ... khẩn trương ...": lời giao việc nằm giữa đoạn viết liền
+TOLD = re.compile(r"\b(?:yêu cầu|giao|đề nghị)\s+(?=(?-i:[A-ZĐUỦ]))", re.I)
 MARK = re.compile(r"^\s*(?:\d+\.|[a-zđ]\)|-|\+|•)\s*")
 # phần kết "Văn phòng Chính phủ thông báo để ... biết, thực hiện" không giao việc
 CLOSING = re.compile(r"\n\s*(?:Văn phòng Chính phủ (?:kính |xin )?(?:thông báo|báo cáo)|Văn phòng Chính phủ theo dõi|"
@@ -122,10 +138,12 @@ def _iso(y, m, d) -> str | None:
 
 def deadlines(text: str, year: int | None) -> list[str]:
     """Các thời hạn ghi trong một đoạn, yyyy-MM-dd, theo thứ tự xuất hiện; ngày thiếu năm lấy năm của văn bản."""
-    found = [(y or year, m, d) for _, d, m, y in DEADLINE.findall(text)]
-    found += [(y, m, d) for d, m, y in DEADLINE_SLASH.findall(text)]
+    found = [(m.start(2), m[4], m[3], m[2]) for m in DEADLINE.finditer(text)]
+    for pattern in (DEADLINE_SLASH, DEADLINE_IN, DEADLINE_NAMED):
+        found += [(m.start(1), m[3], m[2], m[1]) for m in pattern.finditer(text)]
     out = []
-    for y, m, d in found:
+    for _, y, m, d in sorted(found, key=lambda x: x[0]):
+        y = y or year
         s = _iso(y, m, d) if y else None
         if s and s not in out:
             out.append(s)
@@ -147,6 +165,22 @@ def shorten(text: str, limit: int = 170) -> str:
     return t[:cut].rstrip(",;: ")
 
 
+def told(paragraph: str, year: int | None) -> list[dict]:
+    """Việc giao trong một đoạn viết liền: mỗi chỗ "yêu cầu", "giao", "đề nghị" đứng ngay trước tên cơ quan có động từ giao
+    việc theo sau là một việc, dài tới chỗ giao kế tiếp hay hết câu."""
+    starts = [m.end() for m in TOLD.finditer(paragraph)]
+    items = []
+    for at, following in zip(starts, starts[1:] + [len(paragraph)]):
+        piece = re.split(r"(?<=[^\d\s][.])\s+(?=[A-ZĐ])", paragraph[at:following])[0]
+        am = ACTOR.match(piece)
+        if not am or not VERB.search(piece) or len(piece) < 40:
+            continue
+        piece = re.sub(r"[,;]?\s*(?:yêu cầu|giao|đề nghị)?\s*$", "", piece)
+        who = re.sub(r"\s+(chủ trì|khẩn trương|tập trung).*$", "", am[1].strip(" ,")) or None
+        items += [{"who": who, "text": shorten(piece), "deadline": d} for d in deadlines(piece, year) or [None]]
+    return items
+
+
 def actions(text: str, limit: int = ACTIONS_MAX) -> list[dict]:
     """Việc văn bản giao, mỗi việc {"who", "text", "deadline"}, tối đa limit việc.
 
@@ -154,7 +188,7 @@ def actions(text: str, limit: int = ACTIONS_MAX) -> list[dict]:
     bằng "Đề nghị", "Giao", "Yêu cầu", "Đồng ý", "Thống nhất" là đoạn kể bối cảnh, bỏ qua. Hệ thống giữ tối đa 8 việc,
     nên khi dư thì giữ trước mỗi thời hạn khác nhau một việc, rồi việc trùng hạn, rồi việc không hạn.
     """
-    year = doc_year(text)
+    year, issued = doc_year(text), doc_date(text)
     m = START.search(text)
     body = text[m.end():] if m else text
     body = CLOSING.split(body)[0]
@@ -177,6 +211,10 @@ def actions(text: str, limit: int = ACTIONS_MAX) -> list[dict]:
             continue
         who = actor or sub or top
         if who is None and not re.match(r"^(Đề nghị|Giao|Yêu cầu|Đồng ý|Thống nhất)", raw):
+            # đoạn viết liền: lấy các chỗ "yêu cầu Bộ ..."; không có mà đoạn ghi hạn còn ở phía trước thì vẫn giữ, để trống cơ
+            # quan, vì bỏ sót một thời hạn tệ hơn thiếu tên người làm
+            late = [d for d in deadlines(raw, year) if issued is None or d >= issued]
+            items += told(raw, year) or [{"who": None, "text": shorten(raw), "deadline": d} for d in late]
             continue
         if raw.endswith(":") and actor:
             continue  # dòng mở một nhóm, việc nằm ở các mục con

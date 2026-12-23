@@ -97,6 +97,23 @@ def test_retention() -> None:
     assert retention.choose({"docType": "Tờ trình"}, PERIODS[4:], [0.1])["id"] is None
 
 
+def test_deadline_phrases() -> None:
+    from trat import summary
+    head = "Hà Nội, ngày 16 tháng 5 năm 2026\nPhó Thủ tướng có ý kiến như sau:\n"
+    got = lambda body: [(a["who"], a["deadline"]) for a in summary.actions(head + body)]
+    assert got("1. Bộ Tài chính tổng hợp ý kiến các bộ, hoàn thành trong ngày 20 tháng 5 năm 2026.") == [("Bộ Tài chính", "2026-05-20")]
+    assert got("1. Bộ Tài chính hoàn thiện hồ sơ, gửi Bộ Tư pháp chậm nhất vào ngày 23/5/2026.") == [("Bộ Tài chính", "2026-05-23")]
+    assert got("1. Bộ Y tế tổ chức chuyển quà tới người dân, xong trước ngày Quốc khánh 02/9/2026.") == [("Bộ Y tế", "2026-09-02")]
+    # ngày của sự kiện không phải thời hạn
+    assert got("1. Bộ Công Thương chỉ đạo chuẩn bị gian hàng cho hội chợ diễn ra trong ngày 20 tháng 5 năm 2026.") == [("Bộ Công Thương", None)]
+    # đoạn viết liền
+    assert got("Để kịp tiến độ, Thủ tướng Chính phủ yêu cầu Bộ Xây dựng rà soát các dự án, báo cáo trước ngày 30/6/2026.") == \
+        [("Bộ Xây dựng", "2026-06-30")]
+    # không tách được cơ quan thì vẫn giữ thời hạn; mốc đã qua là lời kể
+    assert got("Trên cơ sở đó, đơn vị tổng hợp báo cáo chung và trình lãnh đạo xem xét trước ngày 30 tháng 6 năm 2026.") == [(None, "2026-06-30")]
+    assert got("Các dự án phê duyệt trước ngày 01 tháng 7 năm 2025 tiếp tục thực hiện theo quyết định đã ban hành.") == []
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

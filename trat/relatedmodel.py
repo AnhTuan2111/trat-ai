@@ -13,6 +13,7 @@ server/provider.py dùng lớp RelatedModel; scripts.bench_related, scripts.trai
 """
 import json
 import os
+import re
 import threading
 from pathlib import Path
 
@@ -27,6 +28,11 @@ MAX_ITEMS = 5
 # của hệ thống quản lý văn bản, thêm "căn cứ"
 LINK_WORDS = (("REPLY", ("trả lời", "phúc đáp")), ("REPLACE", ("thay thế",)), ("AMEND", ("sửa đổi", "bổ sung")),
               ("BASIS", ("căn cứ",)))
+
+
+# quyết định khen thưởng: trích yếu chỉ có tên hình thức khen, không nói khen ai
+AWARD = re.compile(r"^\W*(?:về việc |v/v )?(?:truy tặng|phong tặng|tặng thưởng|tặng|khen thưởng|công nhận)\b.{0,60}"
+                   r"(?:bằng khen|huân chương|huy chương|danh hiệu|kỷ niệm chương|cờ thi đua|giải thưởng)", re.I)
 
 
 def doc_text(abstract: str | None, org: str | None) -> str:
@@ -56,9 +62,16 @@ def choose(doc: dict, candidates: list[dict], scores: list[float], threshold: fl
     id, linkType, reason (tối đa 160 ký tự), confidence."""
     text = f"{doc.get('abstract') or ''}\n{doc.get('text') or ''}"
     items = []
+    award = AWARD.search(doc.get("abstract") or "")
     for candidate, score in sorted(zip(candidates, scores), key=lambda pair: -pair[1]):
         if score < threshold or len(items) >= MAX_ITEMS:
             break
+        # hai quyết định "Về việc tặng Bằng khen của Thủ tướng Chính phủ" trùng trích yếu nhưng khen hai nơi khác nhau, nên
+        # chỉ gợi ý khi văn bản đang xem nhắc số ký hiệu của quyết định kia
+        symbol = (candidate.get("symbolNumber") or "").strip()
+        if award and AWARD.search(candidate.get("abstract") or "") and not (
+                len(symbol) > 2 and symbol.upper() in text.upper()):
+            continue
         kind, word = link_type(text, candidate.get("symbolNumber"))
         if word:
             reason = f"Văn bản đang xem nhắc số ký hiệu {candidate.get('symbolNumber')} sau chữ “{word}”"

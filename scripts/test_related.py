@@ -46,6 +46,15 @@ def test_reason() -> None:
     assert all(len(x["reason"]) <= 160 for x in items)
 
 
+def test_awards() -> None:
+    from trat.relatedmodel import choose
+    doc = {"abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ", "text": "Căn cứ Quyết định số 12/QĐ-TTg"}
+    same = [{"id": "1", "symbolNumber": "99/QĐ-TTg", "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ"},
+            {"id": "2", "symbolNumber": "12/QĐ-TTg", "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ"},
+            {"id": "3", "symbolNumber": "5/KH-BNV", "abstract": "Kế hoạch tổng kết phong trào thi đua năm 2026"}]
+    assert [x["id"] for x in choose(doc, same, [0.99, 0.98, 0.9], 0.5)] == ["2", "3"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
