@@ -17,6 +17,7 @@ import threading
 from pathlib import Path
 
 from trat import ROOT
+from trat.threads import Pool, cpu_threads
 
 # chỗ để model khi máy chủ chưa có model/releases.json, như lúc chạy ở máy cá nhân
 RELATED_DIR = ROOT / "model" / "related" / "related-bge-m3"
@@ -78,6 +79,7 @@ class RelatedModel:
         self.folder: Path | None = None
         self.model = self.tokenizer = self.remap = None
         self.report: dict = {}
+        self.pool: Pool | None = None
 
     @staticmethod
     def available(folder: Path | None) -> bool:
@@ -107,15 +109,28 @@ class RelatedModel:
             return []
         with self.lock:
             self._load(folder)
-            torch = self.torch
-            enc = self.tokenizer([query] * len(candidates), candidates, padding=True, truncation=True,
-                                 max_length=self.report.get("max_length", MAX_LENGTH), return_tensors="pt")
-            if self.remap is not None:
-                enc["input_ids"] = self.remap[enc["input_ids"]]
-            enc = {k: v.to(self.device) for k, v in enc.items()}
-            with torch.no_grad():
-                logits = self.model(**enc).logits[:, 0]
-            return torch.sigmoid(logits.float()).tolist()
+            if self.device != "cpu" or len(candidates) == 1:
+                return self._batch(query, candidates)
+            # trên CPU mỗi cặp chạy riêng, không gom lô: gom lô thì cặp ngắn phải đệm cho bằng cặp dài nhất
+            if self.pool is None:
+                self.pool = Pool(max(1, cpu_threads() // 2), threads=2)
+            order = sorted(range(len(candidates)), key=lambda i: -len(candidates[i]))
+            found = self.pool.map(lambda i: self._batch(query, [candidates[i]])[0], order)
+            scores = [0.0] * len(candidates)
+            for i, score in zip(order, found):
+                scores[i] = score
+            return scores
+
+    def _batch(self, query: str, candidates: list[str]) -> list[float]:
+        torch = self.torch
+        enc = self.tokenizer([query] * len(candidates), candidates, padding=True, truncation=True,
+                             max_length=self.report.get("max_length", MAX_LENGTH), return_tensors="pt")
+        if self.remap is not None:
+            enc["input_ids"] = self.remap[enc["input_ids"]]
+        enc = {k: v.to(self.device) for k, v in enc.items()}
+        with torch.no_grad():
+            logits = self.model(**enc).logits[:, 0]
+        return torch.sigmoid(logits.float()).tolist()
 
     def settings(self, folder: Path) -> dict:
         """report.json của model: ngưỡng điểm chọn trên tập val (min_score) và số đo lúc train."""

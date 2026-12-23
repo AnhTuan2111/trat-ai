@@ -53,6 +53,7 @@ from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
 from trat.routemodel import ROUTE_DIR, RouteModel
 from trat.route import ROUTE_MAX_SCORED, candidate_text, choose as choose_route, doc_text as route_doc_text
+from trat.threads import full_threads
 from trat.search import parse as parse_search, words as fold_words
 from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
@@ -255,6 +256,7 @@ def chat_completions(body: dict, request: Request):
                           "completion_tokens": usage.get("completion_tokens", 0),
                           "total_tokens": usage.get("total_tokens", 0)}}
     data, images = read_request(body)
+    full_threads()
     try:
         output = HANDLERS[model](data or {}, images)
     except llm.LlmError as e:

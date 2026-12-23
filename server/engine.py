@@ -16,6 +16,7 @@ from trat import pdf_text
 from trat.ink import drop_ink
 from trat.layout_rules import HEADER_RATIO, Piece, find_fields
 from trat.recognizer import load_recognizer
+from trat.threads import Pool, cpu_threads
 
 TASKS = [
     {"id": "ocr", "name": "Đọc chữ cả trang", "code": "OCR",
@@ -111,6 +112,28 @@ class Engine:
         self._layout = None
         self._line_ori = None
         self._recognizers: dict[str | None, object] = {}
+        self._readers: Pool | None = None
+
+    def read(self, recognizer, crops: list[Image.Image]) -> tuple[list[str], list[float]]:
+        """Đọc các ảnh dòng, trả chữ và độ tin cậy theo thứ tự đưa vào.
+
+        Mỗi nhân đọc trọn một dòng, tối đa 8 dòng cùng lúc (trat/threads.py); đo trên cụm thì 12 dòng cùng lúc không nhanh
+        hơn 8. TRAT_READ_WORKERS=1 quay về cách đọc lần lượt để bench so sánh."""
+        workers = int(os.environ.get("TRAT_READ_WORKERS", "0")) or min(8, cpu_threads())
+        if not crops:
+            return [], []
+        if workers == 1 or len(crops) == 1:
+            texts, scores = recognizer.predict_batch(crops, return_prob=True)
+            return list(texts), list(scores)
+        if self._readers is None:
+            self._readers = Pool(workers, threads=1)
+        # dòng dài đọc trước, để cuối trang không còn một nhân kéo nốt dòng dài trong lúc các nhân khác ngồi chờ
+        order = sorted(range(len(crops)), key=lambda i: -crops[i].width / max(1, crops[i].height))
+        texts, scores = [""] * len(crops), [0.0] * len(crops)
+        found = self._readers.map(lambda i: recognizer.predict_batch([crops[i]], return_prob=True), order)
+        for i, (text, score) in zip(order, found):
+            texts[i], scores[i] = text[0], score[0]
+        return texts, scores
 
     def detector(self):
         if self._detector is None:
@@ -118,7 +141,8 @@ class Engine:
             # TRAT_DET_DIR: thư mục model dò dòng đã export (inference.json, inference.pdiparams, inference.yml) để
             # bench một bản fine-tune mà không đè bản gốc trong model/paddlex; để trống thì dùng bản gốc PP-OCRv6_small_det
             det_dir = os.environ.get("TRAT_DET_DIR") or None
-            self._detector = TextDetection(model_name="PP-OCRv6_small_det", model_dir=det_dir, device="cpu")
+            self._detector = TextDetection(model_name="PP-OCRv6_small_det", model_dir=det_dir, device="cpu",
+                                           cpu_threads=cpu_threads())
         return self._detector
 
     def line_orientation(self, crops: list[Image.Image]) -> list[float]:
@@ -131,7 +155,8 @@ class Engine:
             return [0.5] * len(crops)
         if self._line_ori is None:
             from paddleocr import TextLineOrientationClassification
-            self._line_ori = TextLineOrientationClassification(model_name="PP-LCNet_x1_0_textline_ori", device="cpu")
+            self._line_ori = TextLineOrientationClassification(model_name="PP-LCNet_x1_0_textline_ori", device="cpu",
+                                                               cpu_threads=cpu_threads())
         found = self._line_ori.predict([np.ascontiguousarray(np.array(c.convert("RGB"))[:, :, ::-1]) for c in crops],
                                        batch_size=len(crops))
         return [float(r["scores"][0]) if r["label_names"][0] == "180_degree" else 1 - float(r["scores"][0])
@@ -163,17 +188,25 @@ class Engine:
         prepared = None
         if prepare:
             from trat.preprocess import prepare as prepare_page
-            # đo phối cảnh từ dòng chữ cần dò dòng một lượt trên ảnh thu nhỏ; TRAT_PERSPECTIVE=0 tắt bước này để bench
-            # so với cách chỉ nắn nghiêng
-            detect = None
-            if os.environ.get("TRAT_PERSPECTIVE", "1") != "0":
-                def detect(rgb):
-                    return self.detector().predict(np.ascontiguousarray(rgb[:, :, ::-1]))[0]["dt_polys"]
-            prepared = prepare_page(image, orient=False, detect=detect)
+            photo = image
+            prepared = prepare_page(photo, orient=False)
             timings["prepare"] = time.perf_counter() - clock
+            clock = time.perf_counter()
+            image, polys = self._find_lines(prepared)
+            timings["detect"] = time.perf_counter() - clock
+            # Đo phối cảnh cần khung dòng, nên dùng luôn khung vừa tìm. Trang vốn phẳng (bản scan, trang PDF) thì xong ở đây, chỉ
+            # tìm dòng một lượt; trước 23/12/2026 trang nào cũng tìm thêm một lượt trên ảnh thu nhỏ, mất khoảng 5 giây trên
+            # cụm. Trang chụp xiên thì chuẩn bị lại từ ảnh gửi vào, lần này nắn phối cảnh trước khi cân sáng và phóng chữ.
+            # TRAT_PERSPECTIVE=0 tắt bước này để bench so với cách chỉ nắn nghiêng.
+            clock = time.perf_counter()
+            if (os.environ.get("TRAT_PERSPECTIVE", "1") != "0" and "page" not in prepared.steps
+                    and self._slanted(prepared, polys)):
+                prepared = prepare_page(photo, orient=False, detect=self._detect)
+                image, polys = self._find_lines(prepared)
+            timings["perspective"] = time.perf_counter() - clock
             timings["steps"] = list(prepared.steps)
             clock = time.perf_counter()
-            image, polys = self._upright(prepared, recognizer)
+            image, polys = self._upright(prepared, recognizer, image, polys)
             timings["upright"] = time.perf_counter() - clock
         else:
             image = drop_ink(image, INK_KEEP_TOP)
@@ -243,10 +276,9 @@ class Engine:
                     crops[i] = c
                     flips.pop(i, None)
                 timings["vertical"] = len(best)
-        # predict_batch chỉ gom các dòng cùng chiều rộng sau khi co về chiều cao chuẩn, nên chữ ra giống hệt đọc từng dòng
-        # (đo 91/91 dòng); đệm trắng cho các dòng khác rộng vào chung lô thì model đọc thêm "- - -" ở phần đệm
+        # không gom các dòng khác rộng vào chung lô: đệm trắng cho bằng nhau thì model đọc thêm "- - -" ở phần đệm
         clock = time.perf_counter()
-        texts, scores = recognizer.predict_batch(crops + list(flips.values()), return_prob=True) if crops else ([], [])
+        texts, scores = self.read(recognizer, crops + list(flips.values()))
         timings["read"] = time.perf_counter() - clock
         timings["lines"], timings["flipped"] = len(crops), len(flips)
         texts, scores, flipped_texts, flipped_scores = (list(texts[:len(crops)]), list(scores[:len(crops)]),
@@ -277,9 +309,34 @@ class Engine:
             lines = [lines[i] for i in order]
         return lines
 
-    def _upright(self, prepared, recognizer):
+    def _find_lines(self, prepared):
+        """Bỏ mực màu trên trang đã nắn rồi tìm dòng; trả ảnh đã bỏ mực cùng các khung dòng."""
+        image = drop_ink(prepared.image, INK_KEEP_TOP)
+        return image, self._detect(np.array(image))
+
+    def _detect(self, rgb: np.ndarray):
+        return self.detector().predict(np.ascontiguousarray(rgb[:, :, ::-1]))[0]["dt_polys"]
+
+    def _slanted(self, prepared, polys) -> bool:
+        """Trang có phải ảnh chụp xiên cần nắn phối cảnh không, đo từ các khung dòng đã tìm trên chính trang ấy."""
+        from trat.preprocess import estimate_perspective
+        rgb = np.array(prepared.image)
+        known = [np.asarray(p, np.float64) for p in polys]
+
+        def detect(small):
+            # lần gọi đầu là chính trang này thu nhỏ: đổi tỉ lệ khung đã có. Trang có chữ nằm dọc thì estimate_perspective
+            # quay 90 độ rồi gọi lần nữa, khi ấy phải tìm dòng thật trên ảnh đã quay
+            nonlocal known
+            if known is None:
+                return self._detect(small)
+            found, known = [p * (small.shape[1] / rgb.shape[1]) for p in known], None
+            return found
+
+        return estimate_perspective(rgb, detect) is not None
+
+    def _upright(self, prepared, recognizer, image, polys):
         """Quay trang đã nắn nghiêng về chiều đọc, sửa luôn prepared.image, prepared.to_page, prepared.steps; trả ảnh
-        đã bỏ mực màu cùng các khung dòng tìm trên ảnh đó.
+        đã bỏ mực màu cùng các khung dòng tìm trên ảnh đó. image, polys là kết quả tìm dòng ở chiều đang nằm.
 
         Sau khi nắn nghiêng, dòng chữ nằm ngang hoặc nằm dọc (khi phép chiếu chọn nhầm trục, gặp ở trang có cột hay
         bảng), xuôi hoặc lộn ngược. Khung dòng phần lớn cao hơn rộng thì trang đang nằm dọc, quay 90 độ. Xuôi hay
@@ -293,19 +350,13 @@ class Engine:
         loại hướng PP-LCNet_x1_0_doc_ori lật sai 3 trang golden đang đứng thẳng nên không dùng."""
         from trat.preprocess import turn
 
-        def detect(image):
-            return self.detector().predict(np.array(image)[:, :, ::-1].copy())[0]["dt_polys"]
-
         def rotate_by(degrees):
             rgb, back = turn(np.array(prepared.image), degrees)
             prepared.image = Image.fromarray(rgb)
             prepared.to_page = prepared.to_page @ back
             prepared.steps.append(f"turn {degrees}")
-            image = drop_ink(prepared.image, INK_KEEP_TOP)
-            return image, detect(image)
+            return self._find_lines(prepared)
 
-        image = drop_ink(prepared.image, INK_KEEP_TOP)
-        polys = detect(image)
         sizes = [(p[:, 0].max() - p[:, 0].min(), p[:, 1].max() - p[:, 1].min()) for p in polys]
         wide = sum(1 for w, h in sizes if w >= 2 * h)
         tall = sum(1 for w, h in sizes if h >= 2 * w)
@@ -324,8 +375,8 @@ class Engine:
                     image, polys = rotate_by(180)
                 return image, polys
             clock = time.perf_counter()
-            texts, upright = recognizer.predict_batch(crops, return_prob=True)
-            texts_flipped, flipped = recognizer.predict_batch([c.rotate(180) for c in crops], return_prob=True)
+            texts, upright = self.read(recognizer, crops)
+            texts_flipped, flipped = self.read(recognizer, [c.rotate(180) for c in crops])
             getattr(self, "timings", {})["orient_read"] = time.perf_counter() - clock
             upright = [0.0 if _looping(t) else float(p) for t, p in zip(texts, upright)]
             flipped = [0.0 if _looping(t) else float(p) for t, p in zip(texts_flipped, flipped)]
