@@ -371,7 +371,7 @@ class Engine:
         return image, self._detect(np.array(image))
 
     def _detect(self, rgb: np.ndarray):
-        pixels = np.ascontiguousarray(rgb[:, :, ::-1])
+        pixels = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
         with self.paddle:
             return self.detector().predict(pixels)[0]["dt_polys"]
 

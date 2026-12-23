@@ -16,10 +16,10 @@
 #
 # Tốc độ đo được
 # --------------
-# Bảy tờ khai báo chí chạy trên cụm ngày 17/12/2026: 288/288 trường đúng, 716 giây, tức khoảng 102 giây một tờ. Cùng
-# model ấy trên laptop Ryzen 5 7535HS chỉ mất 31 giây một tờ, vì node cụm chạy Xeon Gold 6138 ở 2,0 GHz, chậm hơn hẳn
-# ở phần sinh token. Thêm CPU cũng không nhanh hơn: ngày 18/12/2026 nâng từ 6 lên 9 nhân thì sinh 9,5 token một
-# giây so với 10,3, vì chỗ nghẽn là băng thông RAM chứ không phải số nhân.
+# Trên cụm (Xeon Gold 6138, 2,0 GHz, máy ảo không có AVX2) Gemma đọc khoảng 140 token mỗi giây và sinh 9-11 token mỗi giây. Thêm CPU
+# không làm phần sinh nhanh hơn: ngày 18/12/2026 nâng từ 6 lên 9 nhân thì 9,5 token một giây so với 10,3, vì chỗ nghẽn là băng
+# thông RAM. Nên cách làm nhanh là bắt model viết ít đi: trat-chat v2 có adapter gọi công cụ ngay, 19 token một lượt thay vì
+# 400-870, trung vị 2,5 giây một câu thay vì 46-97 giây (24/12/2026); tờ khai báo chí của trat-form không còn đi qua Gemma.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
