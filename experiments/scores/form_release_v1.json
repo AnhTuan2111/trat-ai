@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Trường điền đúng",
+  "value": 0.9028,
+  "detail": "golden 12 tờ khai, 25 trang scan nghiêng, mờ, bẩn, chữ do trat-ocr v9 đọc: 780/864 trường, đo trên cụm. Trường sai hay gặp: email mất ký tự @, ngày ký, cơ quan đón tiếp, thiếu một tỉnh trong danh sách"
+ },
+ {
+  "name": "Trường điền đúng khi chữ đầu vào sạch",
+  "value": 1.0,
+  "detail": "bộ cũ bảy tờ khai gõ sẵn, không qua OCR: 288/288 trường"
+ },
+ {
+  "name": "Tờ khai ra JSON đọc được",
+  "value": 1.0,
+  "detail": "19/19 tờ của hai bộ"
+ },
+ {
+  "name": "Người trong tờ khai tìm được",
+  "value": 1.0,
+  "detail": "golden: không sót người nào, bịa thêm một người ở tờ xin gia hạn thẻ không có đoàn"
+ }
+]
