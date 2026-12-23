@@ -1,0 +1,93 @@
+{
+ "query_prefix": "query: ",
+ "passage_prefix": "passage: ",
+ "temperature": 0.05,
+ "query_max_length": 128,
+ "passage_max_length": 256,
+ "base": "C:/Users/pc/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/snapshots/d128750597153bb5987e10b1c3493a34e5a4502a",
+ "seed": 1,
+ "lr": 2e-05,
+ "best_epoch": 2,
+ "epochs": [
+  {
+   "epoch": 1,
+   "loss": 0.7284,
+   "dev": [
+    172,
+    268
+   ],
+   "bank_dev": [
+    71,
+    82
+   ],
+   "seconds": 72
+  },
+  {
+   "epoch": 2,
+   "loss": 0.2166,
+   "dev": [
+    193,
+    268
+   ],
+   "bank_dev": [
+    74,
+    83
+   ],
+   "seconds": 74
+  },
+  {
+   "epoch": 3,
+   "loss": 0.0994,
+   "dev": [
+    201,
+    276
+   ],
+   "bank_dev": [
+    71,
+    84
+   ],
+   "seconds": 75
+  },
+  {
+   "epoch": 4,
+   "loss": 0.0669,
+   "dev": [
+    196,
+    271
+   ],
+   "bank_dev": [
+    72,
+    83
+   ],
+   "seconds": 77
+  },
+  {
+   "epoch": 5,
+   "loss": 0.0374,
+   "dev": [
+    207,
+    268
+   ],
+   "bank_dev": [
+    70,
+    82
+   ],
+   "seconds": 77
+  }
+ ],
+ "cases": {
+  "train": 908,
+  "dev": 322,
+  "test": 334
+ },
+ "dept_per_step": 12,
+ "dept_cases": 442,
+ "test": [
+  205,
+  285
+ ],
+ "bank_dev": [
+  74,
+  83
+ ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Phòng chủ trì đứng đầu",
+  "value": 0.8131,
+  "detail": "golden 107 văn bản, 12 phòng của một ngân hàng mẫu: 87/107 (v1: 72/107). Lúc train model đã gặp 12 phòng này qua 442 văn bản khác"
+ },
+ {
+  "name": "Phòng chủ trì trong ba gợi ý",
+  "value": 0.972,
+  "detail": "golden 107 văn bản: 104/107 (v1: 84/107)"
+ },
+ {
+  "name": "Bộ chủ trì đứng đầu",
+  "value": 0.6138,
+  "detail": "golden 334 công văn, chọn giữa 17 bộ, cơ quan: 205/334 (v1: 214/334)"
+ },
+ {
+  "name": "Bộ chủ trì trong ba gợi ý",
+  "value": 0.8533,
+  "detail": "golden 334 công văn: 285/334 (v1: 284/334)"
+ }
+]
