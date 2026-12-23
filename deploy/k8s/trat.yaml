@@ -29,11 +29,17 @@ metadata:
   labels:
     app: trat
 spec:
-  # SQLite trong app_data/ và khoá dùng chung model (server/engine.py) chỉ cho một tiến trình, nên một replica, và
-  # Recreate: pod cũ tắt hẳn rồi pod mới mới gắn PVC (ổ ReadWriteOnce cũng không cho hai pod ở hai node cùng gắn)
+  # Một replica: PVC là ReadWriteOnce, chỉ một node gắn được, và app_data/app.db là SQLite.
+  # Lúc deploy, pod cũ vẫn phục vụ tới khi pod mới nạp xong model (/api/health trả 200) rồi mới tắt, nên người dùng không
+  # bị gián đoạn. Trong vài phút ấy hai pod chạy cùng lúc: quota của namespace phải đủ cho hai pod trat cộng pod trat-llm
+  # (21 GB RAM, 36 CPU), node phải còn trống khoảng 6 GB RAM. Hai tiến trình cùng mở app.db thì SQLite tự khoá tệp khi ghi,
+  # được vì cả hai ở cùng một node.
   replicas: 1
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: trat
@@ -47,6 +53,16 @@ spec:
       enableServiceLinks: false
       imagePullSecrets:
         - name: harbor-pull
+      # pod mới phải lên cùng node với pod cũ thì mới gắn được PVC; chưa có pod trat nào thì lên node nào cũng được
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: trat
+              topologyKey: kubernetes.io/hostname
+      # đủ cho pod cũ làm nốt các request đang chạy dở, lâu nhất là một lượt OCR nhiều trang hay một bản tóm tắt
+      terminationGracePeriodSeconds: 180
       containers:
         - name: app
           image: ${TRAT_IMAGE}   # job deploy đổi tag này mỗi lần deploy
@@ -89,12 +105,15 @@ spec:
             - { name: data, mountPath: /app/experiments/data, subPath: experiments/data }
             - { name: data, mountPath: /app/experiments/lists, subPath: experiments/lists }
             - { name: data, mountPath: /app/experiments/scores, subPath: experiments/scores }
-          # /api/health trả 503 tới khi nạp và chạy thử xong model (provider.warmup), khoảng hai phút, nên pod chỉ nhận request
-          # khi lần gọi đầu cũng nhanh. Cho tới 5 phút; quá 4 phút thì máy chủ tự báo sẵn sàng (WARM_LIMIT)
+          lifecycle:
+            preStop:             # chờ Service và Ingress thôi chuyển request vào pod này rồi mới tắt máy chủ
+              exec: { command: ["sleep", "10"] }
+          # /api/health trả 503 tới khi nạp và chạy thử xong model (provider.warmup), một tới ba phút, nên pod chỉ nhận request
+          # khi lần gọi đầu cũng nhanh. Cho tới 10 phút; quá 9 phút thì máy chủ tự báo sẵn sàng (WARM_LIMIT)
           startupProbe:
             httpGet: { path: /api/health, port: http }
             periodSeconds: 5
-            failureThreshold: 60
+            failureThreshold: 120
           readinessProbe:
             httpGet: { path: /api/health, port: http }
             periodSeconds: 10

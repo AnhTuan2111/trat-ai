@@ -838,9 +838,9 @@ HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": ex
             "trat-route": route, "trat-summary": summary, "trat-draft": draft, "trat-retention": retention}
 
 
-# Nạp quá chừng này giây thì vẫn báo sẵn sàng: startupProbe chỉ chờ 300 giây rồi dựng lại pod, nên trên máy chậm mà cứ đợi nạp
-# xong thì pod khởi động lại mãi
-WARM_LIMIT = 240
+# Nạp quá chừng này giây thì vẫn báo sẵn sàng: startupProbe chỉ chờ 600 giây rồi dựng lại pod, nên trên máy chậm mà cứ đợi nạp
+# xong thì pod khởi động lại mãi. Đo trên cụm thì nạp mất 127-183 giây
+WARM_LIMIT = 540
 _started = time.monotonic()
 _warmed = threading.Event()
 

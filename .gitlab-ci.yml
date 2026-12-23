@@ -117,8 +117,8 @@ deploy:
       rm -f /tmp/trat-env.yaml
       kubectl -n "$KUBE_NAMESPACE" patch deployment trat --type strategic -p "{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"trat/env-hash\":\"$ENV_HASH\"}},\"spec\":{\"containers\":[{\"name\":\"app\",\"image\":\"$TRAT_IMAGE\"}]}}}}"
     - |
-      # Pod mới nạp và chạy thử model mất khoảng hai phút rồi mới báo sẵn sàng; startupProbe cho tới 5 phút. Không lên thì in log rồi quay về bản trước.
-      if ! kubectl -n "$KUBE_NAMESPACE" rollout status deployment/trat --timeout=8m; then
+      # Pod mới nạp và chạy thử model mất một tới ba phút rồi mới báo sẵn sàng, pod cũ vẫn phục vụ tới lúc ấy. Không lên thì in log rồi quay về bản trước.
+      if ! kubectl -n "$KUBE_NAMESPACE" rollout status deployment/trat --timeout=11m; then
         echo "trat không lên. 150 dòng log cuối:"
         kubectl -n "$KUBE_NAMESPACE" logs deployment/trat --tail 150 || true
         kubectl -n "$KUBE_NAMESPACE" rollout undo deployment/trat || true
