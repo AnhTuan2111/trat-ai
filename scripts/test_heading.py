@@ -86,6 +86,19 @@ def test_complete_abstract() -> None:
     assert complete_abstract(have, None) == have
 
 
+def test_signer_block() -> None:
+    from trat.heading import signer_title, whole_name
+    assert signer_title("- Nơi nhận: | TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI CHỦ TỊCH\n- Lưu: VT; | X Trần Văn An", "Trần Văn An") == "CHỦ TỊCH"
+    assert signer_title("KT. BỘ TRƯỞNG THỨ TRƯỞNG\nTrần Văn An", "Trần Văn An") == "THỨ TRƯỞNG"
+    assert signer_title("KT. BỘ TRƯỞNG\nTrần Văn An", "Trần Văn An") == "THỨ TRƯỞNG"
+    assert signer_title("Nơi nhận: | BỘ TRƯỞNG Nghịth\n- Lưu: VT; | Trần Văn An", "Trần Văn An") == "BỘ TRƯỞNG"
+    assert signer_title("NAM\nBỘ TRƯỞNG\nTrần Văn An", "Trần Văn An") == "BỘ TRƯỞNG"
+    assert signer_title("QUYỀN BỘ TRƯỞNG\nTrần Văn An", "Trần Văn An") == "QUYỀN BỘ TRƯỞNG"
+    assert whole_name("- Lưu: VT;\nVương Bình An", "An") == "Vương Bình An"
+    assert whole_name("- Lưu: VT; | Thượng tướng Võ Văn An", "Võ Văn An") == "Thượng tướng Võ Văn An"
+    assert whole_name("Ông Võ Văn An, Giám đốc", "Văn An") == "Văn An"
+
+
 def test_deputy_title() -> None:
     from trat.heading import signer_title
     block = "Nơi nhận: | KT. BỘ TRƯỞNG\n- Như trên;\nCH\n- Lưu: VT. | Nguyễn Văn An"

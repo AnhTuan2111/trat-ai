@@ -105,7 +105,16 @@ def signer_title(text: str, name: str, window: int = 25) -> str | None:
     title: list[str] = []
     for line in reversed(lines[max(0, at - window):at]):
         part = line.split("|")[-1].strip().lstrip("-").strip()
+        # chữ ký hay dấu đọc lẫn vào cuối dòng chức vụ: "BỘ TRƯỞNG Nghịth"
+        words = part.split()
+        extra = sum(1 for w in words if any(c.islower() for c in w))
+        if 0 < extra <= 2 and TITLE.search(fold(" ".join(words[:-extra]))) and _upper(" ".join(words[:-extra])) and not any(c.islower() for w in words[:-extra] for c in w):
+            part = " ".join(words[:-extra])
         if PREFIX.match(part):
+            # OCR gộp "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI" với "CHỦ TỊCH", hay "KT. BỘ TRƯỞNG" với "THỨ TRƯỞNG" vào một dòng
+            last = max((t for t in TITLES if fold(part).endswith(" " + fold(t))), key=len, default=None)
+            if not title and last and (not re.match(r"kt\b", fold(part)) or TITLE.search(fold(part)[:-len(last)])):
+                title.insert(0, last)
             break
         inner = INNER_PREFIX.search(part)  # OCR gộp hai dòng "PHÓ THỐNG ĐỐC KT. THỐNG ĐỐC": phần trước "KT." là chức vụ
         stop = inner is not None
@@ -183,6 +192,12 @@ def clean_title(title: str) -> str:
     inside = [t for t in TITLES if f" {fold(t)} " in f" {fold(text)} "]
     if inside and _ratio(best, text) >= 0.85 and len(fold(best)) > max(len(fold(t)) for t in inside):
         return best  # "RHO THỦ TƯỚNG": chữ đầu là "PHÓ" đọc sai, đừng cắt đi rồi còn lại "THỦ TƯỚNG"
+    # chữ của con dấu đứng trước chức vụ: "NAM BỘ TRƯỞNG" (VIỆT NAM), "NHÂN DÂN TỈNH CHỦ TỊCH"
+    ending = max((t for t in TITLES if fold(text).endswith(" " + fold(t))), key=len, default=None)
+    if ending:
+        head = fold(text)[:-len(ending)].strip()
+        if len(head.split()) == 1 and head not in ("q", "quyen", "pho", "thu", "tong") and _ratio("PHÓ", head) < 0.6 or "nhan dan" in head:
+            return ending
     trimmed = list(words)
     while trimmed and _noise(trimmed[0]):
         trimmed.pop(0)
@@ -355,3 +370,23 @@ def complete_abstract(have: str, read: str | None) -> str:
     if not (re.match(r" [^\W\d_]", tail) and tail[1].islower() and len(tail.split()) <= 12):
         tail = '"' if tail.startswith('"') and have.count('"') % 2 else ""
     return head + have.strip() + tail if head or tail else have
+
+
+_RANK = re.compile(r"(?:(?:Đại|Thượng|Trung|Thiếu) (?:tướng|tá)|Phó Đô đốc|Chuẩn Đô đốc|Đô đốc) ")
+
+
+def _person(text: str) -> bool:
+    words = _RANK.sub("", text, count=1).split()
+    return 2 <= len(words) <= 5 and all(len(w) > 1 and w.isalpha() and w[0].isupper() and w[1:].islower() for w in words)
+
+
+def whole_name(text: str, name: str) -> str:
+    """Họ tên đủ của người ký: model đánh dấu thiếu họ ("Thạnh" trong "Vương Bình Thạnh") hay bỏ cấp bậc quân hàm đứng ngay trước tên
+    ("Thượng tướng Võ Minh Lương") thì lấy cả ô chữ chứa tên, nếu ô ấy chỉ gồm một tên người."""
+    name = " ".join(name.split())
+    for line in reversed(text.splitlines()):
+        for cell in line.split("|"):
+            cell = re.sub(r"^\W*(?:[^\W\d_]\s+)?", "", " ".join(cell.split()))
+            if name in cell and cell != name and _person(cell) and cell.endswith(name):
+                return cell
+    return name

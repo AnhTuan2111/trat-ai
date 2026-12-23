@@ -50,7 +50,7 @@ from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.formmodel import FormModel, fill, source, supports
-from trat.heading import abstract_by_rule, complete_abstract, fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp
+from trat.heading import abstract_by_rule, complete_abstract, fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp, whole_name
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
@@ -531,9 +531,11 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
         out["abstractText"] = suggested(whole, 0.6, "Các dòng dưới tên loại hay sau chữ V/v")
     if "signer" in found:
         value, confidence = found["signer"]
-        out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký")
+        value = whole_name(last or first, value)
+        out["signerName"] = suggested(value, confidence, "Họ tên ở khối chữ ký")
         # chức vụ đọc bằng luật quanh dòng tên nên không chắc hơn chính tên đó
-        title = signer_title(last or first, value)
+        # văn bản ngắn có khối ký ngay trang đầu, khi ấy last là đoạn cuối văn bản, không có tên người ký
+        title = signer_title(last or first, value) or signer_title(first, value)
         if title:
             out["signerTitle"] = suggested(title, min(confidence, 0.8), "Dòng chức vụ ngay trên họ tên người ký")
     issuing, parent = org_names(first)
