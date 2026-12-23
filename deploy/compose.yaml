@@ -45,7 +45,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 60s
+      start_period: 300s  # /api/health trả 503 tới khi nạp xong model
     mem_limit: 4g
     cpus: 6.0
 

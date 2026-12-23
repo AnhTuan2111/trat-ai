@@ -89,7 +89,8 @@ spec:
             - { name: data, mountPath: /app/experiments/data, subPath: experiments/data }
             - { name: data, mountPath: /app/experiments/lists, subPath: experiments/lists }
             - { name: data, mountPath: /app/experiments/scores, subPath: experiments/scores }
-          # máy chủ nạp sẵn model lúc khởi động (provider.warmup) trước khi trả lời: cho tới 5 phút
+          # /api/health trả 503 tới khi nạp và chạy thử xong model (provider.warmup), khoảng một phút rưỡi, nên pod chỉ nhận request
+          # khi lần gọi đầu cũng nhanh. Cho tới 5 phút; quá 4 phút thì máy chủ tự báo sẵn sàng (WARM_LIMIT)
           startupProbe:
             httpGet: { path: /api/health, port: http }
             periodSeconds: 5
