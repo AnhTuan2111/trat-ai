@@ -8,6 +8,7 @@ công cụ deskew phổ biến: tìm trang, nắn nghiêng, quay chiều, rồi 
 Mọi bước ghi lại phép biến đổi hình học vào `Prepared.to_page`, ma trận 3x3 đưa toạ độ ảnh đã xử lý về toạ độ ảnh
 gốc, để nơi gọi trả khung dòng theo ảnh người dùng gửi.
 """
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import os
@@ -16,6 +17,9 @@ import cv2
 import numpy as np
 from PIL import Image
 
+# OpenCV nhả khoá GIL khi chạy, nên những phép lặp trên từng góc quay, từng kênh màu chia cho nhiều thread là nhanh hẳn mà kết quả
+# không đổi (issue #67)
+_SPREAD = ThreadPoolExecutor(8, thread_name_prefix="preprocess")
 ANALYSIS_SIDE = 1000  # cạnh dài của ảnh thu nhỏ dùng để đo góc và tìm trang
 MIN_TEXT_HEIGHT = 22  # chữ thấp hơn chừng này điểm ảnh thì phóng ảnh lên trước khi tìm dòng
 TARGET_TEXT_HEIGHT = 34
@@ -199,10 +203,10 @@ def text_angle(rgb: np.ndarray) -> float:
     canvas[y0:y0 + ink.shape[0], x0:x0 + ink.shape[1]] = ink
     small = cv2.resize(canvas, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
     coarse = np.arange(-90, 90, 1.0)
-    scores = [_profile_score(small, a) for a in coarse]
+    scores = list(_SPREAD.map(lambda a: _profile_score(small, a), coarse))
     best = float(coarse[int(np.argmax(scores))])
     fine = np.arange(best - 1.0, best + 1.01, 0.1)
-    scores = [_profile_score(canvas, a) for a in fine]
+    scores = list(_SPREAD.map(lambda a: _profile_score(canvas, a), fine))
     angle = float(fine[int(np.argmax(scores))])
     return ((angle + 90) % 180) - 90
 
@@ -538,11 +542,14 @@ def even_light(rgb: np.ndarray) -> np.ndarray:
     k = max(15, (min(h, w) // 30) | 1)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
     out = np.empty_like(rgb)
-    for c in range(3):
+
+    def divide(c: int) -> None:
         channel = rgb[:, :, c]
         background = cv2.morphologyEx(channel, cv2.MORPH_CLOSE, kernel)
         background = cv2.GaussianBlur(background, (0, 0), k / 3)
         out[:, :, c] = np.clip(channel.astype(np.float32) / np.maximum(background, 1) * 255, 0, 255).astype(np.uint8)
+
+    list(_SPREAD.map(divide, range(3)))
     return out
 
 
