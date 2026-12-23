@@ -67,19 +67,27 @@ build:
     GIT_DEPTH: "1"
   before_script:
     # login nằm trong container của job; máy chủ deploy tự login registry bằng tài khoản chỉ được pull
-    - printf '%s' "$HARBOR_ROBOT_PASSWORD" | docker login "$REGISTRY" -u "$HARBOR_ROBOT_USER" --password-stdin
+    - |
+      n=0
+      until printf '%s' "$HARBOR_ROBOT_PASSWORD" | docker login "$REGISTRY" -u "$HARBOR_ROBOT_USER" --password-stdin; do
+        n=$((n + 1)); [ "$n" -lt 10 ] || exit 1; sleep 3
+      done
   script:
     - docker build
         --file deploy/Dockerfile
         --tag "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"
         --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
         .
-    # registry có lúc trả 502 giữa chừng; layer đã lên rồi thì lần đẩy sau bỏ qua, nên thử lại là đi tiếp
+    # Registry có lúc trả 502 ở một phần các lần gọi. docker push gọi mấy chục lần và hỏng một lần là hỏng cả lượt (đẩy lại 60
+    # lượt vẫn không lọt), còn crane tự thử lại từng lần gọi.
     - |
+      apk add --no-cache crane
+      docker save "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA" -o /tmp/image.tar
       n=0
-      until docker push --quiet "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"; do
-        n=$((n + 1)); [ "$n" -lt 60 ] || exit 1; echo "đẩy lại lần $n"; sleep 3
+      until crane push /tmp/image.tar "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA"; do
+        n=$((n + 1)); [ "$n" -lt 20 ] || exit 1; echo "đẩy lại lần $n"; sleep 3
       done
+      rm -f /tmp/image.tar
     # Trát chạy trên cụm, máy build không cần giữ image; build cache của BuildKit vẫn còn nên lần build sau vẫn nhanh
     - docker rmi "$IMAGE_REPO:$CI_COMMIT_SHORT_SHA" || true
 
