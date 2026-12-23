@@ -462,6 +462,7 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
     if "number" in found:
         value, confidence = found["number"]
         number = re.sub(r"^\s*số\s*:?\s*", "", value, flags=re.I).replace(" ", "")
+        number = re.sub(r"-{2,}", "-", number)  # OCR đọc vệt mực cạnh gạch nối thành "834/QĐ--TTg"
         # văn bản ký số để trống con số trong lớp text ("/2025/QĐ-UBND"); trả nửa ký hiệu thì người dùng dễ nhận nhầm
         if re.match(r"\d", number):
             out["symbolNumber"] = suggested(number, confidence, "Dòng số ký hiệu ở phần đầu văn bản")

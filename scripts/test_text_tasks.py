@@ -114,6 +114,16 @@ def test_deadline_phrases() -> None:
     assert got("Các dự án phê duyệt trước ngày 01 tháng 7 năm 2025 tiếp tục thực hiện theo quyết định đã ban hành.") == []
 
 
+def test_draft_leaves_reference_out() -> None:
+    data = {"abstract": "V/v chính sách nghệ thuật biểu diễn", "orgName": "Văn phòng Chính phủ",
+            "purpose": "Bộ Văn hóa, Thể thao và Du lịch trình ba đề án năm 2013.", "recipients": ["Bộ Tài chính"],
+            "references": [{"text": "Bộ Giáo dục và Đào tạo xây dựng Thông tư liên tịch, ban hành trong quý III năm 2014. Bộ Tài chính góp ý."}]}
+    kept = ["Bộ Văn hóa, Thể thao và Du lịch trình ba đề án năm 2013.", "Bộ Tài chính phối hợp thực hiện."]
+    body = "\n\n".join([kept[0], "Cần xây dựng Thông tư liên tịch với Bộ Giáo dục và Đào tạo.", "Hoàn thành trong năm 2014.", kept[1],
+                        "Nơi nhận: Bộ Tài chính"])
+    assert draft.tidy(body, data).split("\n\n") == kept
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

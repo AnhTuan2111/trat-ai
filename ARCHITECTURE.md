@@ -122,7 +122,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_abstract` | chấm trat-classify khi chỉ có trích yếu, lúc soạn văn bản đi chưa có dự thảo |
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
-| `train_route` | fine-tune multilingual-e5-base thành bi-encoder trên 908 công văn gắn bộ chủ trì ở `datasets/route/gov`, chọn epoch theo dev cấp bộ cộng dev bộ 12 phòng ngân hàng |
+| `train_route` | fine-tune multilingual-e5-base thành bi-encoder trên 908 công văn gắn bộ chủ trì (`datasets/route/gov`) và 442 văn bản gắn phòng chủ trì trong 12 phòng của một ngân hàng (`datasets/route/dept`), chọn epoch theo dev cấp bộ cộng dev cấp phòng |
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
 | `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
 | `bench_route` | chấm trat-route trên bộ nhãn tự gắn ở `datasets/route`: phòng chủ trì đứng đầu, nằm trong ba mục, số phòng đã gắn nằm trong ba mục |
@@ -130,6 +130,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `bench_draft` | đo trat-draft qua llama.cpp trên tám ca ở `datasets/draft`: số token, thời gian, ô trống còn lại; bản nháp đọc bằng mắt |
 | `bench_retention` | chấm trat-retention trên bộ nhãn tự gắn ở `datasets/retention`, gửi 80 mục đầu bảng như hệ thống hay cả bảng |
 | `bench_related` | chấm trat-related: AP trên mọi cặp, độ chính xác và tỉ lệ bắt được ở ngưỡng `min_score`; `--tune` chọn lại ngưỡng trên val |
+| `golden_run` | gọi Trát qua `/v1` cho mọi ca của golden dataset sáu tác vụ tra cứu, nơi xử lý, văn bản liên quan, thời hạn lưu trữ, tóm tắt, soạn thảo (thư mục golden nằm ngoài repo), ghi kết quả thô và số giây từng ca |
+| `golden_score` | chấm kết quả thô của `golden_run` so với nhãn gõ tay, `-v` in từng ca sai; bản nháp soạn thảo phải đọc bằng mắt |
 | `bench_rag` | chấm chatbot hỏi đáp trên golden set `experiments/rag_gold_v1.jsonl`: kiểm tra câu trích, lập chỉ mục e5, recall@3 và recall@5 (có thể ghép BM25), lấy câu trả lời qua llama-server, cộng điểm chấm tay |
 | `rag_pairs` | chọn đoạn văn ngoài tập test và val (bỏ bản trùng văn bản test, chữ hỏng phông, biểu mẫu), gửi từng đoạn tới llama-server để sinh câu hỏi, in đoạn kèm câu hỏi để chấm tay |
 | `kaggle_rag_gen` | chạy trên Kaggle: tải llama.cpp và model GGUF, bật llama-server trên 2 GPU T4 rồi gọi `rag_pairs generate`; không chạy ở máy |
@@ -138,7 +140,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `release` | phát hành một phiên bản model trat-* lên máy chủ (`model/releases/`, `model/releases.json`), rồi in các dòng của `docs/vision.md` còn ghi bản khác bản đang chạy |
 | `fill_defaults` | tính chỗ đặt mặc định của dòng số, dòng ngày từ golden dataset của trat-sign-layout, ghi `trat/fill_defaults.json` |
 | `test_fill` | test của `trat/fill.py`: tách chỗ trống, chữ ghi vào mỗi chỗ, ngày không có thật, ô đã có chữ chỉ ghi khi bấm Đổi, cả dòng khi thiếu dòng, mỗi gợi ý thể thức một ca có và một ca không; chạy trong CI |
-| `test_search` | test luật của trat-search: ngày tương đối qua mốc năm, loại sổ, tên cơ quan, người ký, câu không dấu; chạy trong CI |
+| `test_search` | test luật của trat-search: ngày tương đối qua mốc năm, loại sổ, tên cơ quan, người ký, câu không dấu, câu gõ tắt, hai giá trị cùng loại; chạy trong CI |
 | `test_route` | test phần chọn của trat-route với điểm giả lập: câu ghép, thứ tự, vai trò, độ tin cậy, lịch sử chủ trì; chạy trong CI |
 | `test_text_tasks` | test phần luật của trat-summary, trat-draft, trat-retention: tách việc, thời hạn, câu mở, cắt độ dài, ô trống, JSON bị cắt, chọn mục với điểm giả lập; chạy trong CI |
 | `test_related` | test phần chọn ứng viên của trat-related với điểm giả lập: ngưỡng, tối đa 5 gợi ý, thứ tự, loại quan hệ, lý do; chạy trong CI |
@@ -231,7 +233,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   số ký hiệu, rồi gửi tới 12 ứng viên có trích yếu giống nhất theo trigram. `trat/relatedmodel.py` chấm từng cặp
   "trích yếu (cơ quan)" bằng cross-encoder bge-reranker-v2-m3 đã fine-tune, lấy tối đa 5 ứng viên có điểm từ
   `min_score` trong `report.json` trở lên. Các cặp chạy song song, mỗi cặp hai nhân. Loại quan hệ là REPLY, REPLACE, AMEND hay BASIS khi văn bản đang xem nhắc số
-  ký hiệu của ứng viên sau chữ "trả lời", "thay thế", "sửa đổi", "bổ sung" hay "căn cứ"; còn lại là RELATED. Model
+  ký hiệu của ứng viên sau chữ "trả lời", "thay thế", "sửa đổi", "bổ sung" hay "căn cứ"; còn lại là RELATED. Hai
+  quyết định khen thưởng trùng trích yếu ("Về việc tặng Bằng khen ...") là khen hai nơi khác nhau, nên chỉ gợi ý khi văn
+  bản đang xem nhắc số ký hiệu của quyết định kia. Model
   nằm ở `model/related/related-bge-m3`, phát hành ở phần `model` của `trat-related`. Bảng từ vựng đã cắt còn token chữ
   Latin và token gặp trong văn bản tiếng Việt, tokenizer gốc giữ nguyên và id đổi qua `remap.npy`; weights lưu fp16,
   nạp lên chạy fp32 chiếm khoảng 1,7 GB RAM.
@@ -247,17 +251,20 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   từ dữ liệu hệ thống gửi; việc cần làm và thời hạn tách bằng luật từ các mục "1.", "a)", "-" mở bằng cơ quan thực
   hiện, nên thời hạn luôn là ngày có trong văn bản. Gemma 4 E2B (pod `trat-llm`, qua `server/llm.py`) chỉ đọc bản rút
   gọn khoảng 4.000 ký tự và viết một hai câu nội dung chính cùng tối đa bốn ý chính. llama.cpp lỗi thì vẫn trả câu mở
-  và các việc.
+  và các việc. Đoạn ghi một hạn còn ở phía trước mà luật không tách được cơ quan thực hiện thì vẫn trả thành một việc, để
+  trống cơ quan.
 - `trat-draft` gợi ý dàn ý và phần thân văn bản đi bằng Gemma 4 E2B (`trat/draft.py`, issue #65): đọc phần thân văn
   bản tham khảo đầu tiên cắt còn 1.500 ký tự, số token tối đa theo độ dài, bản FULL 560 token để kịp 60 giây hệ thống
-  chờ.
+  chờ. Lời nhắc dặn chỉ dùng thông tin trong trích yếu và ý chính người soạn đưa, giữ nguyên nơi nào làm việc gì; ô trống
+  trong ngoặc vuông chỉ để khi câu văn cần một thông tin chưa có.
 - `trat-retention` chọn mục thời hạn lưu trữ (`trat/retention.py`, issue #65) bằng model của `trat-related`: chấm các
   mục chuyên môn, trộn nửa nửa với điểm trùng từ IDF, đạt 0,5 thì chọn; không đạt thì chọn mục chung trong nhóm "Hồ
   sơ, tài liệu chung" theo loại văn bản và nơi ban hành, tìm mục theo tên chứ không theo mã.
 - `trat-search` đổi câu hỏi tra cứu thành bộ lọc bằng luật (`trat/search.py`, issue #63), không dùng model học máy, vì
   hệ thống chỉ chờ tác vụ này 15 giây. Ngày tương đối tính theo `today` hệ thống gửi; bộ lọc chỉ trả cho tiêu chí có
   trong `criteria`; đơn vị, loại văn bản, độ khẩn chọn trong `values` của tiêu chí ấy; tên cơ quan, người ký, từ khoá
-  cắt từ câu gốc.
+  cắt từ câu gốc. Loại văn bản và tên bộ gõ tắt ("cv của btc") thì trả tên đầy đủ. Câu hỏi hai giá trị cùng loại ("Bộ Tư
+  pháp và Bộ Nội vụ") thì trả hai bộ lọc cùng `key`.
 - Tên loại trong danh mục so sau khi bỏ phần trong ngoặc (`provider.pick_type`): danh mục tách "Quyết định (cá biệt)"
   và "Quyết định (quy phạm)" thì chọn bản quy phạm khi số ký hiệu ở phần đầu có năm giữa hai dấu "/"
   ("12/2026/QĐ-UBND"), còn lại chọn bản cá biệt; trích yếu lúc soạn chưa có số nên luôn là bản cá biệt.

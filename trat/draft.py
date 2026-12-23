@@ -22,12 +22,16 @@ MAX_TOKENS = {"SHORT": 350, "MEDIUM": 480, "FULL": 560}
 
 PROMPT = ("Gợi ý nội dung phần thân cho văn bản đi đang soạn. Chỉ viết phần thân: không viết quốc hiệu, tiêu ngữ, tên "
           "cơ quan, số ký hiệu, ngày tháng, \"Kính gửi\", nơi nhận, chức vụ, chữ ký. Văn phong hành chính theo Nghị định "
-          "30/2020/NĐ-CP: rõ ràng, ngắn gọn; bố cục căn cứ hay lý do, nội dung chính, đề nghị hay tổ chức thực hiện. Học "
-          "cách diễn đạt từ văn bản tham khảo nhưng không chép số liệu, tên, ngày riêng của văn bản đó. Thông tin người "
-          "soạn phải tự điền mà ý chính chưa có thì để trong ngoặc vuông, chỉ ghi tên thông tin, không ghi giá trị ví dụ: "
-          "[số văn bản], [ngày báo cáo]. Thông tin đã có trong trích yếu hay ý chính thì viết thẳng ra. Cơ quan soạn là "
-          "cơ quan ghi ở dòng Cơ quan, gọi thẳng tên đó. Độ dài: {length}. Trả JSON: outline là dàn ý 3-6 mục, body là "
-          "phần thân, các đoạn cách nhau một dòng trống.")
+          "30/2020/NĐ-CP: rõ ràng, ngắn gọn; bố cục căn cứ hay lý do, nội dung chính, đề nghị hay tổ chức thực hiện.\n"
+          "Ý chính là toàn bộ thông tin được dùng. Phần thân phải nêu đủ từng ý theo thứ tự đó, chép nguyên tên người kèm "
+          "chức vụ, tên cơ quan, số liệu, số hiệu, ngày, hạn. Ai làm việc gì, gửi cho ai thì giữ như ý chính viết, không đổi "
+          "cơ quan này sang cơ quan khác; việc đã đề nghị nơi khác làm thì cơ quan soạn không nhận về mình. Không thêm "
+          "căn cứ, nguyên nhân, thiệt hại, đánh giá, nhiệm vụ mà ý chính không "
+          "nêu; muốn dài hơn thì diễn đạt kỹ các ý đã có.\n"
+          "Trích yếu, ý chính đã có thông tin nào thì viết thẳng ra. Chỉ khi câu văn bắt buộc cần một thông tin chưa có mới "
+          "để ô trống trong ngoặc vuông, như [số văn bản]. Học cách diễn đạt từ văn bản tham khảo, không chép nội dung, số "
+          "liệu, tên, ngày của văn bản đó. Cơ quan soạn là cơ quan ghi ở dòng Cơ quan, gọi thẳng tên đó. Độ dài: {length}. "
+          "Trả JSON: outline là dàn ý 3-6 mục, body là phần thân, các đoạn cách nhau một dòng trống.")
 SCHEMA = {"type": "object", "properties": {
     "outline": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "string"}},
     "body": {"type": "string"}}, "required": ["outline", "body"]}
@@ -67,8 +71,23 @@ def request(data: dict) -> dict | None:
             "chat_template_kwargs": {"enable_thinking": False}}
 
 
+# tên cơ quan và con số trong một đoạn, để biết đoạn ấy lấy từ đâu
+FACT = re.compile(r"(?:Bộ|Sở|Cục|Vụ|Hội|Đoàn|Ban|Tổng cục|Tổng công ty|Tập đoàn|Ủy ban nhân dân|UBND|Hiệp hội|Công ty)"
+                  r"(?: (?:[A-ZĐ][\w.]*|và|nhân dân|tỉnh|thành phố))+|\d+(?:[/.,-]\w+)*", re.UNICODE)
+
+
+def copied(paragraph: str, data: dict) -> bool:
+    """Đoạn chép từ văn bản tham khảo: có tên cơ quan hay con số mà văn bản tham khảo có, còn trích yếu, ý chính, nơi nhận,
+    tên cơ quan soạn thì không. Lời nhắc đã dặn, nhưng khi ý chính ngắn Gemma vẫn lấy việc của văn bản kia cho đủ dài."""
+    refs = " ".join(str(r.get("text") or "") for r in (data.get("references") or [])[:1]).lower()
+    known = " ".join(str(x) for x in (data.get("purpose"), data.get("abstract"), data.get("orgName"), data.get("docType"),
+                                      *(data.get("recipients") or []))).lower()
+    facts = [re.sub(r" và$", "", m.group()).lower() for m in FACT.finditer(paragraph)]
+    return any(len(f) > 3 and f in refs and f not in known for f in facts)
+
+
 def tidy(body: str, data: dict) -> str:
-    """Điền ô trống model để mà giá trị đã có, bỏ đoạn chỉ gồm một ô trống.
+    """Điền ô trống model để mà giá trị đã có, bỏ đoạn chỉ gồm một ô trống, đoạn chép từ văn bản tham khảo và phần Nơi nhận.
 
     "[ngày cụ thể, ví dụ: 24/11/2026]" thành "24/11/2026" khi người soạn đã ghi ngày đó trong ý chính hay trích yếu;
     giá trị không có ở đó là model bịa, nên giữ nguyên ô để người soạn tự điền. "[cơ quan soạn thảo]" thành tên cơ quan.
@@ -83,7 +102,10 @@ def tidy(body: str, data: dict) -> str:
     body = re.sub(r"\[([^\]]+)\]", known_value, body)  # "[15/11/2026]" khi người soạn đã ghi ngày đó
     if data.get("orgName"):
         body = re.sub(r"\[(?:tên )?(?:cơ quan|đơn vị) (?:soạn thảo|ban hành|soạn)\]", data["orgName"], body, flags=re.I)
+    body = re.split(r"\n\s*Nơi nhận\s*:", body)[0]  # hệ thống tự ghép nơi nhận
     paras = [p.strip() for p in re.split(r"\n\s*\n", body)]
+    own = [p for p in paras if not copied(p, data)]
+    paras = own or paras
     return "\n\n".join(p for p in paras if p and not re.fullmatch(r"\[[^\]]*\]\.?", p)
                        and not re.match(r"\[tên người soạn\]", p, re.I))
 
