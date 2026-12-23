@@ -43,6 +43,8 @@ python:
     - python -m scripts.test_route
     - python -m scripts.test_text_tasks
     - python -m scripts.test_heading
+    # phần đọc ngày, email, xếp khuôn của tờ khai báo chí và bộ sinh dữ liệu train (issue #58), không cần model
+    - python -m scripts.test_form
 
 web:
   stage: check

@@ -113,6 +113,36 @@ class Engine:
         self._line_ori = None
         self._recognizers: dict[str | None, object] = {}
         self._readers: Pool | None = None
+        self._lite: tuple[str, object] | None = None
+        self.timings: dict = {}
+        # nơi hỏi đường dẫn model đọc lượt đầu (trat/litereader.py) của bản đang chạy; server/provider.py đặt lại
+        self.lite_weights = lambda: None
+
+    def lite(self):
+        """Model đọc lượt đầu; None khi bản đang chạy không kèm model ấy, hay TRAT_LITE=0 để bench so với cách chỉ dùng VietOCR."""
+        path = self.lite_weights() if os.environ.get("TRAT_LITE", "1") != "0" else None
+        if not path:
+            return None
+        if self._lite is None or self._lite[0] != str(path):
+            from trat.litereader import LiteReader
+            self._lite = (str(path), LiteReader(path))
+        return self._lite[1]
+
+    def read_fast(self, recognizer, crops: list[Image.Image]) -> tuple[list[str], list[float]]:
+        """Model nhỏ đọc mọi dòng, dòng nào nó chắc dưới ngưỡng thì VietOCR đọc lại. Không có model nhỏ thì VietOCR đọc cả."""
+        lite = self.lite()
+        if lite is None or not crops:
+            self.timings["reread"] = len(crops)
+            return self.read(recognizer, crops)
+        if self._readers is None:
+            self._readers = Pool(min(8, cpu_threads()), threads=1)
+        found = self._readers.map(lite.read, crops)
+        texts, scores = [t for t, _ in found], [s for _, s in found]
+        doubt = [i for i, (text, score) in enumerate(found) if score < lite.sure or not text]
+        self.timings["reread"] = len(doubt)
+        for i, text, score in zip(doubt, *self.read(recognizer, [crops[i] for i in doubt])):
+            texts[i], scores[i] = text, score
+        return texts, scores
 
     def read(self, recognizer, crops: list[Image.Image]) -> tuple[list[str], list[float]]:
         """Đọc các ảnh dòng, trả chữ và độ tin cậy theo thứ tự đưa vào.
@@ -290,7 +320,16 @@ class Engine:
                 timings["vertical"] = len(best)
         # không gom các dòng khác rộng vào chung lô: đệm trắng cho bằng nhau thì model đọc thêm "- - -" ở phần đệm
         clock = time.perf_counter()
-        texts, scores = self.read(recognizer, crops + list(flips.values()))
+        if flips:
+            # dòng nghiêng phải đọc hai chiều rồi so độ tự tin, chỉ VietOCR cho độ tự tin so được với nhau
+            texts, scores = self.read_fast(recognizer, [c for i, c in enumerate(crops) if i not in flips])
+            twice, sure = self.read(recognizer, [crops[i] for i in flips] + list(flips.values()))
+            both, first = list(flips), iter(zip(texts, scores))
+            merged = [(twice[both.index(i)], sure[both.index(i)]) if i in flips else next(first) for i in range(len(crops))]
+            texts = [t for t, _ in merged] + list(twice[len(both):])
+            scores = [x for _, x in merged] + list(sure[len(both):])
+        else:
+            texts, scores = self.read_fast(recognizer, crops)
         timings["read"] = time.perf_counter() - clock
         timings["lines"], timings["flipped"] = len(crops), len(flips)
         texts, scores, flipped_texts, flipped_scores = (list(texts[:len(crops)]), list(scores[:len(crops)]),

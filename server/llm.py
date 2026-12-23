@@ -22,6 +22,7 @@ công cụ và tham số 77/80 câu, Gemini qua gateway ngoài được 80/80.
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Iterator
@@ -32,6 +33,26 @@ TIMEOUT = int(os.environ.get("TRAT_LLM_TIMEOUT", "600"))
 
 class LlmError(RuntimeError):
     """llama.cpp không trả lời được; provider đổi thành lỗi 502 cho client."""
+
+
+_adapter: dict = {"at": 0.0, "id": None}
+
+
+def chat_adapter() -> int | None:
+    """Số thứ tự của adapter LoRA cho trat-chat mà llama.cpp đang nạp; None khi pod chạy Gemma gốc. Hỏi lại sau mỗi năm phút, vì
+    pod llama.cpp dựng lại độc lập với Trát.
+
+    Adapter dạy Gemma gọi công cụ ngay, không viết đoạn suy nghĩ khoảng 500 token trước đó, nên trên CPU của cụm một lượt hỏi còn
+    vài giây thay vì gần một phút (issue #59)."""
+    if time.time() - _adapter["at"] > 300:
+        found = None
+        try:
+            with urllib.request.urlopen(URL.rstrip("/") + "/lora-adapters", timeout=3) as answer:
+                found = next((a.get("id", 0) for a in json.load(answer) if "chat" in str(a.get("path", ""))), None)
+        except (OSError, ValueError):
+            pass
+        _adapter.update(at=time.time(), id=found)
+    return _adapter["id"]
 
 
 def _payload(body: dict) -> dict:
@@ -51,6 +72,12 @@ def _payload(body: dict) -> dict:
                 "chat_template_kwargs", "stream_options"):
         if body.get(key) is not None:
             payload[key] = body[key]
+    if body.get("model") == "trat-chat" and body.get("tools"):
+        adapter = chat_adapter()
+        if adapter is not None:
+            payload["lora"] = [{"id": adapter, "scale": 1.0}]
+            # adapter train ở chế độ tắt suy nghĩ; client tự bật thì theo client
+            payload["chat_template_kwargs"] = {"enable_thinking": False, **(body.get("chat_template_kwargs") or {})}
     return payload
 
 

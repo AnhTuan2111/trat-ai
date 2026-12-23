@@ -20,11 +20,12 @@ và đọc JSON trong choices[0].message.content theo khuôn của tác vụ. Tr
     trat-search       luật đổi câu hỏi tra cứu tự nhiên thành bộ lọc theo danh sách tiêu chí hệ thống gửi (trat/search.py)
     trat-summary      câu mở và việc cần làm, thời hạn tách bằng luật; Gemma 4 E2B viết nội dung chính và ý chính
                       (trat/summary.py)
-    trat-draft        Gemma 4 E2B viết dàn ý và phần thân văn bản đi, học cách viết từ văn bản tham khảo (trat/draft.py)
+    trat-draft        tách ý chính người soạn đưa, Gemma 4 E2B viết mỗi ý một đoạn, đoạn lệch ý gốc thì dùng câu của người soạn
+                      (trat/draft.py)
     trat-retention    cross-encoder của trat-related chọn mục thời hạn lưu trữ chuyên môn, không đủ gần thì chọn mục chung
                       theo hình thức văn bản (trat/retention.py)
-    trat-form         Gemma 4 E2B qua llama.cpp điền trường biểu mẫu theo khuôn response_format client gửi
-                      (server/llm.py)
+    trat-form         tờ khai hoạt động báo chí thì e5-small gắn nhãn từng trường (trat/formmodel.py); biểu mẫu khác thì Gemma 4
+                      E2B qua llama.cpp điền theo khuôn response_format client gửi (server/llm.py)
     trat-chat         Gemma 4 E2B qua llama.cpp trả lời câu hỏi hay trả tool_calls theo tools client gửi (server/llm.py)
 
 Model nào chạy phiên bản nào đọc từ model/releases.json (server/releases.py). Mỗi request ghi một dòng vào bảng
@@ -42,13 +43,14 @@ from datetime import date
 from pathlib import Path
 
 from fastapi import APIRouter, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from PIL import Image
 
 from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
-from trat.heading import fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp
+from trat.formmodel import FormModel, fill, source, supports
+from trat.heading import abstract_by_rule, fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
@@ -63,6 +65,7 @@ from trat.textlines import to_lines
 from . import llm, models, releases, store
 
 router = APIRouter(prefix="/v1")
+SHARED = {("trat-chat", "lora")}  # phần model được tải qua API
 MODELS = {
     "trat-ocr": "Đọc chữ trang quét",
     "trat-extract": "Trích thông tin văn bản đến",
@@ -90,7 +93,8 @@ PIPELINES = {
                      "đọc, một từ thường là một hai token) và đoạn quanh chữ ký, rồi đánh dấu số ký hiệu, ngày ban hành, "
                      "trích yếu, người ký.",
                      "Cơ quan ban hành và cơ quan chủ quản lấy theo luật: các dòng in hoa ở cột trái phần đầu văn bản. "
-                     "Chức vụ người ký là dòng in hoa ngay trên họ tên người ký.",
+                     "Chức vụ người ký là dòng in hoa ngay trên họ tên người ký; dấu che mất dòng ấy thì suy từ dòng ký thay (KT. THỦ TƯỚNG "
+                     "thì người ký là Phó Thủ tướng). BamiBERT bỏ trống trích yếu thì đọc các dòng dưới tên loại hay sau chữ “V/v”.",
                      "Loại văn bản: có dòng tên loại nằm trong danh mục thì lấy dòng đó; có dòng “V/v” thì là Công văn; "
                      "không có cả hai thì BamiBERT bản đã train để phân loại tự chọn.",
                      "Độ khẩn, độ mật lấy từ dấu in hoa, như KHẨN hay MẬT, trong 20 dòng đầu.",
@@ -148,23 +152,25 @@ PIPELINES = {
                      "việc lấy nguyên chữ của văn bản, nên không có ngày bịa.",
                      "Gemma 4 E2B đọc bản rút gọn khoảng 4.000 ký tự (đầu văn bản cộng các đoạn có lời giao việc) rồi viết "
                      "một hai câu nội dung chính và tối đa bốn ý chính, khoảng 150-210 token, để kịp 60 giây hệ thống chờ."],
-    "trat-draft": ["Gemma 4 E2B đọc trích yếu, ý chính người soạn đưa, độ dài cần viết và phần thân của văn bản tham "
-                   "khảo đầu tiên, cắt còn 1.500 ký tự, rồi viết dàn ý và phần thân.",
-                   "Số token tối đa theo độ dài, bản dài nhất 560 token, để kịp 60 giây hệ thống chờ.",
+    "trat-draft": ["Tách ý chính người soạn đưa thành từng ý; câu mở và dàn ý dựng theo loại văn bản, trích yếu.",
+                   "Gemma 4 E2B viết mỗi ý một đoạn văn hành chính. Đoạn nào thiếu ngày, con số, tên riêng của ý gốc hay nhắc cơ quan "
+                   "ý ấy không nói thì bỏ, dùng luôn câu của người soạn.",
+                   "Người soạn không đưa ý chính thì Gemma viết cả bài theo trích yếu và văn bản tham khảo đầu tiên.",
                    "Thông tin model để trong ngoặc vuông mà người soạn đã ghi trong ý chính thì được điền thẳng vào."],
     "trat-retention": ["Cross-encoder của trat-related chấm từng mục chuyên môn của Bảng thời hạn lưu trữ với trích yếu, "
                        "trộn nửa nửa với điểm trùng từ có trọng số IDF; dùng chung model nên không tốn thêm RAM.",
                        "Mục cao nhất đạt 0,5 thì chọn. Không mục nào đạt thì chọn mục chung theo hình thức văn bản: quy "
                        "phạm, thông báo kết luận, công văn trao đổi, báo cáo, gửi để biết."],
-    "trat-form": ["Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
+    "trat-form": ["Tờ khai hoạt động báo chí: multilingual-e5-small đã train đánh dấu trong chữ của tờ khai đoạn nào là họ tên, ngày "
+                  "sinh, số hộ chiếu... và chỗ bắt đầu thông tin của từng người, rồi xếp vào khuôn JSON client gửi. Mỗi tờ mất dưới một "
+                  "giây, giá trị là chữ cắt ra từ tờ khai nên không bịa được.",
+                  "Biểu mẫu khác: Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
                   "nhắn user và điền các trường client mô tả.",
                   "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
                   "khuôn ấy rồi chỉ cho model sinh token hợp lệ, nên câu trả lời không hỏng khuôn và không điền được "
                   "mã ngoài danh sách client liệt kê trong enum.",
                   "Trường biểu mẫu bỏ trống thì model trả null, không đoán.",
-                  "Khác bốn model đọc văn bản, tác vụ này không train riêng: mỗi loại biểu mẫu một khuôn trường, "
-                  "nên khuôn do "
-                  "client gửi chứ không nằm trong model."],
+                  "Khuôn trường do client gửi, không nằm trong model."],
     "trat-chat": ["Gemma 4 E2B đọc câu hỏi của người dùng cùng danh sách công cụ client mô tả trong tools, theo chuẩn "
                   "API OpenAI.",
                   "Cần dữ liệu của client thì model trả về tool_calls chứ không trả lời ngay; client chạy công cụ, gửi "
@@ -181,6 +187,7 @@ ZONES_PATH = Path(__file__).resolve().parent.parent / "model" / "signzone"
 field_model = FieldModel()
 related_model = RelatedModel()
 route_model = RouteModel()
+form_model = FormModel()
 # đoạn model lấy ra có độ tin cậy dưới mức này thì không gợi ý: gợi ý sai tốn công người sửa hơn là để trống
 MIN_CONFIDENCE = 0.5
 engine = None  # server/main.py gán Engine vào đây, để trang Chạy thử và /v1 dùng chung model đã nạp
@@ -220,6 +227,16 @@ def read_request(body: dict) -> tuple[dict | None, list[Image.Image]]:
     return data, images
 
 
+@router.get("/models/{model}/files/{part}")
+def model_file(model: str, part: str):
+    """Tệp của bản model đang chạy, cho pod llama.cpp tải adapter của trat-chat lúc khởi động (deploy/k8s/trat-llm.yaml): ổ chứa model
+    chỉ gắn được vào pod của Trát."""
+    path = releases.path(model, part) if (model, part) in SHARED else None
+    if path is None or not path.is_file():
+        return error(404, "không có tệp này")
+    return FileResponse(path, media_type="application/octet-stream")
+
+
 @router.post("/chat/completions")
 def chat_completions(body: dict, request: Request):
     model = body.get("model", "")
@@ -227,6 +244,15 @@ def chat_completions(body: dict, request: Request):
         return error(400, f"không có model {model}; các model của Trát: {', '.join(MODELS)}")
     started = time.time()
     key_id = getattr(request.state, "api_key", "env")
+    if model == "trat-form":
+        full_threads()
+        filled = quick_form(body)
+        if filled is not None:
+            store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
+            return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started), "model": model,
+                    "choices": [{"index": 0, "finish_reason": "stop",
+                                 "message": {"role": "assistant", "content": json.dumps(filled, ensure_ascii=False)}}],
+                    "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
     if model in ("trat-form", "trat-chat"):
         # hai tác vụ này chuyển tiếp nguyên tin nhắn sang llama.cpp, không đi qua HANDLERS
         if model == "trat-chat" and body.get("stream"):
@@ -293,6 +319,11 @@ def ocr_weights() -> str | None:
     return models.weights_path(store.get_setting("default_model", "base"))
 
 
+def lite_weights() -> Path | None:
+    """Model đọc lượt đầu đi kèm bản trat-ocr đang chạy (trat/litereader.py); None thì VietOCR đọc mọi dòng."""
+    return releases.path("trat-ocr", "lite")
+
+
 def ocr_page(image: Image.Image) -> tuple[list[dict], str]:
     """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang. PaddlePaddle và VietOCR không chạy an toàn khi
     nhiều request cùng gọi, nên đi qua khoá của Engine."""
@@ -311,6 +342,24 @@ def ocr(data: dict, images: list[Image.Image]) -> dict:
         _, text = ocr_page(image)
         pages.append({"no": number, "text": text, "quality": "GOOD" if text.strip() else "BLANK"})
     return {"pages": pages}
+
+
+# ---- trat-form
+
+def form_dir() -> Path | None:
+    return releases.path("trat-form", "form")
+
+
+def quick_form(body: dict) -> dict | None:
+    """Tờ khai hoạt động báo chí thì model gắn nhãn (trat.formmodel) điền trong vài giây. None khi khuôn client gửi là loại
+    biểu mẫu khác, chưa phát hành model ấy, hay chữ không giống tờ khai; lúc đó Gemma điền như với mọi biểu mẫu."""
+    schema = ((body.get("response_format") or {}).get("json_schema") or {}).get("schema")
+    if not supports(schema) or not form_model.available(form_dir()):
+        return None
+    spans = form_model.tag(form_dir(), source(body.get("messages") or []))
+    if len({s["label"] for s in spans}) < 4:
+        return None
+    return fill(spans, schema)
 
 
 # ---- trat-extract, trat-classify
@@ -476,6 +525,14 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
         value, confidence = found["summary"]
         out["abstractText"] = suggested(fix_abstract(first, " ".join(value.split())), confidence,
                                         "Dòng trích yếu dưới tên loại văn bản")
+    read = abstract_by_rule(raw_first)
+    if read:
+        have = (out["abstractText"] or {}).get("value") or ""
+        # model để trống, chỉ đánh dấu được vài chữ, hay dừng giữa chừng: đọc theo vị trí ra câu dài hơn chứa trọn phần model thấy
+        at = fold(read).find(fold(have).strip(" ."))
+        # phần thêm ở đầu phải là chữ thật ("Ban hành ..."), không phải mẩu dấu lẫn vào ("- Trữ Về đề xuất ...")
+        if len(have.split()) < 4 or (len(read) > len(have) and (at == 0 or at > 0 and re.match(r"[A-ZĐ][^\W\d_]+ [^\W\d_]+", read[:at]))):
+            out["abstractText"] = suggested(read, 0.6, "Các dòng dưới tên loại hay sau chữ V/v")
     if "signer" in found:
         value, confidence = found["signer"]
         out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký")
@@ -807,9 +864,9 @@ def summary(data: dict, images: list[Image.Image]) -> dict:
 def draft(data: dict, images: list[Image.Image]) -> dict:
     """Gợi ý dàn ý và phần thân văn bản đi (trat/draft.py). Lỗi llama.cpp thành lỗi 502, vì không có gì để gợi ý."""
     body = drafting.request(data)
-    if not body:
+    if body is None:
         return {"outline": [], "body": ""}
-    text, _ = llm.content(body)
+    text = llm.content(body)[0] if body else ""
     return drafting.finish(data, text)
 
 
@@ -866,6 +923,8 @@ def warmup() -> None:
             related_model.scores(related_dir(), "Báo cáo tín dụng (Ngân hàng)", ["Kế hoạch tín dụng (Ngân hàng)"])
         if route_model.available(route_dir()):
             route_model.scores(route_dir(), "Công văn của Bộ Tài chính: báo cáo tín dụng", ["Phòng Tín dụng: cho vay"])
+        if form_model.available(form_dir()):
+            form_model.tag(form_dir(), "Họ và tên: Nguyễn Văn A")
         zone_models.net(zones_path())
         zone_models.scorer(initial_path())
         print(f"nạp xong model sau {time.monotonic() - _started:.0f} giây", flush=True)

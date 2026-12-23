@@ -40,6 +40,7 @@ app.middleware("http")(auth.guard)
 app.include_router(provider.router)
 engine = Engine()
 provider.engine = engine
+engine.lite_weights = provider.lite_weights
 
 
 class Login(BaseModel):
