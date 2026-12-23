@@ -7,7 +7,11 @@ chữ và điểm giống hệt.
 server/engine.py (đọc dòng) và trat/relatedmodel.py (chấm cặp văn bản) dùng lớp Pool.
 """
 import os
+import threading
 from concurrent.futures import ThreadPoolExecutor
+
+_busy = {"maps": 0}  # số Pool.map đang chạy trong cả tiến trình
+_busy_lock = threading.Lock()
 
 
 def cpu_threads() -> int:
@@ -38,8 +42,14 @@ class Pool:
         import torch
         # số thread của MKL là chung cho cả tiến trình, nên hạ xuống trong lúc chạy; để nguyên thì mỗi việc lại mở đủ mọi
         # nhân rồi giẫm lên nhau
-        torch.set_num_threads(self.threads)
+        with _busy_lock:
+            _busy["maps"] += 1
+            torch.set_num_threads(self.threads)
         try:
             return list(self.pool.map(work, items))
         finally:
-            torch.set_num_threads(cpu_threads())
+            # hai trang đọc gối đầu nhau thì đợt xong trước không được trả mức cao lại, vì đợt kia còn đang chạy
+            with _busy_lock:
+                _busy["maps"] -= 1
+                if not _busy["maps"]:
+                    torch.set_num_threads(cpu_threads())

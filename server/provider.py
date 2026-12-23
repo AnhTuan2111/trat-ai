@@ -328,8 +328,7 @@ def lite_weights() -> Path | None:
 
 
 def ocr_page(image: Image.Image) -> tuple[list[dict], str]:
-    """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang. PaddlePaddle và VietOCR không chạy an toàn khi
-    nhiều request cùng gọi, nên đi qua khoá của Engine."""
+    """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang. engine.lock giới hạn số trang đọc cùng lúc."""
     with engine.lock:
         # prepare: nắn trang chụp nghiêng, chụm phối cảnh về phẳng trước khi tìm dòng (trat.preprocess, issue #61)
         lines = engine.read_lines(image, ocr_weights(), prepare=True)

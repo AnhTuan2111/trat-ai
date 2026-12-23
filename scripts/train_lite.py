@@ -73,7 +73,8 @@ class Lines(torch.utils.data.Dataset):
             im = cv2.resize(im, ((width + 3) // 4 * 4, HEIGHT), interpolation=cv2.INTER_LINEAR if self.train and random.random() < 0.5 else cv2.INTER_AREA)
             images.append(im)
             targets.append([self.index[c] for c in text if c in self.index])
-        width = max(im.shape[1] for im in images)
+        # làm tròn lên bội của 64 để có ít cỡ ảnh khác nhau, cudnn khỏi chuẩn bị lại cho từng lô
+        width = (max(im.shape[1] for im in images) + 63) // 64 * 64
         x = np.full((len(images), 1, HEIGHT, width), 255, np.uint8)
         for j, im in enumerate(images):
             x[j, 0, :, :im.shape[1]] = im
@@ -116,7 +117,10 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    torch.backends.cudnn.benchmark = True
+    # T4 trên Kaggle thì channels_last nhanh hơn; RTX 4050 trên Windows thì ngược lại, chậm gấp ba, và benchmark mất chục giây mỗi cỡ ảnh
+    linux = sys.platform != "win32"
+    layout = torch.channels_last if linux else torch.contiguous_format
+    torch.backends.cudnn.benchmark = linux
     rows, val_rows = load(args.data, "train"), load(args.data, "val")
     if args.take:
         rows = random.Random(1).sample(rows, args.take)
@@ -135,7 +139,7 @@ def main() -> None:
     net = LiteNet(len(chars), **shape)
     if start:
         net.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in start["state"].items()})
-    net = net.cuda().to(memory_format=torch.channels_last)
+    net = net.cuda().to(memory_format=layout)
     ema = {k: v.detach().clone().float() if v.is_floating_point() else v.clone() for k, v in net.state_dict().items()}
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=0.02)
     steps = len(train) * args.epochs
@@ -146,7 +150,7 @@ def main() -> None:
         net.train()
         total = 0.0
         for x, lengths, y, ylen, _ in torch.utils.data.DataLoader(train, batch_size=None, shuffle=False, num_workers=args.workers, prefetch_factor=8, pin_memory=True):
-            x = spoil(x.cuda(non_blocking=True).float() / 127.5 - 1).to(memory_format=torch.channels_last)
+            x = spoil(x.cuda(non_blocking=True).float() / 127.5 - 1).to(memory_format=layout)
             mask = torch.arange(x.shape[-1] // 4)[None] >= lengths[:, None]
             with torch.autocast("cuda", dtype=torch.float16):
                 logits = net(x, mask.cuda())
@@ -176,7 +180,7 @@ def main() -> None:
         with torch.inference_mode():
             for x, lengths, _, _, texts in torch.utils.data.DataLoader(val, batch_size=None, num_workers=2):
                 mask = torch.arange(x.shape[-1] // 4)[None] >= lengths[:, None]
-                ids = net((x.cuda().float() / 127.5 - 1).to(memory_format=torch.channels_last), mask.cuda()).argmax(-1).cpu()
+                ids = net((x.cuda().float() / 127.5 - 1).to(memory_format=layout), mask.cuda()).argmax(-1).cpu()
                 for row, m, text in zip(ids, lengths, texts):
                     row = row[:m].tolist()
                     got = " ".join("".join(chars[i - 1] for k, i in enumerate(row) if i and (k == 0 or row[k - 1] != i)).split())

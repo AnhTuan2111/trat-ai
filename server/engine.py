@@ -107,7 +107,10 @@ def _looping(text: str) -> bool:
 
 class Engine:
     def __init__(self):
-        self.lock = threading.Lock()
+        # Hai trang cùng lúc: trang sau được nắn, tìm dòng trong lúc trang trước đọc chữ, vì không bước nào dùng hết các nhân. Máy ít nhân
+        # thì từng trang một. PaddlePaddle không chạy được từ nhiều luồng, nên mọi chỗ gọi nó đi qua khoá paddle.
+        self.lock = threading.BoundedSemaphore(int(os.environ.get("TRAT_PAGES", "0")) or (2 if cpu_threads() >= 8 else 1))
+        self.paddle = threading.RLock()
         self._detector = None
         self._layout = None
         self._line_ori = None
@@ -199,8 +202,9 @@ class Engine:
             from paddleocr import TextLineOrientationClassification
             self._line_ori = TextLineOrientationClassification(model_name="PP-LCNet_x1_0_textline_ori", device="cpu",
                                                                cpu_threads=cpu_threads())
-        found = self._line_ori.predict([np.ascontiguousarray(np.array(c.convert("RGB"))[:, :, ::-1]) for c in crops],
-                                       batch_size=len(crops))
+        images = [np.ascontiguousarray(np.array(c.convert("RGB"))[:, :, ::-1]) for c in crops]
+        with self.paddle:
+            found = list(self._line_ori.predict(images, batch_size=len(crops)))
         return [float(r["scores"][0]) if r["label_names"][0] == "180_degree" else 1 - float(r["scores"][0])
                 for r in found]
 
@@ -256,7 +260,7 @@ class Engine:
         region = image if bottom is None else image.crop((0, 0, image.width, bottom))
         if prepared is None:
             clock = time.perf_counter()
-            polys = self.detector().predict(np.array(region)[:, :, ::-1].copy())[0]["dt_polys"]
+            polys = self._detect(np.array(region))
             timings["detect"] = time.perf_counter() - clock
         boxes, quads, tilts, crops, flips = [], [], [], [], {}
         pixels = None
@@ -367,7 +371,9 @@ class Engine:
         return image, self._detect(np.array(image))
 
     def _detect(self, rgb: np.ndarray):
-        return self.detector().predict(np.ascontiguousarray(rgb[:, :, ::-1]))[0]["dt_polys"]
+        pixels = np.ascontiguousarray(rgb[:, :, ::-1])
+        with self.paddle:
+            return self.detector().predict(pixels)[0]["dt_polys"]
 
     def _slanted(self, prepared, polys) -> bool:
         """Trang có phải ảnh chụp xiên cần nắn phối cảnh không, đo từ các khung dòng đã tìm trên chính trang ấy."""
@@ -498,7 +504,9 @@ class Engine:
         items = []
         for box in red_circles(image):
             items.append({"kind": "seal", "label": "Lọc màu đỏ", "box": box})
-        for found in self.layout().predict(np.array(image)[:, :, ::-1].copy())[0]["boxes"]:
+        with self.paddle:
+            boxes = self.layout().predict(np.array(image)[:, :, ::-1].copy())[0]["boxes"]
+        for found in boxes:
             if found["label"] == "seal" and found["score"] > 0.5:
                 items.append({"kind": "seal", "label": "PP-DocLayout-M", "score": round(float(found["score"]), 3),
                               "box": [round(v) for v in found["coordinate"]]})
