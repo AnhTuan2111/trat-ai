@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Mục chấp nhận được, văn bản của Chính phủ",
+  "value": 1,
+  "detail": "45/45 văn bản gắn tay, gửi 80 mục đầu của bảng 321 mục"
+ },
+ {
+  "name": "Mục chấp nhận được, văn bản của Ngân hàng Nhà nước",
+  "value": 0.6,
+  "detail": "27/45 văn bản; 12 văn bản có mục đúng nằm sau vị trí 80 nên không được gửi"
+ }
+]

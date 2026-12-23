@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Bộ chủ trì đứng đầu",
+  "value": 0.6407,
+  "detail": "214/334 công văn test gắn tay, chọn giữa các bộ"
+ },
+ {
+  "name": "Bộ chủ trì trong ba gợi ý",
+  "value": 0.8503,
+  "detail": "284/334 công văn test"
+ },
+ {
+  "name": "Phòng chủ trì đứng đầu, đơn vị model chưa thấy",
+  "value": 0.6721,
+  "detail": "41/61 văn bản, 12 phòng của một ngân hàng mẫu; nhãn tự gắn"
+ }
+]
