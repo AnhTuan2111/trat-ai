@@ -245,7 +245,7 @@ class Engine:
             # cụm. Trang chụp xiên thì chuẩn bị lại từ ảnh gửi vào, lần này nắn phối cảnh trước khi cân sáng và phóng chữ.
             # TRAT_PERSPECTIVE=0 tắt bước này để bench so với cách chỉ nắn nghiêng.
             clock = time.perf_counter()
-            if (os.environ.get("TRAT_PERSPECTIVE", "1") != "0" and "page" not in prepared.steps
+            if (os.environ.get("TRAT_PERSPECTIVE", "1") != "0" and not {"page", "flat"} & set(prepared.steps)
                     and self._slanted(prepared, polys)):
                 prepared = prepare_page(photo, orient=False, detect=self._detect)
                 image, polys = self._find_lines(prepared)

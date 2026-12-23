@@ -23,6 +23,7 @@ _SPREAD = ThreadPoolExecutor(8, thread_name_prefix="preprocess")
 ANALYSIS_SIDE = 1000  # cạnh dài của ảnh thu nhỏ dùng để đo góc và tìm trang
 MIN_TEXT_HEIGHT = 22  # chữ thấp hơn chừng này điểm ảnh thì phóng ảnh lên trước khi tìm dòng
 TARGET_TEXT_HEIGHT = 34
+WHITE_PAPER = 245  # nền giấy sáng từ mức này ở mọi chỗ thì trang là bản scan sạch hay trang PDF, xem white_paper
 MAX_SIDE = 4200  # phóng ảnh không vượt cạnh dài này, để model tìm dòng không quá chậm
 LIGHT_TEXT_SHARE = 0.25  # phần sáng theo ngưỡng Otsu chiếm ít hơn chừng này diện tích thì trang là chữ sáng nền tối
 
@@ -533,13 +534,35 @@ def light_on_dark(rgb: np.ndarray) -> bool:
     return float(np.mean(bright > 0)) < LIGHT_TEXT_SHARE
 
 
-def even_light(rgb: np.ndarray) -> np.ndarray:
+def _shade(short: int) -> int:
+    """Cỡ nhân ước lượng nền giấy, lớn hơn nét chữ, theo cạnh ngắn của trang."""
+    return max(15, (short // 30) | 1)
+
+
+def white_paper(rgb: np.ndarray) -> np.ndarray | None:
+    """Nền giấy ước lượng trên ảnh thu nhỏ bốn lần khi nền trắng đều khắp trang, không thì None.
+
+    Trang PDF và bản scan sạch có nền từ 250 trở lên ở mọi chỗ; ảnh chụp thì không, vì ánh sáng và bóng tay (24/12/2026: 25 trang tờ
+    khai scan thấp nhất 253, 60 ảnh chụp và ảnh web của golden cao nhất 213). Nên nền trắng đều là trang phẳng, khỏi nắn phối cảnh."""
+    h, w = rgb.shape[:2]
+    k = (_shade(min(h, w)) // 4) | 1
+    small = cv2.resize(rgb, (max(1, w // 4), max(1, h // 4)), interpolation=cv2.INTER_AREA)
+    paper = cv2.morphologyEx(small, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    return paper if paper.min() >= WHITE_PAPER else None
+
+
+def even_light(rgb: np.ndarray, paper: np.ndarray | None = None) -> np.ndarray:
     """Chia mỗi kênh màu cho nền ước lượng của nó, để bóng tay, dải đèn máy scan và giấy ố về cùng một nền trắng mà
     chữ vẫn đậm như cũ và mực đỏ vẫn đỏ. Nền ước lượng là ảnh sau phép đóng hình thái với nhân lớn hơn nét chữ, nên
     cách này chỉ đúng với chữ tối trên nền sáng: `prepare` bỏ bước này khi `light_on_dark` báo trang ngược lại, vì
     phép đóng khi ấy lấy chính màu chữ làm nền và chia ra chữ trắng trên nền trắng."""
     h, w = rgb.shape[:2]
-    k = max(15, (min(h, w) // 30) | 1)
+    k = _shade(min(h, w))
+    # Nền đã trắng đều (white_paper) thì phép chia gần như không đổi gì: nền ước lượng trên ảnh thu nhỏ là đủ, nhanh gấp mười lần. Ảnh
+    # chụp thì tính đủ cỡ, vì tính tắt làm OCR sai thêm (golden 61 trang: 1.111 dòng đúng thay vì 1.129).
+    if paper is not None:
+        paper = cv2.resize(cv2.GaussianBlur(paper, (0, 0), k / 12), (w, h), interpolation=cv2.INTER_LINEAR)
+        return cv2.divide(rgb, paper, scale=255)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
     out = np.empty_like(rgb)
 
@@ -604,8 +627,11 @@ def prepare(image: Image.Image, find_sheet: bool = True, deskew: bool = True, or
             rgb, back = turn(rgb, degrees)
             to_page = to_page @ back
             steps.append(f"turn {degrees}")
+    paper = white_paper(rgb)
+    if paper is not None:
+        steps.append("flat")
     if light and not light_on_dark(rgb):
-        rgb = even_light(rgb)
+        rgb = even_light(rgb, paper)
         steps.append("light")
     if upscale:
         height = text_height(rgb)
