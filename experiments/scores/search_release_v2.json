@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Câu hỏi hiểu đúng trọn",
+  "value": 0.9254,
+  "detail": "golden 67 câu viết theo lối gõ thật, lần chấm đầu sau khi sửa luật: 62/67 (v1: 26/67)"
+ },
+ {
+  "name": "Câu hỏi hiểu đúng trọn, bộ để dành",
+  "value": 0.9444,
+  "detail": "36 câu viết trước khi sửa luật, chưa dùng để sửa: 34/36 ở lần chấm đầu"
+ }
+]

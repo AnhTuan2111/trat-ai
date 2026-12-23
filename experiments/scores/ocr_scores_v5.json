@@ -1,11 +1,11 @@
 [
  {
-  "name": "Dòng đọc đúng trọn",
+  "name": "Bản scan rõ: dòng đúng trọn",
   "value": 0.7962,
   "detail": "379/476 dòng"
  },
  {
-  "name": "Ký tự đọc đúng",
+  "name": "Bản scan rõ: ký tự đúng",
   "value": 0.9908,
   "detail": "sai 0,92% ký tự"
  }

@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Trường đọc đúng",
+  "value": 0.8649,
+  "detail": "golden 110 văn bản, trung bình 7 trường; chữ do trat-ocr v9 đọc trên cụm, gửi như hệ thống gửi (phần đầu cộng đoạn quanh khối ký)"
+ },
+ {
+  "name": "Số ký hiệu",
+  "value": 0.9091,
+  "detail": "100/110 văn bản, để trống 4"
+ },
+ {
+  "name": "Ngày ban hành",
+  "value": 0.9364,
+  "detail": "103/110 văn bản, để trống 5"
+ },
+ {
+  "name": "Loại văn bản",
+  "value": 0.9727,
+  "detail": "107/110 văn bản"
+ },
+ {
+  "name": "Cơ quan ban hành",
+  "value": 0.9182,
+  "detail": "101/110 văn bản, để trống 6"
+ },
+ {
+  "name": "Trích yếu",
+  "value": 0.7909,
+  "detail": "87/110 văn bản khớp từng chữ, để trống 7"
+ },
+ {
+  "name": "Người ký",
+  "value": 0.8182,
+  "detail": "90/110 văn bản, để trống 13"
+ },
+ {
+  "name": "Chức vụ người ký",
+  "value": 0.7091,
+  "detail": "78/110 văn bản, để trống 29; bỏ KT., TM. như hệ thống dặn vẫn tính đúng"
+ },
+ {
+  "name": "Văn bản đúng cả bảy trường",
+  "value": 0.3909,
+  "detail": "43/110 văn bản"
+ }
+]

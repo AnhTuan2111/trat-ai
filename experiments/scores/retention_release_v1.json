@@ -1,12 +1,17 @@
 [
  {
-  "name": "Mục chấp nhận được, văn bản của Chính phủ",
-  "value": 1,
-  "detail": "45/45 văn bản gắn tay, gửi 80 mục đầu của bảng 321 mục"
+  "name": "Chọn mục chấp nhận được",
+  "value": 0.9708,
+  "detail": "golden 240 văn bản gắn tay, đo trên cụm: 233/240, gửi 80 mục đầu của bảng 321 mục như hệ thống. Văn bản có mục hợp nhất nằm sau vị trí 80 thì tính theo mục hợp nhất trong 80 mục được gửi"
  },
  {
-  "name": "Mục chấp nhận được, văn bản của Ngân hàng Nhà nước",
-  "value": 0.6,
-  "detail": "27/45 văn bản; 12 văn bản có mục đúng nằm sau vị trí 80 nên không được gửi"
+  "name": "Văn bản của Ngân hàng Nhà nước",
+  "value": 0.9538,
+  "detail": "golden 124/130 văn bản"
+ },
+ {
+  "name": "Văn bản của Chính phủ, bộ, tỉnh",
+  "value": 0.9909,
+  "detail": "golden 109/110 văn bản"
  }
 ]

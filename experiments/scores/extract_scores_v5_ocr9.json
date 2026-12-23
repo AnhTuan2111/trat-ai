@@ -1,0 +1,4578 @@
+{
+ "env": {
+  "code": {
+   "commit": "6c7e2f6",
+   "dirty": true
+  },
+  "models": {
+   "trat-ocr": {
+    "version": "v8",
+    "parts": {
+     "recognizer": {
+      "path": "releases/trat-ocr/v8/recognizer.pth",
+      "md5": "cab7a7fa"
+     }
+    }
+   },
+   "trat-extract": {
+    "version": "v5",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v5/type",
+      "md5": "e658f078"
+     },
+     "fields": {
+      "path": "releases/trat-extract/v5/fields",
+      "md5": "212cfe0d"
+     }
+    }
+   },
+   "trat-classify": {
+    "version": "v6",
+    "parts": {
+     "type": {
+      "path": "releases/trat-extract/v4/type",
+      "md5": "e658f078"
+     },
+     "abstract": {
+      "path": "releases/trat-classify/v5/abstract",
+      "md5": "1fbd6373"
+     },
+     "field": {
+      "path": "releases/trat-classify/v6/field",
+      "md5": "94b030fd"
+     }
+    }
+   },
+   "trat-sign-layout": {
+    "version": "v6",
+    "parts": {
+     "initial": {
+      "path": "releases/trat-sign-layout/v2/initial.pkl",
+      "md5": "1914b0f3"
+     },
+     "zones": {
+      "path": "releases/trat-sign-layout/v6/zones.pt",
+      "md5": "6311f00b"
+     }
+    }
+   },
+   "trat-related": null
+  }
+ },
+ "type": "v5",
+ "text": "v9",
+ "rows": [
+  {
+   "docid": "168168",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "10/2013/QĐ-UBND",
+     "ok": true,
+     "truth": "10/2013/QĐ-UBND"
+    },
+    "documentDate": {
+     "got": "2013-04-02",
+     "ok": false,
+     "truth": "2013-04-12"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN NHÂN DÂN TỈNH BÌNH DƯƠNG",
+     "ok": true,
+     "truth": "ỦY BAN NHÂN DÂN TỈNH BÌNH DƯƠNG"
+    },
+    "abstractText": {
+     "got": "Về việc sửa đổi Quyết định số 20/2012/QĐ-UBND ngày 11/6/2012 của Ủy ban nhân dân tỉnh Quy định về trình tự triển khai công tác bảo trì đường bộ, đường thủy nội địa sử dụng vốn sự nghiệp giao thông đối với các công trình giao thông trên địa bàn tỉnh Bình Dương",
+     "ok": true,
+     "truth": "Về việc sửa đổi Quyết định số 20/2012/QĐ-UBND ngày 11/6/2012 của Ủy ban nhân dân tỉnh Quy định về trình tự triển khai công tác bảo trì đường bộ, đường thủy nội địa sử dụng vốn sự nghiệp giao thông đối với các công trình giao thông trên địa bàn tỉnh Bình Dương"
+    },
+    "signerName": {
+     "got": "Trần Thanh Liêm",
+     "ok": true,
+     "truth": "Trần Thanh Liêm"
+    },
+    "signerTitle": {
+     "got": "CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN NHÂN DÂN TỈNH KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "215384",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2088/QĐ-TTg",
+     "ok": true,
+     "truth": "2088/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-18",
+     "ok": true,
+     "truth": "2025-09-18"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc bổ nhiệm lại chức vụ Phó Tư lệnh Quân khu 3 đối với đồng chí Thiếu tướng Hà Tất Đạt",
+     "ok": true,
+     "truth": "Về việc bổ nhiệm lại chức vụ Phó Tư lệnh Quân khu 3 đối với đồng chí Thiếu tướng Hà Tất Đạt"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167666",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "747/QĐ-TTg",
+     "ok": true,
+     "truth": "747/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-05-15",
+     "ok": true,
+     "truth": "2013-05-15"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "ok": true,
+     "truth": "Về việc tặng Bằng khen của Thủ tướng Chính phủ"
+    },
+    "signerName": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167545",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "29/2013/QĐ-TTg",
+     "ok": true,
+     "truth": "29/2013/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-05-20",
+     "ok": true,
+     "truth": "2013-05-20"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về một số chính sách hỗ trợ giải quyết đất ở và giải quyết việc làm cho đồng bào dân tộc thiểu số nghèo, đời sống khó khăn vùng đồng bằng sông Cửu Long giai đoạn 2013 - 2015",
+     "ok": true,
+     "truth": "Về một số chính sách hỗ trợ giải quyết đất ở và giải quyết việc làm cho đồng bào dân tộc thiểu số nghèo, đời sống khó khăn vùng đồng bằng sông Cửu Long giai đoạn 2013 - 2015"
+    },
+    "signerName": {
+     "got": "Nguyễn Tấn Dũng",
+     "ok": true,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215330",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2020/QĐ-TTg",
+     "ok": true,
+     "truth": "2020/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-13",
+     "ok": true,
+     "truth": "2025-09-13"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "Về việc phê duyệt Phương án cắt giảm, đơn giản hóa thủ tục hành chính liên quan đến hoạt động sản xuất, kinh doanh thuộc phạm vi quản lý của Bộ Nội vụ"
+    },
+    "signerName": {
+     "got": "Nguyễn Hòa Bình",
+     "ok": true,
+     "truth": "Nguyễn Hòa Bình"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217327",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "496/QĐ-TTg",
+     "ok": true,
+     "truth": "496/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2026-03-27",
+     "ok": true,
+     "truth": "2026-03-27"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc thành lập Hội đồng thẩm định nhà nước thẩm định điều chỉnh chủ trương đầu tư Dự án điện hạt nhân Ninh Thuận (điều chỉnh các nội dung liên quan đến dự án điện hạt nhân Ninh Thuận",
+     "ok": false,
+     "truth": "Về việc thành lập Hội đồng thẩm định nhà nước thẩm định điều chỉnh chủ trương đầu tư Dự án điện hạt nhân Ninh Thuận (điều chỉnh các nội dung liên quan đến dự án điện hạt nhân Ninh Thuận 1)"
+    },
+    "signerName": {
+     "got": "Bùi Thanh Sơn",
+     "ok": true,
+     "truth": "Bùi Thanh Sơn"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216211",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2729/QĐ-TTg",
+     "ok": true,
+     "truth": "2729/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-12-15",
+     "ok": true,
+     "truth": "2025-12-15"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc bổ nhiệm bà Nguyễn Thị Thanh Mai giữ chức Giám đốc Đại học Quốc gia Thành phố Hồ Chí Minh",
+     "ok": true,
+     "truth": "Về việc bổ nhiệm bà Nguyễn Thị Thanh Mai giữ chức Giám đốc Đại học Quốc gia Thành phố Hồ Chí Minh"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "165673",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "270/QĐ-TTg",
+     "ok": true,
+     "truth": "270/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-01-31",
+     "ok": true,
+     "truth": "2013-01-31"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc phê quyệt Nhiệm vụ điều chỉnh quy hoạch chung thành phố Vinh, tỉnh Nghệ An đến năm 2030, tầm nhìn 2050",
+     "ok": true,
+     "truth": "Về việc phê quyệt Nhiệm vụ điều chỉnh quy hoạch chung thành phố Vinh, tỉnh Nghệ An đến năm 2030, tầm nhìn 2050"
+    },
+    "signerName": {
+     "got": "Hoàng Trung Hải",
+     "ok": true,
+     "truth": "Hoàng Trung Hải"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167851",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "834/QĐ-TTg",
+     "ok": true,
+     "truth": "834/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-05-30",
+     "ok": true,
+     "truth": "2013-05-30"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "ok": true,
+     "truth": "Về việc tặng Bằng khen của Thủ tướng Chính phủ"
+    },
+    "signerName": {
+     "got": "Nguyễn Xuân Phúc",
+     "ok": true,
+     "truth": "Nguyễn Xuân Phúc"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215432",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2129/QĐ-TTg",
+     "ok": true,
+     "truth": "2129/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-23",
+     "ok": true,
+     "truth": "2025-09-23"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2021-2026",
+     "ok": true,
+     "truth": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2021-2026"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216283",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2774/QĐ-TTg",
+     "ok": true,
+     "truth": "2774/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-12-24",
+     "ok": true,
+     "truth": "2025-12-24"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Ban hành Kế hoạch triển khai thi hành Luật Thanh tra",
+     "ok": true,
+     "truth": "Ban hành Kế hoạch triển khai thi hành Luật Thanh tra"
+    },
+    "signerName": {
+     "got": "Nguyễn Hòa Bình",
+     "ok": true,
+     "truth": "Nguyễn Hòa Bình"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166426",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "253/QĐ-VPCP",
+     "ok": true,
+     "truth": "253/QĐ-VPCP"
+    },
+    "documentDate": {
+     "got": "2013-03-22",
+     "ok": true,
+     "truth": "2013-03-22"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc ông Tô Văn Tuấn giữ chức Phó Tổng Giám đốc",
+     "ok": false,
+     "truth": "Về việc ông Tô Văn Tuấn giữ chức Phó Tổng Giám đốc Cổng Thông tin điện tử Chính phủ"
+    },
+    "signerName": {
+     "got": "Vũ Đức Đam",
+     "ok": true,
+     "truth": "Vũ Đức Đam"
+    },
+    "signerTitle": {
+     "got": "BỘ TRƯỞNG, CHỦ NHIỆM",
+     "ok": true,
+     "truth": "BỘ TRƯỞNG, CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "216330",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "182/QĐ-BCĐNL",
+     "ok": true,
+     "truth": "182/QĐ-BCĐNL"
+    },
+    "documentDate": {
+     "got": "2025-12-27",
+     "ok": true,
+     "truth": "2025-12-27"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "BAN CHỈ ĐẠO NHÀ NƯỚC CÁC CHƯƠNG TRÌNH, CÔNG TRÌNH, DỰ ÁN QUAN TRỌNG QUỐC GIA, TRỌNG ĐIỂM NGÀNH NĂNG LƯỢNG",
+     "ok": true,
+     "truth": "BAN CHỈ ĐẠO NHÀ NƯỚC CÁC CHƯƠNG TRÌNH, CÔNG TRÌNH, DỰ ÁN QUAN TRỌNG QUỐC GIA, TRỌNG ĐIỂM NGÀNH NĂNG LƯỢNG"
+    },
+    "abstractText": {
+     "got": "Về việc ban hành Quy chế hoạt động của Ban Chỉ đạo Nhà nước các chương trình, công trình, dự án quan trọng quốc gia, trọng điểm ngành",
+     "ok": false,
+     "truth": "Về việc ban hành Quy chế hoạt động của Ban Chỉ đạo Nhà nước các chương trình, công trình, dự án quan trọng quốc gia, trọng điểm ngành năng lượng"
+    },
+    "signerName": {
+     "got": "Bùi Thanh Sơn",
+     "ok": true,
+     "truth": "Bùi Thanh Sơn"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": false,
+     "truth": "TRƯỞNG BAN PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166906",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "487/QĐ-TTg",
+     "ok": true,
+     "truth": "487/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-03-20",
+     "ok": true,
+     "truth": "2013-03-20"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "ok": true,
+     "truth": "Về việc tặng Bằng khen của Thủ tướng Chính phủ"
+    },
+    "signerName": {
+     "got": "Hoàng Trung Hải",
+     "ok": true,
+     "truth": "Hoàng Trung Hải"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217904",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "707/QĐ-TTg",
+     "ok": true,
+     "truth": "707/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2026-04-22",
+     "ok": true,
+     "truth": "2026-04-22"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc ban hành Kế hoạch hành động quốc gia về phòng, chống rửa tiền, tài trợ khủng bố và tai trợ phổ biến vũ khí hủy diệt hàng loạt giai đoạn 2026 - 2030, chuẩn bị cho đánh giá đa phương lần 3 của Nhóm Châu Á- Thái Bình Dương về chống rửa tiền (APG) đối với Việt Nam",
+     "ok": false,
+     "truth": "Về việc ban hành Kế hoạch hành động quốc gia về phòng, chống rửa tiền, tài trợ khủng bố và tài trợ phổ biến vũ khí hủy diệt hàng loạt giai đoạn 2026 - 2030, chuẩn bị cho đánh giá đa phương lần 3 của Nhóm Châu Á - Thái Bình Dương về chống rửa tiền (APG) đối với Việt Nam"
+    },
+    "signerName": {
+     "got": "Nguyễn Văn Thắng",
+     "ok": true,
+     "truth": "Nguyễn Văn Thắng"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166569",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "560/QĐ-TTg",
+     "ok": true,
+     "truth": "560/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-04-08",
+     "ok": true,
+     "truth": "2013-04-08"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "ok": true,
+     "truth": "Về việc tặng Bằng khen của Thủ tướng Chính phủ"
+    },
+    "signerName": {
+     "got": "Nguyễn Xuân Phúc",
+     "ok": true,
+     "truth": "Nguyễn Xuân Phúc"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215829",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2458/QĐ-TTg",
+     "ok": true,
+     "truth": "2458/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-11-07",
+     "ok": true,
+     "truth": "2025-11-07"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc bổ nhiệm đồng chí Thiếu tướng Vũ Trung Kiên giữ chức Tư lệnh Bộ đội Biên phòng",
+     "ok": true,
+     "truth": "Về việc bổ nhiệm đồng chí Thiếu tướng Vũ Trung Kiên giữ chức Tư lệnh Bộ đội Biên phòng"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166218",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "392/QĐ-UBND",
+     "ok": true,
+     "truth": "392/QĐ-UBND"
+    },
+    "documentDate": {
+     "got": "2013-02-25",
+     "ok": true,
+     "truth": "2013-02-25"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN NHÂN DÂN TỈNH THỪA THIÊN HUẾ",
+     "ok": true,
+     "truth": "ỦY BAN NHÂN DÂN TỈNH THỪA THIÊN HUẾ"
+    },
+    "abstractText": {
+     "got": "Về việc phê duyệt kết quả tuyển dụng công chức",
+     "ok": true,
+     "truth": "Về việc phê duyệt kết quả tuyển dụng công chức"
+    },
+    "signerName": {
+     "got": "Phan Anh Hải",
+     "ok": false,
+     "truth": "Ngô Hoà"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. UỶ BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "215218",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "32/2025/QĐ-TTg",
+     "ok": true,
+     "truth": "32/2025/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-08",
+     "ok": true,
+     "truth": "2025-09-08"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về Mạng bưu chính phục vụ cơ quan Đảng, Nhà nước",
+     "ok": true,
+     "truth": "Về Mạng bưu chính phục vụ cơ quan Đảng, Nhà nước"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Nguyễn Chí Dũng"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166129",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "397/QĐ-TTg",
+     "ok": true,
+     "truth": "397/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-03-05",
+     "ok": true,
+     "truth": "2013-03-05"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về \"Ngày truyền thống Thi hành án dân sự\"",
+     "ok": false,
+     "truth": "Về “Ngày truyền thống Thi hành án dân sự”"
+    },
+    "signerName": {
+     "got": "Nguyễn Tấn Dũng",
+     "ok": true,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167957",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "08/2013/QĐ-UBND",
+     "ok": true,
+     "truth": "08/2013/QĐ-UBND"
+    },
+    "documentDate": {
+     "got": "2013-04-01",
+     "ok": true,
+     "truth": "2013-04-01"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN NHÂN DÂN TỈNH AN GIANG",
+     "ok": true,
+     "truth": "ỦY BAN NHÂN DÂN TỈNH AN GIANG"
+    },
+    "abstractText": {
+     "got": "Ban hành Quy định về tổ chức và hoạt động của lực lượng Dân phòng",
+     "ok": true,
+     "truth": "Ban hành Quy định về tổ chức và hoạt động của lực lượng Dân phòng"
+    },
+    "signerName": {
+     "got": "Thạnh",
+     "ok": false,
+     "truth": "Vương Bình Thạnh"
+    },
+    "signerTitle": {
+     "got": "TÀN NHÂN DÂN TỈNH CHỦ TỊCH",
+     "ok": false,
+     "truth": "TM. ỦY BAN NHÂN DÂN TỈNH CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "215445",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2138/QĐ-TTg",
+     "ok": true,
+     "truth": "2138/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-27",
+     "ok": true,
+     "truth": "2025-09-27"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Ban hành Kế hoạch triển khai thi hành Luật sửa đổi, bổ sung một số điều của Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
+     "ok": true,
+     "truth": "Ban hành Kế hoạch triển khai thi hành Luật sửa đổi, bổ sung một số điều của Luật Tiêu chuẩn và quy chuẩn kỹ thuật"
+    },
+    "signerName": {
+     "got": "Nguyễn Chí Dũng",
+     "ok": true,
+     "truth": "Nguyễn Chí Dũng"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166757",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "421/QĐ-TTg",
+     "ok": true,
+     "truth": "421/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": null,
+     "ok": false,
+     "truth": "2013-03-08"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Tặng Cờ thi đua của Chính phủ",
+     "ok": true,
+     "truth": "Tặng Cờ thi đua của Chính phủ"
+    },
+    "signerName": {
+     "got": "Nguyễn Xuân Phúc",
+     "ok": true,
+     "truth": "Nguyễn Xuân Phúc"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215318",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2016/QĐ-TTg",
+     "ok": true,
+     "truth": "2016/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-12",
+     "ok": true,
+     "truth": "2025-09-12"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc thành lập Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Điện Biên",
+     "ok": true,
+     "truth": "Về việc thành lập Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Điện Biên"
+    },
+    "signerName": {
+     "got": "Nguyễn Hòa Bình",
+     "ok": true,
+     "truth": "Nguyễn Hòa Bình"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215034",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "1818/QĐ-TTg",
+     "ok": true,
+     "truth": "1818/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-08-25",
+     "ok": true,
+     "truth": "2025-08-25"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Phê duyệt Đề án đầu tư xây dựng Cảng, bến thủy Công an nhân dân trên phạm vi toàn quốc và trang bị tàu tuần tra cho lực lượng Cảnh sát đường thủy để bảo đảm an ninh trật tự, phòng chống tội phạm, cứu nạn, cứu hộ trên các tuyến đường thủy",
+     "ok": true,
+     "truth": "Phê duyệt Đề án đầu tư xây dựng Cảng, bến thủy Công an nhân dân trên phạm vi toàn quốc và trang bị tàu tuần tra cho lực lượng Cảnh sát đường thủy để bảo đảm an ninh trật tự, phòng chống tội phạm, cứu nạn, cứu hộ trên các tuyến đường thủy"
+    },
+    "signerName": {
+     "got": "Trần Hồng Hà",
+     "ok": true,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215472",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2161/QĐ-TTg",
+     "ok": true,
+     "truth": "2161/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-29",
+     "ok": true,
+     "truth": "2025-09-29"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "Phê duyệt Chương trình khuyến khích doanh nghiệp khu vực tư nhân tham gia xây dựng hạ tầng viễn thông và các hạ tầng khác cho chuyển đổi số quốc gia đến năm 2030"
+    },
+    "signerName": {
+     "got": "Nguyễn Chí Dũng",
+     "ok": true,
+     "truth": "Nguyễn Chí Dũng"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215984",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2590/QĐ-TTg",
+     "ok": true,
+     "truth": "2590/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-11-24",
+     "ok": true,
+     "truth": "2025-11-24"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Điện Biên nhiệm kỳ 2021 - 2026",
+     "ok": true,
+     "truth": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Điện Biên nhiệm kỳ 2021 - 2026"
+    },
+    "signerName": {
+     "got": "Nguyễn Hòa Bình",
+     "ok": true,
+     "truth": "Nguyễn Hòa Bình"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217040",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "339/QĐ-TTg",
+     "ok": true,
+     "truth": "339/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2026-02-26",
+     "ok": true,
+     "truth": "2026-02-26"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc phân công Thành viên Chính phủ chủ trì làm việc với các địa phương để đôn đốc triển khai thực hiện Nghị quyết của Đại hội đại biểu toàn quốc lần thứ XIV của Đảng, các Nghị quyết của Chính phủ nhằm thực hiện thắng lợi Kế hoạch phát triến kinh tế - xã hội năm 2026",
+     "ok": false,
+     "truth": "Về việc phân công Thành viên Chính phủ chủ trì làm việc với các địa phương để đôn đốc triển khai thực hiện Nghị quyết của Đại hội đại biểu toàn quốc lần thứ XIV của Đảng, các Nghị quyết của Chính phủ nhằm thực hiện thắng lợi Kế hoạch phát triển kinh tế - xã hội năm 2026"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "166591",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "1445/QĐ-TTg",
+     "ok": true,
+     "truth": "1445/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2012-10-03",
+     "ok": true,
+     "truth": "2012-10-03"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc phong tặng danh hiệu Chiến sĩ thi đua toàn quốc",
+     "ok": true,
+     "truth": "Về việc phong tặng danh hiệu Chiến sĩ thi đua toàn quốc"
+    },
+    "signerName": {
+     "got": "Nguyễn Xuân Phúc",
+     "ok": true,
+     "truth": "Nguyễn Xuân Phúc"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167123",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "182/2013/QĐ-TTg",
+     "ok": false,
+     "truth": "18a/2013/QĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2013-03-29",
+     "ok": true,
+     "truth": "2013-03-29"
+    },
+    "docType": {
+     "got": "Quyết định",
+     "ok": true,
+     "truth": "Quyết định"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Sửa đổi, bổ sung một số điều của Quy chế quản lý hoạt động truyền hình trả tiền ban hành kèm theo Quyết định số 20/2011/QĐ-TTg ngày 24 tháng 3 năm 2011 của Thủ tướng Chính phủ",
+     "ok": true,
+     "truth": "Sửa đổi, bổ sung một số điều của Quy chế quản lý hoạt động truyền hình trả tiền ban hành kèm theo Quyết định số 20/2011/QĐ-TTg ngày 24 tháng 3 năm 2011 của Thủ tướng Chính phủ"
+    },
+    "signerName": {
+     "got": "Nguyễn Thiện Nhân",
+     "ok": true,
+     "truth": "Nguyễn Thiện Nhân"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216301",
+   "route": "text",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "documentDate": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ XÂY DỰNG",
+     "ok": true,
+     "truth": "BỘ XÂY DỰNG"
+    },
+    "abstractText": {
+     "got": "Công bố vùng nước cảng biển, khu vực hàng hải thuộc địa phận tỉnh Hà Tĩnh và khu vực quản lý của Cảng vụ Hàng hải Hà Tĩnh",
+     "ok": true,
+     "truth": "Công bố vùng nước cảng biển, khu vực hàng hải thuộc địa phận tỉnh Hà Tĩnh và khu vực quản lý của Cảng vụ Hàng hải Hà Tĩnh"
+    },
+    "signerName": {
+     "got": "Nguyễn Xuân Sang",
+     "ok": true,
+     "truth": "Nguyễn Xuân Sang"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216049",
+   "route": "text",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "documentDate": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ XÂY DỰNG",
+     "ok": true,
+     "truth": "BỘ XÂY DỰNG"
+    },
+    "abstractText": {
+     "got": "Quy định về quản lý, khai thác kết cấu hạ tầng đường sắt",
+     "ok": true,
+     "truth": "Quy định về quản lý, khai thác kết cấu hạ tầng đường sắt"
+    },
+    "signerName": {
+     "got": "Nguyễn Danh Huy",
+     "ok": true,
+     "truth": "Nguyễn Danh Huy"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "167000",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "08/2013/TT-BNNPTNT",
+     "ok": true,
+     "truth": "08/2013/TT-BNNPTNT"
+    },
+    "documentDate": {
+     "got": "2013-01-31",
+     "ok": true,
+     "truth": "2013-01-31"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ NÔNG NGHIỆP VÀ PHẤT TRIỀN NÔNG THÔN",
+     "ok": false,
+     "truth": "BỘ NÔNG NGHIỆP VÀ PHÁT TRIỂN NÔNG THÔN"
+    },
+    "abstractText": {
+     "got": "Danh mục sửa đổi, bổ sung sản phẩm thức ăn thủy sản được phép lưu hành tại Việt Nam",
+     "ok": false,
+     "truth": "Ban hành Danh mục sửa đổi, bổ sung sản phẩm thức ăn thuỷ sản được phép lưu hành tại Việt Nam"
+    },
+    "signerName": {
+     "got": "Vũ Văn Tám",
+     "ok": true,
+     "truth": "Vũ Văn Tám"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216463",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "03/2026/TT-BTC",
+     "ok": true,
+     "truth": "03/2026/TT-BTC"
+    },
+    "documentDate": {
+     "got": "2026-01-01",
+     "ok": true,
+     "truth": "2026-01-01"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ TÀI CHÍNH",
+     "ok": true,
+     "truth": "BỘ TÀI CHÍNH"
+    },
+    "abstractText": {
+     "got": "Sửa đổi, bổ sung một số điều của Thông tư số 56/2022/TT-BTC ngày 16 tháng 9 năm 2022 của Bộ trưởng Bộ Tài chính hướng dẫn một số nội dung về cơ chế tự chủ tài chính của đơn vị sự nghiệp công lập; xử lý tài sản, tài chính khi tổ chức lại, giải thể đơn vị sự nghiệp công lập",
+     "ok": true,
+     "truth": "Sửa đổi, bổ sung một số điều của Thông tư số 56/2022/TT-BTC ngày 16 tháng 9 năm 2022 của Bộ trưởng Bộ Tài chính hướng dẫn một số nội dung về cơ chế tự chủ tài chính của đơn vị sự nghiệp công lập; xử lý tài sản, tài chính khi tổ chức lại, giải thể đơn vị sự nghiệp công lập"
+    },
+    "signerName": {
+     "got": "Nguyễn Thị Bích Ngọc",
+     "ok": true,
+     "truth": "Nguyễn Thị Bích Ngọc"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "167659",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "41/2012/TT-BBT",
+     "ok": false,
+     "truth": "41/2012/TT-BCT"
+    },
+    "documentDate": {
+     "got": "2012-12-21",
+     "ok": true,
+     "truth": "2012-12-21"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ CÔNG THƯƠNG",
+     "ok": true,
+     "truth": "BỘ CÔNG THƯƠNG"
+    },
+    "abstractText": {
+     "got": "Quy định về xuất khẩu khoáng sản",
+     "ok": true,
+     "truth": "Quy định về xuất khẩu khoáng sản"
+    },
+    "signerName": {
+     "got": "Lê Dương Quang",
+     "ok": true,
+     "truth": "Lê Dương Quang"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216015",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "43/2025/TT-BYT",
+     "ok": true,
+     "truth": "43/2025/TT-BYT"
+    },
+    "documentDate": {
+     "got": "2025-11-15",
+     "ok": true,
+     "truth": "2025-11-15"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ Y TẾ",
+     "ok": true,
+     "truth": "BỘ Y TẾ"
+    },
+    "abstractText": {
+     "got": "Hướng dẫn chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trạm Y tế xã, phường, đặc khu thuộc tỉnh, thành phố trực thuộc Trung ương",
+     "ok": true,
+     "truth": "Hướng dẫn chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Trạm Y tế xã, phường, đặc khu thuộc tỉnh, thành phố trực thuộc Trung ương"
+    },
+    "signerName": {
+     "got": "Đào Hồng Lan",
+     "ok": true,
+     "truth": "Đào Hồng Lan"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "BỘ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "217355",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": false,
+     "truth": "15/2026/TT-BCT"
+    },
+    "documentDate": {
+     "got": "2026-03-25",
+     "ok": true,
+     "truth": "2026-03-25"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ CÔNG THƯƠNG",
+     "ok": true,
+     "truth": "BỘ CÔNG THƯƠNG"
+    },
+    "abstractText": {
+     "got": "Sửa đổi, bổ sung một số điều của Thông tư số 38/2025/TT-BCT của Bộ trưởng Bộ Công Thương sửa đổi, bổ sung một số quy định về phân cấp thực hiện thủ tục hành chính trong các lĩnh vực thuộc phạm vi quản lý của Bộ Công Thương",
+     "ok": true,
+     "truth": "Sửa đổi, bổ sung một số điều của Thông tư số 38/2025/TT-BCT của Bộ trưởng Bộ Công Thương sửa đổi, bổ sung một số quy định về phân cấp thực hiện thủ tục hành chính trong các lĩnh vực thuộc phạm vi quản lý của Bộ Công Thương"
+    },
+    "signerName": {
+     "got": "Phan Thị Thắng",
+     "ok": true,
+     "truth": "Phan Thị Thắng"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216021",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "33/2025/TT-BKHCN",
+     "ok": true,
+     "truth": "33/2025/TT-BKHCN"
+    },
+    "documentDate": {
+     "got": "2025-11-01",
+     "ok": false,
+     "truth": "2025-11-15"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ KHOA HỌC VÀ CÔNG NGHỆ",
+     "ok": true,
+     "truth": "BỘ KHOA HỌC VÀ CÔNG NGHỆ"
+    },
+    "abstractText": {
+     "got": "Quy định tiêu chí doanh nghiệp thực hiện dự án sản xuất thiết bị điện tử được hưởng ưu đãi về thuế thu nhập doanh nghiệp",
+     "ok": true,
+     "truth": "Quy định tiêu chí doanh nghiệp thực hiện dự án sản xuất thiết bị điện tử được hưởng ưu đãi về thuế thu nhập doanh nghiệp"
+    },
+    "signerName": {
+     "got": "Nguyễn Mạnh Hùng",
+     "ok": true,
+     "truth": "Nguyễn Mạnh Hùng"
+    },
+    "signerTitle": {
+     "got": "NAM BỘ TRƯỞNG",
+     "ok": false,
+     "truth": "BỘ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "168230",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "19/2013/TT-BGDĐT",
+     "ok": true,
+     "truth": "19/2013/TT-BGDĐT"
+    },
+    "documentDate": {
+     "got": null,
+     "ok": false,
+     "truth": "2013-06-03"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ GIÁO DỤC VÀ ĐÀO TẠO",
+     "ok": true,
+     "truth": "BỘ GIÁO DỤC VÀ ĐÀO TẠO"
+    },
+    "abstractText": {
+     "got": "ban hành Chương trình bồi dưỡng giáo viên dạy tiếng Jrai, Khmer và",
+     "ok": false,
+     "truth": "Ban hành Chương trình bồi dưỡng giáo viên dạy tiếng Jrai, Khmer và Mông"
+    },
+    "signerName": {
+     "got": "Nguyễn Thị Nghĩa",
+     "ok": true,
+     "truth": "Nguyễn Thị Nghĩa"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "215950",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "53/2025/TT-BCT",
+     "ok": true,
+     "truth": "53/2025/TT-BCT"
+    },
+    "documentDate": {
+     "got": "2025-11-14",
+     "ok": true,
+     "truth": "2025-11-14"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ CÔNG THƯƠNG",
+     "ok": true,
+     "truth": "BỘ CÔNG THƯƠNG"
+    },
+    "abstractText": {
+     "got": "Quy định về đào tạo, cấp chứng chỉ quản lý năng lượng và kiểm toán viên năng lượng",
+     "ok": true,
+     "truth": "Quy định về đào tạo, cấp chứng chỉ quản lý năng lượng và kiểm toán viên năng lượng"
+    },
+    "signerName": {
+     "got": "Nguyễn Hoàng Long",
+     "ok": true,
+     "truth": "Nguyễn Hoàng Long"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "167167",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "172/2012/TT-BTC",
+     "ok": true,
+     "truth": "172/2012/TT-BTC"
+    },
+    "documentDate": {
+     "got": "2012-10-22",
+     "ok": true,
+     "truth": "2012-10-22"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ TÀI CHÍNH",
+     "ok": true,
+     "truth": "BỘ TÀI CHÍNH"
+    },
+    "abstractText": {
+     "got": "Quy định việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí bảo đảm công tác cải cách hành chính nhà nước",
+     "ok": true,
+     "truth": "Quy định việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí bảo đảm công tác cải cách hành chính nhà nước"
+    },
+    "signerName": {
+     "got": "Nguyễn Thị Minh",
+     "ok": true,
+     "truth": "Nguyễn Thị Minh"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "167684",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "07/2013/TT-BXD",
+     "ok": true,
+     "truth": "07/2013/TT-BXD"
+    },
+    "documentDate": {
+     "got": "2013-05-15",
+     "ok": true,
+     "truth": "2013-05-15"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ XÂY DỰNG",
+     "ok": true,
+     "truth": "BỘ XÂY DỰNG"
+    },
+    "abstractText": {
+     "got": "Hướng dẫn việc xác định các đối tượng được vay vốn hỗ trợ nhà ở theo Nghị quyết số 02/NQ-CP ngày 07/01/2013 của Chính phủ",
+     "ok": true,
+     "truth": "Hướng dẫn việc xác định các đối tượng được vay vốn hỗ trợ nhà ở theo Nghị quyết số 02/NQ-CP ngày 07/01/2013 của Chính phủ"
+    },
+    "signerName": {
+     "got": "Nguyễn Trần Nam",
+     "ok": true,
+     "truth": "Nguyễn Trần Nam"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "217997",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "122026/TT-TTCP",
+     "ok": false,
+     "truth": "01/2026/TT-TTCP"
+    },
+    "documentDate": {
+     "got": "2026-04-29",
+     "ok": true,
+     "truth": "2026-04-29"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "THANH TRA CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THANH TRA CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "quy định xét tặng Kỷ niệm chương \"Vì sự nghiệp Thanh tra",
+     "ok": false,
+     "truth": "Quy định xét tặng Kỷ niệm chương “Vì sự nghiệp Thanh tra”"
+    },
+    "signerName": {
+     "got": "Lê Tiến Đạt",
+     "ok": true,
+     "truth": "Lê Tiến Đạt"
+    },
+    "signerTitle": {
+     "got": "PHÓ TỔNG THANH TRA",
+     "ok": true,
+     "truth": "KT. TỔNG THANH TRA PHÓ TỔNG THANH TRA"
+    }
+   }
+  },
+  {
+   "docid": "216542",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "153/2025/TT-BTC",
+     "ok": true,
+     "truth": "153/2025/TT-BTC"
+    },
+    "documentDate": {
+     "got": "2025-12-31",
+     "ok": true,
+     "truth": "2025-12-31"
+    },
+    "docType": {
+     "got": "Thông tư",
+     "ok": true,
+     "truth": "Thông tư"
+    },
+    "issuingOrgName": {
+     "got": "BỘ TÀI CHÍNH",
+     "ok": true,
+     "truth": "BỘ TÀI CHÍNH"
+    },
+    "abstractText": {
+     "got": "quy định mức thu, chế độ thu, nộp một số khoản phí, lệ phí thuộc lĩnh vực văn hóa, thể thao, du lịch",
+     "ok": true,
+     "truth": "Quy định mức thu, chế độ thu, nộp một số khoản phí, lệ phí thuộc lĩnh vực văn hóa, thể thao, du lịch"
+    },
+    "signerName": {
+     "got": "Cao Anh Tuấn",
+     "ok": true,
+     "truth": "Cao Anh Tuấn"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "215625",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "10032/VPCP-CN",
+     "ok": true,
+     "truth": "10032/VPCP-CN"
+    },
+    "documentDate": {
+     "got": "2025-10-16",
+     "ok": true,
+     "truth": "2025-10-16"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v tiếp tục rà soát, xử lý bãi trông giữ xe dưới gầm cầu, gầm đường bộ",
+     "ok": true,
+     "truth": "V/v tiếp tục rà soát, xử lý bãi trông giữ xe dưới gầm cầu, gầm đường bộ"
+    },
+    "signerName": {
+     "got": "Nguyễn Sỹ Hiệp",
+     "ok": true,
+     "truth": "Nguyễn Sỹ Hiệp"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167378",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "3702/VPCP-KTTH",
+     "ok": true,
+     "truth": "3702/VPCP-KTTH"
+    },
+    "documentDate": {
+     "got": "2013-05-10",
+     "ok": true,
+     "truth": "2013-05-10"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v TNTX mặt hàng đường và tình hình buôn lậu mặt hàng đường",
+     "ok": true,
+     "truth": "V/v TNTX mặt hàng đường và tình hình buôn lậu mặt hàng đường"
+    },
+    "signerName": {
+     "got": "Phạm Văn Phượng",
+     "ok": true,
+     "truth": "Phạm Văn Phượng"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167635",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "750/TTg-KTN",
+     "ok": true,
+     "truth": "750/TTg-KTN"
+    },
+    "documentDate": {
+     "got": "2013-05-27",
+     "ok": true,
+     "truth": "2013-05-27"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v Đầu tư xây dựng Nhà máy xử lý nước thải Phú Lộc, TP Đà Nẵng,theo hình thức BOT",
+     "ok": false,
+     "truth": "V/v Đầu tư xây dựng Nhà máy xử lý nước thải Phú Lộc, TP Đà Nẵng theo hình thức BOT"
+    },
+    "signerName": {
+     "got": "Hoàng Trung Hải",
+     "ok": true,
+     "truth": "Hoàng Trung Hải"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167702",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2266/VPCP-KGVX",
+     "ok": false,
+     "truth": "4296/VPCP-KGVX"
+    },
+    "documentDate": {
+     "got": "2013-05-28",
+     "ok": true,
+     "truth": "2013-05-28"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v thực hiện chính sách, pháp luật trong lĩnh vực nghệ thuật biểu diễn",
+     "ok": true,
+     "truth": "V/v thực hiện chính sách, pháp luật trong lĩnh vực nghệ thuật biểu diễn"
+    },
+    "signerName": {
+     "got": "Nguyễn Khắc Định",
+     "ok": true,
+     "truth": "Nguyễn Khắc Định"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167511",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "3915/VPCP-QHQT",
+     "ok": true,
+     "truth": "3915/VPCP-QHQT"
+    },
+    "documentDate": {
+     "got": "2013-05-17",
+     "ok": true,
+     "truth": "2013-05-17"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "V/v: Phê duyệt Danh mục dự án vận động vay vốn Quỹ EDCF Hàn Quốc"
+    },
+    "signerName": {
+     "got": "Nguyễn Văn Tùng",
+     "ok": true,
+     "truth": "Nguyễn Văn Tùng"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167808",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "4384/VPCP-QHQT",
+     "ok": true,
+     "truth": "4384/VPCP-QHQT"
+    },
+    "documentDate": {
+     "got": "2013-05-31",
+     "ok": true,
+     "truth": "2013-05-31"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v đăng ký tiểu dự án thuộc dự án \"Phát triển cở sở hạ tầng du lịch hỗ trợ cho tăng trưởng toàn diện vùng GMS",
+     "ok": false,
+     "truth": "V/v đăng ký tiểu dự án thuộc dự án “Phát triển cở sở hạ tầng du lịch hỗ trợ cho tăng trưởng toàn diện vùng GMS”"
+    },
+    "signerName": {
+     "got": "Nguyễn Văn Tùng",
+     "ok": true,
+     "truth": "Nguyễn Văn Tùng"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "215321",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "1131/TTg-CN",
+     "ok": true,
+     "truth": "1131/TTg-CN"
+    },
+    "documentDate": {
+     "got": "2025-09-11",
+     "ok": true,
+     "truth": "2025-09-11"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v cơ quan chuyên môn về xây dựng thẩm định Dự án ĐTXD Cảng hàng không quốc tế Gia Bình, tỉnh Bắc Ninh",
+     "ok": true,
+     "truth": "V/v cơ quan chuyên môn về xây dựng thẩm định Dự án ĐTXD Cảng hàng không quốc tế Gia Bình, tỉnh Bắc Ninh"
+    },
+    "signerName": {
+     "got": "Nguyễn Sỹ Hiệp",
+     "ok": false,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167929",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "4546/VPCP-KTTH",
+     "ok": true,
+     "truth": "4546/VPCP-KTTH"
+    },
+    "documentDate": {
+     "got": "2013-06-06",
+     "ok": true,
+     "truth": "2013-06-06"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v đề án thành lập quỹ phát triển cà phê Việt Nam",
+     "ok": true,
+     "truth": "V/v đề án thành lập quỹ phát triển cà phê Việt Nam"
+    },
+    "signerName": {
+     "got": "Nguyễn Văn Tùng",
+     "ok": true,
+     "truth": "Nguyễn Văn Tùng"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "168237",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "909/TTg-TCCV",
+     "ok": true,
+     "truth": "909/TTg-TCCV"
+    },
+    "documentDate": {
+     "got": "2013-06-24",
+     "ok": true,
+     "truth": "2013-06-24"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "V/v Kéo dài thời gian giữ chức vụ Thứ trưởng đối với đồng chí Hoàng Thế Liên"
+    },
+    "signerName": {
+     "got": "Nguyễn Tấn Dũng",
+     "ok": true,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216324",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "12842/VPCP-CN",
+     "ok": true,
+     "truth": "12842/VPCP-CN"
+    },
+    "documentDate": {
+     "got": "2025-12-28",
+     "ok": true,
+     "truth": "2025-12-28"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v xử lý kiến nghị về việc ban hành chính sách áp dụng Nghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT tương tự",
+     "ok": true,
+     "truth": "V/v xử lý kiến nghị về việc ban hành chính sách áp dụng Nghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT tương tự"
+    },
+    "signerName": {
+     "got": "Nguyễn Sỹ Hiệp",
+     "ok": true,
+     "truth": "Nguyễn Sỹ Hiệp"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167050",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "3307/VPCP-V.III",
+     "ok": true,
+     "truth": "3307/VPCP-V.III"
+    },
+    "documentDate": {
+     "got": "2013-04-25",
+     "ok": true,
+     "truth": "2013-04-25"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V",
+     "ok": false,
+     "truth": "V/v thu hút đầu tư, bảo đảm an sinh xã hội và phát triển kinh tế - xã hội vùng Tây Bắc."
+    },
+    "signerName": {
+     "got": "Phạm Văn Phượng",
+     "ok": true,
+     "truth": "Phạm Văn Phượng"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "168279",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "5082/VPCP-KGVX",
+     "ok": true,
+     "truth": "5082/VPCP-KGVX"
+    },
+    "documentDate": {
+     "got": "2013-06-24",
+     "ok": true,
+     "truth": "2013-06-24"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "V/v Đề án giáo dục chuyển đổi hành vi về xây dựng gia đình và phòng, chống bạo lực gia đình đến năm 2020"
+    },
+    "signerName": {
+     "got": "Nguyễn Khắc Định",
+     "ok": true,
+     "truth": "Nguyễn Khắc Định"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "168218",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "900/TTg-KTN",
+     "ok": true,
+     "truth": "900/TTg-KTN"
+    },
+    "documentDate": {
+     "got": null,
+     "ok": false,
+     "truth": "2013-06-21"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "V/v bồi thường hỗ trợ đất trên cos ngập công trình thủy điện An Khê-KaNak, tỉnh Gia Lai"
+    },
+    "signerName": {
+     "got": "Hoàng Trung Hải",
+     "ok": true,
+     "truth": "Hoàng Trung Hải"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215523",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "10948/BXD-KHTC",
+     "ok": false,
+     "truth": "9533/VPCP-CN"
+    },
+    "documentDate": {
+     "got": "2025-10-04",
+     "ok": true,
+     "truth": "2025-10-04"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": true,
+     "truth": "Công văn"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v sửa đổi Luật Đầu tư (thay thế) liên quan đến lĩnh vực đường sắt",
+     "ok": true,
+     "truth": "V/v sửa đổi Luật Đầu tư (thay thế) liên quan đến lĩnh vực đường sắt"
+    },
+    "signerName": {
+     "got": "Nguyễn Sỹ Hiệp",
+     "ok": true,
+     "truth": "Nguyễn Sỹ Hiệp"
+    },
+    "signerTitle": {
+     "got": "BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "217779",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "38/NQ-UBTVQH16",
+     "ok": true,
+     "truth": "38/NQ-UBTVQH16"
+    },
+    "documentDate": {
+     "got": "2026-04-06",
+     "ok": true,
+     "truth": "2026-04-06"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Về việc phê chuẩn đại biểu Quốc hội hoạt động chuyên trách khóa XVI thành phố Hà Nội",
+     "ok": true,
+     "truth": "Về việc phê chuẩn đại biểu Quốc hội hoạt động chuyên trách khóa XVI thành phố Hà Nội"
+    },
+    "signerName": {
+     "got": "Trần Thanh Mẫn",
+     "ok": true,
+     "truth": "Trần Thanh Mẫn"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "217548",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "89/NQ-CP",
+     "ok": true,
+     "truth": "89/NQ-CP"
+    },
+    "documentDate": {
+     "got": "2026-04-05",
+     "ok": true,
+     "truth": "2026-04-05"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Phiên họp Chính phủ thường kỳ tháng 3 năm 2026 và Hội nghị Chính phủ với địa phương",
+     "ok": true,
+     "truth": "Phiên họp Chính phủ thường kỳ tháng 3 năm 2026 và Hội nghị Chính phủ với địa phương"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "TM. CHÍNH PHỦ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215656",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "66.5/2025/NQ-CP",
+     "ok": true,
+     "truth": "66.5/2025/NQ-CP"
+    },
+    "documentDate": {
+     "got": "2025-10-18",
+     "ok": true,
+     "truth": "2025-10-18"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "về tháo gỡ, xử lý vướng mắc trong việc sử dụng nguồn tăng thu ngân sách trung ương năm trước bổ sung dự phòng ngân sách trung ương năm sau",
+     "ok": true,
+     "truth": "Về tháo gỡ, xử lý vướng mắc trong việc sử dụng nguồn tăng thu ngân sách trung ương năm trước bổ sung dự phòng ngân sách trung ương năm sau"
+    },
+    "signerName": {
+     "got": "Hồ Đức Phớc",
+     "ok": true,
+     "truth": "Hồ Đức Phớc"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217794",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "53/NQ-UBTVQH16",
+     "ok": true,
+     "truth": "53/NQ-UBTVQH16"
+    },
+    "documentDate": {
+     "got": "2026-04-06",
+     "ok": true,
+     "truth": "2026-04-06"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI tỉnh Đồng Nai",
+     "ok": true,
+     "truth": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI tỉnh Đồng Nai"
+    },
+    "signerName": {
+     "got": "Trần Thanh Mẫn",
+     "ok": true,
+     "truth": "Trần Thanh Mẫn"
+    },
+    "signerTitle": {
+     "got": "CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "217661",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2084/NQ-UBTVQH15",
+     "ok": true,
+     "truth": "2084/NQ-UBTVQH15"
+    },
+    "documentDate": {
+     "got": "2026-03-31",
+     "ok": true,
+     "truth": "2026-03-31"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Lai Châu khóa XVI, nhiệm kỳ 2026 - 2031",
+     "ok": true,
+     "truth": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Lai Châu khóa XVI, nhiệm kỳ 2026 - 2031"
+    },
+    "signerName": {
+     "got": "Nguyễn Thị Thanh",
+     "ok": true,
+     "truth": "Nguyễn Thị Thanh"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "217702",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "02/2026/QH16",
+     "ok": true,
+     "truth": "02/2026/QH16"
+    },
+    "documentDate": {
+     "got": "2026-04-06",
+     "ok": true,
+     "truth": "2026-04-06"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "QUỐC HỘI",
+     "ok": true,
+     "truth": "QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Bầu Chủ tịch Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XVI",
+     "ok": true,
+     "truth": "Bầu Chủ tịch Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XVI"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Trần Thanh Mẫn"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "CHỦ TỊCH QUỐC HỘI"
+    }
+   }
+  },
+  {
+   "docid": "217789",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "48/NQ-UBTVQH16",
+     "ok": true,
+     "truth": "48/NQ-UBTVQH16"
+    },
+    "documentDate": {
+     "got": "2026-04-06",
+     "ok": true,
+     "truth": "2026-04-06"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI tỉnh Cà Mau",
+     "ok": true,
+     "truth": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI tỉnh Cà Mau"
+    },
+    "signerName": {
+     "got": "Trần Thanh Mẫn",
+     "ok": true,
+     "truth": "Trần Thanh Mẫn"
+    },
+    "signerTitle": {
+     "got": "CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "217820",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "79/NQ-UBTVQH16",
+     "ok": true,
+     "truth": "79/NQ-UBTVQH16"
+    },
+    "documentDate": {
+     "got": "2026-04-06",
+     "ok": true,
+     "truth": "2026-04-06"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Hà Nội",
+     "ok": true,
+     "truth": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Hà Nội"
+    },
+    "signerName": {
+     "got": "Trần Thanh Mẫn",
+     "ok": true,
+     "truth": "Trần Thanh Mẫn"
+    },
+    "signerTitle": {
+     "got": "CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "216094",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "389/NQ-CP",
+     "ok": true,
+     "truth": "389/NQ-CP"
+    },
+    "documentDate": {
+     "got": "2025-12-02",
+     "ok": true,
+     "truth": "2025-12-02"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc bổ sung danh sách các cửa khẩu quốc tế cho phép người nước ngoài nhập cảnh, xuất cảnh bằng thị thực điện tử",
+     "ok": true,
+     "truth": "Về việc bổ sung danh sách các cửa khẩu quốc tế cho phép người nước ngoài nhập cảnh, xuất cảnh bằng thị thực điện tử"
+    },
+    "signerName": {
+     "got": "Bùi Thanh Sơn",
+     "ok": true,
+     "truth": "Bùi Thanh Sơn"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217596",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "2026/NQ-UBTVQH15",
+     "ok": true,
+     "truth": "2026/NQ-UBTVQH15"
+    },
+    "documentDate": {
+     "got": "2026-03-30",
+     "ok": true,
+     "truth": "2026-03-30"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Quảng Ninh khóa XV, nhiệm kỳ 2026 - 2031",
+     "ok": true,
+     "truth": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Quảng Ninh khóa XV, nhiệm kỳ 2026 - 2031"
+    },
+    "signerName": {
+     "got": "Nguyễn Thị Thanh",
+     "ok": true,
+     "truth": "Nguyễn Thị Thanh"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "217758",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "19/NQ-UBTVQH16",
+     "ok": true,
+     "truth": "19/NQ-UBTVQH16"
+    },
+    "documentDate": {
+     "got": "2026-04-06",
+     "ok": true,
+     "truth": "2026-04-06"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+     "ok": true,
+     "truth": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "Về việc phê chuẩn Trưởng đoàn đại biểu Quốc hội khóa XVI tỉnh Lào Cai",
+     "ok": true,
+     "truth": "Về việc phê chuẩn Trưởng đoàn đại biểu Quốc hội khóa XVI tỉnh Lào Cai"
+    },
+    "signerName": {
+     "got": "Trần Thanh Mẫn",
+     "ok": true,
+     "truth": "Trần Thanh Mẫn"
+    },
+    "signerTitle": {
+     "got": "CHỦ TỊCH",
+     "ok": true,
+     "truth": "TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI CHỦ TỊCH"
+    }
+   }
+  },
+  {
+   "docid": "166027",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "29/NQ-CP",
+     "ok": true,
+     "truth": "29/NQ-CP"
+    },
+    "documentDate": {
+     "got": "2013-02-26",
+     "ok": true,
+     "truth": "2013-02-26"
+    },
+    "docType": {
+     "got": "Nghị quyết",
+     "ok": true,
+     "truth": "Nghị quyết"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về quy hoạch sử dụng đất đến năm 2020 và kế hoạch sử dụng đất 5 năm kỳ đầu (2011 - 2015) tỉnh Hà Nam",
+     "ok": true,
+     "truth": "Về quy hoạch sử dụng đất đến năm 2020 và kế hoạch sử dụng đất 5 năm kỳ đầu (2011 - 2015) tỉnh Hà Nam"
+    },
+    "signerName": {
+     "got": "dyễn Tần Dũng",
+     "ok": false,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "214958",
+   "route": "text",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "documentDate": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": null,
+     "ok": false,
+     "truth": "BỘ NÔNG NGHIỆP VÀ MÔI TRƯỜNG"
+    },
+    "abstractText": {
+     "got": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
+     "ok": true,
+     "truth": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+    },
+    "signerName": {
+     "got": "Lê Minh Ngân",
+     "ok": true,
+     "truth": "Lê Minh Ngân"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "217207",
+   "route": "text",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "documentDate": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": null,
+     "ok": false,
+     "truth": "VĂN PHÒNG QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "LUẬT GIAO DỊCH ĐIỆN TỬ",
+     "ok": true,
+     "truth": "Luật Giao dịch điện tử"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Lê Quang Mạnh"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "215196",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "13/VBHN-BQP",
+     "ok": false,
+     "truth": "43/VBHN-BQP"
+    },
+    "documentDate": {
+     "got": "2025-08-27",
+     "ok": true,
+     "truth": "2025-08-27"
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": "BỘ QUỐC PHÒNG",
+     "ok": true,
+     "truth": "BỘ QUỐC PHÒNG"
+    },
+    "abstractText": {
+     "got": "Quy định chế độ, chính sách trong xây dựng, huy động lực lượng dự bị động viên",
+     "ok": true,
+     "truth": "Quy định chế độ, chính sách trong xây dựng, huy động lực lượng dự bị động viên"
+    },
+    "signerName": {
+     "got": "Võ Minh Lương",
+     "ok": false,
+     "truth": "Thượng tướng Võ Minh Lương"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "215272",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": false,
+     "truth": "49/VBHN-BQP"
+    },
+    "documentDate": {
+     "got": null,
+     "ok": false,
+     "truth": "2025-09-06"
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": null,
+     "ok": false,
+     "truth": "BỘ QUỐC PHÒNG"
+    },
+    "abstractText": {
+     "got": "Về khu kinh tế - quốc phòng",
+     "ok": true,
+     "truth": "Về khu kinh tế - quốc phòng"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Đại tướng Nguyễn Tân Cương"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216375",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "9367/VBHN-BNG",
+     "ok": true,
+     "truth": "9367/VBHN-BNG"
+    },
+    "documentDate": {
+     "got": "2025-12-25",
+     "ok": true,
+     "truth": "2025-12-25"
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": "BỘ NGOẠI GIAO",
+     "ok": true,
+     "truth": "BỘ NGOẠI GIAO"
+    },
+    "abstractText": {
+     "got": "Hướng dẫn về vị trí việc làm công chức nghiệp vụ chuyên ngành đối ngoại trong cơ quan, tổ chức thuộc ngành, lĩnh vực đối ngoại",
+     "ok": true,
+     "truth": "Hướng dẫn về vị trí việc làm công chức nghiệp vụ chuyên ngành đối ngoại trong cơ quan, tổ chức thuộc ngành, lĩnh vực đối ngoại"
+    },
+    "signerName": {
+     "got": "Nguyễn Minh Vũ",
+     "ok": true,
+     "truth": "Nguyễn Minh Vũ"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG THƯỜNG TRỰC"
+    }
+   }
+  },
+  {
+   "docid": "216481",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "01/VBHN-BTC",
+     "ok": true,
+     "truth": "01/VBHN-BTC"
+    },
+    "documentDate": {
+     "got": "2026-01-05",
+     "ok": true,
+     "truth": "2026-01-05"
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": "THÔNG TƯ!",
+     "ok": false,
+     "truth": "BỘ TÀI CHÍNH"
+    },
+    "abstractText": {
+     "got": "Quy định chế độ quản lý tiền mặt, giấy tờ có giá, tài sản quý trong hệ thống Kho bạc Nhà nước",
+     "ok": true,
+     "truth": "Quy định chế độ quản lý tiền mặt, giấy tờ có giá, tài sản quý trong hệ thống Kho bạc Nhà nước"
+    },
+    "signerName": {
+     "got": "Cao Anh Tuấn",
+     "ok": true,
+     "truth": "Cao Anh Tuấn"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216913",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "documentDate": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": null,
+     "ok": false,
+     "truth": "VĂN PHÒNG QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "LUẬT CẢNH VỆ",
+     "ok": true,
+     "truth": "Luật Cảnh vệ"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Lê Quang Mạnh"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "215068",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "documentDate": {
+     "got": null,
+     "ok": true,
+     "truth": ""
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": null,
+     "ok": false,
+     "truth": "VĂN PHÒNG QUỐC HỘI"
+    },
+    "abstractText": {
+     "got": "LUẬT CÔNG ĐOÀN",
+     "ok": true,
+     "truth": "Luật Công đoàn"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Lê Quang Tùng"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "215197",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": false,
+     "truth": "44/VBHN-BQP"
+    },
+    "documentDate": {
+     "got": "2025-08-27",
+     "ok": true,
+     "truth": "2025-08-27"
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": null,
+     "ok": false,
+     "truth": "BỘ QUỐC PHÒNG"
+    },
+    "abstractText": {
+     "got": "Quy định biện pháp thi hành chế độ, chính sách đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng chuyển ngành, công nhân và viên chức quốc phòng thôi việc theo quy định của Luật Quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng",
+     "ok": true,
+     "truth": "Quy định biện pháp thi hành chế độ, chính sách đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng chuyển ngành, công nhân và viên chức quốc phòng thôi việc theo quy định của Luật Quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng"
+    },
+    "signerName": {
+     "got": "Võ Minh Lương",
+     "ok": false,
+     "truth": "Thượng tướng Võ Minh Lương"
+    },
+    "signerTitle": {
+     "got": "THỨ TRƯỞNG",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "217009",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": null,
+     "ok": false,
+     "truth": "03/VBHN-BTC"
+    },
+    "documentDate": {
+     "got": null,
+     "ok": false,
+     "truth": "2026-02-12"
+    },
+    "docType": {
+     "got": "Văn bản hợp nhất",
+     "ok": true,
+     "truth": "Văn bản hợp nhất"
+    },
+    "issuingOrgName": {
+     "got": "NGHỊ ĐỊNH1",
+     "ok": false,
+     "truth": "BỘ TÀI CHÍNH"
+    },
+    "abstractText": {
+     "got": "Quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng",
+     "ok": true,
+     "truth": "Quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Cao Anh Tuấn"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. BỘ TRƯỞNG THỨ TRƯỞNG"
+    }
+   }
+  },
+  {
+   "docid": "216685",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "373/2025/NĐ-CP",
+     "ok": true,
+     "truth": "373/2025/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2025-12-31",
+     "ok": true,
+     "truth": "2025-12-31"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Sửa đổi, bổ sung một số điều của Nghị định số 126/2020/NĐ-CP ngày 19 tháng 10 năm 2020 của Chính phủ quy định chi tiết một số điều của Luật Quản lý thuế",
+     "ok": true,
+     "truth": "Sửa đổi, bổ sung một số điều của Nghị định số 126/2020/NĐ-CP ngày 19 tháng 10 năm 2020 của Chính phủ quy định chi tiết một số điều của Luật Quản lý thuế"
+    },
+    "signerName": {
+     "got": "Hồ Đức Phớc",
+     "ok": true,
+     "truth": "Hồ Đức Phớc"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215832",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "293/2025/NĐ-CP",
+     "ok": true,
+     "truth": "293/2025/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2025-11-10",
+     "ok": true,
+     "truth": "2025-11-10"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động",
+     "ok": true,
+     "truth": "Quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động"
+    },
+    "signerName": {
+     "got": "Hồ Đức Phớc",
+     "ok": true,
+     "truth": "Hồ Đức Phớc"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167791",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "57/2013/NĐ-CP",
+     "ok": true,
+     "truth": "57/2013/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2013-05-31",
+     "ok": true,
+     "truth": "2013-05-31"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về tổ chức và hoạt động thanh tra ngành Giao thông vận tải",
+     "ok": true,
+     "truth": "Về tổ chức và hoạt động thanh tra ngành Giao thông vận tải"
+    },
+    "signerName": {
+     "got": "Nguyễn Tấn Dũng",
+     "ok": true,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "TM. CHÍNH PHỦ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216731",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "32/2026/NĐ-CP",
+     "ok": true,
+     "truth": "32/2026/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2026-01-21",
+     "ok": true,
+     "truth": "2026-01-21"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Sửa đổi, bổ sung một số điều của các Nghị định trong lĩnh vực chăn nuôi và thú y",
+     "ok": true,
+     "truth": "Sửa đổi, bổ sung một số điều của các Nghị định trong lĩnh vực chăn nuôi và thú y"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217145",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "69/2026/NĐ-CP",
+     "ok": true,
+     "truth": "69/2026/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2026-03-06",
+     "ok": true,
+     "truth": "2026-03-06"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Sửa đổi, bổ sung một số điều của Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+     "ok": true,
+     "truth": "Sửa đổi, bổ sung một số điều của Nghị định số 106/2025/NĐ-CP ngày 15 tháng 5 năm 2025 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217724",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "95/2026/NĐ-CP",
+     "ok": true,
+     "truth": "95/2026/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2026-03-31",
+     "ok": true,
+     "truth": "2026-03-31"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Quy định chi tiết một số điều của Luật Giáo dục nghề nghiệp",
+     "ok": true,
+     "truth": "Quy định chi tiết một số điều của Luật Giáo dục nghề nghiệp"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Lê Thành Long"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216749",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "35/2026/NĐ-CP",
+     "ok": true,
+     "truth": "35/2026/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2026-01-22",
+     "ok": true,
+     "truth": "2026-01-22"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Quy định chi tiết một số điều của Nghị quyết về phân loại đô thị",
+     "ok": true,
+     "truth": "Quy định chi tiết một số điều của Nghị quyết về phân loại đô thị"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "167389",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "46/2013/NĐ-CP",
+     "ok": true,
+     "truth": "46/2013/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2013-05-10",
+     "ok": true,
+     "truth": "2013-05-10"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Quy định chi tiết thi hành một số điều của Bộ luật lao động về tranh chấp lao động",
+     "ok": true,
+     "truth": "Quy định chi tiết thi hành một số điều của Bộ luật lao động về tranh chấp lao động"
+    },
+    "signerName": {
+     "got": "Nguyễn Tấn Dũng",
+     "ok": true,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "TM. CHÍNH PHỦ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216290",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "332/2025/NĐ-CP",
+     "ok": true,
+     "truth": "332/2025/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2025-12-18",
+     "ok": true,
+     "truth": "2025-12-18"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Quy định chi tiết và biện pháp thi hành một số điều của Luật Năng lượng nguyên tử về bảo đảm an toàn bức xạ, an toàn, an ninh, thanh sát hạt nhân, thông báo, khai báo, cấp phép, thanh tra, kiểm tra về an toàn bức xạ và hạt nhân, ứng phó sự cố bức xạ, sự cố hạt nhân và bồi thường",
+     "ok": false,
+     "truth": "Quy định chi tiết và biện pháp thi hành một số điều của Luật Năng lượng nguyên tử về bảo đảm an toàn bức xạ, an toàn, an ninh, thanh sát hạt nhân, thông báo, khai báo, cấp phép, thanh tra, kiểm tra về an toàn bức xạ và hạt nhân, ứng phó sự cố bức xạ, sự cố hạt nhân và bồi thường thiệt hại hạt nhân"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Nguyễn Chí Dũng"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "165832",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "18/2013/NĐ-CP",
+     "ok": true,
+     "truth": "18/2013/NĐ-CP"
+    },
+    "documentDate": {
+     "got": "2013-02-21",
+     "ok": true,
+     "truth": "2013-02-21"
+    },
+    "docType": {
+     "got": "Nghị định",
+     "ok": true,
+     "truth": "Nghị định"
+    },
+    "issuingOrgName": {
+     "got": "CHÍNH PHỦ",
+     "ok": true,
+     "truth": "CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Quy định tiêu chuẩn vật chất hậu cần đối với sĩ quan, hạ sĩ quan, chiến sĩ đang phục vụ trong lực lượng Công an nhân dân",
+     "ok": true,
+     "truth": "Quy định tiêu chuẩn vật chất hậu cần đối với sĩ quan, hạ sĩ quan, chiến sĩ đang phục vụ trong lực lượng Công an nhân dân"
+    },
+    "signerName": {
+     "got": null,
+     "ok": false,
+     "truth": "Nguyễn Tấn Dũng"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "TM. CHÍNH PHỦ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216392",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "247/CĐ-TTg",
+     "ok": true,
+     "truth": "247/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-12-31",
+     "ok": true,
+     "truth": "2025-12-31"
+    },
+    "docType": {
+     "got": "Công điện",
+     "ok": true,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tăng cường tiêm chủng vắc xin và các biện pháp phòng, chống bệnh bại liệt",
+     "ok": true,
+     "truth": "Về việc tăng cường tiêm chủng vắc xin và các biện pháp phòng, chống bệnh bại liệt"
+    },
+    "signerName": {
+     "got": "Lê Thành Long",
+     "ok": true,
+     "truth": "Lê Thành Long"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215178",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "157/CĐ-TTg",
+     "ok": true,
+     "truth": "157/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-04",
+     "ok": true,
+     "truth": "2025-09-04"
+    },
+    "docType": {
+     "got": "Công điện",
+     "ok": true,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về vụ cháy bãi trông giữ xe dưới gầm cầu Vĩnh Tuy, thành phố Hà Nội",
+     "ok": true,
+     "truth": "Về vụ cháy bãi trông giữ xe dưới gầm cầu Vĩnh Tuy, thành phố Hà Nội"
+    },
+    "signerName": {
+     "got": "Trần Hồng Hà",
+     "ok": true,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215754",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "205/CĐ-TTg",
+     "ok": true,
+     "truth": "205/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-10-31",
+     "ok": true,
+     "truth": "2025-10-31"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": false,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v khẩn cấp hỗ trợ các địa phương khắc phục hậu quả mưa lũ",
+     "ok": true,
+     "truth": "V/v khẩn cấp hỗ trợ các địa phương khắc phục hậu quả mưa lũ"
+    },
+    "signerName": {
+     "got": "Trần Hồng Hà",
+     "ok": true,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215101",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "154/CĐ-TTg",
+     "ok": true,
+     "truth": "154/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-08-31",
+     "ok": true,
+     "truth": "2025-08-31"
+    },
+    "docType": {
+     "got": "Công điện",
+     "ok": true,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc đẩy nhanh việc tặng quà Nhân dân nhân dịp kỷ niệm 80 năm Cách mạng Tháng Tám và Quốc khánh 2/9",
+     "ok": true,
+     "truth": "Về việc đẩy nhanh việc tặng quà Nhân dân nhân dịp kỷ niệm 80 năm Cách mạng Tháng Tám và Quốc khánh 2/9"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215910",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "223/CĐ-TTg",
+     "ok": true,
+     "truth": "223/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-11-20",
+     "ok": true,
+     "truth": "2025-11-20"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": false,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v tập trung ứng phó lũ đặc biệt lớn tại Khánh Hòa, Đắk Lắk và Gia Lai",
+     "ok": true,
+     "truth": "V/v tập trung ứng phó lũ đặc biệt lớn tại Khánh Hòa, Đắk Lắk và Gia Lai"
+    },
+    "signerName": {
+     "got": "Hồ Quốc Dũng",
+     "ok": true,
+     "truth": "Hồ Quốc Dũng"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215551",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "191/CĐ-TTg",
+     "ok": true,
+     "truth": "191/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-10-08",
+     "ok": true,
+     "truth": "2025-10-08"
+    },
+    "docType": {
+     "got": "Công điện",
+     "ok": true,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về các giải pháp thúc đẩy sản xuất kinh doanh hiệu quả đối với doanh nghiệp nhà nước",
+     "ok": true,
+     "truth": "Về các giải pháp thúc đẩy sản xuất kinh doanh hiệu quả đối với doanh nghiệp nhà nước"
+    },
+    "signerName": {
+     "got": "Hồ Đức Phớc",
+     "ok": true,
+     "truth": "Hồ Đức Phớc"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216074",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "234/CĐ-TTg",
+     "ok": true,
+     "truth": "234/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-11-30",
+     "ok": true,
+     "truth": "2025-11-30"
+    },
+    "docType": {
+     "got": "Công văn",
+     "ok": false,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "V/v phát động, triển khai \"Chiến dịch Quang Trung\" thần tốc xây dựng lại, sửa chữa nhà ở cho các gia đình có nhà bị thiệt hại do các đợt thiên tai vừa qua tại các tỉnh miền Trung",
+     "ok": true,
+     "truth": "V/v phát động, triển khai \"Chiến dịch Quang Trung\" thần tốc xây dựng lại, sửa chữa nhà ở cho các gia đình có nhà bị thiệt hại do các đợt thiên tai vừa qua tại các tỉnh miền Trung"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215081",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "149/CĐ-TTg",
+     "ok": true,
+     "truth": "149/CĐ-TTg"
+    },
+    "documentDate": {
+     "got": "2025-08-28",
+     "ok": true,
+     "truth": "2025-08-28"
+    },
+    "docType": {
+     "got": "Công điện",
+     "ok": true,
+     "truth": "Công điện"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tặng quà người dân nhân dịp kỷ niệm 80 năm Cách mạng Tháng Tám và Quốc khánh 2/9",
+     "ok": true,
+     "truth": "Về việc tặng quà người dân nhân dịp kỷ niệm 80 năm Cách mạng Tháng Tám và Quốc khánh 2/9"
+    },
+    "signerName": {
+     "got": "Đức Phớc",
+     "ok": false,
+     "truth": "Hồ Đức Phớc"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT.THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215855",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "621/TB-VPCP",
+     "ok": true,
+     "truth": "621/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2025-11-14",
+     "ok": true,
+     "truth": "2025-11-14"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": null,
+     "ok": false,
+     "truth": "Kết luận của Phó Thủ tướng Chính phủ Bùi Thanh Sơn tại buổi làm việc với lãnh đạo tỉnh An Giang"
+    },
+    "signerName": {
+     "got": "Phạm Mạnh Cường",
+     "ok": true,
+     "truth": "Phạm Mạnh Cường"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "215361",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "490/TB-VPCP",
+     "ok": true,
+     "truth": "490/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2025-09-17",
+     "ok": true,
+     "truth": "2025-09-17"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Kết luận của Phó Thủ tướng Trần Hồng Hà về thực hiện kết luận, chỉ đạo xử lý ô nhiễm môi trường không khí, ô nhiễm các dòng sông trên địa bàn thành phố Hà Nội và Thành phố Hồ Chí Minh; Kế hoạch hành động quốc gia về khắc phục ô nhiễm và quản lý chất lượng môi trường không khí giai đoạn 2025 - 2030, tầm nhìn đến năm 2045",
+     "ok": true,
+     "truth": "Kết luận của Phó Thủ tướng Trần Hồng Hà về thực hiện kết luận, chỉ đạo xử lý ô nhiễm môi trường không khí, ô nhiễm các dòng sông trên địa bàn thành phố Hà Nội và Thành phố Hồ Chí Minh; Kế hoạch hành động quốc gia về khắc phục ô nhiễm và quản lý chất lượng môi trường không khí giai đoạn 2025 - 2030, tầm nhìn đến năm 2045"
+    },
+    "signerName": {
+     "got": "Phạm Mạnh Cường",
+     "ok": true,
+     "truth": "Phạm Mạnh Cường"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "216870",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "57/TB-VPCP",
+     "ok": true,
+     "truth": "57/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2026-02-01",
+     "ok": true,
+     "truth": "2026-02-01"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Kết luận của Phó Thủ tướng Chính phủ Bùi Thanh Sơn tại buổi kiểm tra công tác triển khai tổ chức Hội chợ Mùa Xuân lần thứ nhất năm 2026",
+     "ok": true,
+     "truth": "Kết luận của Phó Thủ tướng Chính phủ Bùi Thanh Sơn tại buổi kiểm tra công tác triển khai tổ chức Hội chợ Mùa Xuân lần thứ nhất năm 2026"
+    },
+    "signerName": {
+     "got": "Mai Thị Thu Vân",
+     "ok": true,
+     "truth": "Mai Thị Thu Vân"
+    },
+    "signerTitle": {
+     "got": null,
+     "ok": false,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "217159",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "114/TB-VPCP",
+     "ok": true,
+     "truth": "114/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2026-03-11",
+     "ok": true,
+     "truth": "2026-03-11"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Kết luận của Ban Chỉ đạo quốc gia về tài chính toàn diện tại Phiên họp lần thứ ba",
+     "ok": true,
+     "truth": "Kết luận của Ban Chỉ đạo quốc gia về tài chính toàn diện tại Phiên họp lần thứ ba"
+    },
+    "signerName": {
+     "got": "Mai Thị Thu Vân",
+     "ok": true,
+     "truth": "Mai Thị Thu Vân"
+    },
+    "signerTitle": {
+     "got": "CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167086",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "167/TB-VPCP",
+     "ok": true,
+     "truth": "167/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2013-04-17",
+     "ok": true,
+     "truth": "2013-04-17"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Kết luận của Thủ tướng Nguyễn Tấn Dũng tại buổi làm việc với lãnh đạo tỉnh Phú Yên",
+     "ok": true,
+     "truth": "Kết luận của Thủ tướng Nguyễn Tấn Dũng tại buổi làm việc với lãnh đạo tỉnh Phú Yên"
+    },
+    "signerName": {
+     "got": "Nguyễn Văn Tùng",
+     "ok": true,
+     "truth": "Nguyễn Văn Tùng"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "167013",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "173/TB-VPCP",
+     "ok": true,
+     "truth": "173/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2013-04-18",
+     "ok": true,
+     "truth": "2013-04-18"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "An toàn giao thông Quốc gia tại cuộc họp về tình hình triển khai Chỉ thị số 04/CT-TTg ngày 08 tháng 3 năm 2013 và thực hiện Công điện số 531/CĐ-TTg ngày 16 tháng 4 năm 2013 của Thủ tướng Chính phủ",
+     "ok": false,
+     "truth": "Kết luận của Phó Thủ tướng Nguyễn Xuân Phúc - Chủ tịch Ủy ban An toàn giao thông Quốc gia tại cuộc họp về tình hình triển khai Chỉ thị số 04/CT-TTg ngày 08 tháng 3 năm 2013 và thực hiện Công điện số 531/CĐ-TTg ngày 16 tháng 4 năm 2013 của Thủ tướng Chính phủ."
+    },
+    "signerName": {
+     "got": "Nguyễn Hữu Vũ",
+     "ok": true,
+     "truth": "Nguyễn Hữu Vũ"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "215979",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "636/TB-VPCP",
+     "ok": true,
+     "truth": "636/TB-VPCP"
+    },
+    "documentDate": {
+     "got": "2025-11-24",
+     "ok": true,
+     "truth": "2025-11-24"
+    },
+    "docType": {
+     "got": "Thông báo",
+     "ok": true,
+     "truth": "Thông báo"
+    },
+    "issuingOrgName": {
+     "got": "VĂN PHÒNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "VĂN PHÒNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Kết luận của Phó Thủ tướng Chính phủ Bùi Thanh Sơn tại buổi làm việc với lãnh đạo tỉnh Phú Thọ",
+     "ok": true,
+     "truth": "Kết luận của Phó Thủ tướng Chính phủ Bùi Thanh Sơn tại buổi làm việc với lãnh đạo tỉnh Phú Thọ"
+    },
+    "signerName": {
+     "got": "Phạm Mạnh Cường",
+     "ok": true,
+     "truth": "Phạm Mạnh Cường"
+    },
+    "signerTitle": {
+     "got": "PHÓ CHỦ NHIỆM",
+     "ok": true,
+     "truth": "KT. BỘ TRƯỞNG, CHỦ NHIỆM PHÓ CHỦ NHIỆM"
+    }
+   }
+  },
+  {
+   "docid": "168082",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "10/CT-TTg",
+     "ok": true,
+     "truth": "10/CT-TTg"
+    },
+    "documentDate": {
+     "got": "2013-06-12",
+     "ok": true,
+     "truth": "2013-06-12"
+    },
+    "docType": {
+     "got": "Chỉ thị",
+     "ok": true,
+     "truth": "Chỉ thị"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc đưa nội dung phòng, chống tham nhũng vào giảng dạy tại các cơ sở giáo dục, đào tạo từ năm học 2013-2014",
+     "ok": true,
+     "truth": "Về việc đưa nội dung phòng, chống tham nhũng vào giảng dạy tại các cơ sở giáo dục, đào tạo từ năm học 2013-2014"
+    },
+    "signerName": {
+     "got": "Nguyễn Thiện Nhân",
+     "ok": true,
+     "truth": "Nguyễn Thiện Nhân"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "216851",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "02/CT-TTg",
+     "ok": true,
+     "truth": "02/CT-TTg"
+    },
+    "documentDate": {
+     "got": "2026-01-30",
+     "ok": true,
+     "truth": "2026-01-30"
+    },
+    "docType": {
+     "got": "Chỉ thị",
+     "ok": true,
+     "truth": "Chỉ thị"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về tăng cường thực thi quyền sở hữu trí tuệ",
+     "ok": true,
+     "truth": "Về tăng cường thực thi quyền sở hữu trí tuệ"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "217358",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "10/CT-TTg",
+     "ok": true,
+     "truth": "10/CT-TTg"
+    },
+    "documentDate": {
+     "got": "2026-03-30",
+     "ok": true,
+     "truth": "2026-03-30"
+    },
+    "docType": {
+     "got": "Chỉ thị",
+     "ok": true,
+     "truth": "Chỉ thị"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tăng cường thực thi tiết kiệm điện và phát triến điện mặt trời mái nhà",
+     "ok": false,
+     "truth": "Về việc tăng cường thực thi tiết kiệm điện và phát triển điện mặt trời mái nhà"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "215329",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "24/CT-TTg",
+     "ok": true,
+     "truth": "24/CT-TTg"
+    },
+    "documentDate": {
+     "got": "2025-09-13",
+     "ok": true,
+     "truth": "2025-09-13"
+    },
+    "docType": {
+     "got": "Chỉ thị",
+     "ok": true,
+     "truth": "Chỉ thị"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc thúc đẩy triển khai các giải pháp công nghệ phục vụ người dân và doạnh nghiệp gắn với dữ liệu dân cư, định danh và xác thực điện tử",
+     "ok": false,
+     "truth": "Về việc thúc đẩy triển khai các giải pháp công nghệ phục vụ người dân và doanh nghiệp gắn với dữ liệu dân cư, định danh và xác thực điện tử"
+    },
+    "signerName": {
+     "got": "Phạm Minh Chính",
+     "ok": true,
+     "truth": "Phạm Minh Chính"
+    },
+    "signerTitle": {
+     "got": "THỦ TƯỚNG",
+     "ok": true,
+     "truth": "THỦ TƯỚNG"
+    }
+   }
+  },
+  {
+   "docid": "214972",
+   "route": "ocr",
+   "fields": {
+    "symbolNumber": {
+     "got": "22/CT-TTg",
+     "ok": true,
+     "truth": "22/CT-TTg"
+    },
+    "documentDate": {
+     "got": "2025-08-18",
+     "ok": true,
+     "truth": "2025-08-18"
+    },
+    "docType": {
+     "got": "Chỉ thị",
+     "ok": true,
+     "truth": "Chỉ thị"
+    },
+    "issuingOrgName": {
+     "got": "THỦ TƯỚNG CHÍNH PHỦ",
+     "ok": true,
+     "truth": "THỦ TƯỚNG CHÍNH PHỦ"
+    },
+    "abstractText": {
+     "got": "Về việc tăng cường các giải pháp bảo đảm trật tự, an toàn giao thông đường sắt trong tình hình mới",
+     "ok": true,
+     "truth": "Về việc tăng cường các giải pháp bảo đảm trật tự, an toàn giao thông đường sắt trong tình hình mới"
+    },
+    "signerName": {
+     "got": "Trần Hồng Hà",
+     "ok": true,
+     "truth": "Trần Hồng Hà"
+    },
+    "signerTitle": {
+     "got": "PHÓ THỦ TƯỚNG",
+     "ok": true,
+     "truth": "KT. THỦ TƯỚNG PHÓ THỦ TƯỚNG"
+    }
+   }
+  }
+ ],
+ "ocr": "trat-ocr v9, đọc trên cụm ngày 24/12/2026"
+}
