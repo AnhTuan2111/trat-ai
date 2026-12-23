@@ -248,7 +248,8 @@ class Engine:
             timings["perspective"] = time.perf_counter() - clock
             timings["steps"] = list(prepared.steps)
             clock = time.perf_counter()
-            image, polys = self._upright(prepared, recognizer, image, polys)
+            if not self._reads_well(image, polys):
+                image, polys = self._upright(prepared, recognizer, image, polys)
             timings["upright"] = time.perf_counter() - clock
         else:
             image = drop_ink(image, INK_KEEP_TOP)
@@ -384,6 +385,23 @@ class Engine:
             return found
 
         return estimate_perspective(rgb, detect) is not None
+
+    def _reads_well(self, image, polys) -> bool:
+        """Trang chắc chắn đang xuôi: model đọc lượt đầu đọc rất chắc ít nhất bốn trong 12 dòng dài nhất, vì dòng lộn ngược thì nó không
+        ra được chuỗi chữ nào chắc. Đúng vậy thì khỏi chạy bước đoán chiều trang, bớt khoảng 0,8 giây trên cụm. Đo ngày 24/12/2026
+        trên 61 trang golden, mỗi trang thử cả xuôi lẫn lật 180 độ: không nhận nhầm trang ngược nào."""
+        lite = self.lite()
+        if lite is None or not len(polys):
+            return False
+        boxes = [(float(p[:, 0].min()), float(p[:, 1].min()), float(p[:, 0].max()), float(p[:, 1].max())) for p in map(np.asarray, polys)]
+        wide = [b for b in boxes if b[2] - b[0] > 2 * (b[3] - b[1])]
+        if len(wide) < 0.6 * len(boxes):
+            return False  # nhiều khung đứng: trang có thể đang nằm dọc
+        wide = sorted(wide, key=lambda b: b[0] - b[2])[:12]
+        crops = [image.crop((b[0], max(0.0, b[1] - (b[3] - b[1]) * LINE_PAD), b[2], b[3] + (b[3] - b[1]) * LINE_PAD)) for b in wide]
+        if self._readers is None:
+            self._readers = Pool(min(8, cpu_threads()), threads=1)
+        return sum(score >= 0.9 for _, score in self._readers.map(lite.read, crops)) >= 4
 
     def _upright(self, prepared, recognizer, image, polys):
         """Quay trang đã nắn nghiêng về chiều đọc, sửa luôn prepared.image, prepared.to_page, prepared.steps; trả ảnh

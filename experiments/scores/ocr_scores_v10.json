@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Bản scan rõ: dòng đúng trọn",
+  "value": 0.9181,
+  "detail": "golden 476 dòng cắt sẵn từ văn bản đã ban hành: 437/476 (v9: 436); model nhỏ tự đọc 356 dòng, còn lại VietOCR đọc"
+ },
+ {
+  "name": "Bản scan rõ: ký tự đúng",
+  "value": 0.9973,
+  "detail": "golden 476 dòng: sai 0,27% ký tự (v9: 0,28%)"
+ },
+ {
+  "name": "Ảnh chụp, scan xấu: dòng đúng trọn",
+  "value": 0.7182,
+  "detail": "golden 61 trang chụp nghiêng, mờ, scan bẩn, tính cả nắn trang và tìm dòng: 1.124/1.565 (v9: 1.113 trên cùng bộ nhãn, sau khi sửa 8 nhãn gõ sai ngày 24/12/2026)"
+ },
+ {
+  "name": "Ảnh chụp, scan xấu: ký tự đúng",
+  "value": 0.9579,
+  "detail": "golden 61 trang: sai 4,21% ký tự (v9: 4,27%)"
+ }
+]
