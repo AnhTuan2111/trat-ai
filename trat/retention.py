@@ -24,9 +24,10 @@ import re
 
 MIN_SCORE = 0.5
 LEX_WEIGHT = 0.5
-# Số mục chuyên môn tối đa đem chấm bằng cross-encoder. Chấm 44 mục mất 6-9 giây trên CPU laptop; trên cả bảng 321 mục
-# của Văn bản hợp nhất 88/2026, chỉ chấm 30 mục trùng từ cao nhất cho kết quả như chấm hết (đo trên 45 văn bản NHNN).
-MAX_SCORED = 40
+# Số mục chuyên môn tối đa đem chấm bằng cross-encoder, lấy các mục trùng từ cao nhất. Trên cụm chấm 40 mục mất 52-55 giây,
+# quá 20 giây hệ thống chờ. Đo ngày 23/12/2026 trên 90 văn bản gắn tay, gửi 80 mục: chấm 5, 8, 12, 20 hay 30 mục đều chọn y
+# như chấm 40 mục, tới mức 3 mục mới có một văn bản chọn khác.
+MAX_SCORED = 12
 STOP = set("của và các về cho trong với đối theo tại được có một số điều thông tư quy định sửa đổi bổ sung hướng dẫn "
            "ngân hàng nhà nước việt nam hồ sơ tài liệu tổ chức tín dụng chi nhánh nước ngoài việc là những từ đến này "
            "năm".split())
