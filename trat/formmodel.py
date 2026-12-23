@@ -22,6 +22,7 @@ import unicodedata
 from pathlib import Path
 
 WINDOW, OVERLAP = 512, 128
+FAR = 40  # số ký tự tối đa giữa hai mẩu của cùng một trường nằm ngoài bảng
 TOP_KEYS = {"documentTitle": "TITLE", "documentNumber": "NUMBER", "pressAgency": "AGENCY", "address": "ADDRESS", "phone": "PHONE",
             "fax": "FAX", "email": "EMAIL", "country": "COUNTRY", "placeVisa": "VISA", "activityPurpose": "PURPOSE",
             "activityContent": "CONTENT", "location": "LOCATION", "hostAgency": "HOST", "signer": "SIGNER", "signDate": "SIGNDATE"}
@@ -102,6 +103,9 @@ BD|bang-la-det,bangladesh,bangladeshi
 LK|xri lan-ca,sri lanka,sri lankan
 NP|ne-pan,nepal,nepalese
 VN|viet nam,vietnam,vietnamese"""
+# tên nước viết đủ dấu, để trả về chữ đúng khi OCR đọc hỏng dấu ("Thuy Điển")
+SPELLED = {fold(n): n for n in ("Nhật Bản|Hàn Quốc|Triều Tiên|Trung Quốc|Hoa Kỳ|Thụy Điển|Thụy Sĩ|Bồ Đào Nha|Tây Ban Nha|Ấn Độ|Đức|Pháp|Vương quốc Anh|"
+                                "Phần Lan|Đan Mạch|Bỉ|Áo|Thái Lan|Lào|Úc|Ý|Thổ Nhĩ Kỳ|Ai Cập|Mỹ").split("|")}
 COUNTRY = {name: row.split("|")[0] for row in _COUNTRY_ROWS.split("\n") for name in row.split("|")[1].split(",")}
 PROVINCES = ("Hà Nội|Hồ Chí Minh|Đà Nẵng|Huế|Hải Phòng|Cần Thơ|An Giang|Bà Rịa - Vũng Tàu|Bắc Giang|Bắc Kạn|Bạc Liêu|Bắc Ninh|Bến Tre|Bình Định|Bình Dương|"
              "Bình Phước|Bình Thuận|Cà Mau|Cao Bằng|Đắk Lắk|Đắk Nông|Điện Biên|Đồng Nai|Đồng Tháp|Gia Lai|Hà Giang|Hà Nam|Hà Tĩnh|Hải Dương|Hậu Giang|Hòa Bình|"
@@ -239,6 +243,10 @@ def _clean(label: str, parts: list[str]) -> str | None:
         return fix_email(text) or None
     if label in DATES:
         return (dates(text) or [None])[0]
+    if label in ("NAT", "NAT0"):
+        text = SPELLED.get(fold(text).strip(" .,;|"), text)
+    if label == "GENDER" and fold(text).strip(" .,;|") in ("nu", "nam"):
+        text = {"nu": "Nữ", "nam": "Nam"}[fold(text).strip(" .,;|")]
     if label == "PASS":
         # sau chữ số đầu tiên thì phần còn lại của số hộ chiếu gần như toàn số: OCR đọc 1 thành l, 0 thành O
         text = re.sub(r"(?<=\d)[lI|](?=\d|$)", "1", re.sub(r"(?<=\d)[Oo](?=\d|$)", "0", text))
@@ -282,6 +290,7 @@ def fill(spans: list[dict], schema: dict) -> dict:
     top: dict[str, list[str]] = {}
     people: dict[int, dict[str, list[str]]] = {}
     scores: dict[int, list[float]] = {}
+    ends: dict[str, int] = {}
     for s in spans:
         member = s["label"] in MEMBER_KEYS.values()
         if member and s["person"] < 0:
@@ -289,8 +298,15 @@ def fill(spans: list[dict], schema: dict) -> dict:
         box = people.setdefault(s["person"], {}) if member else top
         if s["label"] not in box:
             box[s["label"]] = [s["text"]]
-        elif not s["new"] or s["label"] in ("CONTENT", "PURPOSE", "LOCATION"):
-            box[s["label"]].append(s["text"])  # ô bảng xuống dòng, đoạn dài bị ngắt trang
+        elif s["label"] in ("CONTENT", "PURPOSE", "LOCATION"):
+            box[s["label"]].append(s["text"])  # đoạn dài bị ngắt trang
+        elif not s["new"] and (member or s.get("at", 0) - ends.get(s["label"], 0) <= FAR):
+            # ô bảng xuống dòng. Ngoài bảng thì mẩu cùng nhãn ở xa là của nơi khác, như điện thoại của cơ quan đón tiếp ở cuối tờ khai
+            box[s["label"]].append(s["text"])
+        else:
+            continue
+        if not member:
+            ends[s["label"]] = s.get("at", 0) + len(s["text"])
         if member:
             scores.setdefault(s["person"], []).append(s["score"])
     value = {k: _clean(k, v) for k, v in top.items()}
