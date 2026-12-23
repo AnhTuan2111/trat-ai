@@ -225,6 +225,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `trat-chat`: client mô tả các công cụ nó cho model gọi trong `tools`, cũng theo chuẩn API OpenAI. Model cần dữ liệu
   thì trả `tool_calls`, client chạy công cụ rồi hỏi tiếp lượt sau, nên vòng lặp gọi công cụ nằm ở client. Client gửi
   `stream: true` thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, chỉ đổi tên model trong mẩu thành `trat-chat`.
+  Bản v2 cộng thêm adapter LoRA train trên câu hỏi tự viết để model gọi công cụ ngay, không viết đoạn suy nghĩ khoảng 500 token
+  trước đó: golden 70 câu đúng 66, bản v1 để suy nghĩ đúng 62, tắt suy nghĩ chỉ đúng 54. Pod llama.cpp tải adapter từ
+  `/v1/models/trat-chat/files/lora` lúc khởi động; request có `tools` thì `server/llm.py` bật adapter và tắt suy nghĩ, các tác vụ
+  khác vẫn dùng Gemma gốc. Pod chưa có adapter thì chạy như v1.
   Gemma gộp tin nhắn `system` vào lượt người dùng đầu, nên client nên ghép luật trả lời vào chính lượt hỏi: đo ngày
   18/12/2026 trên 80 câu hỏi của một trợ lý tra cứu, để luật ở lượt `system` riêng thì model không gọi công cụ nào,
   ghép vào lượt người dùng thì chọn đúng công cụ và tham số 73/80 câu. Luật viết càng dài thì điểm càng tụt: thêm
@@ -291,8 +295,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   trên họ tên người ký, sau dòng "KT.", "TM.", "TL."; chức vụ OCR đọc nhiễu ("PHÓ NHỦ TƯỚNG") được nắn về chức vụ gần
   nhất trong danh sách `TITLES`. Dấu che mất dòng chức vụ thì suy từ dòng ký thay: "KT. BỘ TRƯỞNG" là Thứ trưởng (bảng
   `DEPUTY`, issue #66).
-- Model để trống trích yếu, trả dưới bốn chữ hay dừng giữa chừng thì `trat-extract` lấy các dòng dưới tên loại văn bản hay
-  sau chữ "V/v" (`heading.abstract_by_rule`, issue #66).
+- Model để trống trích yếu, bắt đầu muộn hay dừng giữa chừng thì `trat-extract` bù bằng các dòng dưới tên loại văn bản hay
+  sau chữ "V/v" (`heading.abstract_by_rule`, `heading.complete_abstract`, issue #66).
 - Trước khi đưa phần đầu bản OCR cho model, `trat-extract` bỏ chữ của dấu "ĐẾN" (Số, Ngày, Giờ) và dấu Cổng Thông tin
   điện tử Chính phủ (`heading.strip_stamp`), vì dấu đóng đè lên trích yếu làm model bỏ trống trích yếu (issue #66).
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.

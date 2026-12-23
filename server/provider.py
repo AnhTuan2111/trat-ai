@@ -50,7 +50,7 @@ from trat import fill as filling
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.formmodel import FormModel, fill, source, supports
-from trat.heading import abstract_by_rule, fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp
+from trat.heading import abstract_by_rule, complete_abstract, fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
 from trat import draft as drafting, retention as retaining, summary as summarizing
@@ -525,14 +525,10 @@ def extract(data: dict, images: list[Image.Image]) -> dict:
         value, confidence = found["summary"]
         out["abstractText"] = suggested(fix_abstract(first, " ".join(value.split())), confidence,
                                         "Dòng trích yếu dưới tên loại văn bản")
-    read = abstract_by_rule(raw_first)
-    if read:
-        have = (out["abstractText"] or {}).get("value") or ""
-        # model để trống, chỉ đánh dấu được vài chữ, hay dừng giữa chừng: đọc theo vị trí ra câu dài hơn chứa trọn phần model thấy
-        at = fold(read).find(fold(have).strip(" ."))
-        # phần thêm ở đầu phải là chữ thật ("Ban hành ..."), không phải mẩu dấu lẫn vào ("- Trữ Về đề xuất ...")
-        if len(have.split()) < 4 or (len(read) > len(have) and (at == 0 or at > 0 and re.match(r"[A-ZĐ][^\W\d_]+ [^\W\d_]+", read[:at]))):
-            out["abstractText"] = suggested(read, 0.6, "Các dòng dưới tên loại hay sau chữ V/v")
+    have = (out["abstractText"] or {}).get("value") or ""
+    whole = complete_abstract(have, abstract_by_rule(raw_first))
+    if whole != have:
+        out["abstractText"] = suggested(whole, 0.6, "Các dòng dưới tên loại hay sau chữ V/v")
     if "signer" in found:
         value, confidence = found["signer"]
         out["signerName"] = suggested(" ".join(value.split()), confidence, "Họ tên ở khối chữ ký")

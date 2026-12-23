@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Chọn công cụ và tham số",
+  "value": 0.9429,
+  "detail": "golden 70 câu hỏi của trợ lý tra cứu, chín công cụ, lần chấm đầu: 66/70, tắt phần suy nghĩ, mỗi lượt gọi công cụ viết trung bình 19 token; bản v1 để suy nghĩ đúng 62/70 và viết 400-870 token, tắt suy nghĩ chỉ đúng 54/70. Đo trên GPU của laptop"
+ },
+ {
+  "name": "Câu nối tiếp trong cuộc trò chuyện",
+  "value": 0.8,
+  "detail": "golden: 12/15 câu có lịch sử trò chuyện, như câu hỏi về người vừa nhắc; bản v1 11/15"
+ },
+ {
+  "name": "Bộ câu thử cũ",
+  "value": 0.9333,
+  "detail": "80 câu đơn và 10 câu nối tiếp, dùng để chỉnh model: 84/90"
+ }
+]

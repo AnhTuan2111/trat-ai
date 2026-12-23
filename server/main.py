@@ -12,6 +12,7 @@ import hashlib
 import json
 import secrets
 import shutil
+import signal
 import statistics
 import threading
 import time
@@ -83,8 +84,22 @@ def logout(response: Response):
     return {"ok": True}
 
 
+def keep_sigterm() -> None:
+    """Paddle lúc được import gắn handler của nó vào SIGTERM: Kubernetes báo tắt pod là tiến trình chết ngay, request đang trả lời dở bị
+    ngắt. Import sẵn ở đây rồi trả SIGTERM về cho uvicorn, để nó ngừng nhận request mới và chờ các request đang chạy xong."""
+    handler = signal.getsignal(signal.SIGTERM)
+    try:
+        import paddle
+        paddle.disable_signal_handler()
+    except ImportError:
+        return
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, handler)
+
+
 @app.on_event("startup")
 def warm_up():
+    keep_sigterm()
     threading.Thread(target=provider.warmup, daemon=True).start()
 
 

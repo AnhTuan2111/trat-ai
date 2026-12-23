@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Loại văn bản đúng khi đã có dự thảo",
+  "value": 0.9636,
+  "detail": "golden 110 văn bản, gửi trích yếu kèm chữ của dự thảo như hệ thống gửi: 106/110"
+ },
+ {
+  "name": "Loại văn bản đúng khi chỉ có trích yếu",
+  "value": 0.7727,
+  "detail": "golden: 85/110. 10 văn bản hợp nhất có trích yếu trùng hẳn văn bản gốc nên chỉ đọc trích yếu thì không phân biệt được"
+ }
+]

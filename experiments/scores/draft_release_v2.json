@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Bản nháp dùng được ngay",
+  "value": 0.9167,
+  "detail": "golden 12 ca, đọc bằng mắt từng bản, đo trên cụm: 11 bản dùng ngay, 1 bản sửa nhẹ (thiếu một chữ của tên bệnh); bản v1 là 3 bản dùng ngay, 5 bản sửa nhẹ. Mỗi bản 5-16 giây"
+ },
+ {
+  "name": "Đoạn viết thành câu văn hành chính",
+  "value": 0.3824,
+  "detail": "13/34 đoạn được viết lại thành câu văn hành chính; 21 đoạn còn lại giữ nguyên câu của người soạn, vì câu ấy đã đủ hay vì bản viết lại lệch ý gốc nên bị bỏ"
+ }
+]

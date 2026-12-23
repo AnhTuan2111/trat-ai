@@ -333,3 +333,25 @@ def abstract_by_rule(text: str) -> str | None:
     value = re.sub(r"(?<=\w)- (?=[A-ZĐ])", "-", " ".join(out)).strip(" ;,|")
     return value if len(value.split()) >= 4 else None
 
+
+_OPENING = re.compile(r"(?:V/v|Về|Kết luận|Ban hành|Quy định|Sửa đổi|Phê duyệt|Hướng dẫn|Triển khai|Thực hiện|Tổ chức|Công bố|Thành lập|Bổ sung|Tăng cường)\b")
+
+
+def complete_abstract(have: str, read: str | None) -> str:
+    """Trích yếu sau khi bù bằng câu đọc theo vị trí (abstract_by_rule). Model để trống hay chỉ đánh dấu được vài chữ thì lấy cả câu
+    đọc được, trừ tên luật viết hoa vốn ngắn ("LUẬT CÔNG ĐOÀN"). Model bắt đầu muộn thì thêm phần đầu nếu câu đọc được mở bằng chữ
+    hay mở trích yếu, vì ngoài ra phần đầu thường là chữ của dấu đến. Model dừng sớm thì thêm vài chữ cuối nếu câu viết tiếp bằng chữ
+    thường; chữ hoa hay số ở đó là câu đầu của thân văn bản."""
+    if not read or (_upper(have) and len(have.split()) > 1):
+        return have
+    if len(have.split()) < 4:
+        return read
+    at = fold(read).find(fold(have).strip(" ."))
+    if at < 0:
+        return have
+    end = at + len(have.strip(" ."))
+    head = read[:at] if at and _OPENING.match(read) else ""
+    tail = read[end:]
+    if not (re.match(r" [^\W\d_]", tail) and tail[1].islower() and len(tail.split()) <= 12):
+        tail = '"' if tail.startswith('"') and have.count('"') % 2 else ""
+    return head + have.strip() + tail if head or tail else have

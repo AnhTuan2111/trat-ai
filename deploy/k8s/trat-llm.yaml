@@ -48,6 +48,13 @@ spec:
             - |
               set -e
               EXPECTED=3106738272
+              # adapter LoRA của trat-chat nằm ở ổ của pod Trát, tải qua API; chưa phát hành hay Trát chưa lên thì chạy Gemma gốc
+              if curl -fsS --retry 5 --retry-delay 5 --retry-connrefused -H "Authorization: Bearer $TRAT_API_TOKEN" \
+                -o /models/chat-lora.part http://trat:8000/v1/models/trat-chat/files/lora; then
+                mv /models/chat-lora.part /models/chat-lora.gguf
+              else
+                rm -f /models/chat-lora.part /models/chat-lora.gguf; echo "no chat adapter, running the base model"
+              fi
               if [ -f /models/model.gguf ] && [ "$(stat -c%s /models/model.gguf)" = "$EXPECTED" ]; then
                 echo "model already present, skipping download"
                 exit 0
@@ -58,6 +65,10 @@ spec:
               GOT=$(stat -c%s /models/model.gguf)
               [ "$GOT" = "$EXPECTED" ] || { echo "short download: $GOT bytes, expected $EXPECTED"; exit 1; }
               echo "downloaded $GOT bytes"
+          env:
+            - name: TRAT_API_TOKEN
+              valueFrom:
+                secretKeyRef: { name: trat-env, key: TRAT_API_TOKEN }
           volumeMounts:
             - { name: models, mountPath: /models }
           resources:
@@ -66,31 +77,24 @@ spec:
       containers:
         - name: llama
           image: ghcr.io/ggml-org/llama.cpp:server
+          command: ["sh", "-c"]
           args:
-            - --model
-            - /models/model.gguf
-            - --host
-            - 0.0.0.0
-            - --port
-            - "8080"
-            # llama.cpp chia context đều cho các chỗ xử lý song song, nên 32768 chia hai là mỗi chỗ 16384 token.
-            # Một tờ khai chỉ cần khoảng 2.800 token, nhưng cuộc trò chuyện của trợ lý thì dài: hệ thống gọi tới gửi kèm
-            # 40.000 ký tự lịch sử, khoảng 12.000 token, và với mỗi chỗ 8192 token thì llama.cpp trả 400
-            # exceed_context_size.
-            - --ctx-size
-            - "32768"
-            # hai tờ khai chạy cùng lúc được, vì bên gọi đọc ba tệp song song
-            - --parallel
-            - "2"
-            # 6 thread là chỗ sinh token nhanh nhất đo được trên CPU: thêm thread nữa thì chậm lại vì nghẽn băng thông RAM
-            - --threads
-            - "6"
-            # riêng phần đọc lời nhắc thì bị chặn ở sức tính chứ không ở băng thông RAM, nên thêm thread là nhanh thêm: cùng một
-            # tờ khai 1.580 token, 6 thread mất 17 giây, 12 thread mất 10 giây (đo trên cụm ngày 23/12/2026)
-            - --threads-batch
-            - "12"
-            # đọc template Jinja của model, cần cho tool calling của trat-chat
-            - --jinja
+            # --ctx-size: llama.cpp chia context đều cho các chỗ xử lý song song, nên 32768 chia hai là mỗi chỗ 16384 token.
+            # Cuộc trò chuyện của trợ lý dài: hệ thống gọi tới gửi kèm 40.000 ký tự lịch sử, khoảng 12.000 token, và với mỗi chỗ
+            # 8192 token thì llama.cpp trả 400 exceed_context_size.
+            # --parallel 2: hai lượt gọi chạy cùng lúc.
+            # --threads 6: chỗ sinh token nhanh nhất đo được trên CPU, thêm thread nữa thì chậm lại vì nghẽn băng thông RAM.
+            # --threads-batch 12: phần đọc lời nhắc bị chặn ở sức tính nên thêm thread là nhanh thêm; cùng 1.580 token, 6 thread mất
+            # 17 giây, 12 thread mất 10 giây (đo trên cụm ngày 23/12/2026).
+            # --cache-reuse 256: lượt sau của cùng cuộc trò chuyện không đọc lại phần lời nhắc đã đọc.
+            # --jinja: đọc template Jinja của model, cần cho tool calling của trat-chat.
+            # --lora-init-without-apply: adapter chỉ bật cho request nào xin (server/llm.py gửi khoá lora với trat-chat); trat-summary,
+            # trat-draft, trat-form vẫn dùng Gemma gốc.
+            - |
+              LORA=""
+              [ -s /models/chat-lora.gguf ] && LORA="--lora /models/chat-lora.gguf --lora-init-without-apply"
+              exec /app/llama-server --model /models/model.gguf --host 0.0.0.0 --port 8080 --ctx-size 32768 --parallel 2 \
+                --threads 6 --threads-batch 12 --cache-reuse 256 --jinja $LORA
           ports:
             - name: http
               containerPort: 8080
@@ -102,8 +106,7 @@ spec:
               cpu: "4"
               memory: 4Gi
             limits:
-              # trần CPU của namespace là 24 nhân, chia đôi cho pod này và Deployment trat; 12 nhân chỉ dùng lúc đọc lời nhắc,
-              # lúc sinh token dùng 6 (xem --threads)
+              # 12 nhân chỉ dùng lúc đọc lời nhắc, lúc sinh token dùng 6 (xem --threads)
               cpu: "12"
               memory: 5Gi   # tệp model 2,9 GiB nạp bằng mmap, cộng bộ nhớ context và phần dôi của llama.cpp
           # nạp model mất khoảng một phút, nên chờ tới 5 phút trước khi coi là hỏng

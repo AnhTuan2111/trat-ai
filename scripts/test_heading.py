@@ -73,6 +73,19 @@ def test_abstract_by_rule() -> None:
     assert abstract_by_rule("Danh sách đại biểu dự họp\n1. Nguyễn Văn A") is None
 
 
+def test_complete_abstract() -> None:
+    from trat.heading import complete_abstract
+    read = "Về việc phê duyệt Quy hoạch chung đô thị mới"
+    assert complete_abstract("", read) == complete_abstract("V", read) == read
+    assert complete_abstract("LUẬT CÔNG ĐOÀN", "Luật Công đoàn số 50/2024/QH15 ngày 27 tháng 11 năm 2024") == "LUẬT CÔNG ĐOÀN"
+    assert complete_abstract("về việc phê duyệt Quy hoạch chung", read) == "về việc phê duyệt Quy hoạch chung đô thị mới"
+    assert complete_abstract("phê duyệt Quy hoạch chung đô thị mới", read) == read
+    have = "Quy định việc lập dự toán kinh phí"
+    assert complete_abstract(have, "Giờ C.Ngày 27/3 " + have) == have  # chữ của dấu đến
+    assert complete_abstract(have, have + " 19 Xét kiến nghị của Bộ Tư pháp") == complete_abstract(have, have + " Bảo đảm cung ứng điện") == have
+    assert complete_abstract(have, None) == have
+
+
 def test_deputy_title() -> None:
     from trat.heading import signer_title
     block = "Nơi nhận: | KT. BỘ TRƯỞNG\n- Như trên;\nCH\n- Lưu: VT. | Nguyễn Văn An"
