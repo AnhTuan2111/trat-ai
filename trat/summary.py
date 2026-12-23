@@ -272,7 +272,7 @@ def show_date(value) -> str:
 def opening(doc: dict) -> str:
     """Câu mở dựng từ dữ liệu hệ thống gửi: "<Loại> số <số> ngày <ngày> của <cơ quan> về <trích yếu>."."""
     kind = (doc.get("docType") or "").strip()
-    about = re.sub(r"^\s*(V/v|Về việc|Về)\s+", "", doc.get("abstract") or "", flags=re.I).strip().rstrip(". ")
+    about = re.sub(r"^\s*(V/v|Về việc|Về)\s*:?\s+", "", doc.get("abstract") or "", flags=re.I).strip().rstrip(". ")
     parts = [kind or "Văn bản"]
     if doc.get("symbolNumber"):
         parts.append(f"số {doc['symbolNumber']}")

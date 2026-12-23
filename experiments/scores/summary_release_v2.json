@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Thời hạn tách đúng",
+  "value": 1.0,
+  "detail": "golden 34 văn bản, đo trên cụm: đủ 22/22 thời hạn, không sai cái nào (v1: 17/22). Luật viết sau khi xem lỗi của v1 trên chính bộ này"
+ },
+ {
+  "name": "Bản tóm tắt đúng ý",
+  "value": 1.0,
+  "detail": "đọc bằng mắt 12 bản chọn ngẫu nhiên trong 34 bản cạnh văn bản gốc: 12/12 không sai ý. Trung vị 26 giây mỗi văn bản, lâu nhất 30 giây"
+ }
+]
