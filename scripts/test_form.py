@@ -65,6 +65,14 @@ def test_supports() -> None:
     assert source([{"role": "user", "content": "Trích các trường\n<du_lieu>\nHọ tên: A\n</du_lieu>"}]) == "Họ tên: A"
 
 
+def test_whole_words() -> None:
+    from trat.formmodel import whole_words
+    labels = ["O", "B-NAME", "I-NAME", "B-NAT", "I-NAT"]
+    probs = [[0, .9, .1, 0, 0], [0, 0, .4, 0, .6], [0, 0, .9, 0, .1], [.1, 0, 0, .9, 0]]
+    best, _ = whole_words("Finch Anh", [(0, 1), (1, 3), (3, 5), (6, 9)], probs, [1, 4, 2, 3], [.9, .6, .9, .9], labels)
+    assert best == [1, 2, 2, 3], best
+
+
 def test_synthetic_labels() -> None:
     random.seed(5)
     for _ in range(300):

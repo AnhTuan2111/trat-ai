@@ -246,6 +246,28 @@ def _clean(label: str, parts: list[str]) -> str | None:
     return text if re.search(r"\w", text) else None
 
 
+def whole_words(text: str, offsets: list, probs: list, best: list, score: list, labels: list[str]) -> tuple[list, list]:
+    """Các mẩu của một từ mang chung một nhãn, là nhãn có tổng xác suất lớn nhất: khỏi cắt tên "Finch" thành "F", "in", "ch"."""
+    best, score, i = list(best), list(score), 0
+    while i < len(offsets):
+        j = i + 1
+        while j < len(offsets) and offsets[j][0] == offsets[j - 1][1] and text[offsets[j][0] - 1:offsets[j][0] + 1].isalpha():
+            j += 1
+        kinds = {labels[k][2:] for k in best[i:j]}
+        if len(kinds) > 1:
+            share = {}
+            for row in probs[i:j]:
+                for k, p in enumerate(row):
+                    share[labels[k][2:]] = share.get(labels[k][2:], 0.0) + p
+            kind = max(share, key=share.get)
+            for n in range(i, j):
+                same = [k for k, name in enumerate(labels) if name[2:] == kind and (n == i or name[0] != "B")]
+                best[n] = max(same, key=lambda k: probs[n][k])
+                score[n] = probs[n][best[n]]
+        i = j
+    return best, score
+
+
 def _allowed(value, prop: dict):
     """Giá trị trong danh sách enum client gửi (như mã nước có trong danh mục); ngoài danh sách thì null, vì client chỉ nhận mã của nó."""
     choices = (prop or {}).get("enum")
@@ -338,9 +360,10 @@ class FormModel:
         total /= count
         probs = total[:, :-1].softmax(-1)
         score, best = probs.max(-1)
+        best, score = whole_words(text, offsets, probs.tolist(), best.tolist(), score.tolist(), self.labels)
         begins = (total[:, -1] > 0).tolist()
         spans, person = [], -1
-        for (a, b), k, p, begin in zip(offsets, best.tolist(), score.tolist(), begins):
+        for (a, b), k, p, begin in zip(offsets, best, score, begins):
             if begin:
                 person += 1
             label = self.labels[k]

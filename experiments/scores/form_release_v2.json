@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Trường điền đúng",
+  "value": 0.9583,
+  "detail": "golden 12 tờ khai, 25 trang scan nghiêng, mờ, bẩn, chữ do trat-ocr v9 đọc: 827/863 trường; bản v1 dùng Gemma đúng 780/864. 11 trong 36 trường sai là email, phần lớn do OCR đọc mất ký tự @ hay mất tên miền"
+ },
+ {
+  "name": "Trường điền đúng khi chữ đầu vào sạch",
+  "value": 1.0,
+  "detail": "bộ cũ bảy tờ khai gõ sẵn, không qua OCR, dùng để chỉnh model: 108/108 trường của khuôn đang dùng"
+ },
+ {
+  "name": "Người trong tờ khai tìm được",
+  "value": 1.0,
+  "detail": "golden: không sót người nào, không bịa thêm người nào"
+ }
+]
