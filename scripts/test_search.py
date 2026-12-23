@@ -70,6 +70,34 @@ def test_only_allowed_criteria() -> None:
     assert set(filters(r)) == {"docType"}, r
 
 
+def test_typed_the_way_people_type() -> None:
+    today = date(2026, 12, 24)  # thứ Năm
+    got = lambda q: filters(parse(q, today, CRITERIA))
+    assert got("cv của btc quý trước") == {"docType": "Công văn", "org": "Bộ Tài chính", "date_gte": "2026-07-01",
+                                           "date_lte": "2026-09-30"}
+    assert got("ttr phòng khtc") == {"docType": "Tờ trình", "unit": "Phòng Kế hoạch - Tài chính"}
+    assert got("công văn đến tháng 10 năm ngoái")["date_lte"] == "2025-10-31"
+    assert got("công văn đi từ 1/10 đến nay") == {"docType": "Công văn", "date_gte": "2026-10-01", "date_lte": "2026-12-24"}
+    assert got("quyết định 9 tháng đầu năm 2025")["date_lte"] == "2025-09-30"
+    assert got("công văn số 8123")["symbolNumber"] == "8123"
+    assert "symbolNumber" not in got("công văn 3 ngày qua"), got("công văn 3 ngày qua")
+    r = parse("kế hoạch thực hiện chỉ thị 05", today, CRITERIA)
+    assert "symbolNumber" not in filters(r) and r["keywords"] == "thực hiện chỉ thị 05", r
+
+
+def test_two_values_and_names() -> None:
+    today = date(2026, 12, 24)
+    r = parse("văn bản đến từ bộ tư pháp và bộ nội vụ về sáp nhập", today, CRITERIA)
+    assert [f["value"] for f in r["filters"]] == ["bộ tư pháp", "bộ nội vụ"], r
+    r = parse("văn bản khẩn và hỏa tốc đến hôm nay", today, CRITERIA)
+    assert r["kind"] == "incoming" and [f["value"] for f in r["filters"]][:2] == ["Khẩn", "Hỏa tốc"], r
+    assert filters(parse("công văn đến của Bộ Giáo dục và Đào tạo", today, CRITERIA))["org"] == "Bộ Giáo dục và Đào tạo"
+    assert filters(parse("văn bản đến từ Vietcombank", today, CRITERIA))["org"] == "Vietcombank"
+    # tên phòng, chữ "bổ" nằm trong nội dung, không phải nơi soạn hay cơ quan
+    r = parse("quyết định bổ nhiệm trưởng phòng tín dụng", today, CRITERIA)
+    assert filters(r) == {"docType": "Quyết định"} and r["keywords"] == "bổ nhiệm trưởng phòng tín dụng", r
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
