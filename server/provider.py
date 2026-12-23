@@ -845,6 +845,8 @@ def warmup() -> None:
             field_model.scores(field_dir(), ["Báo cáo"], ["Tín dụng"])
         if related_model.available(related_dir()):
             related_model.scores(related_dir(), "Báo cáo tín dụng (Ngân hàng)", ["Kế hoạch tín dụng (Ngân hàng)"])
+        if route_model.available(route_dir()):
+            route_model.scores(route_dir(), "Công văn của Bộ Tài chính: báo cáo tín dụng", ["Phòng Tín dụng: cho vay"])
         zone_models.net(zones_path())
         zone_models.scorer(initial_path())
         engine.detector()

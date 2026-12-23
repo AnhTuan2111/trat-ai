@@ -76,9 +76,9 @@ spec:
             requests:            # phần node giữ chắc cho pod; lúc rảnh Trát gần như không dùng CPU
               cpu: "1"
               memory: 2Gi
-            limits:              # khi đọc trang dùng tới 6 CPU; nạp đủ model chiếm khoảng 1,5 GB RAM
+            limits:              # khi đọc trang dùng tới 6 CPU; nạp đủ model của mười tác vụ chiếm khoảng 5 GB RAM
               cpu: "6"
-              memory: 4Gi
+              memory: 6Gi
           volumeMounts:
             - { name: data, mountPath: /app/model, subPath: model }
             - { name: data, mountPath: /app/app_data, subPath: app_data }
