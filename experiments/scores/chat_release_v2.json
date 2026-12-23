@@ -1,8 +1,8 @@
 [
  {
   "name": "Chọn công cụ và tham số",
-  "value": 0.9429,
-  "detail": "golden 70 câu hỏi của trợ lý tra cứu, chín công cụ, lần chấm đầu: 66/70, tắt phần suy nghĩ, mỗi lượt gọi công cụ viết trung bình 19 token; bản v1 để suy nghĩ đúng 62/70 và viết 400-870 token, tắt suy nghĩ chỉ đúng 54/70. Đo trên GPU của laptop"
+  "value": 0.9286,
+  "detail": "golden 70 câu hỏi của trợ lý tra cứu, chín công cụ, đo trên cụm: 65/70 (trên GPU 66/70), trung vị 2,5 giây mỗi câu. Bản v1 để suy nghĩ đúng 62/70, 46-97 giây mỗi câu; tắt suy nghĩ chỉ đúng 54/70"
  },
  {
   "name": "Câu nối tiếp trong cuộc trò chuyện",

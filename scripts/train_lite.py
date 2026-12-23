@@ -25,26 +25,27 @@ except ImportError:
     from litereader import HEIGHT, MAX_WIDTH, LiteNet
 
 
-def load(folder: Path, name: str):
-    blob = np.fromfile(folder / f"{name}.bin", dtype=np.uint8)
-    rows, at = [], 0
+def load(folder: Path, name: str) -> list[tuple]:
+    """Mỗi dòng: tệp .bin, chỗ bắt đầu, số byte, bề rộng, chữ. Ảnh để nguyên trong tệp, tiến trình đọc dữ liệu tự mở, vì trên Windows
+    không gửi được khối dữ liệu vài GB sang tiến trình con."""
+    rows, at, file = [], 0, str(folder / f"{name}.bin")
     for line in (folder / f"{name}.tsv").open(encoding="utf-8"):
         size, width, text = line.rstrip("\n").split("\t", 2)
-        rows.append((at, int(size), int(width), " ".join(text.split())))
+        rows.append((file, at, int(size), int(width), " ".join(text.split())))
         at += int(size)
-    return blob, rows
+    return rows
 
 
 class Lines(torch.utils.data.Dataset):
     """Mỗi phần tử là một mẻ dòng rộng gần bằng nhau, đã đệm trắng cho bằng."""
 
-    def __init__(self, blob, rows, index: dict, batch: int, train: bool):
-        self.blob, self.rows, self.index, self.batch, self.train = blob, rows, index, batch, train
+    def __init__(self, rows, index: dict, batch: int, train: bool):
+        self.files, self.rows, self.index, self.batch, self.train = {}, rows, index, batch, train
         self.shuffle(0)
 
     def shuffle(self, seed: int) -> None:
         rng = random.Random(seed)
-        order = sorted(range(len(self.rows)), key=lambda i: self.rows[i][2] * (rng.uniform(0.85, 1.15) if self.train else 1))
+        order = sorted(range(len(self.rows)), key=lambda i: self.rows[i][3] * (rng.uniform(0.85, 1.15) if self.train else 1))
         self.groups = [order[i:i + self.batch] for i in range(0, len(order), self.batch)]
         if self.train:
             rng.shuffle(self.groups)
@@ -56,8 +57,10 @@ class Lines(torch.utils.data.Dataset):
         import cv2
         images, targets = [], []
         for i in self.groups[k]:
-            at, size, _, text = self.rows[i]
-            im = cv2.imdecode(self.blob[at:at + size], cv2.IMREAD_GRAYSCALE)
+            file, at, size, _, text = self.rows[i]
+            if file not in self.files:
+                self.files[file] = np.memmap(file, dtype=np.uint8, mode="r")
+            im = cv2.imdecode(np.asarray(self.files[file][at:at + size]), cv2.IMREAD_GRAYSCALE)
             h, w = im.shape
             if self.train:
                 top, bottom = random.randint(0, 3), random.randint(0, 3)
@@ -75,7 +78,7 @@ class Lines(torch.utils.data.Dataset):
         for j, im in enumerate(images):
             x[j, 0, :, :im.shape[1]] = im
         return (torch.from_numpy(x), torch.tensor([im.shape[1] // 4 for im in images]), torch.tensor([c for t in targets for c in t]),
-                torch.tensor([len(t) for t in targets]), [self.rows[i][3] for i in self.groups[k]])
+                torch.tensor([len(t) for t in targets]), [self.rows[i][4] for i in self.groups[k]])
 
 
 def spoil(x):
@@ -102,7 +105,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("data", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--more", type=Path, help="thư mục dữ liệu thứ hai, trộn vào phần train")
+    parser.add_argument("--more", type=Path, nargs="*", default=[], help="bộ dòng trộn thêm vào phần train, mỗi bộ là đường dẫn bỏ đuôi .bin, .tsv")
+    parser.add_argument("--take", type=int, help="chỉ lấy ngẫu nhiên chừng này dòng của phần train chính, dùng khi dạy thêm vài loại dòng mới")
+    parser.add_argument("--init", type=Path, help="lite.pt để học tiếp thay cho bắt đầu từ đầu")
+    parser.add_argument("--wide", action="store_true", help="bản lớn hơn, tính nhiều hơn khoảng hai lần rưỡi")
     parser.add_argument("--epochs", type=int, default=14)
     parser.add_argument("--batch", type=int, default=192)
     parser.add_argument("--lr", type=float, default=1.2e-3)
@@ -111,19 +117,25 @@ def main() -> None:
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     torch.backends.cudnn.benchmark = True
-    blob, rows = load(args.data, "train")
-    val_blob, val_rows = load(args.data, "val")
-    if args.more:  # thêm dòng tự sinh: email, số điện thoại quốc tế, tên nước ngoài (scripts/synth_lines.py)
-        extra, more = load(args.more, "train")
-        rows += [(at + len(blob), size, width, text) for at, size, width, text in more]
-        blob = np.concatenate([blob, extra])
-    seen = collections.Counter(c for r in rows for c in r[3])
+    rows, val_rows = load(args.data, "train"), load(args.data, "val")
+    if args.take:
+        rows = random.Random(1).sample(rows, args.take)
+    for path in args.more:  # dòng tự sinh: email, số điện thoại quốc tế, tên nước ngoài, ký tự hiếm (scripts/synth_lines.py)
+        rows += load(path.parent, path.name)
+    start = torch.load(args.init, map_location="cpu", weights_only=True) if args.init else None
+    shape = start.get("shape", {}) if start else {"widths": [40, 80, 160, 256], "blocks": [2, 3, 4, 2], "layers": 3} if args.wide else {}
+    seen = collections.Counter(c for r in rows for c in r[4])
     chars = "".join(sorted(c for c, n in seen.items() if n >= 8))
+    if start:
+        chars = start["chars"]
     index = {c: i + 1 for i, c in enumerate(chars)}
-    rows = [r for r in rows if len(r[3]) * 4 <= min(MAX_WIDTH, r[2] * HEIGHT / 40) * 1.6]  # nhãn dài hơn số bước thì CTC không học được
+    rows = [r for r in rows if len(r[4]) * 4 <= min(MAX_WIDTH, r[3] * HEIGHT / 40) * 1.6]  # nhãn dài hơn số bước thì CTC không học được
     print(len(rows), "dòng train,", len(chars), "ký tự", flush=True)
-    train, val = Lines(blob, rows, index, args.batch, True), Lines(val_blob, val_rows, index, 64, False)
-    net = LiteNet(len(chars)).cuda().to(memory_format=torch.channels_last)
+    train, val = Lines(rows, index, args.batch, True), Lines(val_rows, index, 64, False)
+    net = LiteNet(len(chars), **shape)
+    if start:
+        net.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in start["state"].items()})
+    net = net.cuda().to(memory_format=torch.channels_last)
     ema = {k: v.detach().clone().float() if v.is_floating_point() else v.clone() for k, v in net.state_dict().items()}
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=0.02)
     steps = len(train) * args.epochs
@@ -169,7 +181,7 @@ def main() -> None:
                     row = row[:m].tolist()
                     got = " ".join("".join(chars[i - 1] for k, i in enumerate(row) if i and (k == 0 or row[k - 1] != i)).split())
                     exact, wrong, letters, n = exact + (got == text), wrong + distance(got, text), letters + len(text), n + 1
-        torch.save({"state": {k: v.half() if v.is_floating_point() else v for k, v in ema.items()}, "chars": chars}, args.out / "lite.pt")
+        torch.save({"state": {k: v.half() if v.is_floating_point() else v for k, v in ema.items()}, "chars": chars, "shape": shape}, args.out / "lite.pt")
         net.load_state_dict(keep)
         print(json.dumps({"epoch": epoch, "loss": round(total / max(1, len(train) // 20), 4), "val_exact": round(exact / n, 4), "val_cer": round(wrong / letters, 5),
                           "minutes": round((time.time() - started) / 60, 1)}), flush=True)

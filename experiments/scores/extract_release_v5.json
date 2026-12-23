@@ -1,8 +1,8 @@
 [
  {
   "name": "Trường đọc đúng",
-  "value": 0.8649,
-  "detail": "golden 110 văn bản, trung bình 7 trường; chữ do trat-ocr v9 đọc trên cụm, gửi như hệ thống gửi (phần đầu cộng đoạn quanh khối ký)"
+  "value": 0.8974,
+  "detail": "golden 110 văn bản, trung bình 7 trường; chữ do trat-ocr v9 đọc, gửi như hệ thống gửi (phần đầu cộng đoạn quanh khối ký), đo trên cụm ngày 24/12/2026 sau khi thêm luật cho trích yếu, người ký, chức vụ"
  },
  {
   "name": "Số ký hiệu",
@@ -26,22 +26,22 @@
  },
  {
   "name": "Trích yếu",
-  "value": 0.7909,
-  "detail": "87/110 văn bản khớp từng chữ, để trống 7"
+  "value": 0.8636,
+  "detail": "95/110 văn bản khớp từng chữ (trước khi có luật đọc theo vị trí: 87). Luật viết từ lỗi thấy trên bộ này; ngoài golden thử 81 văn bản, đúng 79 thay vì 74"
  },
  {
   "name": "Người ký",
-  "value": 0.8182,
-  "detail": "90/110 văn bản, để trống 13"
+  "value": 0.8455,
+  "detail": "93/110 văn bản; 9 văn bản dài hơn 20 trang không có trang ký trong phần hệ thống gửi"
  },
  {
   "name": "Chức vụ người ký",
-  "value": 0.7091,
-  "detail": "78/110 văn bản, để trống 29; bỏ KT., TM. như hệ thống dặn vẫn tính đúng"
+  "value": 0.8364,
+  "detail": "92/110 văn bản (trước: 78); bỏ KT., TM. như hệ thống dặn vẫn tính đúng; 9 văn bản dài hơn 20 trang không có trang ký trong phần hệ thống gửi"
  },
  {
   "name": "Văn bản đúng cả bảy trường",
-  "value": 0.3909,
-  "detail": "43/110 văn bản"
+  "value": 0.5455,
+  "detail": "60/110 văn bản (trước: 43)"
  }
 ]

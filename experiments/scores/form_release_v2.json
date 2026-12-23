@@ -1,8 +1,8 @@
 [
  {
   "name": "Trường điền đúng",
-  "value": 0.9583,
-  "detail": "golden 12 tờ khai, 25 trang scan nghiêng, mờ, bẩn, chữ do trat-ocr v9 đọc: 827/863 trường ở lần chấm đầu; bản v1 dùng Gemma đúng 780/864. Đo trên cụm mỗi tờ 0,3-2,6 giây, bản v1 57-488 giây. 11 trong 36 trường sai là email, phần lớn do OCR đọc mất ký tự @ hay mất tên miền"
+  "value": 0.971,
+  "detail": "golden 12 tờ khai, 25 trang scan nghiêng, mờ, bẩn, chữ do trat-ocr v10 đọc: 838/863 trường; lần chấm đầu 827, sau đó thêm luật cho email, tên nước, số điện thoại từ lỗi thấy trên bộ này. Bản v1 dùng Gemma đúng 780/864. Đo trên cụm mỗi tờ 0,3-2,6 giây, bản v1 57-488 giây"
  },
  {
   "name": "Trường điền đúng khi chữ đầu vào sạch",

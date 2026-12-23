@@ -114,7 +114,8 @@ deploy:
         eval "val=\${$v:-}"
         [ -n "$val" ] || { echo "Thiếu biến CI/CD $v (Settings > CI/CD > Variables, Protected)"; exit 1; }
       done
-    - apk add --no-cache kubectl
+    # máy runner hay mất mạng ra ngoài vài giây, hỏng một lần là hỏng cả lần deploy
+    - for i in 1 2 3 4 5 6; do apk add --no-cache kubectl && break; sleep 10; done; kubectl version --client
     # Biến kiểu File chứa đường dẫn tệp kubeconfig của ServiceAccount trat-deployer (deploy/k8s/trat.yaml)
     - export KUBECONFIG="$KUBE_CONFIG"
   script:
