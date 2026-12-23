@@ -10,7 +10,7 @@ import time
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from trat import pdf_text
 from trat.ink import drop_ink
@@ -134,6 +134,18 @@ class Engine:
         for i, (text, score) in zip(order, found):
             texts[i], scores[i] = text[0], score[0]
         return texts, scores
+
+    def warm(self, weights: str | None) -> None:
+        """Đọc thử một trang tự vẽ lúc máy chủ khởi động. Nạp weights vào RAM chưa đủ: lượt chạy đầu của paddle và torch còn phải
+        dựng cách tính cho từng phép, đo ngày 23/12/2026 trên cụm thì trang đầu mất 58 giây, trang sau 14 giây."""
+        page = Image.new("RGB", (1240, 1754), "white")  # khổ A4 ở 150 dpi, cỡ trang hệ thống hay gửi
+        draw = ImageDraw.Draw(page)
+        font = ImageFont.load_default(size=24)
+        for i in range(24):  # dòng dài ngắn khác nhau như trang thật
+            draw.text((120, 120 + 60 * i), "Cong van so 123/QD-UBND ngay 01 thang 12 nam 2026 "[: 14 + 3 * (i % 13)] * (1 + i % 2),
+                      fill="black", font=font)
+        with self.lock:
+            self.read_lines(page, weights, prepare=True)
 
     def detector(self):
         if self._detector is None:

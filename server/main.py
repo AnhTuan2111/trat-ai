@@ -49,6 +49,10 @@ class Login(BaseModel):
 
 @app.get("/api/health")
 def health():
+    """Kubernetes và Docker hỏi đường này. Trong lúc nạp model thì trả 503, để chưa ai gửi văn bản tới một máy chủ còn nạp dở
+    rồi phải chờ cả phút."""
+    if not provider.ready():
+        raise HTTPException(503, "đang nạp model")
     return {"ok": True}
 
 

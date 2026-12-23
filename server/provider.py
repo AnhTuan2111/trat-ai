@@ -35,6 +35,7 @@ import io
 import itertools
 import json
 import re
+import threading
 import time
 import uuid
 from datetime import date
@@ -837,9 +838,24 @@ HANDLERS = {"trat-ocr": ocr, "trat-sign-layout": sign_layout, "trat-extract": ex
             "trat-route": route, "trat-summary": summary, "trat-draft": draft, "trat-retention": retention}
 
 
+# Nạp quá chừng này giây thì vẫn báo sẵn sàng: startupProbe chỉ chờ 300 giây rồi dựng lại pod, nên trên máy chậm mà cứ đợi nạp
+# xong thì pod khởi động lại mãi
+WARM_LIMIT = 240
+_started = time.monotonic()
+_warmed = threading.Event()
+
+
+def ready() -> bool:
+    """Đã nạp và chạy thử xong các model chưa; /api/health trả lời theo hàm này."""
+    return _warmed.is_set() or time.monotonic() - _started > WARM_LIMIT
+
+
 def warmup() -> None:
-    """Nạp sẵn model khi máy chủ khởi động: lần gọi đầu khỏi chờ nạp, vì hệ thống chỉ chờ trat-extract 20 giây."""
+    """Nạp sẵn model và chạy thử OCR, các model đọc chữ khi máy chủ khởi động, để lần gọi đầu của người dùng cũng nhanh như các lần
+    sau; hệ thống chỉ chờ trat-extract 20 giây."""
     try:
+        # OCR trước, vì nhiều người gọi nhất và lượt chạy đầu lâu nhất
+        engine.warm(ocr_weights())
         if docs.available(type_dir("trat-extract"), fields_dir()):
             docs.doc_type(type_dir("trat-extract"), "Quyết định")
             docs.fields(fields_dir(), "Số: 1/QĐ-UBND")
@@ -851,7 +867,8 @@ def warmup() -> None:
             route_model.scores(route_dir(), "Công văn của Bộ Tài chính: báo cáo tín dụng", ["Phòng Tín dụng: cho vay"])
         zone_models.net(zones_path())
         zone_models.scorer(initial_path())
-        engine.detector()
-        engine.recognizer(ocr_weights())
+        print(f"nạp xong model sau {time.monotonic() - _started:.0f} giây", flush=True)
     except Exception as error:  # nạp sẵn hỏng thì lần gọi đầu nạp lại, không làm chết máy chủ
         print(f"không nạp sẵn được model của provider: {error!r}", flush=True)
+    finally:
+        _warmed.set()
