@@ -197,13 +197,15 @@ def supports(schema: dict | None) -> bool:
 
 
 def source(messages: list[dict]) -> str:
-    """Chữ tờ khai trong tin nhắn client gửi: phần giữa <du_lieu> và </du_lieu>; không có thẻ thì cả tin nhắn cuối."""
+    """Chữ tờ khai trong tin nhắn client gửi: phần giữa cặp thẻ <du_lieu> cuối cùng; không có thẻ thì cả tin nhắn cuối. Lấy cặp
+    cuối vì lời nhắc của client có thể nhắc tên thẻ trong phần quy tắc, đứng trước dữ liệu."""
     text = ""
     for m in messages:
         c = m.get("content")
         text = c if isinstance(c, str) else "\n".join(p.get("text", "") for p in c or [] if p.get("type") == "text")
-    m = re.search(r"<du_lieu>\s*(.*?)\s*</du_lieu>", text, re.S)
-    return m[1] if m else text
+    end = text.rfind("</du_lieu>")
+    start = text.rfind("<du_lieu>", 0, end) if end >= 0 else -1
+    return text[start + len("<du_lieu>"):end].strip() if start >= 0 else text
 
 
 def mend(text: str, spans: list[dict]) -> list[dict]:
@@ -316,7 +318,7 @@ class FormModel:
 
     def __init__(self, device: str = "cpu"):
         self.lock, self.device, self.folder = threading.Lock(), device, None
-        self.model = self.tokenizer = self.labels = None
+        self.model = self.tokenizer = self.labels = self.pool = None
 
     @staticmethod
     def available(folder: Path | None) -> bool:
@@ -333,6 +335,10 @@ class FormModel:
         self.model = AutoModelForTokenClassification.from_pretrained(folder, dtype=torch.float32).to(self.device).eval()
         self.tokenizer = AutoTokenizer.from_pretrained(folder)
         self.labels = json.loads((folder / "labels.json").read_text(encoding="utf-8"))
+        if self.pool is None:
+            from trat.threads import Pool, cpu_threads
+            workers = max(1, min(4, cpu_threads() // 2))
+            self.pool = Pool(workers, max(1, cpu_threads() // workers))
         self.folder = folder
 
     def tag(self, folder: Path, text: str) -> list[dict]:
@@ -348,15 +354,17 @@ class FormModel:
             starts = list(range(0, max(1, len(ids) - OVERLAP), body - OVERLAP))
             total = torch.zeros(len(ids), len(self.labels) + 1)
             count = torch.zeros(len(ids), 1)
-            for i in range(0, len(starts), 4):
-                rows = [[self.tokenizer.cls_token_id] + ids[a:a + body] + [self.tokenizer.sep_token_id] for a in starts[i:i + 4]]
-                batch = self.tokenizer.pad({"input_ids": rows}, return_tensors="pt").to(self.device)
+
+            def read(a: int):
+                row = [self.tokenizer.cls_token_id] + ids[a:a + body] + [self.tokenizer.sep_token_id]
                 with torch.inference_mode():
-                    logits = self.model(**batch).logits.float().cpu()
-                for a, row, z in zip(starts[i:i + 4], rows, logits):
-                    n = len(row) - 2
-                    total[a:a + n] += z[1:n + 1]
-                    count[a:a + n] += 1
+                    return self.model(input_ids=torch.tensor([row], device=self.device)).logits[0, 1:-1].float().cpu()
+
+            # tờ khai dài chia thành nhiều cửa sổ, mỗi cửa sổ vài nhân, chạy cùng lúc
+            many = self.device == "cpu" and len(starts) > 1
+            for a, z in zip(starts, self.pool.map(read, starts) if many else map(read, starts)):
+                total[a:a + len(z)] += z
+                count[a:a + len(z)] += 1
         total /= count
         probs = total[:, :-1].softmax(-1)
         score, best = probs.max(-1)

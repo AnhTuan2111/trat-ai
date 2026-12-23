@@ -59,7 +59,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `textlines.py` | ghép các dòng OCR cùng hàng thành chữ của trang theo thứ tự trên trang |
 | `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký |
-| `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký; bỏ chữ của dấu "ĐẾN" khỏi phần đầu bản OCR; nắn chức vụ OCR đọc nhiễu về chức vụ chuẩn |
+| `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký; đọc trích yếu theo vị trí khi model để trống; bỏ chữ của dấu "ĐẾN" khỏi phần đầu bản OCR; nắn chức vụ OCR đọc nhiễu về chức vụ chuẩn |
+| `formmodel.py` | e5-small của `trat-form` gắn nhãn từng trường trong chữ của tờ khai hoạt động báo chí; phần luật đọc ngày, mã nước, tên tỉnh, ghép lại email OCR đọc hỏng và xếp kết quả vào khuôn client gửi |
 | `provenance.py` | `snapshot()` ghi bản đang dùng của từng model `trat-*` kèm md5 weights và commit vào tệp kết quả chấm; `compare()` tìm chỗ hai lần chấm khác môi trường |
 | `threads.py` | chạy nhiều việc nhỏ của torch cùng lúc, mỗi việc một hai nhân (đọc dòng, chấm cặp văn bản); số nhân lấy từ `OMP_NUM_THREADS` |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
@@ -70,7 +71,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `route.py` | phần chọn của `trat-route`: ghép câu văn bản đến và câu ứng viên, lấy ba ứng viên điểm cao nhất, mục đầu chủ trì |
 | `routemodel.py` | bi-encoder e5-base của `trat-route`: mã hoá văn bản đến và từng ứng viên thành vector, điểm là softmax của cosine; giữ vector ứng viên trong bộ nhớ đệm theo chữ mô tả |
 | `summary.py` | phần luật của `trat-summary`: dọn chữ văn bản, rút gọn cho Gemma, câu mở dựng từ dữ liệu hệ thống gửi, tách việc cần làm và thời hạn bằng luật, ghép kết quả không quá 600 ký tự |
-| `draft.py` | phần luật của `trat-draft`: cắt phần thân văn bản tham khảo, lời gọi Gemma theo độ dài, điền ô trống model để mà người soạn đã ghi, đọc JSON bị cắt |
+| `draft.py` | phần luật của `trat-draft`: tách ý chính người soạn đưa, câu mở và dàn ý, lời gọi Gemma cho từng ý, bỏ đoạn lệch ý gốc; lối viết cả bài khi không có ý chính |
 | `retention.py` | phần chọn của `trat-retention`: trộn điểm cross-encoder với điểm trùng từ IDF trên mục chuyên môn, không đạt ngưỡng thì chọn mục chung theo hình thức văn bản, tìm theo tên mục |
 | `relatedmodel.py` | cross-encoder của `trat-related` chấm từng cặp (văn bản đang xem, ứng viên); `choose` lấy tối đa 5 ứng viên từ ngưỡng trở lên và loại quan hệ theo chữ đứng trước số ký hiệu |
 | `fieldeval.py` | dữ liệu lĩnh vực: bỏ nhãn, chia train, calib, test theo docid, ca chấm và cách tính điểm |
@@ -123,6 +124,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `train_field` | fine-tune multilingual-e5-small trên cặp trích yếu, tên lĩnh vực; chọn ngưỡng `min_cosine` trên calib |
 | `bench_field` | chấm gợi ý lĩnh vực với danh sách đủ, danh sách nhỏ có tên đúng và danh sách không có tên đúng |
 | `train_route` | fine-tune multilingual-e5-base thành bi-encoder trên 908 công văn gắn bộ chủ trì (`datasets/route/gov`) và 442 văn bản gắn phòng chủ trì trong 12 phòng của một ngân hàng (`datasets/route/dept`), chọn epoch theo dev cấp bộ cộng dev cấp phòng |
+| `form_synth` | sinh chữ của tờ khai hoạt động báo chí theo mẫu 01/BC-BNG kèm nhãn từng trường: song ngữ hay không, dạng bảng hay từng người, lẫn lỗi OCR hay gặp |
+| `train_form` | fine-tune multilingual-e5-small gắn nhãn từng trường trên tờ khai do `form_synth` sinh |
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
 | `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
 | `bench_route` | chấm trat-route trên bộ nhãn tự gắn ở `datasets/route`: phòng chủ trì đứng đầu, nằm trong ba mục, số phòng đã gắn nằm trong ba mục |
@@ -149,6 +152,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `live_models` | in bản model đang chạy trên máy chủ (`--kube trat`), vì `model/releases.json` ở máy cá nhân lạc hậu |
 | `cmp_scores` | so hai tệp kết quả chấm của một model; dừng khi một model khác model đang so có bản khác nhau giữa hai lần chấm |
 | `rag_sft`, `kaggle_rag_gemma` | dựng mẫu train RAFT cho Gemma 4 E2B; train LoRA trên Kaggle |
+| `test_form` | test của `trat/formmodel.py`: ngày, email, mã nước, tên tỉnh, một từ một nhãn, xếp vào khuôn; nhãn của `form_synth` khớp chữ; chạy trong CI |
 | `test_llm` | test của `server/llm.py` (`trat-form`, `trat-chat`) |
 
 ## Web
@@ -200,7 +204,12 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Request có JSON giữa thẻ `<du_lieu>` thì Trát trả JSON theo khuôn tác vụ. Request không có thẻ đó, như client gọi
   một model OCR thường (prompt cộng ảnh), thì `trat-ocr` trả chữ thuần trong `content`, các trang cách nhau một dòng
   trống.
-- `trat-form` và `trat-chat` đi đường riêng: hai tác vụ này không có model train sẵn mà chuyển tiếp tin nhắn của
+- `trat-form` với tờ khai hoạt động báo chí (`trat/formmodel.py`, issue #58): multilingual-e5-small đã fine-tune
+  (`scripts/train_form.py`, dữ liệu do `scripts/form_synth.py` sinh) gắn nhãn từng mẩu chữ là họ tên, ngày sinh, số hộ
+  chiếu... và chỗ bắt đầu thông tin của mỗi người; luật đổi ngày, tên nước, tên tỉnh rồi xếp vào khuôn client gửi. Mỗi tờ
+  mất dưới một giây, giá trị là chữ cắt từ tờ khai. Chỉ đi đường này khi khuôn không có trường nào ngoài các trường model
+  biết và chữ gửi lên đúng là tờ khai (`FormModel.supports`, `provider.quick_form`); biểu mẫu khác thì theo đường dưới.
+- `trat-form` với biểu mẫu khác và `trat-chat` không dùng model train sẵn mà chuyển tiếp tin nhắn của
   client sang máy chủ llama.cpp đang chạy Gemma 4 E2B (`server/llm.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm
   là Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`).
 - `trat-form`: client mô tả khuôn cần điền bằng `response_format` của chuẩn API OpenAI, llama.cpp dựng grammar từ
@@ -253,10 +262,11 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   gọn khoảng 4.000 ký tự và viết một hai câu nội dung chính cùng tối đa bốn ý chính. llama.cpp lỗi thì vẫn trả câu mở
   và các việc. Đoạn ghi một hạn còn ở phía trước mà luật không tách được cơ quan thực hiện thì vẫn trả thành một việc, để
   trống cơ quan.
-- `trat-draft` gợi ý dàn ý và phần thân văn bản đi bằng Gemma 4 E2B (`trat/draft.py`, issue #65): đọc phần thân văn
-  bản tham khảo đầu tiên cắt còn 1.500 ký tự, số token tối đa theo độ dài, bản FULL 560 token để kịp 60 giây hệ thống
-  chờ. Lời nhắc dặn chỉ dùng thông tin trong trích yếu và ý chính người soạn đưa, giữ nguyên nơi nào làm việc gì; ô trống
-  trong ngoặc vuông chỉ để khi câu văn cần một thông tin chưa có.
+- `trat-draft` gợi ý dàn ý và phần thân văn bản đi (`trat/draft.py`, issue #65). Người soạn có đưa ý chính thì mã tách
+  thành từng ý, dựng câu mở và dàn ý theo loại văn bản; Gemma 4 E2B chỉ viết mỗi ý một đoạn. Đoạn thiếu ngày, con số, tên
+  riêng của ý gốc hay nhắc cơ quan ý ấy không nói thì bỏ, dùng câu của người soạn. Không có ý chính thì Gemma viết cả bài
+  từ trích yếu và phần thân văn bản tham khảo đầu tiên cắt còn 1.500 ký tự, bản FULL tối đa 560 token để kịp 60 giây hệ
+  thống chờ; ô trống trong ngoặc vuông chỉ để khi câu văn cần một thông tin chưa có.
 - `trat-retention` chọn mục thời hạn lưu trữ (`trat/retention.py`, issue #65) bằng model của `trat-related`: chấm các
   mục chuyên môn, trộn nửa nửa với điểm trùng từ IDF, đạt 0,5 thì chọn; không đạt thì chọn mục chung trong nhóm "Hồ
   sơ, tài liệu chung" theo loại văn bản và nơi ban hành, tìm mục theo tên chứ không theo mã.
@@ -279,7 +289,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Cơ quan ban hành, cơ quan chủ quản và chức vụ người ký của `trat-extract` đọc bằng luật trong `trat/heading.py`, không
   qua model: tên cơ quan là các dòng in hoa ở cột trái phần đầu, trước dòng số ký hiệu; chức vụ là các dòng in hoa ngay
   trên họ tên người ký, sau dòng "KT.", "TM.", "TL."; chức vụ OCR đọc nhiễu ("PHÓ NHỦ TƯỚNG") được nắn về chức vụ gần
-  nhất trong danh sách `TITLES` (issue #66).
+  nhất trong danh sách `TITLES`. Dấu che mất dòng chức vụ thì suy từ dòng ký thay: "KT. BỘ TRƯỞNG" là Thứ trưởng (bảng
+  `DEPUTY`, issue #66).
+- Model để trống trích yếu, trả dưới bốn chữ hay dừng giữa chừng thì `trat-extract` lấy các dòng dưới tên loại văn bản hay
+  sau chữ "V/v" (`heading.abstract_by_rule`, issue #66).
 - Trước khi đưa phần đầu bản OCR cho model, `trat-extract` bỏ chữ của dấu "ĐẾN" (Số, Ngày, Giờ) và dấu Cổng Thông tin
   điện tử Chính phủ (`heading.strip_stamp`), vì dấu đóng đè lên trích yếu làm model bỏ trống trích yếu (issue #66).
 - Phiên bản đang chạy của mỗi model ghi ở `model/releases.json` (`server/releases.py`), đường dẫn tính từ `model/`.

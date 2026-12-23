@@ -293,7 +293,7 @@ def org_from_symbol(symbol: str | None) -> str | None:
 
 _KINDS = re.compile(r"^(?:QUYẾT ĐỊNH|NGHỊ ĐỊNH|NGHỊ QUYẾT|THÔNG TƯ(?: LIÊN TỊCH)?|CHỈ THỊ|CÔNG ĐIỆN|THÔNG BÁO|KẾ HOẠCH|BÁO CÁO|TỜ TRÌNH|HƯỚNG DẪN|LUẬT)$")
 _DATE_LINE = re.compile(r"\s*(?:(?-i:[A-ZĐ])[\w.]*(?: (?-i:[A-ZĐ])[\w.]*){0,4}\s*,\s*)?ng[àa]y\s*[\d.… ]*\s*th[áaảã]ng\s*[\d.… ]*\s*n[ăa]m\s*[\d.… ]*$", re.I)
-_BODY = re.compile(r"^\W*(?:Kính gửi|Căn cứ|Xét |Theo |Thực hiện|Ngày \d|Điều \d|Chương |Trong |Để |Nơi nhận|(?:Thông tư|Nghị định|Quyết định|Nghị quyết|Luật)(?: liên tịch)? số |\d{1,2}[.)] |Tại )")
+_BODY = re.compile(r"^\W*(?:\d{1,3} )?(?:Kính gửi|Căn cứ|Xét |Theo |Thực hiện|Ngày \d|Điều \d|Chương |Trong |Để |Nơi nhận|(?:Thông tư|Nghị định|Quyết định|Nghị quyết|Luật)(?: liên tịch)? số |\d{1,2}[.)] |Tại )")
 
 
 def abstract_by_rule(text: str) -> str | None:

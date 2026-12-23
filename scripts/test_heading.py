@@ -68,6 +68,8 @@ def test_abstract_by_rule() -> None:
     assert abstract_by_rule(letter) == "V/v bồi thường, hỗ trợ đất ven hồ công trình thủy điện An Hòa-Kim Sơn", abstract_by_rule(letter)
     decision = "Số: 20/QĐ-TTg | Hà Nội, ngày 13 tháng 9 năm 2026\nQUYẾT ĐỊNH\nVề việc phê duyệt Phương án cắt giảm\nthủ tục hành chính\nTHỦ TƯỚNG CHÍNH PHỦ\nCăn cứ Luật Tổ chức Chính phủ;"
     assert abstract_by_rule(decision) == "Về việc phê duyệt Phương án cắt giảm thủ tục hành chính"
+    body = "Số: 89/VPCP-PL\nV/v Báo cáo tình hình triển khai\ntổng rà soát hệ thống\n19 Xét kiến nghị của Bộ Tư pháp tại Tờ trình Kính gửi: Bộ trưởng"
+    assert abstract_by_rule(body) == "V/v Báo cáo tình hình triển khai tổng rà soát hệ thống"  # số trang lẫn vào đầu dòng thân văn bản
     assert abstract_by_rule("Danh sách đại biểu dự họp\n1. Nguyễn Văn A") is None
 
 
