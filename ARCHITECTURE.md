@@ -74,6 +74,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `route.py` | phần chọn của `trat-route`: ghép câu văn bản đến và câu ứng viên, lấy ba ứng viên điểm cao nhất, mục đầu chủ trì |
 | `routemodel.py` | bi-encoder e5-base của `trat-route`: mã hoá văn bản đến và từng ứng viên thành vector, điểm là softmax của cosine; giữ vector ứng viên trong bộ nhớ đệm theo chữ mô tả |
 | `summary.py` | phần luật của `trat-summary`: dọn chữ văn bản, rút gọn cho Gemma, câu mở dựng từ dữ liệu hệ thống gửi, tách việc cần làm và thời hạn bằng luật, ghép kết quả không quá 600 ký tự |
+| `passport.py` | đọc trang hộ chiếu bằng luật cho `trat-form`: hai dòng mã máy có số kiểm tra, và giá trị in dưới các nhãn song ngữ |
 | `draft.py` | phần luật của `trat-draft`: tách ý chính người soạn đưa, câu mở và dàn ý, lời gọi Gemma cho từng ý, bỏ đoạn lệch ý gốc; lối viết cả bài khi không có ý chính |
 | `retention.py` | phần chọn của `trat-retention`: trộn điểm cross-encoder với điểm trùng từ IDF trên mục chuyên môn, không đạt ngưỡng thì chọn mục chung theo hình thức văn bản, tìm theo tên mục |
 | `relatedmodel.py` | cross-encoder của `trat-related` chấm từng cặp (văn bản đang xem, ứng viên); `choose` lấy tối đa 5 ứng viên từ ngưỡng trở lên và loại quan hệ theo chữ đứng trước số ký hiệu |
@@ -130,6 +131,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `form_synth` | sinh chữ của tờ khai hoạt động báo chí theo mẫu 01/BC-BNG kèm nhãn từng trường: song ngữ hay không, dạng bảng hay từng người, lẫn lỗi OCR hay gặp |
 | `train_lite` | train model đọc dòng cỡ nhỏ `trat/litereader.py`; `--init` học tiếp, `--more` trộn thêm bộ dòng tự sinh, `--wide` bản lớn hơn |
 | `synth_lines` | sinh ảnh dòng chữ cho loại dữ liệu train còn thiếu: email, số quốc tế, tên nước ngoài, ký tự hiếm |
+| `passport_synth` | sinh người, mã máy và trang hộ chiếu giả (có chữ SPECIMEN) để dạy OCR và thử `trat/passport.py` |
 | `train_form` | fine-tune multilingual-e5-small gắn nhãn từng trường trên tờ khai do `form_synth` sinh |
 | `train_related` | fine-tune bge-reranker-v2-m3 trên cặp văn bản gắn nhãn tay ở `datasets/related`, chọn epoch và ngưỡng `min_score` trên val, cắt bảng từ vựng |
 | `bench_search` | chấm trat-search trên câu hỏi viết tay ở `datasets/search`: câu đúng trọn, loại sổ, bộ lọc, từ khoá |
@@ -158,6 +160,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `cmp_scores` | so hai tệp kết quả chấm của một model; dừng khi một model khác model đang so có bản khác nhau giữa hai lần chấm |
 | `rag_sft`, `kaggle_rag_gemma` | dựng mẫu train RAFT cho Gemma 4 E2B; train LoRA trên Kaggle |
 | `test_form` | test của `trat/formmodel.py`: ngày, email, mã nước, tên tỉnh, một từ một nhãn, xếp vào khuôn; nhãn của `form_synth` khớp chữ; chạy trong CI |
+| `test_passport` | test của `trat/passport.py`: số kiểm tra, mã máy, trang đọc hỏng mã máy, nhiều hộ chiếu trong một tệp, không nhận nhầm tờ khai; chạy trong CI |
 | `test_llm` | test của `server/llm.py` (`trat-form`, `trat-chat`) |
 
 ## Web
@@ -214,6 +217,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   chiếu... và chỗ bắt đầu thông tin của mỗi người; luật đổi ngày, tên nước, tên tỉnh rồi xếp vào khuôn client gửi. Mỗi tờ
   mất dưới một giây, giá trị là chữ cắt từ tờ khai. Chỉ đi đường này khi khuôn không có trường nào ngoài các trường model
   biết và chữ gửi lên đúng là tờ khai (`FormModel.supports`, `provider.quick_form`); biểu mẫu khác thì theo đường dưới.
+  Bản chụp hộ chiếu đính kèm hồ sơ cũng được gửi lên với khuôn ấy, và được đọc bằng luật (`trat/passport.py`). Giấy tờ khác, không có
+  chữ nào hay gặp trên tờ khai, thì Gemma đọc.
 - `trat-form` với biểu mẫu khác và `trat-chat` không dùng model train sẵn mà chuyển tiếp tin nhắn của
   client sang máy chủ llama.cpp đang chạy Gemma 4 E2B (`server/llm.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm
   là Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`).

@@ -47,9 +47,10 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from PIL import Image
 
 from trat import fill as filling
+from trat import passport
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
-from trat.formmodel import FormModel, fill, source, supports
+from trat.formmodel import FormModel, fill, people_only, source, supports
 from trat.heading import abstract_by_rule, complete_abstract, fix_abstract, org_from_symbol, org_names, signer_title, strip_stamp, whole_name
 from trat.layout_rules import Piece
 from trat.relatedmodel import RELATED_DIR, RelatedModel, choose, doc_text
@@ -164,6 +165,8 @@ PIPELINES = {
     "trat-form": ["Tờ khai hoạt động báo chí: multilingual-e5-small đã train đánh dấu trong chữ của tờ khai đoạn nào là họ tên, ngày "
                   "sinh, số hộ chiếu... và chỗ bắt đầu thông tin của từng người, rồi xếp vào khuôn JSON client gửi. Mỗi tờ mất dưới một "
                   "giây, giá trị là chữ cắt ra từ tờ khai nên không bịa được.",
+                  "Trang hộ chiếu gửi lên với cùng khuôn: đọc hai dòng mã máy, kiểm tra bằng số kiểm tra của chuẩn ICAO 9303, rồi lấy họ "
+                  "tên, quốc tịch, ngày cấp ở chữ in dưới các nhãn.",
                   "Biểu mẫu khác: Gemma 4 E2B, một language model đọc hiểu tiếng Việt, đọc chữ của biểu mẫu mà client gửi trong tin "
                   "nhắn user và điền các trường client mô tả.",
                   "Client nói khuôn JSON cần điền bằng response_format của chuẩn API OpenAI; llama.cpp dựng grammar từ "
@@ -353,12 +356,20 @@ def form_dir() -> Path | None:
 
 
 def quick_form(body: dict) -> dict | None:
-    """Tờ khai hoạt động báo chí thì model gắn nhãn (trat.formmodel) điền trong vài giây. None khi khuôn client gửi là loại
-    biểu mẫu khác, chưa phát hành model ấy, hay chữ không giống tờ khai; lúc đó Gemma điền như với mọi biểu mẫu."""
+    """Tờ khai hoạt động báo chí thì model gắn nhãn (trat.formmodel) điền trong vài giây; trang hộ chiếu đính kèm hồ sơ, gửi lên với
+    cùng khuôn ấy, thì đọc bằng luật (trat.passport). None khi khuôn client gửi là loại biểu mẫu khác, chưa phát hành model ấy, hay chữ
+    không giống tờ khai lẫn hộ chiếu; lúc đó Gemma điền như với mọi biểu mẫu."""
     schema = ((body.get("response_format") or {}).get("json_schema") or {}).get("schema")
-    if not supports(schema) or not form_model.available(form_dir()):
+    if not supports(schema):
         return None
-    spans = form_model.tag(form_dir(), source(body.get("messages") or []))
+    text = source(body.get("messages") or [])
+    people = passport.members(text)
+    if people:
+        return people_only(people, schema)
+    # model gắn nhãn chỉ học tờ khai: gặp giấy tờ khác nó vẫn nhặt ra vài trường lẻ, nên không có chữ nào của tờ khai thì để Gemma đọc
+    if not form_model.available(form_dir()) or not passport.PRESS_FORM.search(fold(text)):
+        return None
+    spans = form_model.tag(form_dir(), text)
     if len({s["label"] for s in spans}) < 4:
         return None
     return fill(spans, schema)

@@ -329,6 +329,13 @@ def fill(spans: list[dict], schema: dict) -> dict:
     return {k: _allowed(out[k], prop) if not isinstance(out[k], list) else out[k] for k, prop in top_props.items()}
 
 
+def people_only(members: list[dict], schema: dict) -> dict:
+    """Khuôn client gửi, chỉ điền danh sách người (như từ các trang hộ chiếu); trường khác để trống."""
+    top_props, member_props = _props(schema)
+    rows = [{k: _allowed(m.get(k), prop) for k, prop in member_props.items()} for m in members]
+    return {k: rows if k == "members" else [] if k == "provinces" else None for k in top_props}
+
+
 class FormModel:
     """Nạp model theo thư mục, giữ một bản trong bộ nhớ, chạy trên CPU; phát hành bản mới thì nạp lại."""
 

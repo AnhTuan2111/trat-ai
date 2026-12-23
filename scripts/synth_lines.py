@@ -2,11 +2,14 @@
 
     python -m scripts.synth_lines form 60000 <thư mục ra>/form
     python -m scripts.synth_lines rare 30000 <thư mục ra>/rare --words <train.tsv>
+    python -m scripts.synth_lines mrz 25000 <thư mục ra>/mrz --ocrb <thư mục phông ocr-b-outline>
 
 form   dòng của tờ khai: email, số điện thoại quốc tế, trang web, số hộ chiếu, tên người nước ngoài, nhãn song ngữ. Đếm ngày
        24/12/2026 thì trong 341.248 dòng train chỉ 660 dòng có ký tự "@", nên OCR hay đọc mất phần tên miền của email.
 rare   dòng có ký tự hiếm: chữ hoa mang dấu ("Ỷ", "Ẽ", "Ỡ"), "j", "z", ngoặc vuông, dấu bằng; và ký hiệu viết tắt có "Ư" như
        "BTTTT-ƯDCNTT". Từ ghép lấy từ chính chữ của tập train (--words), nên không lẫn từ lạ.
+mrz    hai dòng mã máy và các dòng nhãn của trang hộ chiếu (scripts/passport_synth.py); mã máy vẽ bằng phông OCR-B. Dữ liệu cũ chỉ có
+       56 dòng chứa ký tự "<", nên OCR đọc nó thành "C", "G", "6".
 
 Mỗi dòng vẽ bằng một phông ngẫu nhiên của Windows rồi làm xấu như bản scan: thu nhỏ, mờ, hạt, bóng, nén JPEG.
 """
@@ -23,6 +26,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from scripts import form_synth as forms
+from scripts import passport_synth
 
 FONTS = ("times timesbd timesi timesbi arial arialbd ariali arialbi calibri calibrib calibrii cambriab cambriai tahoma tahomabd verdana verdanab "
          "segoeui segoeuib segoeuii georgia cour courbd consola pala palab trebuc trebucbd framd corbel candara constan").split()
@@ -96,14 +100,22 @@ def load_words(path: str) -> None:
     _words.update(all=words, by=dict(by), keys=[c for c in RARE if by[c]], lines=lines[::9])
 
 
+def setup(words: str | None, ocrb: str | None) -> None:
+    if words:
+        load_words(words)
+    if ocrb:
+        _words["ocrb"] = [str(p) for p in Path(ocrb).rglob("*.otf")] * 3 + [f"C:/Windows/Fonts/{n}.ttf" for n in ("consola", "lucon", "cour", "courbd")]
+
+
 def draw(job: tuple) -> tuple | None:
     kind, seed = job
     random.seed(seed)
     np.random.seed(seed % 2 ** 31)
-    text = " ".join((form_text() if kind == "form" else rare_text()).split())
+    text = " ".join({"form": form_text, "rare": rare_text, "mrz": passport_synth.line}[kind]().split())
     if len(text) < 3:
         return None
-    font = ImageFont.truetype(f"C:/Windows/Fonts/{random.choice(FONTS)}.ttf", random.randint(26, 46))
+    code = len(text) == 44 and "<" in text
+    font = ImageFont.truetype(random.choice(_words["ocrb"]) if code else f"C:/Windows/Fonts/{random.choice(FONTS)}.ttf", random.randint(26, 46))
     x0, y0, x1, y1 = font.getbbox(text)
     pad = random.randint(2, 9)
     w, h = x1 - x0 + 2 * pad + random.randint(0, 12), y1 - y0 + 2 * random.randint(1, 7)
@@ -134,17 +146,18 @@ def draw(job: tuple) -> tuple | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("kind", choices=["form", "rare"])
+    parser.add_argument("kind", choices=["form", "rare", "mrz"])
     parser.add_argument("count", type=int)
     parser.add_argument("out", type=Path, help="đường dẫn bỏ đuôi, ghi ra .bin và .tsv")
     parser.add_argument("--words", help="train.tsv của bộ train, lấy từ cho kiểu rare")
+    parser.add_argument("--ocrb", help="thư mục chứa phông OCR-B, cho kiểu mrz")
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args()
-    if args.kind == "rare" and not args.words:
-        parser.error("kiểu rare cần --words")
+    if args.kind == "rare" and not args.words or args.kind == "mrz" and not args.ocrb:
+        parser.error("kiểu rare cần --words, kiểu mrz cần --ocrb")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     start, count = args.seed * 10 ** 7, 0
-    with Pool(max(1, (os.cpu_count() or 2) // 2), initializer=load_words if args.words else None, initargs=(args.words,) if args.words else ()) as pool, \
+    with Pool(max(1, (os.cpu_count() or 2) // 2), initializer=setup, initargs=(args.words, args.ocrb)) as pool, \
             open(f"{args.out}.bin", "wb") as images, open(f"{args.out}.tsv", "w", encoding="utf-8", newline="\n") as table:
         for row in pool.imap(draw, ((args.kind, s) for s in range(start, start + args.count)), chunksize=100):
             if row:
