@@ -24,7 +24,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
    toạ độ, không cần OCR.
 2. **Nắn trang (tác vụ đọc chữ cả trang).** `trat/preprocess.py` nắn ảnh chụp về một trang phẳng, nhìn thẳng. Thấy
    mép giấy thì nắn theo bốn góc tờ giấy. Không thấy mép (ảnh chụp màn hình, giấy tràn khung) thì đo phối cảnh từ
-   chính dòng chữ: dò dòng một lượt trên ảnh thu nhỏ, lấy điểm chụm của các dòng làm hướng ngang, lấy điểm chụm của lề
+   chính dòng chữ: lấy các khung dòng của bước 3 (trang vốn phẳng thì giữ luôn khung ấy, không dò lại; trang chụp xiên thì
+   chuẩn bị lại từ ảnh gửi vào và dò dòng thêm một lượt trên ảnh thu nhỏ), lấy điểm chụm của các dòng làm hướng ngang, lấy điểm chụm của lề
    đoạn văn và các cạnh dài gần dọc (mép giấy, mép màn hình, đường kẻ bảng) làm hướng dọc, rồi nắn cả ảnh một lần. Bước
    này ghi phần trăm chiều sâu, tức chữ ở đầu xa nhỏ hơn chữ ở đầu gần bao nhiêu. Sau đó trang được cân sáng và phóng
    lên khi chữ quá nhỏ. Chiều xuôi hay lộn ngược của trang do model `PP-LCNet_x1_0_textline_ori` quyết trên 20 dòng dài
@@ -37,7 +38,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
    quyết dòng ấy xuôi hay ngược, phân vân thì VietOCR đọc cả hai chiều), và đứng riêng một
    hàng khi `trat/textlines.py` ghép chữ của trang. Khung nào cũng nới ra hai phía 6% bề dày dòng (`LINE_PAD`) trước khi cắt, vì khung của
    PP-OCRv6 bám sát nét chữ nên hay cắt mất dấu thanh ("hướng" còn "huớng"); `scripts/pdf_lines.py` nới cùng mức ấy.
-4. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung. `trat/recognizer.py` lưu cấu hình và weights gốc vào
+4. **Đọc chữ trong dòng.** VietOCR `vgg_seq2seq` đọc từng khung, tối đa 8 khung cùng lúc, mỗi khung một nhân
+   (`trat/threads.py`). `trat/recognizer.py` lưu cấu hình và weights gốc vào
    `model/vietocr/base/` ngay lần đầu, từ đó không tải gì khi chạy. Bản fine-tune nằm ở `model/vietocr/`.
    Cạnh mỗi tệp `<tên>.pth` có tệp `<tên>.pth.json` ghi các dataset đã dùng để train.
 5. **Luật bố cục.** `trat/layout_rules.py` lấy Quốc hiệu làm mốc để tìm dòng số ("Số: .../...") và dòng ngày ("<địa
@@ -59,6 +61,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký |
 | `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký; bỏ chữ của dấu "ĐẾN" khỏi phần đầu bản OCR; nắn chức vụ OCR đọc nhiễu về chức vụ chuẩn |
 | `provenance.py` | `snapshot()` ghi bản đang dùng của từng model `trat-*` kèm md5 weights và commit vào tệp kết quả chấm; `compare()` tìm chỗ hai lần chấm khác môi trường |
+| `threads.py` | chạy nhiều việc nhỏ của torch cùng lúc, mỗi việc một hai nhân (đọc dòng, chấm cặp văn bản); số nhân lấy từ `OMP_NUM_THREADS` |
 | `recognizer.py` | nạp VietOCR từ `model/vietocr/base/` hay từ tệp fine-tune |
 | `reader.py` | đọc phần đầu trang (lớp text hay OCR), vẽ chỗ điền lên ảnh |
 | `scan.py` | giả lập bản scan từ ảnh sạch; `user_variant` đổi trang thành ảnh xem trước, ảnh JPEG độ phân giải thấp hay ảnh chụp nghiêng, kèm phép đổi toạ độ khung |
@@ -204,7 +207,9 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Client tắt phần suy nghĩ của model bằng `chat_template_kwargs: {"enable_thinking": false}`, khoá đi thẳng vào
   template Jinja của Gemma. Việc cần chính xác như điền biểu mẫu thì nên để model suy nghĩ. Đo ngày 18/12/2026 trên
   bảy tờ khai có đáp án đọc tay, để suy nghĩ thì điền đúng 288/288 trường trong 244 giây, tắt đi thì xong trong 194
-  giây nhưng chỉ đúng 281/288. `reasoning_budget` của llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân request thì model
+  giây nhưng chỉ đúng 281/288. Ngày 23/12/2026 đo lại trên cụm với lời nhắc hiện tại của client: tắt suy nghĩ đúng 283/288,
+  năm chỗ sai đều ở quốc tịch (bốn chỗ ghi mã nước vào ô tên nước), và tờ khai một phóng viên mất 58 giây thay vì
+  197 giây. `reasoning_budget` của llama.cpp chỉ nhận ở dòng lệnh, gửi trong thân request thì model
   vẫn suy nghĩ như thường.
 - `trat-chat`: client mô tả các công cụ nó cho model gọi trong `tools`, cũng theo chuẩn API OpenAI. Model cần dữ liệu
   thì trả `tool_calls`, client chạy công cụ rồi hỏi tiếp lượt sau, nên vòng lặp gọi công cụ nằm ở client. Client gửi
@@ -225,7 +230,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - `trat-related` chọn văn bản liên quan trong `candidates` hệ thống gửi (issue #62). Hệ thống tự tìm văn bản được nhắc
   số ký hiệu, rồi gửi tới 12 ứng viên có trích yếu giống nhất theo trigram. `trat/relatedmodel.py` chấm từng cặp
   "trích yếu (cơ quan)" bằng cross-encoder bge-reranker-v2-m3 đã fine-tune, lấy tối đa 5 ứng viên có điểm từ
-  `min_score` trong `report.json` trở lên. Loại quan hệ là REPLY, REPLACE, AMEND hay BASIS khi văn bản đang xem nhắc số
+  `min_score` trong `report.json` trở lên. Các cặp chạy song song, mỗi cặp hai nhân. Loại quan hệ là REPLY, REPLACE, AMEND hay BASIS khi văn bản đang xem nhắc số
   ký hiệu của ứng viên sau chữ "trả lời", "thay thế", "sửa đổi", "bổ sung" hay "căn cứ"; còn lại là RELATED. Model
   nằm ở `model/related/related-bge-m3`, phát hành ở phần `model` của `trat-related`. Bảng từ vựng đã cắt còn token chữ
   Latin và token gặp trong văn bản tiếng Việt, tokenizer gốc giữ nguyên và id đổi qua `remap.npy`; weights lưu fp16,

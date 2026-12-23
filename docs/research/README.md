@@ -84,6 +84,25 @@ từng ca).
 Trên máy chủ deploy (CPU, 6 nhân, không có AVX2), đo bằng request theo khuôn của hệ thống quản lý văn bản: `trat-extract`
 trung vị 13,5 giây, `trat-classify` 2,9 giây, `trat-sign-layout` 0,1 giây, `trat-ocr` 22 giây một trang.
 
+## Tốc độ trên cụm
+
+23/12/2026, đo ngay trong pod `trat` (Xeon E5-2680 v4) và `trat-llm` (Xeon Gold 6138), mỗi việc gọi một tới ba lần nên là
+số ước chừng (issue #67):
+
+| Việc | Giới hạn 6 CPU, mã cũ | Giới hạn 12 CPU, mã cũ | Giới hạn 12 CPU, mã mới |
+|---|---|---|---|
+| OCR một trang 45 dòng | 29,5 giây | 19-21 giây | 13,5 giây |
+| Văn bản liên quan, 12 ứng viên | 15-32 giây | 9,5-19,5 giây | 4-10 giây |
+| Thời hạn lưu trữ, 80 mục | 52-55 giây | chưa đo | 4-7 giây |
+| Trích thông tin | 4,7 giây | 2,8 giây | không đổi mã |
+
+- Mã mới đọc golden ảnh xấu 61 trang ra chữ giống hệt mã cũ (1.108/1.565 dòng đúng trọn). Bộ 182 trang ảnh web thì 3 trang ra
+  chữ khác, đúng trọn 2.627/3.060 dòng so với 2.626; ba trang ấy có bước đo phối cảnh cho kết quả khác khi đo trên ảnh đã phóng.
+- Mọi node của cụm đều không báo AVX2 trong `/proc/cpuinfo` dù hai dòng CPU này có hỗ trợ, tức máy ảo đang che tập lệnh ấy.
+  Khi đó torch chạy ở mức `DEFAULT`, phần CNN của VietOCR mất khoảng 0,5 giây mỗi dòng trên một nhân. Bật AVX2 cho máy ảo có
+  lẽ nhanh hơn nhiều, nhưng chưa đo.
+- MTP của llama.cpp (đoán trước token) không giúp gì trên CPU này: đoán trúng 72% mà vẫn 11,4 token một giây so với 10,4.
+
 ## Con dấu
 
 Lọc màu đỏ tìm con dấu chắc hơn `PP-DocLayout-S`; model này bỏ sót con dấu trên bản scan, còn `PP-DocLayout-M` thì
