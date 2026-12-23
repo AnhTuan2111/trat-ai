@@ -161,6 +161,22 @@ def test_renames_the_model_in_every_chunk_of_the_stream():
     assert llm._rename(b'data: {"id":"x"}\n', "trat-chat") == b'data: {"id":"x"}\n'
 
 
+def test_primes_with_the_tools_of_the_last_chat():
+    """Đọc trước chỉ dùng mô tả công cụ, không giữ câu hỏi của người dùng."""
+    global answer_code, answer_body
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "tools.json"
+        assert llm.prime(path) is False  # chưa ai trò chuyện
+        tools = [{"type": "function", "function": {"name": "tra_cuu"}}]
+        llm.remember(tools, path)
+        assert json.loads(path.read_text(encoding="utf-8")) == tools
+        answer_code, answer_body = 200, {"choices": [{"message": {"content": ""}}]}
+        assert llm.prime(path) is True
+        assert received[-1]["tools"] == tools and received[-1]["max_tokens"] == 1, received[-1]
+
+
 def main() -> None:
     server = start()
     try:

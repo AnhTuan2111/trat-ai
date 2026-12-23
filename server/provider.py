@@ -172,7 +172,8 @@ PIPELINES = {
                   "Trường biểu mẫu bỏ trống thì model trả null, không đoán.",
                   "Khuôn trường do client gửi, không nằm trong model."],
     "trat-chat": ["Gemma 4 E2B đọc câu hỏi của người dùng cùng danh sách công cụ client mô tả trong tools, theo chuẩn "
-                  "API OpenAI.",
+                  "API OpenAI. Một adapter LoRA đã train dạy nó gọi công cụ ngay, không viết đoạn suy nghĩ dài trước đó.",
+                  "Phần mô tả công cụ được đọc trước lúc khởi động và giữ trong bộ đệm, nên câu hỏi đầu tiên cũng nhanh.",
                   "Cần dữ liệu của client thì model trả về tool_calls chứ không trả lời ngay; client chạy công cụ, gửi "
                   "kết quả vào messages rồi hỏi tiếp lượt sau. Vòng lặp ấy nằm ở client, Trát chỉ chuyển tiếp.",
                   "Client gửi stream true thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, nên chữ hiện dần trên màn "
@@ -255,6 +256,8 @@ def chat_completions(body: dict, request: Request):
                     "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
     if model in ("trat-form", "trat-chat"):
         # hai tác vụ này chuyển tiếp nguyên tin nhắn sang llama.cpp, không đi qua HANDLERS
+        if model == "trat-chat" and body.get("tools"):
+            llm.remember(body["tools"])
         if model == "trat-chat" and body.get("stream"):
             try:
                 mau = llm.stream(body, model)

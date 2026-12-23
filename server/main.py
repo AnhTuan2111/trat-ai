@@ -28,7 +28,7 @@ from pydantic import BaseModel
 from trat import fill as filling
 from trat import pdf_text
 
-from . import auth, playground, provider, releases, store
+from . import auth, llm, playground, provider, releases, store
 from .engine import Engine
 from .store import FILES, ROOT
 
@@ -101,6 +101,7 @@ def keep_sigterm() -> None:
 def warm_up():
     keep_sigterm()
     threading.Thread(target=provider.warmup, daemon=True).start()
+    llm.keep_primed()
 
 
 # ---- tệp người dùng tải lên để chạy thử

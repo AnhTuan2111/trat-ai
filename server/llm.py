@@ -22,10 +22,14 @@ công cụ và tham số 77/80 câu, Gemini qua gateway ngoài được 80/80.
 """
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
 from collections.abc import Iterator
+from pathlib import Path
+
+from trat import ROOT
 
 URL = os.environ.get("TRAT_LLM_URL", "http://127.0.0.1:8080")
 TIMEOUT = int(os.environ.get("TRAT_LLM_TIMEOUT", "600"))
@@ -53,6 +57,48 @@ def chat_adapter() -> int | None:
             pass
         _adapter.update(at=time.time(), id=found)
     return _adapter["id"]
+
+
+# Mô tả công cụ của client trat-chat gần nhất. Chỉ giữ phần này, không giữ câu hỏi hay câu trả lời.
+TOOLS_FILE = ROOT / "app_data" / "chat_tools.json"
+PRIME_EVERY = 300
+_last_chat = {"at": 0.0, "tools": None}
+
+
+def remember(tools: list, path: Path | None = None) -> None:
+    _last_chat["at"] = time.time()
+    if tools == _last_chat["tools"]:
+        return
+    _last_chat["tools"] = tools
+    try:
+        (path or TOOLS_FILE).write_text(json.dumps(tools, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass  # không ghi được thì chỉ mất phần đọc trước
+
+
+def prime(path: Path | None = None) -> bool:
+    """Cho llama.cpp đọc trước mô tả công cụ, phần đầu của mọi lời nhắc trat-chat, rồi giữ trong bộ đệm. Chưa đọc trước thì câu hỏi
+    đầu tiên sau khi pod khởi động mất 17 giây trên cụm, các câu sau 2-3 giây. Còn trong bộ đệm rồi thì gọi lại gần như không tốn gì."""
+    try:
+        tools = json.loads((path or TOOLS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    ask({"model": "trat-chat", "messages": [{"role": "user", "content": "."}], "tools": tools, "max_tokens": 1})
+    return True
+
+
+def keep_primed() -> None:
+    """Đọc trước lúc khởi động, rồi năm phút một lần khi không ai trò chuyện: pod llama.cpp có thể đã dựng lại, hay tác vụ khác đã đẩy phần
+    ấy ra khỏi bộ đệm. Đang có người trò chuyện thì thôi, để khỏi đẩy mất cuộc trò chuyện của họ."""
+    def loop() -> None:
+        while True:
+            if time.time() - _last_chat["at"] > PRIME_EVERY:
+                try:
+                    prime()
+                except LlmError:
+                    pass  # pod llama.cpp chưa lên, lần sau thử lại
+            time.sleep(PRIME_EVERY)
+    threading.Thread(target=loop, daemon=True).start()
 
 
 def _payload(body: dict) -> dict:
