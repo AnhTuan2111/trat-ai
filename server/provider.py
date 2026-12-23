@@ -678,6 +678,19 @@ def signer_names(data: dict) -> list[str]:
     return out
 
 
+def narrow_date(zones: list[dict], date: dict, page: int) -> None:
+    """Ô ngày thu về chỗ còn trống trên dòng ngày in sẵn ("ngày … tháng 12 năm 2026"), dòng đã đủ thì về con số ngày. Model tìm vùng ký
+    khoanh cả dòng, mà hệ thống ghi ngày vào giữa ô, nên để nguyên thì chữ ghi đè lên chữ in. Lớp chữ cho biết chỗ ấy nằm từ đâu tới đâu."""
+    slots = date.get("slots") or {}
+    blank = [slots[k]["box"] for k in ("DAY", "MONTH") if k in slots and not slots[k]["filled"]] or [slots[k]["box"] for k in ("DAY",) if k in slots]
+    if not blank:
+        return
+    box = [min(b[0] for b in blank), blank[0][1], max(b[2] for b in blank), blank[0][3]]
+    for z in zones:
+        if z["kind"] == "DATE" and z["page"] == page and z["box"][0] <= box[2] and box[0] <= z["box"][2] and z["box"][1] <= box[3] and box[1] <= z["box"][3]:
+            z["box"] = box
+
+
 def sign_layout(data: dict, images: list[Image.Image]) -> dict:
     """Mốc theo Nghị định 30/2020/NĐ-CP: dòng số ở cột trái phần đầu trang 1, dòng ngày ở cột phải, "./." cuối nội
     dung, "Nơi nhận:" bên trái, khối chữ ký bên phải gồm các dòng chức vụ in hoa rồi họ tên người ký."""
@@ -695,6 +708,8 @@ def sign_layout(data: dict, images: list[Image.Image]) -> dict:
     # trong fill.zones để lần ghi sau (POST /api/fill) dùng lại
     out["fill"]["zones"] = [z for z in out["zones"] if z.get("slot")]
     out["zones"] = [z for z in out["zones"] if not z.get("slot")]
+    if pages and pages[0].get("hasText", True) and pages[0].get("lines"):
+        narrow_date(out["zones"], out["fill"].get("date") or {}, page_number(pages[0], 0))
     text_pages = {page_number(p, i) for i, p in enumerate(pages) if p.get("hasText", True)}
     out["scanned"] = [{"page": z["page"], "kind": z["kind"], "box": z["box"]} for z in out["zones"]
                       if z["page"] not in text_pages and z["kind"] in SCANNED_KINDS]
