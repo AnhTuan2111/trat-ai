@@ -121,7 +121,23 @@ def signer_title(text: str, name: str, window: int = 25) -> str | None:
             break
         if stop:
             break
-    return clean_title(" ".join(title)) if title else None
+    if title:
+        return clean_title(" ".join(title))
+    # dấu đỏ hay che mất dòng chức vụ, nhưng dòng "KT. THỦ TƯỚNG" phía trên vẫn đọc được: ký thay ai thì người ký là cấp phó của
+    # người ấy (Nghị định 30/2020/NĐ-CP, phụ lục I, mục chức vụ của người ký)
+    for line in reversed(lines[max(0, at - window):at]):
+        m = re.search(r"\bkt\s*[.,]\s*(.+)$", fold(line.split("|")[-1]))
+        if m:
+            return next((deputy for chief, deputy in DEPUTY if chief in m[1]), None)
+    return None
+
+
+# cấp trưởng và cấp phó ký thay
+DEPUTY = (("thu tuong", "PHÓ THỦ TƯỚNG"), ("bo truong, chu nhiem", "PHÓ CHỦ NHIỆM"), ("bo truong", "THỨ TRƯỞNG"), ("chu tich", "PHÓ CHỦ TỊCH"),
+          ("thong doc", "PHÓ THỐNG ĐỐC"), ("tong giam doc", "PHÓ TỔNG GIÁM ĐỐC"), ("giam doc", "PHÓ GIÁM ĐỐC"), ("chu nhiem", "PHÓ CHỦ NHIỆM"),
+          ("tong kiem toan", "PHÓ TỔNG KIỂM TOÁN"), ("tong thanh tra", "PHÓ TỔNG THANH TRA"), ("tong cuc truong", "PHÓ TỔNG CỤC TRƯỞNG"),
+          ("cuc truong", "PHÓ CỤC TRƯỞNG"), ("vu truong", "PHÓ VỤ TRƯỞNG"), ("truong ban", "PHÓ TRƯỞNG BAN"), ("truong phong", "PHÓ TRƯỞNG PHÒNG"),
+          ("chanh van phong", "PHÓ CHÁNH VĂN PHÒNG"), ("chanh an", "PHÓ CHÁNH ÁN"), ("vien truong", "PHÓ VIỆN TRƯỞNG"))
 
 
 # chức vụ người ký hay gặp; dùng để nắn chữ OCR nhiễu ("THÓ THỦ TƯỚNG", "TH TRƯỞNG") về chức vụ gần nhất
