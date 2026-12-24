@@ -8,6 +8,7 @@ import json
 import re
 
 from trat.formmodel import country_code, dates, fold
+from trat.passport import SURNAME_FIRST, printed
 
 # lý lịch, thẻ nhà báo có những chữ như "reporter", "journalist" của tờ khai, nhưng model gắn nhãn tờ khai đọc chúng sai cả tên lẫn email
 RESUME = re.compile(r"curriculum|\bresume\b|so yeu ly lich")
@@ -88,4 +89,10 @@ def members(answer: str, text: str) -> list[dict] | None:
             row["gender"] = {"f": "Nữ", "n": "Nữ", "m": "Nam"}.get(fold(row["gender"])[:1]) if fold(row["gender"]) != "nam" else "Nam"
         row["currentNationalityCode"] = country_code(row.get("currentNationality"))
         out.append({**row, "confidence": 0.7})
+    if len(out) == 1:
+        # giấy ghi họ và tên ở hai dòng riêng thì Gemma hay chỉ lấy một dòng
+        seen = printed(text)
+        halves = [seen.get("given"), seen.get("surname")]
+        if all(halves) and out[0]["fullName"].upper() in halves:
+            out[0]["fullName"] = " ".join(halves[::-1] if out[0]["currentNationalityCode"] in SURNAME_FIRST else halves)
     return out

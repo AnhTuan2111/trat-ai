@@ -22,6 +22,11 @@ def test_keeps_only_what_the_paper_says() -> None:
     assert members(answer({"name": "Người Không Có"}), text) == []
 
 
+def test_name_on_two_lines() -> None:
+    text = "PRESS CARD\nSurname: FERREIRA\nGiven names: JOANA MARIA\nCitizenship: Portuguese"
+    assert members(answer({"name": "JOANA MARIA", "nationality": "Portuguese"}), text)[0]["fullName"] == "JOANA MARIA FERREIRA"
+
+
 def test_card_number_is_not_a_passport() -> None:
     assert "passportNumber" not in members(answer({"name": "A B", "passport": "AB12345678CD"}), "A B\nCard No AB12345678CD")[0]
     assert members(answer({"name": "A B", "passport": "M55120984"}), "A B\nPassport No: M55120984")[0]["passportNumber"] == "M55120984"
