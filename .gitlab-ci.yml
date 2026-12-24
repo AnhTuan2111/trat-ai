@@ -47,6 +47,8 @@ python:
     - python -m scripts.test_form
     - python -m scripts.test_passport
     - python -m scripts.test_papers
+    # trang gửi lại thì không OCR lần nữa (issue #67), không cần model
+    - python -m scripts.test_page_cache
 
 web:
   stage: check

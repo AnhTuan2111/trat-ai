@@ -32,6 +32,7 @@ Model nào chạy phiên bản nào đọc từ model/releases.json (server/rele
 api_calls (giờ, key, model, thời gian, mã lỗi; không ghi nội dung) để trang Model hiện số liệu thật.
 """
 import base64
+import hashlib
 import io
 import itertools
 import json
@@ -64,6 +65,7 @@ from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
 
 from . import llm, models, releases, store
+from .pagecache import PageCache
 
 router = APIRouter(prefix="/v1")
 SHARED = {("trat-chat", "lora")}  # phần model được tải qua API
@@ -186,6 +188,7 @@ PIPELINES = {
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
+pages_read = PageCache()
 zone_models = ZoneModels()
 ZONES_PATH = Path(__file__).resolve().parent.parent / "model" / "signzone"
 field_model = FieldModel()
@@ -331,7 +334,13 @@ def lite_weights() -> Path | None:
 
 
 def ocr_page(image: Image.Image) -> tuple[list[dict], str]:
-    """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang. engine.lock giới hạn số trang đọc cùng lúc."""
+    """Các dòng (chữ, độ tin cậy, khung theo pixel) và chữ cả trang; trang vừa đọc rồi thì lấy lại kết quả (server/pagecache.py)."""
+    key = (ocr_weights(), str(lite_weights()), image.mode, image.size, hashlib.blake2b(image.tobytes(), digest_size=20).digest())
+    return pages_read.get(key, lambda: read_page(image))
+
+
+def read_page(image: Image.Image) -> tuple[list[dict], str]:
+    """engine.lock giới hạn số trang đọc cùng lúc."""
     with engine.lock:
         # prepare: nắn trang chụp nghiêng, chụm phối cảnh về phẳng trước khi tìm dòng (trat.preprocess, issue #61)
         lines = engine.read_lines(image, ocr_weights(), prepare=True)

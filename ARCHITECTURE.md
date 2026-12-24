@@ -346,6 +346,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   dữ liệu ở mục dưới, gắn vào đúng chỗ bằng `subPath`, nên dựng lại pod không mất gì. Deployment một replica,
   `RollingUpdate`: pod mới lên cùng node với pod cũ, nạp xong model rồi pod cũ mới tắt, nên deploy không làm gián đoạn. Ingress nhận tên miền. Tệp là khuôn có
   `${TRAT_HOST}`, `${TRAT_IMAGE}`, người quản trị apply bằng tay lần đầu hay khi tệp đổi.
+- Trang gửi lại thì không đọc lần nữa: `server/pagecache.py` giữ kết quả trat-ocr của 200 trang gần nhất trong RAM, mỗi trang 30 phút,
+  khoá là mã băm của ảnh cộng bản model. Trang đang đọc dở thì lượt sau chờ lượt trước. `TRAT_OCR_CACHE=0` để tắt.
 - Hai trang được đọc gối đầu nhau (`Engine.lock`): trang sau nắn và tìm dòng trong lúc trang trước đọc chữ; chỗ gọi PaddlePaddle đi qua
   khoá riêng `Engine.paddle` vì thư viện này không chạy được từ nhiều luồng.
 - Lúc khởi động, `provider.warmup` nạp model, cho OCR đọc thử một trang tự vẽ và chạy thử các model đọc chữ. Trong lúc đó
