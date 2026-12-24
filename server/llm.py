@@ -31,6 +31,8 @@ from pathlib import Path
 
 from trat import ROOT
 
+from . import releases
+
 URL = os.environ.get("TRAT_LLM_URL", "http://127.0.0.1:8080")
 TIMEOUT = int(os.environ.get("TRAT_LLM_TIMEOUT", "600"))
 
@@ -63,6 +65,21 @@ def chat_adapter() -> int | None:
 TOOLS_FILE = ROOT / "app_data" / "chat_tools.json"
 PRIME_EVERY = 300
 _last_chat = {"at": 0.0, "head": None}
+
+
+# trần độ dài một câu trả lời khi client không đặt: câu dài nhất đo được khoảng 1.300 token (danh sách 20 hồ sơ)
+MAX_ANSWER = 2048
+
+
+def looping(text: str) -> bool:
+    """Câu trả lời đang lặp: đoạn cuối trùng khít đoạn liền trước nó. Đoạn từ 60 ký tự thì lặp một lần là đủ kết luận, đoạn 25-59 ký tự
+    phải lặp hai lần. Hai dòng danh sách của hai bản ghi khác nhau không trùng khít nên không bị nhầm."""
+    for size in range(25, min(700, len(text) // 2) + 1):
+        times = 2 if size >= 60 else 3
+        last = text[-size:]
+        if len(text) >= size * times and text[-size * times:] == last * times and sum(c.isalpha() for c in last) >= 10:
+            return True
+    return False
 
 
 def merge_system(messages: list) -> list:
@@ -102,9 +119,14 @@ def prime(path: Path | None = None) -> bool:
     """Cho llama.cpp đọc trước mô tả công cụ và lời nhắc hệ thống, phần đầu của mọi lời nhắc trat-chat, rồi giữ trong bộ đệm. Chưa đọc
     trước thì câu hỏi đầu tiên sau khi pod khởi động mất 17 giây trên cụm, các câu sau 2-3 giây. Còn trong bộ đệm rồi thì gọi lại gần như
     không tốn gì."""
-    try:
-        head = json.loads((path or TOOLS_FILE).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    head = None
+    # chưa ai trò chuyện trên máy này thì lấy phần đầu đi kèm bản model, nếu bản ấy có (cài mới, hay app_data là ổ tạm)
+    for file in (path or TOOLS_FILE, None if path else releases.path("trat-chat", "head")):
+        try:
+            head = head or (json.loads(file.read_text(encoding="utf-8")) if file else None)
+        except (OSError, ValueError):
+            pass
+    if not head:
         return False
     if isinstance(head, list):  # tệp của bản trước chỉ có mô tả công cụ
         head = {"tools": head}
@@ -146,6 +168,7 @@ def _payload(body: dict) -> dict:
             payload[key] = body[key]
     if body.get("model") == "trat-chat":
         payload["messages"] = merge_system(payload["messages"])
+        payload.setdefault("max_tokens", MAX_ANSWER)
     if body.get("model") == "trat-chat" and body.get("tools"):
         adapter = chat_adapter()
         if adapter is not None:
@@ -213,14 +236,35 @@ def stream(body: dict, name: str) -> Iterator[bytes]:
     key = os.environ.get("TRAT_LLM_KEY")
     if key:
         request.add_header("Authorization", "Bearer " + key)
+    said = ""
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as answer:
             for line in answer:
+                said += _text(line)
+                if name == "trat-chat" and looping(said):
+                    # Gemma đôi khi kể hết thông tin rồi lặp mãi một đoạn tới khi client hết kiên nhẫn. Dừng ở đây, rời khối with là
+                    # đóng kết nối nên llama.cpp cũng thôi sinh.
+                    end = {"object": "chat.completion.chunk", "model": name, "created": int(time.time()), "id": "chatcmpl-cut",
+                           "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+                    yield b"data: " + json.dumps(end).encode("utf-8") + b"\n\n"
+                    yield b"data: [DONE]\n\n"
+                    return
                 yield _rename(line, name)
     except urllib.error.HTTPError as e:
         raise LlmError(f"llama.cpp trả {e.code}: {e.read()[:300].decode('utf-8', 'replace')}") from e
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise LlmError(f"không gọi được llama.cpp ở {URL}: {e}") from e
+
+
+def _text(line: bytes) -> str:
+    """Chữ câu trả lời trong một dòng SSE, rỗng khi dòng ấy không mang chữ."""
+    if not line.startswith(b"data: {"):
+        return ""
+    try:
+        choices = json.loads(line[6:]).get("choices") or [{}]
+    except ValueError:
+        return ""
+    return (choices[0].get("delta") or {}).get("content") or ""
 
 
 def _rename(line: bytes, name: str) -> bytes:

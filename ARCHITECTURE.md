@@ -245,9 +245,11 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   trước đó: golden 70 câu đúng 66, bản v1 để suy nghĩ đúng 62, tắt suy nghĩ chỉ đúng 54. Pod llama.cpp tải adapter từ
   `/v1/models/trat-chat/files/lora` lúc khởi động; request có `tools` thì `server/llm.py` bật adapter và tắt suy nghĩ, các tác vụ
   khác vẫn dùng Gemma gốc. Pod chưa có adapter thì chạy như v1.
-  Gemma gộp tin nhắn `system` vào lượt người dùng đầu, nên client nên ghép luật trả lời vào chính lượt hỏi: đo ngày
-  18/12/2026 trên 80 câu hỏi của một trợ lý tra cứu, để luật ở lượt `system` riêng thì model không gọi công cụ nào,
-  ghép vào lượt người dùng thì chọn đúng công cụ và tham số 73/80 câu. Luật viết càng dài thì điểm càng tụt: thêm
+  Client để luật trả lời ở tin nhắn `system` riêng thì Trát ghép nó vào câu hỏi đầu tiên (`llm.merge_system`), vì để riêng thì Gemma
+  bỏ sót nhiều câu cần tra: đo ngày 24/12/2026 với adapter của v2 trên 70 câu, để riêng đúng 61, ghép vào đúng 65; với Gemma gốc ngày
+  18/12/2026 thì để riêng không gọi công cụ nào, ghép vào đúng 73/80 câu. `llm.prime` cho llama.cpp đọc trước luật ấy cùng mô tả công
+  cụ, nên câu hỏi đầu tiên không phải chờ; máy mới cài thì lấy phần đọc trước ở `head` của bản model đang chạy, nếu có. Câu trả lời lặp
+  mãi một đoạn thì `llm.stream` dừng ngay (`llm.looping`). Luật viết càng dài thì điểm càng tụt: thêm
   ba dòng dặn cách dựng liên kết làm tụt từ 76/80 xuống 73/80. Cuộc trò chuyện đã có lịch sử cũng khó hơn hẳn, chỉ
   22/30 câu trên 10 ca, vì model hay hiểu sai câu rút gọn kiểu "thẻ của người này".
 - `trat-ocr` OCR cả trang bằng VietOCR; `trat-sign-layout` dùng luật bố cục trên các dòng hệ thống gửi kèm, cộng model

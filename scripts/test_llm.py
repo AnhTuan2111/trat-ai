@@ -179,6 +179,48 @@ def test_puts_the_rules_into_the_first_question():
     assert llm._payload({"model": "trat-form", "messages": asked})["messages"] == asked
 
 
+def test_notices_an_answer_that_repeats_itself():
+    part = "giấy phép hoạt động báo chí: Không có, đoàn công tác: Không có, hạn thẻ cư trú: Không có, "
+    assert llm.looping("Phóng viên A, " + part * 2) and not llm.looping("Phóng viên A, " + part)
+    short = "đoàn công tác: Không có, "
+    assert llm.looping(short * 3) and not llm.looping("x" + short * 2)
+    rows = "".join(f"* Nguyễn Văn {c} (Phóng viên không thường trú, NHK – NIPPON HOSO KYOKAI) [Nguyễn Văn {c}](/phong-vien/{i})\n"
+                   for i, c in enumerate("ABCDEFGH", 10))
+    assert not any(llm.looping(rows[:n]) for n in range(len(rows)))  # danh sách thật thì không bị cắt
+    assert not llm.looping("| " + "--- | " * 40)
+
+
+def test_stops_the_stream_when_the_answer_loops():
+    """Máy chủ giả gửi mãi một đoạn; luồng tới client phải dừng sau hai lần, có finish_reason và [DONE]."""
+    part = "giấy phép hoạt động báo chí: Không có, đoàn công tác: Không có, hạn thẻ cư trú: Không có, "
+
+    class Endless(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["content-length"]))
+            self.send_response(200)
+            self.end_headers()
+            try:
+                for _ in range(5000):
+                    chunk = {"model": "gemma", "choices": [{"index": 0, "delta": {"content": part}}]}
+                    self.wfile.write(b"data: " + json.dumps(chunk).encode() + b"\n\n")
+            except OSError:
+                pass
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Endless)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    before, llm.URL = llm.URL, f"http://127.0.0.1:{server.server_port}"
+    try:
+        lines = b"".join(llm.stream({"model": "trat-chat", "messages": []}, "trat-chat")).decode().split("\n\n")
+    finally:
+        llm.URL = before
+        server.shutdown()
+    assert sum(part in json.loads(x[6:])["choices"][0]["delta"].get("content", "") for x in lines[:-2]) == 1, lines
+    assert json.loads(lines[-3][6:])["choices"][0]["finish_reason"] == "stop" and lines[-2] == "data: [DONE]"
+
+
 def test_primes_with_the_tools_and_rules_of_the_last_chat():
     """Đọc trước chỉ dùng mô tả công cụ và lời nhắc hệ thống, không giữ câu hỏi của người dùng."""
     global answer_code, answer_body

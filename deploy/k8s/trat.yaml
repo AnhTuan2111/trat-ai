@@ -92,9 +92,9 @@ spec:
             requests:            # phần node giữ chắc cho pod; lúc rảnh Trát gần như không dùng CPU
               cpu: "3"
               memory: 2Gi
-            limits:              # khi đọc trang dùng hết 12 CPU; nạp đủ model của mười tác vụ chiếm khoảng 5 GB RAM
+            limits:              # khi đọc trang dùng hết 12 CPU; nạp đủ model của mười tác vụ, chạy một buổi thì chiếm khoảng 7 GB RAM
               cpu: "12"
-              memory: 8Gi
+              memory: 10Gi
           volumeMounts:
             - { name: data, mountPath: /app/model, subPath: model }
             - { name: data, mountPath: /app/app_data, subPath: app_data }
