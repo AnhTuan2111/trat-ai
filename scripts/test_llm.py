@@ -161,8 +161,26 @@ def test_renames_the_model_in_every_chunk_of_the_stream():
     assert llm._rename(b'data: {"id":"x"}\n', "trat-chat") == b'data: {"id":"x"}\n'
 
 
-def test_primes_with_the_tools_of_the_last_chat():
-    """Đọc trước chỉ dùng mô tả công cụ, không giữ câu hỏi của người dùng."""
+def test_puts_the_rules_into_the_first_question():
+    """Client để lời nhắc hệ thống ở tin riêng thì Gemma hay bỏ qua công cụ, nên Trát ghép nó vào câu hỏi đầu tiên."""
+    asked = [{"role": "system", "content": "Luật."}, {"role": "user", "content": "Câu 1"},
+             {"role": "assistant", "content": "Đáp"}, {"role": "user", "content": "Câu 2"}]
+    merged = llm.merge_system(asked)
+    assert [m["role"] for m in merged] == ["user", "assistant", "user"]
+    assert merged[0]["content"] == "Luật.\n\nCâu 1" and merged[2]["content"] == "Câu 2"
+    assert asked[1]["content"] == "Câu 1"  # không sửa danh sách của nơi gọi
+    parts = llm.merge_system([{"role": "system", "content": [{"type": "text", "text": "Luật."}]},
+                              {"role": "user", "content": [{"type": "text", "text": "Câu 1"}]}])
+    assert "".join(p["text"] for p in parts[0]["content"]) == "Luật.\n\nCâu 1"
+    for same in ([], asked[1:], asked[:1]):
+        assert llm.merge_system(same) == same
+    # chỉ trat-chat mới ghép; trat-form chuyển nguyên
+    assert llm._payload({"model": "trat-chat", "messages": asked})["messages"] == merged
+    assert llm._payload({"model": "trat-form", "messages": asked})["messages"] == asked
+
+
+def test_primes_with_the_tools_and_rules_of_the_last_chat():
+    """Đọc trước chỉ dùng mô tả công cụ và lời nhắc hệ thống, không giữ câu hỏi của người dùng."""
     global answer_code, answer_body
     import tempfile
     from pathlib import Path
@@ -170,11 +188,14 @@ def test_primes_with_the_tools_of_the_last_chat():
         path = Path(folder) / "tools.json"
         assert llm.prime(path) is False  # chưa ai trò chuyện
         tools = [{"type": "function", "function": {"name": "tra_cuu"}}]
-        llm.remember(tools, path)
-        assert json.loads(path.read_text(encoding="utf-8")) == tools
+        llm.remember(tools, [{"role": "system", "content": "Luật."}, {"role": "user", "content": "chuyện riêng"}], path)
+        assert json.loads(path.read_text(encoding="utf-8")) == {"tools": tools, "system": "Luật."}
         answer_code, answer_body = 200, {"choices": [{"message": {"content": ""}}]}
         assert llm.prime(path) is True
         assert received[-1]["tools"] == tools and received[-1]["max_tokens"] == 1, received[-1]
+        assert received[-1]["messages"] == [{"role": "user", "content": "Luật.\n\n."}], received[-1]
+        path.write_text(json.dumps(tools), encoding="utf-8")  # tệp của bản trước chỉ có mô tả công cụ
+        assert llm.prime(path) is True and received[-1]["messages"] == [{"role": "user", "content": "."}]
 
 
 def main() -> None:

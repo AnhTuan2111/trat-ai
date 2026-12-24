@@ -59,31 +59,57 @@ def chat_adapter() -> int | None:
     return _adapter["id"]
 
 
-# Mô tả công cụ của client trat-chat gần nhất. Chỉ giữ phần này, không giữ câu hỏi hay câu trả lời.
+# Mô tả công cụ và lời nhắc hệ thống của client trat-chat gần nhất. Chỉ giữ hai phần này, không giữ câu hỏi hay câu trả lời.
 TOOLS_FILE = ROOT / "app_data" / "chat_tools.json"
 PRIME_EVERY = 300
-_last_chat = {"at": 0.0, "tools": None}
+_last_chat = {"at": 0.0, "head": None}
 
 
-def remember(tools: list, path: Path | None = None) -> None:
+def merge_system(messages: list) -> list:
+    """Ghép tin hệ thống ở đầu cuộc trò chuyện vào câu hỏi đầu tiên của người dùng.
+
+    Để riêng thì Gemma bỏ qua nhiều câu đáng ra phải tra: đo ngày 24/12/2026 trên 70 câu hỏi của trợ lý, cùng adapter và cùng danh sách
+    công cụ, để riêng đúng 61, ghép vào đúng 65 (issue #59). Adapter cũng train trên kiểu ghép."""
+    if not messages or messages[0].get("role") not in ("system", "developer"):
+        return messages
+    rules, rest = messages[0].get("content") or "", messages[1:]
+    if not isinstance(rules, str):
+        rules = "\n".join(part.get("text", "") for part in rules if part.get("type") == "text")
+    first = next((i for i, m in enumerate(rest) if m.get("role") == "user"), None)
+    if first is None or not rules.strip():
+        return messages
+    asked = rest[first].get("content") or ""
+    joined = (f"{rules}\n\n{asked}" if isinstance(asked, str)
+              else [{"type": "text", "text": f"{rules}\n\n"}, *asked])
+    return [*rest[:first], {**rest[first], "content": joined}, *rest[first + 1:]]
+
+
+def remember(tools: list, messages: list = (), path: Path | None = None) -> None:
     _last_chat["at"] = time.time()
-    if tools == _last_chat["tools"]:
+    first = messages[0] if messages else {}
+    rules = first.get("content") if first.get("role") == "system" else None
+    head = {"tools": tools, "system": rules if isinstance(rules, str) else ""}
+    if head == _last_chat["head"]:
         return
-    _last_chat["tools"] = tools
+    _last_chat["head"] = head
     try:
-        (path or TOOLS_FILE).write_text(json.dumps(tools, ensure_ascii=False), encoding="utf-8")
+        (path or TOOLS_FILE).write_text(json.dumps(head, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass  # không ghi được thì chỉ mất phần đọc trước
 
 
 def prime(path: Path | None = None) -> bool:
-    """Cho llama.cpp đọc trước mô tả công cụ, phần đầu của mọi lời nhắc trat-chat, rồi giữ trong bộ đệm. Chưa đọc trước thì câu hỏi
-    đầu tiên sau khi pod khởi động mất 17 giây trên cụm, các câu sau 2-3 giây. Còn trong bộ đệm rồi thì gọi lại gần như không tốn gì."""
+    """Cho llama.cpp đọc trước mô tả công cụ và lời nhắc hệ thống, phần đầu của mọi lời nhắc trat-chat, rồi giữ trong bộ đệm. Chưa đọc
+    trước thì câu hỏi đầu tiên sau khi pod khởi động mất 17 giây trên cụm, các câu sau 2-3 giây. Còn trong bộ đệm rồi thì gọi lại gần như
+    không tốn gì."""
     try:
-        tools = json.loads((path or TOOLS_FILE).read_text(encoding="utf-8"))
+        head = json.loads((path or TOOLS_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return False
-    ask({"model": "trat-chat", "messages": [{"role": "user", "content": "."}], "tools": tools, "max_tokens": 1})
+    if isinstance(head, list):  # tệp của bản trước chỉ có mô tả công cụ
+        head = {"tools": head}
+    messages = [{"role": "system", "content": head.get("system") or ""}, {"role": "user", "content": "."}]
+    ask({"model": "trat-chat", "messages": messages if head.get("system") else messages[1:], "tools": head.get("tools"), "max_tokens": 1})
     return True
 
 
@@ -118,6 +144,8 @@ def _payload(body: dict) -> dict:
                 "chat_template_kwargs", "stream_options"):
         if body.get(key) is not None:
             payload[key] = body[key]
+    if body.get("model") == "trat-chat":
+        payload["messages"] = merge_system(payload["messages"])
     if body.get("model") == "trat-chat" and body.get("tools"):
         adapter = chat_adapter()
         if adapter is not None:

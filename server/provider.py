@@ -263,7 +263,7 @@ def chat_completions(body: dict, request: Request):
     if model in ("trat-form", "trat-chat"):
         # hai tác vụ này chuyển tiếp nguyên tin nhắn sang llama.cpp, không đi qua HANDLERS
         if model == "trat-chat" and body.get("tools"):
-            llm.remember(body["tools"])
+            llm.remember(body["tools"], body.get("messages") or [])
         if model == "trat-chat" and body.get("stream"):
             try:
                 mau = llm.stream(body, model)
