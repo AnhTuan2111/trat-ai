@@ -46,6 +46,7 @@ python:
     # phần đọc ngày, email, xếp khuôn của tờ khai báo chí và bộ sinh dữ liệu train (issue #58), không cần model
     - python -m scripts.test_form
     - python -m scripts.test_passport
+    - python -m scripts.test_papers
 
 web:
   stage: check

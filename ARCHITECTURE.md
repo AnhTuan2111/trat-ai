@@ -75,6 +75,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `route.py` | phần chọn của `trat-route`: ghép câu văn bản đến và câu ứng viên, lấy ba ứng viên điểm cao nhất, mục đầu chủ trì |
 | `routemodel.py` | bi-encoder e5-base của `trat-route`: mã hoá văn bản đến và từng ứng viên thành vector, điểm là softmax của cosine; giữ vector ứng viên trong bộ nhớ đệm theo chữ mô tả |
 | `summary.py` | phần luật của `trat-summary`: dọn chữ văn bản, rút gọn cho Gemma, câu mở dựng từ dữ liệu hệ thống gửi, tách việc cần làm và thời hạn bằng luật, ghép kết quả không quá 600 ký tự |
+| `papers.py` | lấy thông tin người từ giấy tờ đính kèm không phải tờ khai cho `trat-form`: lời nhắc ngắn cho Gemma, bỏ giá trị không có trong chữ của giấy |
 | `passport.py` | đọc trang hộ chiếu bằng luật cho `trat-form`: hai dòng mã máy có số kiểm tra, và giá trị in dưới các nhãn song ngữ |
 | `draft.py` | phần luật của `trat-draft`: tách ý chính người soạn đưa, câu mở và dàn ý, lời gọi Gemma cho từng ý, bỏ đoạn lệch ý gốc; lối viết cả bài khi không có ý chính |
 | `retention.py` | phần chọn của `trat-retention`: trộn điểm cross-encoder với điểm trùng từ IDF trên mục chuyên môn, không đạt ngưỡng thì chọn mục chung theo hình thức văn bản, tìm theo tên mục |
@@ -161,6 +162,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `cmp_scores` | so hai tệp kết quả chấm của một model; dừng khi một model khác model đang so có bản khác nhau giữa hai lần chấm |
 | `rag_sft`, `kaggle_rag_gemma` | dựng mẫu train RAFT cho Gemma 4 E2B; train LoRA trên Kaggle |
 | `test_form` | test của `trat/formmodel.py`: ngày, email, mã nước, tên tỉnh, một từ một nhãn, xếp vào khuôn; nhãn của `form_synth` khớp chữ; chạy trong CI |
+| `test_papers` | test của `trat/papers.py`: giấy nào đi đường này, bỏ giá trị model tự nghĩ ra, số thẻ không thành số hộ chiếu |
 | `test_passport` | test của `trat/passport.py`: số kiểm tra, mã máy, trang đọc hỏng mã máy, nhiều hộ chiếu trong một tệp, không nhận nhầm tờ khai; chạy trong CI |
 | `test_llm` | test của `server/llm.py` (`trat-form`, `trat-chat`) |
 
@@ -218,8 +220,10 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   chiếu... và chỗ bắt đầu thông tin của mỗi người; luật đổi ngày, tên nước, tên tỉnh rồi xếp vào khuôn client gửi. Mỗi tờ
   mất dưới một giây, giá trị là chữ cắt từ tờ khai. Chỉ đi đường này khi khuôn không có trường nào ngoài các trường model
   biết và chữ gửi lên đúng là tờ khai (`FormModel.supports`, `provider.quick_form`); biểu mẫu khác thì theo đường dưới.
-  Bản chụp hộ chiếu đính kèm hồ sơ cũng được gửi lên với khuôn ấy, và được đọc bằng luật (`trat/passport.py`). Giấy tờ khác, không có
-  chữ nào hay gặp trên tờ khai, thì Gemma đọc nếu có thông tin về người, còn lại (vé, danh mục thiết bị) trả trống ngay.
+  Bản chụp hộ chiếu đính kèm hồ sơ cũng được gửi lên với khuôn ấy, và được đọc bằng luật (`trat/passport.py`). Giấy tờ khác có
+  thông tin về người (thị thực, căn cước, lý lịch, thẻ nhà báo, giấy đặt phòng) thì Gemma đọc bằng lời nhắc riêng chỉ hỏi về người
+  (`trat/papers.py`): mỗi tờ khoảng 10 giây, còn để Gemma điền cả khuôn tờ khai thì mất 91-123 giây. Giấy không nói về ai (vé, danh mục
+  thiết bị) thì trả trống ngay.
 - `trat-form` với biểu mẫu khác và `trat-chat` không dùng model train sẵn mà chuyển tiếp tin nhắn của
   client sang máy chủ llama.cpp đang chạy Gemma 4 E2B (`server/llm.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm
   là Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`).

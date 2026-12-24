@@ -31,6 +31,7 @@ CODE2 = {"JPN": "JP", "KOR": "KR", "PRK": "KP", "CHN": "CN", "TWN": "TW", "HKG":
          "PRT": "PT", "GRC": "GR", "CZE": "CZ", "HUN": "HU", "UKR": "UA", "TUR": "TR", "ISR": "IL", "ARE": "AE", "QAT": "QA", "EGY": "EG", "ZAF": "ZA", "MEX": "MX",
          "ARG": "AR", "CHL": "CL", "PAK": "PK", "BGD": "BD", "LKA": "LK", "MMR": "MM", "MNG": "MN", "IRL": "IE", "BRN": "BN", "TLS": "TL", "NPL": "NP"}
 SURNAME_FIRST = {"JP", "KR", "KP", "CN", "TW", "HK", "VN", "KH", "SG"}
+ALSO_NAMES = {"jordan", "georgia", "georgian", "german", "france", "israel", "chile"}  # tên nước cũng là tên người
 TO_DIGIT = str.maketrans("OQDILZSBG", "000112586")
 
 
@@ -128,7 +129,7 @@ def printed(text: str) -> dict[str, str]:
     """Giá trị in trên trang. Tên, quốc tịch lấy ở mẩu hợp kiểu gần nhất sau nhãn; ba ngày thì ngày sớm nhất là ngày sinh, muộn nhất là
     ngày hết hạn; số hộ chiếu là mẩu đầu tiên có dạng số hộ chiếu."""
     pieces, found, used = _pieces(text), {}, set()
-    is_name = lambda v: (re.fullmatch(r"[^\W\d_]+(?:[ '.-]+[^\W\d_]+)*", v) and len(v) > 1 and v.upper() == v and not _nation(v)
+    is_name = lambda v: (re.fullmatch(r"[^\W\d_]+(?:[ '.-]+[^\W\d_]+)*", v) and len(v) > 1 and v.upper() == v and (not _nation(v) or fold(v) in ALSO_NAMES)
                          and fold(v) not in ("specimen", "m/m", "f/f", "mm", "ff"))
     def capitals(v: str) -> str:
         """Phần chữ hoa ở đầu mẩu: "O AISYAH Staatsangeh@rigkeit" có chữ O là vết ảnh thẻ, còn nhãn đọc hỏng ở sau thì viết thường."""
@@ -176,7 +177,9 @@ def _best(shown: str | None, coded: str | None) -> str | None:
 def read(text: str) -> dict | None:
     """Một phần tử members của khuôn tờ khai; None khi chữ không phải trang hộ chiếu hay đọc không đủ."""
     name = fold(text)
-    code = mrz(text)
+    # thị thực cũng có đủ nhãn họ tên, số hộ chiếu, và mã máy mở bằng V, nhưng số và ngày trong đó là của thị thực
+    visa = re.search(r"\bvisa\b|thi thuc", name) and not re.search(r"(?m)^\s*P[<A-Z][A-Z]{3}[A-Z<]*<<", text)
+    code = {} if visa else mrz(text)
     if not (code.get("number") or re.search(r"passport|passeport|reisepass|pasaporte|ho chieu", name)
             and sum(bool(re.search(p, name)) for p in LABELS.values()) >= 4):
         return None
@@ -191,6 +194,8 @@ def read(text: str) -> dict | None:
     birth, issue, expiry = code.get("dob") or seen.get("dob"), seen.get("issue"), code.get("expiry") or seen.get("expiry")
     if not (number and full and (birth or expiry)):
         return None
+    if visa:
+        issue = expiry = None
     sex = code.get("sex") or {"m": "M", "f": "F", "n": "M" if fold(seen.get("sex", "")).startswith("nam") else "F"}.get(fold(seen.get("sex", " "))[:1])
     return {"fullName": " ".join(full.split()), "dateOfBirth": birth, "gender": {"M": "Nam", "F": "Nữ"}.get(sex), "currentNationality": seen.get("nation"),
             "currentNationalityCode": nation, "passportNumber": number, "passportIssueDate": issue, "passportExpiryDate": expiry,

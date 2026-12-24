@@ -47,7 +47,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from PIL import Image
 
 from trat import fill as filling
-from trat import passport
+from trat import papers, passport
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.formmodel import FormModel, fill, people_only, source, supports
@@ -357,8 +357,8 @@ def form_dir() -> Path | None:
 
 def quick_form(body: dict) -> dict | None:
     """Tờ khai hoạt động báo chí thì model gắn nhãn (trat.formmodel) điền trong vài giây; trang hộ chiếu đính kèm hồ sơ, gửi lên với
-    cùng khuôn ấy, thì đọc bằng luật (trat.passport). None khi khuôn client gửi là loại biểu mẫu khác, chưa phát hành model ấy, hay chữ
-    không giống tờ khai lẫn hộ chiếu; lúc đó Gemma điền như với mọi biểu mẫu."""
+    cùng khuôn ấy, thì đọc bằng luật (trat.passport); giấy tờ khác về người thì Gemma đọc riêng phần người (trat.papers). None khi khuôn
+    client gửi là loại biểu mẫu khác, chưa phát hành model gắn nhãn, hay nó nhận ra quá ít trường; lúc đó Gemma điền như với mọi biểu mẫu."""
     schema = ((body.get("response_format") or {}).get("json_schema") or {}).get("schema")
     if not supports(schema):
         return None
@@ -367,9 +367,16 @@ def quick_form(body: dict) -> dict | None:
     if people:
         return people_only(people, schema)
     # model gắn nhãn học tờ khai: gặp giấy tờ khác nó vẫn nhặt ra vài trường lẻ, nên không có chữ nào hay gặp trên tờ khai, công hàm thì không
-    # dùng nó. Giấy ấy có thông tin về người thì để Gemma đọc; vé máy bay, danh mục thiết bị thì trả trống ngay, khỏi chờ Gemma cả phút
-    if not passport.PRESS_FORM.search(fold(text)):
-        return None if passport.ABOUT_PERSON.search(fold(text)) else people_only([], schema)
+    # dùng nó. Giấy ấy có thông tin về người thì hỏi Gemma riêng phần người (trat.papers); vé máy bay, danh mục thiết bị thì trả trống ngay
+    personal = papers.is_personal(text)
+    if personal or not passport.PRESS_FORM.search(fold(text)):
+        if not personal and not passport.ABOUT_PERSON.search(fold(text)):
+            return people_only([], schema)
+        try:
+            people = papers.members(llm.content(papers.request(text))[0], text)
+        except llm.LlmError:
+            return None  # đường chung bên dưới gọi lại và báo lỗi cho client
+        return None if people is None else people_only(people, schema)
     if not form_model.available(form_dir()):
         return None
     spans = form_model.tag(form_dir(), text)

@@ -102,7 +102,76 @@ PK|pa-ki-xtan,pakistan,pakistani
 BD|bang-la-det,bangladesh,bangladeshi
 LK|xri lan-ca,sri lanka,sri lankan
 NP|ne-pan,nepal,nepalese
-VN|viet nam,vietnam,vietnamese"""
+VN|viet nam,vietnam,vietnamese
+OM|oman,omani
+RO|romania,romanian,rumani
+GR|greece,greek,hy lap
+CL|chile,chilean,chi le
+PE|peru,peruvian
+CO|colombia,colombian,co-lom-bi-a
+SK|slovakia,slovak,slovak republic,xlovakia
+SI|slovenia,slovenian,slovene,xlovenia
+BG|bulgaria,bulgarian,bungari
+BY|belarus,belarusian,belarut
+MA|morocco,moroccan,maroc,marocain
+DZ|algeria,algerian,algerie,an-gie-ri
+TN|tunisia,tunisian,tunisie
+BN|brunei,bruneian,brunei darussalam
+KW|kuwait,kuwaiti,co-oet
+JO|jordan,jordanian
+LB|lebanon,lebanese,liban,li bang
+IQ|iraq,iraqi,irac
+SY|syria,syrian,xi ri
+YE|yemen,yemeni
+BH|bahrain,bahraini
+HR|croatia,croatian
+RS|serbia,serbian,xec-bi-a
+BA|bosnia and herzegovina,bosnian,bosnia
+MK|north macedonia,macedonian
+AL|albania,albanian
+LT|lithuania,lithuanian,litva,lit-va
+LV|latvia,latvian,lat-vi-a
+EE|estonia,estonian
+IS|iceland,icelandic,ai xo len
+LU|luxembourg,luxembourger,luxembourgish,luc xam bua
+MT|malta,maltese
+CY|cyprus,cypriot,sip
+MD|moldova,moldovan
+GE|georgia,georgian,gru-di-a
+AM|armenia,armenian
+AZ|azerbaijan,azerbaijani
+UZ|uzbekistan,uzbek
+KG|kyrgyzstan,kyrgyz
+TJ|tajikistan,tajik
+TM|turkmenistan,turkmen
+AF|afghanistan,afghan
+MV|maldives,maldivian
+BT|bhutan,bhutanese
+TL|timor-leste,east timor,timorese,dong timor
+PG|papua new guinea,papua new guinean
+FJ|fiji,fijian
+VE|venezuela,venezuelan
+UY|uruguay,uruguayan
+PY|paraguay,paraguayan
+BO|bolivia,bolivian
+EC|ecuador,ecuadorian
+PA|panama,panamanian
+CR|costa rica,costa rican
+GT|guatemala,guatemalan
+DO|dominican republic,dominican
+JM|jamaica,jamaican
+ET|ethiopia,ethiopian
+TZ|tanzania,tanzanian
+UG|uganda,ugandan
+MZ|mozambique,mozambican
+AO|angola,angolan,ang-go-la
+SN|senegal,senegalese
+CM|cameroon,cameroonian,cameroun
+CI|ivory coast,ivorian,cote d'ivoire
+SD|sudan,sudanese
+LY|libya,libyan
+ZW|zimbabwe,zimbabwean
+MG|madagascar,malagasy"""
 # tên nước viết đủ dấu, để trả về chữ đúng khi OCR đọc hỏng dấu ("Thuy Điển")
 SPELLED = {fold(n): n for n in ("Nhật Bản|Hàn Quốc|Triều Tiên|Trung Quốc|Hoa Kỳ|Thụy Điển|Thụy Sĩ|Bồ Đào Nha|Tây Ban Nha|Ấn Độ|Đức|Pháp|Vương quốc Anh|"
                                 "Phần Lan|Đan Mạch|Bỉ|Áo|Thái Lan|Lào|Úc|Ý|Thổ Nhĩ Kỳ|Ai Cập|Mỹ").split("|")}
