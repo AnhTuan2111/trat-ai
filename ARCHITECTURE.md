@@ -61,7 +61,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `augment.py` | làm xấu ảnh dòng khi train VietOCR (`scripts/finetune.py --augment ugly`): mờ, JPEG, nhiễu, bóng, nghiêng nhẹ |
 | `layout_rules.py` | gom chữ thành hàng, tìm dòng số, dòng ngày và chỗ điền |
 | `textlines.py` | ghép các dòng OCR cùng hàng thành chữ của trang theo thứ tự trên trang |
-| `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký |
+| `docmodel.py` | hai bản BamiBERT của `trat-extract`, `trat-classify`: phân loại loại văn bản và gắn nhãn token; `signing_page`, `signing_part` tìm trang ký, đoạn quanh khối ký; thư mục model có `model.onnx` thì chạy bằng ONNX Runtime (`onnx_session`) |
 | `heading.py` | luật đọc cơ quan ban hành, cơ quan chủ quản và chức vụ người ký; đọc trích yếu theo vị trí khi model để trống; bỏ chữ của dấu "ĐẾN" khỏi phần đầu bản OCR; nắn chức vụ OCR đọc nhiễu về chức vụ chuẩn |
 | `formmodel.py` | e5-small của `trat-form` gắn nhãn từng trường trong chữ của tờ khai hoạt động báo chí; phần luật đọc ngày, mã nước, tên tỉnh, ghép lại email OCR đọc hỏng và xếp kết quả vào khuôn client gửi |
 | `provenance.py` | `snapshot()` ghi bản đang dùng của từng model `trat-*` kèm md5 weights và commit vào tệp kết quả chấm; `compare()` tìm chỗ hai lần chấm khác môi trường |
@@ -108,6 +108,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `gov_docs` | tải văn bản kèm đáp án (số, ngày, loại, trích yếu, người ký) từ cổng văn bản Chính phủ vào `datasets/docs`; `fields` thu lĩnh vực qua form tìm kiếm vào `datasets/docs/fields.jsonl` |
 | `doc_text` | lấy chữ trang đầu và trang ký (`docmodel.signing_page`) của từng văn bản, từ lớp text hay OCR, kèm ô chữ ký |
 | `train_doc` | fine-tune BamiBERT cho phân loại (cả văn bản hay chỉ trích yếu) và trích thông tin |
+| `export_onnx` | xuất một bản BamiBERT sang `model.onnx` để cụm chạy bằng ONNX Runtime, so độ lệch với bản gốc |
 | `bench_doc` | chấm trat-extract, trat-classify theo từng loại chữ đầu vào |
 | `number_lines` | cắt dòng số ký hiệu của bản scan trong tập train, val làm dữ liệu train trat-ocr, label là số trên cổng |
 | `signer_lines` | cắt dòng tên người ký của bản scan làm dữ liệu train trat-ocr, label là tên trên cổng: OCR trang theo thứ tự điểm khung chữ ký, con dấu của `trat/signnet.py`, giữ dòng chỉ gồm chữ cái, cùng số từ và giống tên; `--for-test` dựng bộ chấm trên tập test |
@@ -350,7 +351,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Lúc khởi động, `provider.warmup` nạp model, cho OCR đọc thử một trang tự vẽ và chạy thử các model đọc chữ. Trong lúc đó
   `/api/health` trả 503 nên Kubernetes chưa chuyển request nào vào pod; nạp quá 540 giây thì vẫn báo sẵn sàng.
 - `deploy/k8s/trat-llm.yaml` chạy llama.cpp với Gemma 4 E2B cho `trat-form`, `trat-chat`: initContainer tải tệp GGUF
-  từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động, vì quota storage của namespace không cho thêm PVC.
+  từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động; chưa có PVC riêng cho tệp này.
   `deploy/llm/Dockerfile` là cách đóng model vào image, chưa dùng vì chưa đẩy được image này lên registry.
 - `deploy/compose.yaml` chạy cùng image trên một máy Docker, gắn các thư mục đó bằng bind mount.
 - `.gitlab-ci.yml`: merge request chỉ chạy bước kiểm tra; commit trên `main` thì build image bằng Docker của máy chủ

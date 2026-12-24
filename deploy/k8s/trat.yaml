@@ -20,7 +20,7 @@ spec:
   storageClassName: longhorn
   resources:
     requests:
-      storage: 8Gi               # ngày 18/12/2026 dùng 5,2 GB, model chiếm 4,6 GB; chừa chỗ cho các bản model sau
+      storage: 20Gi              # ngày 24/12/2026 dùng khoảng 7 GB, gần hết là model; ổ Longhorn nới được, không thu lại được
 ---
 apiVersion: apps/v1
 kind: Deployment

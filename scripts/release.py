@@ -80,6 +80,15 @@ def write_releases(host: str | None, model_dir: str, data: dict) -> None:
         Path(path + ".tmp").replace(path)
 
 
+def missing(host: str | None, model_dir: str, paths: dict[str, str]) -> list[str]:
+    """Các đường dẫn của một phiên bản không còn trên máy chủ. Bản cũ có thể đã bị xoá cho đỡ chật ổ (24/12/2026 xoá trat-extract v1,
+    trat-ocr v2 tới v8, trat-sign-layout v3 tới v5) mà releases.json vẫn giữ dòng của nó để trang Model so điểm."""
+    if not host:
+        return [path for path in paths.values() if not (Path(model_dir) / path).exists()]
+    checks = "; ".join(f"[ -e {shlex.quote(f'{model_dir}/{path}')} ] || echo {shlex.quote(path)}" for path in paths.values())
+    return remote(host, f"{checks or 'true'}; true").decode().split()
+
+
 def copy(host: str | None, source: Path, model_dir: str, target: str) -> None:
     """Chép tệp hay thư mục nguồn thành model/<target>, đóng gói tar để một lệnh SSH chép xong cả thư mục."""
     with tempfile.TemporaryFile() as buffer:
@@ -177,6 +186,9 @@ def main() -> None:
             raise SystemExit(f"{args.model} chưa có phiên bản {args.version}")
         if not existing.get("bench") and not existing.get("scores"):
             raise SystemExit(f"{args.model} {args.version} chưa có số đo; gắn trước bằng --scores rồi mới cho chạy.")
+        lost = missing(args.host, model_dir, existing.get("paths") or {})
+        if lost:
+            raise SystemExit(f"{args.model} {args.version} không còn tệp model để chạy: {', '.join(lost)}")
         entry["active"] = args.version
     elif scores is not None and existing and not args.path and not args.link:
         # chỉ gắn điểm cho bản đã phát hành: giữ đường dẫn, ngày, bản đang chạy

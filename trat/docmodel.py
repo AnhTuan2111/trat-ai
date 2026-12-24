@@ -4,6 +4,7 @@ yếu, người ký. scripts.train_doc train chúng; server/provider.py dùng ch
 Chữ đưa vào là trang đầu và trang ký của văn bản (signing_page). Model đọc FIRST_TOKENS token đầu của trang đầu và
 LAST_TOKENS token cuối của trang ký, vì số, ngày, loại, trích yếu ở đầu văn bản còn người ký ở khối ký.
 """
+import importlib.util
 import json
 import os
 import re
@@ -12,6 +13,7 @@ import unicodedata
 from pathlib import Path
 
 from trat import ROOT
+from trat.threads import cpu_threads
 
 FIELDS = ["number", "date", "summary", "signer"]
 LABELS = ["O"] + [f"{prefix}-{field}" for field in FIELDS for prefix in ("B", "I")]
@@ -174,6 +176,20 @@ def to_date(span: str) -> str:
     return f"{int(m[1]):02d}-{int(m[2]):02d}-{m[3]}"
 
 
+def onnx_session(folder: Path):
+    """Phiên ONNX Runtime của bản model có tệp model.onnx (scripts.export_onnx); None thì chạy bằng torch.
+
+    CPU của cụm không có AVX2, torch khi ấy chạy đường chậm: một model đọc 1.280 token mất 3,0 giây, ONNX Runtime 1,5 giây trên cùng
+    12 nhân, logits lệch chưa tới 0,0001 (24/12/2026). TRAT_ONNX=0 để tắt."""
+    file = folder / "model.onnx"
+    if os.environ.get("TRAT_ONNX", "1") == "0" or not file.exists() or importlib.util.find_spec("onnxruntime") is None:
+        return None
+    import onnxruntime
+    options = onnxruntime.SessionOptions()
+    options.intra_op_num_threads = cpu_threads()
+    return onnxruntime.InferenceSession(str(file), options, providers=["CPUExecutionProvider"])
+
+
 class DocModels:
     """Nạp model theo thư mục và giữ trong bộ nhớ, chạy trên CPU. Mỗi loại (phân loại, trích thông tin) chỉ giữ một bản:
     gọi với thư mục khác (phát hành bản mới) thì bản cũ được bỏ để khỏi tốn RAM."""
@@ -196,8 +212,16 @@ class DocModels:
         from transformers import AutoModelForSequenceClassification, AutoModelForTokenClassification, AutoTokenizer
         self.torch = torch
         self._models.pop(kind, None)
-        loader = AutoModelForTokenClassification if kind == "fields" else AutoModelForSequenceClassification
-        model = loader.from_pretrained(folder).eval()
+        session = onnx_session(folder)
+        if session:
+            def model(ids):
+                return torch.from_numpy(session.run(None, {"ids": ids.numpy()})[0])
+        else:
+            loader = AutoModelForTokenClassification if kind == "fields" else AutoModelForSequenceClassification
+            network = loader.from_pretrained(folder).eval()
+
+            def model(ids):
+                return network(input_ids=ids).logits
         tokenizer = AutoTokenizer.from_pretrained(folder)
         self._models[kind] = (folder, model, tokenizer)
         return model, tokenizer
@@ -205,7 +229,7 @@ class DocModels:
     def _run(self, model, tokenizer, first: str, last: str):
         text, ids, offsets = encode(tokenizer, first, last)
         with self.torch.no_grad():
-            logits = model(input_ids=self.torch.tensor([ids])).logits[0]
+            logits = model(self.torch.tensor([ids]))[0]
         return text, offsets, logits.float().softmax(-1)
 
     def doc_type(self, folder: Path, first: str, last: str = "", kind: str = "type") -> tuple[str, float]:

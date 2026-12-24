@@ -6,8 +6,8 @@
 #
 # Model để ở đâu
 # --------------
-# Tệp GGUF nặng 2,9 GiB, mà quota storage của namespace đã dùng hết cho PVC trat-data và project Rancher không cho nâng,
-# nên không thêm ổ đĩa riêng được. Cách bền là đóng tệp vào image (deploy/llm/Dockerfile), nhưng image ấy chưa đẩy được
+# Tệp GGUF nặng 2,9 GiB. Lúc dựng pod này quota storage của namespace đã hết nên chưa có ổ đĩa riêng; từ 24/12/2026 quota nâng
+# được, thêm một PVC cho tệp này là làm được. Cách bền khác là đóng tệp vào image (deploy/llm/Dockerfile), nhưng image ấy chưa đẩy được
 # lên registry, nên tạm thời initContainer tải tệp từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động: đo ngày
 # 17/12/2026 thì cụm tải 33,9 MB/s, cả tệp mất 1,5 phút.
 #
@@ -126,7 +126,7 @@ spec:
           volumeMounts:
             - { name: models, mountPath: /models, readOnly: true }
       volumes:
-        # ổ tạm trên đĩa của node, mất khi pod dựng lại; dùng tạm vì quota không cho thêm PVC (xem đầu tệp)
+        # ổ tạm trên đĩa của node, mất khi pod dựng lại; chưa có PVC riêng (xem đầu tệp)
         - name: models
           emptyDir:
             sizeLimit: 4Gi

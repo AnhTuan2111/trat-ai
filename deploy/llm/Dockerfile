@@ -1,8 +1,7 @@
 # Image cho hai tác vụ trat-form, trat-chat: llama.cpp bản chính thức, cộng tệp GGUF của model đóng sẵn vào trong.
 # Chưa dùng: chưa đẩy được image này lên registry, nên deploy/k8s/trat-llm.yaml tạm tải model lúc pod khởi động.
 #
-# Model nằm trong image chứ không nằm trên ổ đĩa riêng, vì quota storage của namespace đã dùng hết cho PVC trat-data.
-# Đổi lại, pod khởi động là có model ngay, không tải gì từ mạng.
+# Model nằm trong image chứ không nằm trên ổ đĩa riêng, nên pod khởi động là có model ngay, không tải gì từ mạng.
 #
 # Tag nằm trong chính repo image của Trát, mở đầu bằng "llm-", vì tài khoản đẩy image chỉ được đẩy vào repo đã có
 # trên registry, không tạo được repo mới.
