@@ -64,6 +64,14 @@ def test_other_papers() -> None:
     assert members(form) == [] and members("Công văn về việc cử cán bộ") == [] and members("") == []
 
 
+def test_papers_about_nobody() -> None:
+    from trat.formmodel import fold
+    from trat.passport import ABOUT_PERSON, PRESS_FORM
+    for text in ("ELECTRONIC TICKET\nPassenger: SATO/KENJI MR\nNRT - HAN 12MAY27", "DANH MỤC PHƯƠNG TIỆN KỸ THUẬT\n1 Máy quay phim Sony FX6"):
+        assert not ABOUT_PERSON.search(fold(text)) and not PRESS_FORM.search(fold(text)), text
+    assert ABOUT_PERSON.search(fold("Ông A, sinh ngày 01/02/1980")) and ABOUT_PERSON.search(fold("Passport No. 123"))
+
+
 def test_fills_the_schema() -> None:
     schema = {"properties": {"pressAgency": {}, "provinces": {}, "members": {"items": {"properties": {"fullName": {}, "currentNationalityCode": {"enum": ["FR", None]}, "email": {}}}}}}
     assert people_only(members(PAGE), schema) == {"pressAgency": None, "provinces": [], "members": [{"fullName": "GRETA SCHMIDT", "currentNationalityCode": None, "email": None}]}

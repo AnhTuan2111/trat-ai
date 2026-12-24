@@ -366,8 +366,11 @@ def quick_form(body: dict) -> dict | None:
     people = passport.members(text)
     if people:
         return people_only(people, schema)
-    # model gắn nhãn chỉ học tờ khai: gặp giấy tờ khác nó vẫn nhặt ra vài trường lẻ, nên không có chữ nào của tờ khai thì để Gemma đọc
-    if not form_model.available(form_dir()) or not passport.PRESS_FORM.search(fold(text)):
+    # model gắn nhãn học tờ khai: gặp giấy tờ khác nó vẫn nhặt ra vài trường lẻ, nên không có chữ nào hay gặp trên tờ khai, công hàm thì không
+    # dùng nó. Giấy ấy có thông tin về người thì để Gemma đọc; vé máy bay, danh mục thiết bị thì trả trống ngay, khỏi chờ Gemma cả phút
+    if not passport.PRESS_FORM.search(fold(text)):
+        return None if passport.ABOUT_PERSON.search(fold(text)) else people_only([], schema)
+    if not form_model.available(form_dir()):
         return None
     spans = form_model.tag(form_dir(), text)
     if len({s["label"] for s in spans}) < 4:

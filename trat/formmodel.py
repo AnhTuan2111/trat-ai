@@ -209,7 +209,8 @@ def source(messages: list[dict]) -> str:
         text = c if isinstance(c, str) else "\n".join(p.get("text", "") for p in c or [] if p.get("type") == "text")
     end = text.rfind("</du_lieu>")
     start = text.rfind("<du_lieu>", 0, end) if end >= 0 else -1
-    return text[start + len("<du_lieu>"):end].strip() if start >= 0 else text
+    text = text[start + len("<du_lieu>"):end].strip() if start >= 0 else text
+    return re.sub(r"^## [^\n]*\n", "", text)  # dòng đầu client ghi tên tệp ("## to-khai.pdf"), không phải chữ của giấy tờ
 
 
 def mend(text: str, spans: list[dict]) -> list[dict]:

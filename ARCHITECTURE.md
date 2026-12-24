@@ -219,7 +219,7 @@ Mọi lệnh chạy từ thư mục gốc của repo.
   mất dưới một giây, giá trị là chữ cắt từ tờ khai. Chỉ đi đường này khi khuôn không có trường nào ngoài các trường model
   biết và chữ gửi lên đúng là tờ khai (`FormModel.supports`, `provider.quick_form`); biểu mẫu khác thì theo đường dưới.
   Bản chụp hộ chiếu đính kèm hồ sơ cũng được gửi lên với khuôn ấy, và được đọc bằng luật (`trat/passport.py`). Giấy tờ khác, không có
-  chữ nào hay gặp trên tờ khai, thì Gemma đọc.
+  chữ nào hay gặp trên tờ khai, thì Gemma đọc nếu có thông tin về người, còn lại (vé, danh mục thiết bị) trả trống ngay.
 - `trat-form` với biểu mẫu khác và `trat-chat` không dùng model train sẵn mà chuyển tiếp tin nhắn của
   client sang máy chủ llama.cpp đang chạy Gemma 4 E2B (`server/llm.py`, địa chỉ lấy từ biến `TRAT_LLM_URL`, trên cụm
   là Service `trat-llm` ở `deploy/k8s/trat-llm.yaml`).

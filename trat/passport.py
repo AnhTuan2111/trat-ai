@@ -201,6 +201,10 @@ def read(text: str) -> dict | None:
 PRESS_FORM = re.compile(r"de nghi|to khai|kinh gui|phong vien|bao chi|press agency|media delegation|application|danh sach|curriculum|journalist|reporter|correspondent")
 
 
+# giấy tờ có thông tin về một người cụ thể; vé máy bay, danh mục thiết bị thì không có chữ nào trong này
+ABOUT_PERSON = re.compile(r"ho chieu|passport|passeport|ngay sinh|sinh ngay|nam sinh|date of birth|birth ?date|\bborn\b|quoc tich|nationality|citizen|visa|thi thuc")
+
+
 def members(text: str) -> list[dict]:
     """Mỗi hộ chiếu trong tệp là một người. Tệp chụp nhiều hộ chiếu thì tách sau mỗi cặp dòng mã máy. Không phải hộ chiếu thì trả []."""
     if PRESS_FORM.search(fold(text)):
