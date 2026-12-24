@@ -1,8 +1,8 @@
 [
  {
   "name": "Trường điền đúng",
-  "value": 0.971,
-  "detail": "golden 12 tờ khai, 25 trang scan nghiêng, mờ, bẩn, chữ do trat-ocr v10 đọc: 838/863 trường; lần chấm đầu 827, sau đó thêm luật cho email, tên nước, số điện thoại từ lỗi thấy trên bộ này. Bản v1 dùng Gemma đúng 780/864. Đo trên cụm mỗi tờ 0,3-2,6 giây, bản v1 57-488 giây"
+  "value": 0.9803,
+  "detail": "golden 12 tờ khai, 25 trang scan nghiêng, mờ, bẩn, chữ do trat-ocr v11 đọc: 846/863 trường; lần chấm đầu 827 với chữ của v9, sau đó thêm luật cho email, tên nước, số điện thoại từ lỗi thấy trên bộ này. Bản v1 dùng Gemma đúng 780/864. Đo trên cụm mỗi tờ 0,3-2,6 giây, bản v1 57-488 giây"
  },
  {
   "name": "Trường điền đúng khi chữ đầu vào sạch",
@@ -13,5 +13,10 @@
   "name": "Người trong tờ khai tìm được",
   "value": 1.0,
   "detail": "golden: không sót người nào, không bịa thêm người nào"
+ },
+ {
+  "name": "Trang hộ chiếu tự vẽ: trường đọc đúng",
+  "value": 0.9702,
+  "detail": "24 trang hộ chiếu giả vẽ bằng scripts/passport_synth.py, lần chấm đầu: 163/168 trường. Chưa có hộ chiếu thật để đo"
  }
 ]
