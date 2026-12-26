@@ -5,10 +5,10 @@ import { Toaster } from 'sonner'
 import { AuthGate } from './components/AuthGate'
 import { Layout } from './components/Layout'
 import './index.css'
-import { ApiKeysPage } from './pages/ApiKeys'
-import { DocsPage } from './pages/Docs'
-import { ModelsPage } from './pages/Models'
-import { PlaygroundPage } from './pages/Playground'
+import { KeysPage } from './pages/admin/Keys'
+import { ModelsPage } from './pages/admin/Models'
+import { DocsPage } from './pages/docs/Docs'
+import { TryPage } from './pages/try/Try'
 
 // thông báo góc dưới: khối trắng nổi tầng 3, nút Hoàn tác màu đỏ
 function AppToaster() {
@@ -37,10 +37,12 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Navigate to="/try" replace />} />
-            <Route path="try" element={<PlaygroundPage />} />
+            <Route path="try" element={<TryPage />} />
+            <Route path="try/:model/:item?" element={<TryPage />} />
             <Route path="models" element={<ModelsPage />} />
             <Route path="models/:model" element={<ModelsPage />} />
-            <Route path="keys" element={<ApiKeysPage />} />
+            <Route path="keys" element={<KeysPage />} />
+            <Route path="keys/:key" element={<KeysPage />} />
             <Route path="docs" element={<Navigate to="/docs/connect" replace />} />
             <Route path="docs/:topic" element={<DocsPage />} />
             <Route path="benchmark" element={<Navigate to="/models" replace />} />

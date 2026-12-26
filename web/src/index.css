@@ -1,11 +1,10 @@
-/* Giao diện theo bộ thiết kế mới trong file Figma Trat-AI (issue #37): token ở tokens.css, phông Be Vietnam Pro,
-   JetBrains Mono và Comforter Brush đóng gói theo web để chạy không cần mạng. */
+/* Giao diện theo bộ thiết kế mới trong file Figma Trat-AI (issue #37): token ở tokens.css, phông Be Vietnam Pro
+   và JetBrains Mono đóng gói theo web để chạy không cần mạng. */
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/500.css";
 @import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/be-vietnam-pro/700.css";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource/comforter-brush/400.css";
 /* chữ xem trước khi ghi số, ngày lên văn bản (issue #52): cùng phông Tinos máy chủ dùng để ghi */
 @import "@fontsource/tinos/400.css";
 @import "@fontsource/tinos/400-italic.css";
@@ -40,20 +39,6 @@
 .input:hover { border-color: var(--color-muted-foreground); }
 .input:focus-visible { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent); }
 .input[aria-invalid="true"] { border-color: var(--color-primary); }
-
-/* tên trat-* ở tiêu đề: nét bút lông như chữ câu đối. Phông chỉ có một độ đậm nên làm đậm
-   bằng viền cùng màu chữ; paint-order vẽ viền dưới nét chữ nên lòng chữ không bị lấp, phần lộ ra là nửa độ dày viền.
-   Figma vẽ cùng độ đậm bằng viền OUTSIDE dày bằng nửa số này (tools/figma/v6.py, BRAND_STROKE; thư mục
-   tools/figma chỉ có ở máy tôi, không có trong Git). */
-.font-brand {
-  font-family: var(--font-brand);
-  font-weight: 400;
-  letter-spacing: 0;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 0.025em currentColor;
-  /* nét đầu của chữ bút lông thò ra trái khỏi hộp chữ; đệm lại để mép chữ thẳng hàng với chữ thường bên dưới */
-  padding-left: 0.1em;
-}
 }
 
 @keyframes pulse-soft { 50% { opacity: 0.45; } }
@@ -136,6 +121,8 @@ dialog.ask[open]::backdrop { background: rgb(42 37 34 / 0.4); }
   outline: 2px solid transparent;
   transition: outline-color var(--dur-micro) var(--ease-ios);
 }
+.mark[data-quiet="true"]:not([data-active="true"]) { background: transparent; }
+.mark-poly[data-quiet="true"]:not([data-active="true"]) { fill: transparent; }
 .mark[data-active="true"] { outline-color: var(--color-primary); z-index: 2; }
 /* dòng chéo, dòng dọc: cùng màu tô với .mark nhưng là đa giác trong lớp SVG phủ trang; viền giữ 2px dù trang phóng to */
 .mark-poly {
@@ -163,6 +150,8 @@ dialog.ask[open]::backdrop { background: rgb(42 37 34 / 0.4); }
 }
 .fill-box-mark::before { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--color-mark); mix-blend-mode: multiply; }
 .fill-box-line { background: #fff; outline: 1.5px dashed var(--color-primary); }
+/* vùng ký, đóng dấu đang kéo: nằm trên chữ và con dấu có sẵn nên tô mỏng để còn thấy phần bên dưới */
+.zone-edit { background: color-mix(in oklab, var(--color-mark) 40%, transparent); }
 /* chỗ đã có số, ngày mà người dùng bấm Đổi: nền giấy che chữ cũ, như khi ghi */
 .fill-box-cover { background: #fff; }
 .fill-box:hover, .fill-box-active { outline-color: var(--color-primary); }

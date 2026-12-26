@@ -95,7 +95,6 @@
 @theme static {
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
-  --font-brand: "Comforter Brush", "Be Vietnam Pro", cursive;
   --radius-card: 16px;
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

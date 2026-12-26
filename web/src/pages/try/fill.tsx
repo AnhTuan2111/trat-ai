@@ -1,5 +1,5 @@
-// Ghi số và ngày ban hành vào văn bản ở trang Chạy thử khi chọn trat-sign-layout (issue #52), theo tám màn "Fill" trong
-// Figma (section "Fill number and date"). Hai phần:
+// Ghi số và ngày ban hành vào văn bản ở trang Chạy thử khi chọn trat-sign-layout (issue #52), theo hai hàng dưới của Flow 05 trong
+// Figma. Hai phần:
 //   FillBlock  khối "Số và ngày" ở cột kết quả: ô Số (kèm ô Ký hiệu khi ký hiệu in còn dở), ba nút chọn Ngày, Tháng,
 //              Năm mở bảng chọn nên không chọn được ngày không có thật, ô Địa danh khi văn bản để trống, ba nút
 //   FillBoxes  các chỗ trống vẽ trên trang đầu, bên trong là chữ sẽ ghi, cùng phông, cỡ, màu với chữ in và đặt trên
@@ -9,9 +9,9 @@
 import { Check, ChevronDown, CircleAlert, Download } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { toast } from 'sonner'
-import { api, filledUrl, type Box, type FileItem, type FillFont, type FillHint, type FillInfo, type FillSlot, type SlotKey } from '../api'
-import { Button, buttonClass, cx } from '../components/ui'
-import { dateLocked, daysIn, fillValues, numberLocked, pendingSlots, printedDate, type DateParts, type FillState } from './fillState'
+import { api, filledUrl, type Box, type FileItem, type FillFont, type FillHint, type FillInfo, type FillSlot, type SlotKey } from '../../api'
+import { Button, buttonClass, cx } from '../../components/ui'
+import { daysIn, fillValues, numberLocked, partLocked, pendingSlots, printedDate, type DateParts, type FillState } from './fillState'
 
 const TAGS: Record<SlotKey, string> = {
   NUMBER: 'Số', SYMBOL: 'Ký hiệu', PLACE: 'Địa danh', DAY: 'Ngày', MONTH: 'Tháng', YEAR: 'Năm', NUMBER_LINE: 'Dòng số', DATE_LINE: 'Dòng ngày',
@@ -130,8 +130,9 @@ function DayGrid({ date, onPick }: { date: DateParts; onPick: (day: number) => v
   )
 }
 
-export function FillBlock({ file, state, set, onWritten, onUndone }: {
+export function FillBlock({ file, trialId, state, set, onWritten, onUndone }: {
   file: FileItem
+  trialId: string
   state: FillState
   set: (change: Partial<FillState>) => void
   onWritten: (url: string, signed: boolean, info: FillInfo) => void
@@ -155,9 +156,9 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
   const num = info.number
   const dat = info.date
   const nLocked = numberLocked(state)
-  const dLocked = dateLocked(state)
+  const lock = { day: partLocked(state, 'DAY'), month: partLocked(state, 'MONTH'), year: partLocked(state, 'YEAR') }
   const printed = printedDate(info)
-  const shown = dLocked ? { ...printed, year: printed.year ?? state.date.year } : state.date
+  const shown = { day: lock.day ? printed.day : state.date.day, month: lock.month ? printed.month : state.date.month, year: lock.year ? printed.year : state.date.year }
   const symbolSlot = num.slots.SYMBOL
   const placeSlot = dat.slots.PLACE
   const showSymbol = !!symbolSlot || num.line
@@ -186,7 +187,7 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
   let nMeta = num.slots.NUMBER?.filled ? 'Đã có trên văn bản' : 'Còn trống'
   if (num.line) nMeta = 'Văn bản không có dòng số'
   if (state.editNumber) nMeta = `Thay cho ${num.slots.NUMBER?.current ?? ''}`
-  let dMeta = dLocked ? 'Đã có trên văn bản' : 'Còn trống'
+  let dMeta = lock.day && lock.month && lock.year ? 'Đã có trên văn bản' : lock.month && !lock.day ? 'Ngày còn trống' : 'Còn trống'
   if (dat.line) dMeta = 'Văn bản không có dòng ngày'
   if (state.editDate) dMeta = `Thay cho ${[printed.day, printed.month, printed.year].filter(Boolean).join('/')}`
   const cleared = state.dayCleared && shown.month ? `Tháng ${shown.month} không có ngày ${state.dayCleared}, chọn lại ngày` : null
@@ -199,7 +200,7 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
   async function write() {
     set({ busy: true })
     try {
-      const done = await api.fillWrite(file.id, fillValues(state))
+      const done = await api.fillWrite(trialId, fillValues(state))
       onWritten(done.url, done.signed, done.fill)
       if (done.signed) toast('Tệp đã ký số: Trát ghi nối vào cuối tệp, trình đọc PDF sẽ báo có thay đổi sau khi ký.')
     } catch (error) {
@@ -218,8 +219,7 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
   }
 
   return (
-    <section ref={box} className="space-y-4 border-b border-border px-4 pt-1 pb-4" aria-label="Số và ngày">
-      <h3 className="text-base">Số và ngày</h3>
+    <section ref={box} className="space-y-[22px] border-b border-border px-5 pt-5 pb-6" aria-label="Số và ngày">
       <div className="space-y-1.5">
         <Head label="Số ký hiệu" meta={wroteNumber ? 'Đã ghi' : nMeta} done={wroteNumber} hints={num.hints} />
         <div className="flex items-center gap-2">
@@ -239,10 +239,10 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
         <Head label="Ngày ban hành" meta={dError ?? (wroteDate ? 'Đã ghi' : dMeta)} done={wroteDate && !dError} error={!!dError} hints={dat.hints} />
         <div className="flex items-center gap-2">
           <Picker label="Ngày" text={shown.day ? String(shown.day).padStart(2, '0') : null} open={open === 'day'} error={!!cleared}
-            locked={dLocked || written} wide onOpen={(o) => setOpen(o ? 'day' : null)}>
+            locked={lock.day || written} wide onOpen={(o) => setOpen(o ? 'day' : null)}>
             <div className="w-max"><DayGrid date={shown} onPick={(day) => { setDate({ ...state.date, day }); setOpen(null) }} /></div>
           </Picker>
-          <Picker label="Tháng" text={shown.month ? String(shown.month) : null} open={open === 'month'} locked={dLocked || written}
+          <Picker label="Tháng" text={shown.month ? String(shown.month) : null} open={open === 'month'} locked={lock.month || written}
             onOpen={(o) => setOpen(o ? 'month' : null)}>
             <div className="grid grid-cols-3 gap-0.5">
               {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
@@ -250,7 +250,7 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
               ))}
             </div>
           </Picker>
-          <Picker label="Năm" text={shown.year ? String(shown.year) : null} open={open === 'year'} locked={(dLocked || written) || (!!dat.slots.YEAR?.filled && !state.editDate)}
+          <Picker label="Năm" text={shown.year ? String(shown.year) : null} open={open === 'year'} locked={lock.year || written}
             onOpen={(o) => setOpen(o ? 'year' : null)}>
             <div className="grid gap-0.5">
               {years.map((y) => (
@@ -258,8 +258,8 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
               ))}
             </div>
           </Picker>
-          {dLocked
-            ? <Button onClick={() => set({ editDate: true, date: { ...printed } })}>Đổi</Button>
+          {lock.day || lock.month
+            ? <Button disabled={state.busy || written} title="Sửa cả phần ngày, tháng, năm đã in" onClick={() => set({ editDate: true, date: { ...printed, day: printed.day ?? state.date.day } })}>Đổi</Button>
             : <Button disabled={state.busy || written} onClick={today}>Hôm nay</Button>}
         </div>
       </div>
@@ -270,11 +270,10 @@ export function FillBlock({ file, state, set, onWritten, onUndone }: {
         </div>
       )}
       <div className="flex items-center gap-2">
-        <Button variant="primary" size="sm" busy={state.busy} disabled={!ready || written} onClick={write}>Ghi lên tệp</Button>
-        <Button size="sm" disabled={!written || state.busy} onClick={undo}>Hoàn tác</Button>
-        <span className="flex-1" />
-        <a href={written ? filledUrl(file) : undefined} download aria-disabled={!written || undefined} className={buttonClass('ghost', 'sm')}>
-          <Download className="size-4" aria-hidden />Tải về
+        <Button variant="primary" busy={state.busy} disabled={!ready || written} onClick={write}>Ghi lên văn bản</Button>
+        <Button disabled={!written || state.busy} onClick={undo}>Hoàn tác</Button>
+        <a href={written ? filledUrl(file) : undefined} download aria-disabled={!written || undefined} className={buttonClass('outline')}>
+          <Download className="size-4" aria-hidden />Tải bản đã ghi
         </a>
       </div>
     </section>

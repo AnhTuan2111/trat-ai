@@ -12,7 +12,6 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/be-vietnam-pro": "^5.3.1",
-    "@fontsource/comforter-brush": "^5.3.1",
     "@fontsource/tinos": "^5.3.1",
     "lucide-react": "^1.81.0",
     "react": "^19.3.1",
@@ -21,6 +20,7 @@
     "sonner": "^2.0.8"
   },
   "devDependencies": {
+    "@fontsource/comforter-brush": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",

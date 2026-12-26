@@ -27,19 +27,19 @@ function TopBar() {
   // bằng mục có chữ dài nhất (lưới cột 1fr, issue #45)
   const { box, pill } = useSlidePill<HTMLElement>('a[aria-current="page"]', pathname)
   return (
-    <header className="sticky top-0 z-(--z-sticky-nav) flex h-(--topbar) items-center gap-2 border-b border-bar-border bg-bar pr-2.5 pl-4">
+    <header className="sticky top-0 z-(--z-sticky-nav) flex h-(--topbar) items-center gap-2 border-b border-bar-border bg-bar pr-2.5 pl-4 max-sm:gap-1 max-sm:pr-1 max-sm:pl-2">
       <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-lg text-bar-foreground focus-visible:outline-2 focus-visible:outline-primary">
         <TratMark className="size-7" />
-        <TratWordmark className="text-[32px]" />
+        <TratWordmark className="text-[32px] max-sm:text-[22px]" />
       </Link>
-      <nav ref={box} aria-label="Menu chính" className="relative ml-5 grid h-full min-w-0 auto-cols-fr grid-flow-col overflow-x-auto">
+      <nav ref={box} aria-label="Menu chính" className="relative ml-5 grid h-full min-w-0 auto-cols-fr grid-flow-col overflow-x-auto max-sm:ml-1 max-sm:auto-cols-max">
         <span {...pill} className="slide-pill tab-glow" />
         {items.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             className={({ isActive }) => cx(
-              'relative flex h-full items-center justify-center px-4 text-sm font-medium whitespace-nowrap transition-colors duration-(--dur-short)',
+              'relative flex h-full items-center justify-center px-4 max-sm:px-2 text-sm max-sm:text-[13px] font-medium whitespace-nowrap transition-colors duration-(--dur-short)',
               'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
               isActive ? 'text-bar-foreground' : 'text-bar-muted hover:text-bar-foreground',
             )}
