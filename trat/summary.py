@@ -269,6 +269,26 @@ def show_date(value) -> str:
     return f"{int(m[1]):02d}/{int(m[2]):02d}/{m[3]}" if m else s
 
 
+# tên riêng nằm trong tên cơ quan viết hoa cả chữ: hạ về chữ thường thì phải dựng lại
+NAMES = ["Việt Nam", "Chính phủ", "Quốc hội", "Nhà nước", "Hồ Chí Minh", "UBND", "HĐND", "TAND", "VKSND"]
+PLACE = re.compile(r"\b(tỉnh|thành phố|quận|huyện|thị xã|phường|xã|thị trấn|đặc khu)\s+(.+)$")
+BRANCH = re.compile(r"\b(bộ|sở|cục|vụ|viện|trường|ngân hàng|toà án|tòa án|viện kiểm sát)\s+(\w)")
+
+
+def org_case(name: str) -> str:
+    """Tên cơ quan chép từ đầu văn bản hay viết hoa cả chữ: "BỘ XÂY DỰNG" thành "Bộ Xây dựng", "ỦY BAN NHÂN DÂN TỈNH HƯNG YÊN" thành
+    "Ủy ban nhân dân tỉnh Hưng Yên". Tên viết thường sẵn hay chỉ có một từ thì giữ nguyên."""
+    name = " ".join(name.split())
+    if not name.isupper() or " " not in name:
+        return name
+    out = name.lower()
+    out = BRANCH.sub(lambda m: f"{m[1]} {m[2].upper()}", out)
+    out = PLACE.sub(lambda m: f"{m[1]} {m[2].title()}", out)
+    for proper in NAMES:
+        out = re.sub(rf"\b{proper}\b", proper, out, flags=re.I)
+    return out[0].upper() + out[1:]
+
+
 def opening(doc: dict) -> str:
     """Câu mở dựng từ dữ liệu hệ thống gửi: "<Loại> số <số> ngày <ngày> của <cơ quan> về <trích yếu>."."""
     kind = (doc.get("docType") or "").strip()
@@ -279,7 +299,7 @@ def opening(doc: dict) -> str:
     if doc.get("documentDate"):
         parts.append(f"ngày {show_date(doc['documentDate'])}")
     if doc.get("issuingOrg"):
-        parts.append(f"của {doc['issuingOrg']}")
+        parts.append(f"của {org_case(doc['issuingOrg'])}")
     head = " ".join(parts)
     if not about:
         return head + "."

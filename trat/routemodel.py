@@ -16,10 +16,10 @@ import threading
 from collections import OrderedDict
 from pathlib import Path
 
-from trat import ROOT
+from trat import HOME
 
 # chỗ để model khi máy chủ chưa có model/releases.json, như lúc chạy ở máy cá nhân
-ROUTE_DIR = ROOT / "model" / "route" / "route-e5-base-v1"
+ROUTE_DIR = HOME / "model" / "route" / "route-e5-base-v1"
 # số đo lúc train (scripts.train_route); report.json của model ghi đè được
 DEFAULTS = {"query_prefix": "query: ", "passage_prefix": "passage: ", "temperature": 0.05,
             "query_max_length": 128, "passage_max_length": 256}

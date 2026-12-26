@@ -1,0 +1,80 @@
+[
+ {
+  "key": "org",
+  "type": "ORG",
+  "label": "Cơ quan ban hành (văn bản đến) hoặc nơi nhận (văn bản đi)",
+  "name": "Cơ quan"
+ },
+ {
+  "key": "unit",
+  "type": "CATALOG",
+  "label": "Đơn vị soạn thảo (văn bản đi), chọn tên gần nhất trong values",
+  "values": [
+   "Văn phòng",
+   "Phòng Tổ chức cán bộ",
+   "Phòng Kế hoạch - Tài chính",
+   "Phòng Pháp chế",
+   "Phòng Công nghệ thông tin",
+   "Phòng Quản lý rủi ro",
+   "Phòng Tín dụng",
+   "Phòng Kiểm toán nội bộ",
+   "Phòng Hành chính - Quản trị",
+   "Phòng Thanh tra - Giám sát"
+  ],
+  "name": "Đơn vị soạn"
+ },
+ {
+  "key": "docType",
+  "type": "CATALOG",
+  "label": "Loại văn bản",
+  "values": [
+   "Công văn",
+   "Quyết định",
+   "Thông báo",
+   "Tờ trình",
+   "Báo cáo",
+   "Kế hoạch",
+   "Giấy mời",
+   "Công điện",
+   "Nghị quyết",
+   "Chỉ thị",
+   "Hướng dẫn",
+   "Biên bản",
+   "Hợp đồng",
+   "Thông tư",
+   "Nghị định",
+   "Quy chế"
+  ],
+  "name": "Loại văn bản"
+ },
+ {
+  "key": "urgency",
+  "type": "CATALOG",
+  "label": "Độ khẩn",
+  "values": [
+   "Thường",
+   "Khẩn",
+   "Thượng khẩn",
+   "Hỏa tốc"
+  ],
+  "name": "Độ khẩn"
+ },
+ {
+  "key": "symbolNumber",
+  "type": "TEXT",
+  "label": "Số ký hiệu",
+  "name": "Số ký hiệu"
+ },
+ {
+  "key": "signer",
+  "type": "PERSON",
+  "label": "Người ký",
+  "name": "Người ký"
+ },
+ {
+  "key": "date",
+  "type": "DATE",
+  "label": "Ngày văn bản (trả date_gte, date_lte)",
+  "name": "Ngày văn bản"
+ }
+]

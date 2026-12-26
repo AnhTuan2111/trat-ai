@@ -103,7 +103,11 @@ async def guard(request: Request, call_next):
     if path.startswith("/v1/"):
         key = api_key_id(request)
         if not key:
-            return JSONResponse({"error": {"message": "sai API key của Trát", "type": "invalid_api_key"}}, status_code=401)
+            from . import access, calls
+            token = request.headers.get("authorization", "")[7:].strip()
+            calls.record_stranger(token, access.client_ip(request))
+            return JSONResponse({"error": {"message": "sai API key của Trát, hay key đã thu hồi" if token else "thiếu header Authorization: Bearer <key>",
+                                           "type": "invalid_api_key", "code": 401}}, status_code=401)
         request.state.api_key = key
     elif enabled() and path.startswith("/api/") and not path.startswith("/api/auth/") and path != "/api/health":
         if not session_user(request):

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "hoi-nghi",
+  "name": "Đơn đăng ký dự hội nghị",
+  "groups": [
+   {
+    "title": "Đơn đăng ký",
+    "key": null,
+    "fields": [
+     {
+      "name": "Đơn vị",
+      "key": "organization",
+      "type": "text",
+      "note": "Tên cơ quan, đơn vị đăng ký"
+     },
+     {
+      "name": "Địa chỉ",
+      "key": "address",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Điện thoại",
+      "key": "phone",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Email",
+      "key": "email",
+      "type": "text",
+      "note": "Email của đơn vị, không lấy email từng người"
+     },
+     {
+      "name": "Từ ngày",
+      "key": "startDate",
+      "type": "date",
+      "note": "Ngày đầu tham dự"
+     },
+     {
+      "name": "Đến ngày",
+      "key": "endDate",
+      "type": "date",
+      "note": "Ngày cuối tham dự"
+     },
+     {
+      "name": "Ngày ký",
+      "key": "signDate",
+      "type": "date",
+      "note": "Ngày ở dòng địa danh cuối đơn"
+     }
+    ]
+   },
+   {
+    "title": "Người tham dự",
+    "key": "members",
+    "fields": [
+     {
+      "name": "Họ và tên",
+      "key": "fullName",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Ngày sinh",
+      "key": "dateOfBirth",
+      "type": "date",
+      "note": ""
+     },
+     {
+      "name": "Chức vụ",
+      "key": "position",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Email",
+      "key": "email",
+      "type": "text",
+      "note": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "muon-ho-so",
+  "name": "Phiếu mượn hồ sơ",
+  "groups": [
+   {
+    "title": "Phiếu mượn",
+    "key": null,
+    "fields": [
+     {
+      "name": "Người mượn",
+      "key": "borrower",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Đơn vị",
+      "key": "unit",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Tên hồ sơ",
+      "key": "record",
+      "type": "text",
+      "note": ""
+     },
+     {
+      "name": "Số lượng",
+      "key": "count",
+      "type": "number",
+      "note": ""
+     },
+     {
+      "name": "Ngày mượn",
+      "key": "borrowDate",
+      "type": "date",
+      "note": ""
+     },
+     {
+      "name": "Hẹn trả",
+      "key": "returnDate",
+      "type": "date",
+      "note": ""
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -29,7 +29,7 @@ import urllib.request
 from collections.abc import Iterator
 from pathlib import Path
 
-from trat import ROOT
+from trat import HOME
 
 from . import releases
 
@@ -62,7 +62,7 @@ def chat_adapter() -> int | None:
 
 
 # Mô tả công cụ và lời nhắc hệ thống của client trat-chat gần nhất. Chỉ giữ hai phần này, không giữ câu hỏi hay câu trả lời.
-TOOLS_FILE = ROOT / "app_data" / "chat_tools.json"
+TOOLS_FILE = HOME / "app_data" / "chat_tools.json"
 PRIME_EVERY = 300
 _last_chat = {"at": 0.0, "head": None}
 

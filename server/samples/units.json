@@ -1,0 +1,74 @@
+[
+ {
+  "id": "u01",
+  "type": "UNIT",
+  "name": "Văn phòng",
+  "duties": "Tổng hợp, tham mưu Ban Tổng giám đốc; quản lý văn thư, lưu trữ, con dấu; tổ chức hội nghị, lịch công tác; công tác thi đua khen thưởng, truyền thông, đối ngoại, phát ngôn; theo dõi việc thực hiện chỉ đạo của lãnh đạo."
+ },
+ {
+  "id": "u02",
+  "type": "UNIT",
+  "name": "Phòng Tổ chức cán bộ",
+  "duties": "Tổ chức bộ máy, quy hoạch, bổ nhiệm, tuyển dụng, đào tạo cán bộ; tiền lương, chế độ chính sách, bảo hiểm xã hội cho người lao động; quản lý hồ sơ nhân sự; công tác đảng, đoàn thể, bảo vệ chính trị nội bộ."
+ },
+ {
+  "id": "u03",
+  "type": "UNIT",
+  "name": "Phòng Kế hoạch - Tài chính",
+  "duties": "Xây dựng kế hoạch kinh doanh, ngân sách; quản lý tài chính, chi phí, thuế, hóa đơn; kế toán, báo cáo tài chính, quyết toán; quản lý vốn, thanh khoản, lãi suất huy động; dự trữ bắt buộc; báo cáo thống kê gửi cơ quan quản lý."
+ },
+ {
+  "id": "u04",
+  "type": "UNIT",
+  "name": "Phòng Pháp chế",
+  "duties": "Thẩm định văn bản, hợp đồng, quy chế nội bộ; rà soát, cập nhật văn bản quy phạm pháp luật mới; tư vấn pháp lý; xử lý tranh chấp, khởi kiện, thi hành án, phối hợp với tòa án, cơ quan điều tra."
+ },
+ {
+  "id": "u05",
+  "type": "UNIT",
+  "name": "Phòng Công nghệ thông tin",
+  "duties": "Quản lý hạ tầng, hệ thống công nghệ thông tin, core banking; chuyển đổi số, ngân hàng điện tử, thanh toán điện tử; an toàn, an ninh mạng, bảo mật dữ liệu, giao dịch điện tử, chữ ký số; dữ liệu và định danh điện tử."
+ },
+ {
+  "id": "u06",
+  "type": "UNIT",
+  "name": "Phòng Quản lý rủi ro",
+  "duties": "Quản lý rủi ro tín dụng, thị trường, hoạt động; tỷ lệ an toàn vốn, giới hạn, phân loại nợ, trích lập dự phòng; phòng, chống rửa tiền, tài trợ khủng bố; tuân thủ quy định an toàn hoạt động ngân hàng."
+ },
+ {
+  "id": "u07",
+  "type": "UNIT",
+  "name": "Phòng Tín dụng",
+  "duties": "Cho vay, bảo lãnh, cấp tín dụng khách hàng doanh nghiệp, cá nhân; tín dụng chính sách, ưu đãi, nông nghiệp, nhà ở; cơ cấu nợ, khoanh nợ, xử lý nợ xấu, tài sản bảo đảm; chương trình tín dụng theo chỉ đạo của Chính phủ."
+ },
+ {
+  "id": "u08",
+  "type": "UNIT",
+  "name": "Phòng Kiểm toán nội bộ",
+  "duties": "Kiểm toán nội bộ các mặt hoạt động; đánh giá hệ thống kiểm soát nội bộ; làm việc với Kiểm toán Nhà nước, kiểm toán độc lập; theo dõi thực hiện kiến nghị kiểm toán."
+ },
+ {
+  "id": "u09",
+  "type": "UNIT",
+  "name": "Phòng Hành chính - Quản trị",
+  "duties": "Quản lý tài sản, trụ sở, xe, trang thiết bị; mua sắm, đấu thầu; phòng cháy chữa cháy, an ninh trật tự, bảo vệ cơ quan; tiết kiệm năng lượng, vệ sinh môi trường; công tác dân quân tự vệ, quốc phòng."
+ },
+ {
+  "id": "u10",
+  "type": "UNIT",
+  "name": "Phòng Thanh tra - Giám sát",
+  "duties": "Tiếp nhận, giải quyết khiếu nại, tố cáo, kiến nghị; phòng, chống tham nhũng, tiêu cực, lãng phí; làm đầu mối với đoàn thanh tra, kiểm tra của cơ quan quản lý; giám sát tuân thủ nội bộ."
+ },
+ {
+  "id": "u11",
+  "type": "UNIT",
+  "name": "Phòng Kinh doanh ngoại tệ và thanh toán quốc tế",
+  "duties": "Kinh doanh ngoại tệ, vàng; quản lý ngoại hối, tỷ giá; thanh toán quốc tế, tài trợ thương mại; chuyển tiền kiều hối; quan hệ ngân hàng đại lý nước ngoài."
+ },
+ {
+  "id": "u12",
+  "type": "UNIT",
+  "name": "Phòng Dịch vụ khách hàng",
+  "duties": "Huy động tiền gửi, mở và quản lý tài khoản, thẻ ngân hàng; dịch vụ thanh toán trong nước; bảo hiểm tiền gửi; chăm sóc, bảo vệ quyền lợi người tiêu dùng; giải đáp, xử lý phản ánh của khách hàng."
+ }
+]

@@ -1,0 +1,142 @@
+{
+ "system": "Bạn là trợ lý tra cứu văn bản. Trả lời ngắn gọn bằng tiếng Việt.",
+ "tools": [
+  {
+   "name": "search_documents",
+   "description": "Tìm văn bản theo từ khoá, cơ quan ban hành, khoảng ngày. Trả về tối đa 5 văn bản và tổng số.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Từ khoá"
+     },
+     "org": {
+      "type": "string",
+      "description": "Cơ quan ban hành"
+     },
+     "from": {
+      "type": "string",
+      "description": "Từ ngày, yyyy-MM-dd"
+     },
+     "to": {
+      "type": "string",
+      "description": "Đến ngày, yyyy-MM-dd"
+     }
+    },
+    "required": []
+   },
+   "on": true,
+   "answer": {
+    "total": 1,
+    "documents": [
+     {
+      "symbol": "157/CĐ-TTg",
+      "type": "Công điện",
+      "org": "Thủ tướng Chính phủ",
+      "date": "2025-09-04",
+      "abstract": "Về vụ cháy bãi trông giữ xe dưới gầm cầu Vĩnh Tuy, thành phố Hà Nội",
+      "deadlines": [
+       {
+        "who": "Bộ Xây dựng",
+        "date": "2025-09-15"
+       },
+       {
+        "who": "Chủ tịch UBND các tỉnh, thành phố",
+        "date": "2025-09-30"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "get_document",
+   "description": "Xem chi tiết một văn bản theo số ký hiệu.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "symbol"
+    ]
+   },
+   "on": true,
+   "answer": {
+    "symbol": "157/CĐ-TTg",
+    "type": "Công điện",
+    "org": "Thủ tướng Chính phủ",
+    "date": "2025-09-04",
+    "abstract": "Về vụ cháy bãi trông giữ xe dưới gầm cầu Vĩnh Tuy, thành phố Hà Nội",
+    "deadlines": [
+     {
+      "who": "Bộ Xây dựng",
+      "date": "2025-09-15"
+     },
+     {
+      "who": "Chủ tịch UBND các tỉnh, thành phố",
+      "date": "2025-09-30"
+     }
+    ],
+    "signer": "Trần Hồng Hà",
+    "status": "đang xử lý"
+   }
+  },
+  {
+   "name": "count_documents",
+   "description": "Đếm văn bản theo loại trong một tháng.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string",
+      "description": "yyyy-MM"
+     }
+    },
+    "required": [
+     "month"
+    ]
+   },
+   "on": true,
+   "answer": {
+    "month": "2026-12",
+    "total": 128,
+    "byType": [
+     {
+      "type": "Công văn",
+      "count": 84
+     },
+     {
+      "type": "Quyết định",
+      "count": 21
+     },
+     {
+      "type": "Báo cáo",
+      "count": 14
+     },
+     {
+      "type": "Tờ trình",
+      "count": 9
+     }
+    ]
+   }
+  }
+ ],
+ "questions": [
+  [
+   "Có công điện nào về vụ cháy bãi giữ xe không, hạn báo cáo là khi nào?",
+   "Phải tra rồi mới trả lời"
+  ],
+  [
+   "Tháng này có bao nhiêu công văn đến?",
+   "Dùng công cụ đếm"
+  ],
+  [
+   "Công điện khác công văn ở chỗ nào?",
+   "Trả lời ngay, không cần tra"
+  ]
+ ]
+}

@@ -94,6 +94,17 @@ class Span:
     def rest(self) -> str:
         return "".join(" " if u else c for c, u in zip(self.q, self.used))
 
+    def taken_since(self, before: list[bool]) -> list[tuple[int, int]]:
+        """Các đoạn (đầu, cuối) mới được dùng so với lúc before, bỏ khoảng trắng và dấu ở hai mép; hai đoạn chỉ cách nhau khoảng trắng thì gộp."""
+        out: list[list[int]] = []
+        for i, (old, new) in enumerate(zip(before, self.used)):
+            if new and not old and self.q[i] not in " ,.?":
+                if out and not self.q[out[-1][1]:i].strip(" ,.?"):
+                    out[-1][1] = i + 1
+                else:
+                    out.append([i, i + 1])
+        return [(a, b) for a, b in out]
+
 
 def _date(day: int, month: int, year: int | None, today: date) -> date | None:
     try:
@@ -571,11 +582,23 @@ def keywords(s: Span) -> str | None:
     return body or before or None
 
 
-def parse(q: str, today: date, criteria: list[dict]) -> dict:
-    """Bộ lọc cho một câu hỏi theo khuôn Search của hệ thống: kind, filters [{key, value}], keywords, fullText."""
+def parse(q: str, today: date, criteria: list[dict], parts: list[dict] | None = None) -> dict:
+    """Bộ lọc cho một câu hỏi theo khuôn Search của hệ thống: kind, filters [{key, value}], keywords, fullText.
+
+    parts: danh sách để ghi thêm từng cụm từ trong câu hỏi ứng với bộ lọc nào ({key, start, end}, vị trí tính trên câu đã gộp khoảng trắng),
+    cho trang Chạy thử tô lên câu hỏi."""
     allowed = {c.get("key"): c for c in criteria or []}
     s = Span(q)
     filters: list[dict] = []
+
+    def step(key: str, result):
+        """Ghi các cụm mà bước vừa rồi đã dùng."""
+        nonlocal before
+        if parts is not None:
+            parts.extend({"key": key, "start": a, "end": b} for a, b in s.taken_since(before))
+            before = list(s.used)
+        return result
+    before = list(s.used)
 
     def values(key: str) -> list[str]:
         return (allowed.get(key) or {}).get("values") or []
@@ -585,14 +608,14 @@ def parse(q: str, today: date, criteria: list[dict]) -> dict:
             filters.append({"key": key, "value": str(value)})
 
     full_text = bool(re.search(rf"\b(?:{FULL_CUE}|toan van)\b", s.f))
-    found = doc_types(s, values("docType"), topic(s.f)[0])
-    number = symbol(s) or bare_number(s)
-    gte, lte = dates(s, today)
-    who = signer(s)
-    urgent = urgencies(s, values("urgency"))
-    orgs, cue = org(s)
-    unit_name = unit(s, values("unit"))
-    kind = book(s, values("docType"), cue, bool(unit_name), found)
+    found = step("docType", doc_types(s, values("docType"), topic(s.f)[0]))
+    number = step("symbolNumber", symbol(s) or bare_number(s))
+    gte, lte = step("date", dates(s, today))
+    who = step("signer", signer(s))
+    urgent = step("urgency", urgencies(s, values("urgency")))
+    orgs, cue = step("org", org(s))
+    unit_name = step("unit", unit(s, values("unit")))
+    kind = step("kind", book(s, values("docType"), cue, bool(unit_name), found))
 
     for value in found:
         add("docType", value)

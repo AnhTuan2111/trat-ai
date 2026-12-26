@@ -15,9 +15,9 @@ import json
 import threading
 from pathlib import Path
 
-from .store import ROOT
+from trat import HOME
 
-MODEL = ROOT / "model"
+MODEL = HOME / "model"
 PATH = MODEL / "releases.json"
 _lock = threading.Lock()
 _cache: dict = {"mtime": None, "data": {"models": {}}}
@@ -49,3 +49,40 @@ def path(model: str, name: str) -> Path | None:
     version = active(model)
     relative = (version or {}).get("paths", {}).get(name)
     return MODEL / relative if relative else None
+
+
+def files_of(version: dict) -> dict[str, Path]:
+    return {name: MODEL / relative for name, relative in (version.get("paths") or {}).items()}
+
+
+def switchable(model: str, version: dict) -> dict:
+    """Bản này có cho chạy lại từ trang Model được không: {can_run, why}. Chỉ bản khác tệp model với bản đang chạy và còn đủ tệp trên ổ mới đổi được."""
+    now = active(model)
+    if now and version["version"] == now["version"]:
+        return {"can_run": False, "why": "đang chạy"}
+    files = files_of(version)
+    if not files:
+        return {"can_run": False, "why": "bản cũ của mã, không có tệp model"}
+    if any(not path.exists() for path in files.values()):
+        return {"can_run": False, "why": "đã xoá tệp"}
+    if model == "trat-chat":
+        return {"can_run": False, "why": "phải khởi động lại pod llama.cpp"}
+    if now and version.get("paths") == now.get("paths"):
+        return {"can_run": False, "why": "cùng tệp với bản đang chạy"}
+    return {"can_run": True, "why": None}
+
+
+def set_active(model: str, name: str) -> None:
+    """Cho bản `name` chạy từ lượt gọi kế tiếp. Ghi ra tệp tạm rồi đổi tên, để lượt gọi đang đọc releases.json không gặp tệp ghi dở."""
+    data = json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {"models": {}}
+    item = data["models"].get(model) or {"versions": []}
+    version = next((v for v in item["versions"] if v["version"] == name), None)
+    if version is None:
+        raise ValueError(f"{model} không có bản {name}")
+    state = switchable(model, version)
+    if not state["can_run"]:
+        raise ValueError(f"không cho chạy {name} được: {state['why']}")
+    item["active"] = name
+    draft = PATH.with_suffix(".tmp")
+    draft.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    draft.replace(PATH)

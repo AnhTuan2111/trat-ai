@@ -12,16 +12,16 @@ import threading
 import unicodedata
 from pathlib import Path
 
-from trat import ROOT
+from trat import HOME
 from trat.threads import cpu_threads
 
 FIELDS = ["number", "date", "summary", "signer"]
 LABELS = ["O"] + [f"{prefix}-{field}" for field in FIELDS for prefix in ("B", "I")]
 FIRST_TOKENS, LAST_TOKENS = 896, 384
 # chỗ để model khi máy chủ chưa có model/releases.json (server/releases.py), như lúc chạy ở máy cá nhân
-TYPE_DIR = ROOT / "model" / "doc" / "type"
-ABSTRACT_DIR = ROOT / "model" / "doc" / "type-abstract"
-FIELDS_DIR = ROOT / "model" / "doc" / "fields"
+TYPE_DIR = HOME / "model" / "doc" / "type"
+ABSTRACT_DIR = HOME / "model" / "doc" / "type-abstract"
+FIELDS_DIR = HOME / "model" / "doc" / "fields"
 
 
 def fold(text: str) -> str:

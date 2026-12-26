@@ -12,11 +12,11 @@ import re
 import threading
 from pathlib import Path
 
-from trat import ROOT
+from trat import HOME
 from trat.docmodel import fold
 
 # chỗ để model khi máy chủ chưa có model/releases.json, như lúc chạy ở máy cá nhân
-FIELD_DIR = ROOT / "model" / "field" / "field-e5-small"
+FIELD_DIR = HOME / "model" / "field" / "field-e5-small"
 TEMPLATE, QUERY, PASSAGE = "lĩnh vực {}", "query: ", "passage: "
 
 

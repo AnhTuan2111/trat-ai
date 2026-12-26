@@ -1,0 +1,923 @@
+{
+ "trat-related": [
+  {
+   "doc": {
+    "kind": "IN",
+    "symbolNumber": "293/2025/NĐ-CP",
+    "abstract": "Quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động",
+    "issuingOrg": "Chính phủ",
+    "date": "2025-11-10",
+    "type": "Nghị định"
+   },
+   "candidates": [
+    {
+     "id": "220166",
+     "kind": "IN",
+     "symbolNumber": "399/2026/NĐ-CP",
+     "abstract": "Quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động",
+     "date": "2026-11-02",
+     "org": "Chính phủ"
+    },
+    {
+     "id": "215936",
+     "kind": "IN",
+     "symbolNumber": "02/VBHN-BNV",
+     "abstract": "Quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động",
+     "date": "2025-11-14",
+     "org": "Bộ Nội vụ"
+    },
+    {
+     "id": "217320",
+     "kind": "IN",
+     "symbolNumber": "04/2026/TT-BNV",
+     "abstract": "Quy định đặc điểm kinh tế - kỹ thuật đối với dịch vụ đưa người lao động đi làm việc ở nước ngoài, dịch vụ môi giới theo hợp đồng môi giới đưa người lao động đi làm việc ở nước ngoài",
+     "date": "2026-03-26",
+     "org": "Bộ Nội vụ"
+    },
+    {
+     "id": "219859",
+     "kind": "IN",
+     "symbolNumber": "145/2026/VBHN-LQ-VPQH",
+     "abstract": "Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+     "date": "2026-09-23",
+     "org": "Văn phòng Quốc hội"
+    },
+    {
+     "id": "220059",
+     "kind": "IN",
+     "symbolNumber": "393/2026/NĐ-CP",
+     "abstract": "Quy định về người lao động nước ngoài làm việc tại Việt Nam",
+     "date": "2026-10-20",
+     "org": "Chính phủ"
+    },
+    {
+     "id": "214840",
+     "kind": "IN",
+     "symbolNumber": "219/2025/NĐ-CP",
+     "abstract": "Quy định về người lao động nước ngoài làm việc tại Việt Nam",
+     "date": "2025-08-07",
+     "org": "Chính phủ"
+    },
+    {
+     "id": "217911",
+     "kind": "IN",
+     "symbolNumber": "8/VBHN-BNV",
+     "abstract": "Quy định chi tiết một số điều và biện pháp thi hành Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+     "date": "2026-04-22",
+     "org": "Bộ Nội vụ"
+    },
+    {
+     "id": "216284",
+     "kind": "IN",
+     "symbolNumber": "337/2025/NĐ-CP",
+     "abstract": "Quy định về hợp đồng lao động điện tử",
+     "date": "2025-12-24",
+     "org": "Chính phủ"
+    },
+    {
+     "id": "218871",
+     "kind": "IN",
+     "symbolNumber": "283/2026/NĐ-CP",
+     "abstract": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+     "date": "2026-07-15",
+     "org": "Chính phủ"
+    },
+    {
+     "id": "219490",
+     "kind": "IN",
+     "symbolNumber": "22/2026/QH16",
+     "abstract": "Luật sửa đổi, bổ sung một số điều của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+     "date": "2026-08-24",
+     "org": "Quốc hội"
+    },
+    {
+     "id": "217127",
+     "kind": "IN",
+     "symbolNumber": "11/2026/TT-BGDĐT",
+     "abstract": "Quy định chế độ làm việc đối với giáo viên mầm non",
+     "date": "2026-03-04",
+     "org": "Bộ Giáo dục và Đào tạo"
+    },
+    {
+     "id": "220340",
+     "kind": "IN",
+     "symbolNumber": "418/2026/NĐ-CP",
+     "abstract": "Sửa đổi, bổ sung một số điều của Nghị định số 143/2024/NĐ-CР ngày 01 tháng 11 năm 2024 của Chính phủ quy định về bảo hiểm tai nạn lao động theo hình thức tự nguyện đối với người lao động làm việc không theo hợp đồng lao động",
+     "date": "2026-11-20",
+     "org": "Chính phủ"
+    }
+   ]
+  },
+  {
+   "doc": {
+    "kind": "IN",
+    "symbolNumber": "2084/NQ-UBTVQH15",
+    "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Lai Châu khóa XVI, nhiệm kỳ 2026 - 2031",
+    "issuingOrg": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+    "date": "2026-03-31",
+    "type": "Nghị quyết"
+   },
+   "candidates": [
+    {
+     "id": "217660",
+     "kind": "IN",
+     "symbolNumber": "2083/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Lai Châu khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217645",
+     "kind": "IN",
+     "symbolNumber": "2069/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Sơn La khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217643",
+     "kind": "IN",
+     "symbolNumber": "2068/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Sơn La khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217631",
+     "kind": "IN",
+     "symbolNumber": "2060/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Lào Cai khóa XVII, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217602",
+     "kind": "IN",
+     "symbolNumber": "2037/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Ninh Bình khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-30",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217657",
+     "kind": "IN",
+     "symbolNumber": "2080/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Đồng Nai khóa XI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217614",
+     "kind": "IN",
+     "symbolNumber": "2046/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Gia Lai khóa XIII, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217637",
+     "kind": "IN",
+     "symbolNumber": "2064/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Lâm Đồng khóa XI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217665",
+     "kind": "IN",
+     "symbolNumber": "2088/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Điện Biên khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217628",
+     "kind": "IN",
+     "symbolNumber": "2058/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Lào Cai khóa XVII, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217598",
+     "kind": "IN",
+     "symbolNumber": "2035/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Ninh Bình khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-30",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217596",
+     "kind": "IN",
+     "symbolNumber": "2026/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Quảng Ninh khóa XV, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-30",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    }
+   ]
+  },
+  {
+   "doc": {
+    "kind": "IN",
+    "symbolNumber": "2129/QĐ-TTg",
+    "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2021-2026",
+    "issuingOrg": "Thủ tướng Chính phủ",
+    "date": "2025-09-23",
+    "type": "Quyết định"
+   },
+   "candidates": [
+    {
+     "id": "217431",
+     "kind": "IN",
+     "symbolNumber": "558/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "217118",
+     "kind": "IN",
+     "symbolNumber": "389/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Ninh Bình nhiệm kỳ 2021 - 2026",
+     "date": "2026-03-07",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "216047",
+     "kind": "IN",
+     "symbolNumber": "2596/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Quảng Trị nhiệm kỳ 2021 - 2026",
+     "date": "2025-11-27",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "215977",
+     "kind": "IN",
+     "symbolNumber": "2578/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Tây Ninh nhiệm kỳ 2021 - 2026",
+     "date": "2025-11-23",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "215955",
+     "kind": "IN",
+     "symbolNumber": "2556/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Bắc Ninh nhiệm kỳ 2021 - 2026",
+     "date": "2025-11-21",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "215897",
+     "kind": "IN",
+     "symbolNumber": "2525/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Chủ tịch Ủy ban nhân dân tỉnh Ninh Bình nhiệm kỳ 2021 - 2026",
+     "date": "2025-11-18",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "219300",
+     "kind": "IN",
+     "symbolNumber": "1669/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2026- 2031",
+     "date": "2026-08-27",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "217428",
+     "kind": "IN",
+     "symbolNumber": "550/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "216647",
+     "kind": "IN",
+     "symbolNumber": "86/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Ninh Bình nhiệm kỳ 2021 - 2026",
+     "date": "2026-01-14",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "216001",
+     "kind": "IN",
+     "symbolNumber": "2592/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Quảng Trị nhiệm kỳ 2021 - 2026",
+     "date": "2025-11-26",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "215431",
+     "kind": "IN",
+     "symbolNumber": "2122/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả miễn nhiệm chức vụ Chủ tịch Ủy ban nhân dân tỉnh Quảng Ninh nhiệm kỳ 2021 - 2026",
+     "date": "2025-09-23",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "215499",
+     "kind": "IN",
+     "symbolNumber": "2166/QĐ-TTg",
+     "abstract": "Phê chuẩn kết quả bầu chức vụ Phó Chủ tịch Ủy ban nhân dân tỉnh Quảng Ngãi nhiệm kỳ 2021 - 2026",
+     "date": "2025-10-01",
+     "org": "Thủ tướng Chính phủ"
+    }
+   ]
+  },
+  {
+   "doc": {
+    "kind": "IN",
+    "symbolNumber": "2026/NQ-UBTVQH15",
+    "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Quảng Ninh khóa XV, nhiệm kỳ 2026 - 2031",
+    "issuingOrg": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+    "date": "2026-03-30",
+    "type": "Nghị quyết"
+   },
+   "candidates": [
+    {
+     "id": "217594",
+     "kind": "IN",
+     "symbolNumber": "2025/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Quảng Ninh khóa XV, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-30",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217602",
+     "kind": "IN",
+     "symbolNumber": "2037/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Ninh Bình khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-30",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217659",
+     "kind": "IN",
+     "symbolNumber": "2082/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Tây Ninh khóa XI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217655",
+     "kind": "IN",
+     "symbolNumber": "2078/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Bắc Ninh khóa XX, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217598",
+     "kind": "IN",
+     "symbolNumber": "2035/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Ninh Bình khóa XVI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-30",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "219580",
+     "kind": "IN",
+     "symbolNumber": "436/NQ-UBTVQH16",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Tây Ninh khóa XI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-09-17",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217658",
+     "kind": "IN",
+     "symbolNumber": "2081/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Tây Ninh khóa XI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217653",
+     "kind": "IN",
+     "symbolNumber": "2076/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Chủ tịch Hội đồng nhân dân tỉnh Bắc Ninh khóa XX, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217633",
+     "kind": "IN",
+     "symbolNumber": "2061/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Quảng Ngãi khóa XIV, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217664",
+     "kind": "IN",
+     "symbolNumber": "2087/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Quảng Trị khóa IX, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217657",
+     "kind": "IN",
+     "symbolNumber": "2080/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Đồng Nai khóa XI, nhiệm kỳ 2026 - 2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217651",
+     "kind": "IN",
+     "symbolNumber": "2074/NQ-UBTVQH15",
+     "abstract": "Phê chuẩn kết quả bầu Phó Chủ tịch Hội đồng nhân dân tỉnh Đồng Tháp khóa XI, nhiệm kỳ 2026 -2031",
+     "date": "2026-03-31",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    }
+   ]
+  },
+  {
+   "doc": {
+    "kind": "IN",
+    "symbolNumber": "747/QĐ-TTg",
+    "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+    "issuingOrg": "Thủ tướng Chính phủ",
+    "date": "2013-05-15",
+    "type": "Quyết định"
+   },
+   "candidates": [
+    {
+     "id": "171204",
+     "kind": "IN",
+     "symbolNumber": "2345/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-12-02",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171203",
+     "kind": "IN",
+     "symbolNumber": "2325/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-29",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171202",
+     "kind": "IN",
+     "symbolNumber": "2348/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-12-03",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171190",
+     "kind": "IN",
+     "symbolNumber": "2315/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-29",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171189",
+     "kind": "IN",
+     "symbolNumber": "2303/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-27",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171188",
+     "kind": "IN",
+     "symbolNumber": "2347/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-12-03",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171105",
+     "kind": "IN",
+     "symbolNumber": "2223/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-15",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171104",
+     "kind": "IN",
+     "symbolNumber": "2217/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-15",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171103",
+     "kind": "IN",
+     "symbolNumber": "2180/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-13",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "171102",
+     "kind": "IN",
+     "symbolNumber": "2256/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-19",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "170914",
+     "kind": "IN",
+     "symbolNumber": "2136/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-10",
+     "org": "Thủ tướng Chính phủ"
+    },
+    {
+     "id": "170913",
+     "kind": "IN",
+     "symbolNumber": "2137/QĐ-TTg",
+     "abstract": "Về việc tặng Bằng khen của Thủ tướng Chính phủ",
+     "date": "2013-11-10",
+     "org": "Thủ tướng Chính phủ"
+    }
+   ]
+  },
+  {
+   "doc": {
+    "kind": "IN",
+    "symbolNumber": "38/NQ-UBTVQH16",
+    "abstract": "Về việc phê chuẩn đại biểu Quốc hội hoạt động chuyên trách khóa XVI thành phố Hà Nội",
+    "issuingOrg": "ỦY BAN THƯỜNG VỤ QUỐC HỘI",
+    "date": "2026-04-06",
+    "type": "Nghị quyết"
+   },
+   "candidates": [
+    {
+     "id": "217820",
+     "kind": "IN",
+     "symbolNumber": "79/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Hà Nội",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217877",
+     "kind": "IN",
+     "symbolNumber": "235/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn đại biểu Quốc hội hoạt động chuyên trách khóa XVI tỉnh Thanh Hóa",
+     "date": "2026-04-11",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217808",
+     "kind": "IN",
+     "symbolNumber": "67/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn đại biểu Quốc hội hoạt động chuyên trách khóa XVI tỉnh Nghệ An",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217878",
+     "kind": "IN",
+     "symbolNumber": "234/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn đại biểu Quốc hội hoạt động chuyên trách khóa XVI tỉnh Lâm Đồng",
+     "date": "2026-04-10",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217785",
+     "kind": "IN",
+     "symbolNumber": "44/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Huế",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217781",
+     "kind": "IN",
+     "symbolNumber": "40/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Đà Nẵng",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217784",
+     "kind": "IN",
+     "symbolNumber": "43/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Cần Thơ",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217783",
+     "kind": "IN",
+     "symbolNumber": "42/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Cần Thơ",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217782",
+     "kind": "IN",
+     "symbolNumber": "41/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Cần Thơ",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217780",
+     "kind": "IN",
+     "symbolNumber": "39/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Hải Phòng",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217774",
+     "kind": "IN",
+     "symbolNumber": "33/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI thành phố Hải Phòng",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    },
+    {
+     "id": "217778",
+     "kind": "IN",
+     "symbolNumber": "37/NQ-UBTVQH16",
+     "abstract": "Về việc phê chuẩn Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XVI Thành phố Hồ Chí Minh",
+     "date": "2026-04-06",
+     "org": "ỦY BAN THƯỜNG VỤ QUỐC HỘI"
+    }
+   ]
+  }
+ ],
+ "trat-route": [
+  {
+   "doc": {
+    "abstract": "Về chi phí tiền lương Ngân hàng thương mại trách nhiệm hữu hạn một thành viên Xây dựng Việt Nam, Ngân hàng thương mại trách nhiệm hữu hạn một thành viên Dầu khí toàn cầu và Ngân hàng thương mại trách nhiệm hữu hạn một thành viên Đại dương đã chi trả cho cán bộ, nhân viên, người lao động phát sinh trước thời điểm chuyển giao bắt buộc",
+    "issuingOrg": "Chính phủ",
+    "docType": "Nghị quyết"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Quy định thi hành một số điều của Luật Thi đua, khen thưởng",
+    "issuingOrg": "Thủ tướng Chính phủ",
+    "docType": "Quyết định"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Về dự thảo Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng",
+    "issuingOrg": "Chính phủ",
+    "docType": "Nghị quyết"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thi đua, khen thưởng",
+    "issuingOrg": "Chính phủ",
+    "docType": "Nghị định"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Quy định biện pháp để tổ chức, hướng dẫn thi hành Luật Thi đua, khen thưởng và Nghị định số 368/2026/NĐ-CP ngày 25 tháng 9 năm 2026 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thi đua, khen thưởng",
+    "issuingOrg": "Bộ Nội vụ",
+    "docType": "Thông tư"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Ban hành Quy chế phát ngôn và cung cấp thông tin cho báo chí",
+    "issuingOrg": "Thủ tướng Chính phủ",
+    "docType": "Quyết định"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Hướng dẫn việc xếp lương đối với người được tuyển dụng, tiếp nhận vào công chức và khi thay đổi vị trí việc làm đối với công chức",
+    "issuingOrg": "Bộ Nội vụ",
+    "docType": "Thông tư"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Về chi phí tiền lương Ngân hàng thương mại trách nhiệm hữu hạn một thành viên Xây dựng Việt Nam, Ngân hàng thương mại trách nhiệm hữu hạn một thành viên Dầu khí toàn cầu và Ngân hàng thương mại trách nhiệm hữu hạn một thành viên Đại dương đã chi trả cho cán bộ, nhân viên, người lao động phát sinh trước thời điểm chuyển giao bắt buộc",
+    "issuingOrg": "Chính phủ",
+    "docType": "Nghị quyết"
+   }
+  },
+  {
+   "doc": {
+    "abstract": "Quy định chế độ tiền lương, thù lao, tiền thưởng đối với thành viên Hội đồng thành viên hoặc Chủ tịch công ty, Kiểm soát viên, Tổng giám đốc hoặc Giám đốc, Phó tổng giám đốc hoặc Phó giám đốc, Kế toán trưởng trong công ty trách nhiệm hữu hạn một thành viên do Nhà nước làm chủ sở hữu",
+    "issuingOrg": "Chính phủ",
+    "docType": "Nghị định"
+   }
+  }
+ ],
+ "trat-retention": [
+  {
+   "doc": {
+    "docType": "Thông tư",
+    "field": null,
+    "abstract": "Quy định về trình tự, thủ tục giám sát hoạt động phòng, chống rửa tiền trong lĩnh vực tiền tệ, hoạt động ngân hàng",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Thông tư liên tịch",
+    "field": null,
+    "abstract": "Bải bỏ Thông tư liên tịch số 06/2012/TTLT-BCA-BQP-BTP-NHNNVN-VKSNDTC-TANDTC ngày 05 tháng 5 năm 2012 của Bộ Công an, Bộ Quốc phòng, Bộ Tư pháp, Ngân hàng Nhà nước Việt Nam, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao hướng dẫn áp dụng một số quy định của Bộ luật Hình sự về tội khủng bố và tội tài trợ khủng bố",
+    "issuingOrg": "Viện Kiểm sát nhân dân tối cao, Bộ Tư pháp, Tòa án nhân dân tối cao, Ngân hàng Nhà nước Việt Nam, Bộ Công an, Bộ Quốc phòng"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Quyết định",
+    "field": null,
+    "abstract": "Về việc tiếp tục có hiệu lực của Thông tư số 35/2015/TT-NHNN quy định Chế độ báo cáo thống kê áp dụng đối với các tổ chức tín dụng, chi nhánh ngân hàng nước ngoài được sửa đổi, bổ sung bởi Thông tư số 11/2018/TT-NHNN và Thông tư số 41/2026/TT-NHNN",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Quyết định",
+    "field": null,
+    "abstract": "Về việc tiếp tục có hiệu lực của Thông tư số 38/2025/TT-NHNN ban hành Quy chế kiểm soát nội bộ, kiểm toán nội bộ Ngân hàng Nhà nước Việt Nam",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Văn bản hợp nhất",
+    "field": null,
+    "abstract": "Quy định về Cơ chế thử nghiệm có kiểm soát trong lĩnh vực ngân hàng",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Quyết định",
+    "field": null,
+    "abstract": "Về việc tiếp tục có hiệu lực của Thông tư số 32/2013/TT-NHNN hướng dẫn thực hiện quy định hạn chế sử dụng ngoại hối trên lãnh thổ Việt Nam được sửa đổi, bổ sung bởi Thông tư số 03/2019/TT-NHNN và Thông tư số 75/2025/TT-NHNN",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Văn bản hợp nhất",
+    "field": null,
+    "abstract": "Quy định về tiêu hủy tiền của Ngân hàng Nhà nước Việt Nam",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  },
+  {
+   "doc": {
+    "docType": "Văn bản hợp nhất",
+    "field": null,
+    "abstract": "Về quản lý hoạt động kinh doanh vàng",
+    "issuingOrg": "Ngân hàng Nhà nước Việt Nam"
+   }
+  }
+ ],
+ "trat-classify": [
+  {
+   "abstract": "Về vụ cháy bãi trông giữ xe dưới gầm cầu Vĩnh Tuy, thành phố Hà Nội"
+  },
+  {
+   "abstract": "V/v tiếp tục rà soát, xử lý bãi trông giữ xe dưới gầm cầu, gầm đường bộ"
+  },
+  {
+   "abstract": "Quyết định bổ nhiệm Trưởng phòng Tín dụng"
+  },
+  {
+   "abstract": "V/v mua sắm máy quét tài liệu"
+  }
+ ],
+ "trat-draft": [
+  {
+   "docType": "Công văn",
+   "abstract": "V/v tiếp tục rà soát, xử lý bãi trông giữ xe dưới gầm cầu, gầm đường bộ",
+   "purpose": "Truyền đạt ý kiến Phó Thủ tướng Trần Hồng Hà: Chủ tịch UBND các tỉnh rà soát quy hoạch bãi đỗ xe, kiểm tra việc cấp phép và phòng cháy chữa cháy, tuyên truyền để người dân nắm quy định, xử lý nghiêm vi phạm, xử lý trách nhiệm Chủ tịch UBND cấp xã nếu để tái vi phạm.",
+   "length": "MEDIUM",
+   "orgName": "Văn phòng Chính phủ",
+   "recipients": [
+    "Bộ Xây dựng",
+    "Chủ tịch UBND các tỉnh, thành phố"
+   ],
+   "references": [
+    {
+     "symbolNumber": "12842/VPCP-CN",
+     "abstract": "V/v xử lý kiến nghị về việc ban hành chính sách áp dụng Nghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT tương tự",
+     "text": "TT-TTT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 12842/VPCP-CN | Hà Nội, ngày 28 tháng 12 năm 2025\nV/v xử lý kiến nghị về việc ban\nhành chính sách áp dụng Nghị\nđịnh số 91/2025/NĐ-CP về thời\nđiểm xác định giá đất cho các\nHợp đồng BT tương tự\nKính gửi:\nĐẾN Giờ: 29 CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ - Bộ trưởng Bộ Tài chính; - Công ty CP đầu tư MHL.\nNgày: 29/12/2025\nXét đề nghị của Công ty CP đầu tư MHL (văn bản số 268/2025/MHL ngày 10\ntháng 12 năm 2025) về việc kiến nghị Chính phủ ban hành chính sách áp dụng\nNghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT\ntương tự, Phó Thủ tướng Thường trực Nguyễn Hòa Bình có ý kiến như sau:\nGiao Bộ Tài chính chủ trì, phối hợp với Bộ Nông nghiệp và Môi trường và\ncác cơ quan liên quan xem xét kiến nghị của Công ty CP đầu tư MHL tại văn bản\nnêu trên, báo cáo Chính phủ trước ngày 25 tháng 12 năm 2025.\nVăn phòng Chính phủ xin thông báo để Bộ Tài chính và các cơ quan liên\nquan biết, thực hiện./.\nNơi nhận: | KT. BỘ TRƯỞNG, CHỦ NHIỆM\n- Như trên; - TTgCP, PTTg TT Nguyễn Hòa Bình, | PHÓ CHỦ NHIỆM\nCHÍNH\nPTTg Hồ Đức Phớc,\nPTTg Trần Hồng Hà (để b/c);\n- Các Bộ: TC, NN&MT, Tư pháp;\n- UBND Thành phố Hồ Chí Minh;\nQH\n- VPCP: BTCN, PCN Nguyễn Sỹ Hiệp,\ncác Vụ: KTTH, NN, V.I, TH; Trợ lý TTg, TGĐ Cổng TTĐT; | 2 Nguyễn Sỹ Hiệp\n- Lưu: VT, CN (2). Ha 10"
+    },
+    {
+     "symbolNumber": "5082/VPCP-KGVX",
+     "abstract": "V/v Đề án giáo dục chuyển đổi hành vi về xây dựng gia đình và phòng, chống bạo lực gia đình đến năm 2020",
+     "text": "MĐT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 5082 /VPCP-KGVX\nV/v Đề án giáo dục chuyển đổi | Hà Nội, ngày 24 tháng 6 năm 2013\nhành vi về xây dựng gia đình và\nphòng, chống bạo lực gia đình\nđến năm 2020\nCỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ\nĐẾN Số: S150 | Kính gửi: Bộ Giáo dục và Đào tạo\nNgày: . 25/6\nXét đề nghị của Bộ Giáo dục và Đào tạo tại Tờ trình số 605/TTr-BGDĐT\nngày 14 tháng 5 năm 2013 về việc phê duyệt Đề án giáo dục chuyển đổi hành vi về\nxây dựng gia đình và phòng, chống bạo lực gia đình đến năm 2020, Phó Thủ tướng\nNguyễn Thiện Nhân có ý kiến chỉ đạo như sau:\nĐây là một nhiệm vụ hết sức quan trọng, liên quan đến toàn xã hội. Vi\nvậy, Đề án cần xác định rõ nhiệm vụ của các Bộ, ngành có liên quan trong việc\ntổ chức triển khai các nhiệm vụ của Đề án, chủ yếu gồm các Bộ, cơ quan sau\nđây: Bộ Văn hóa, Thể thao và Du lịch, Bộ Lao động - Thương binh và Xã hội,\nBộ Công an, Bộ Thông tin và Truyền thông, Đài Truyền hình Việt Nam, Đài\nTiếng nói Việt Nam, Hội Liên hiệp phụ nữ Việt Nam, Đoàn Thanh niên Cộng\nsản Hồ Chí Minh.\nTrước mắt để đạt được các mục tiêu của Đề án trong năm 2015, cần xác\nđịnh các nhiệm vụ cụ thể của Bộ Giáo dục và Đào tạo và các Bộ, cơ quan nêu\ntrên trong từng năm; nghiên cứu xây dựng một Thông tư liên tịch giữa Bộ Giáo\ndục và Đào tạo, Bộ Văn hóa, Thể thao và Du lịch, Bộ Lao động - Thương binh\nvà Xã hội, Bộ Công an, Hội Liên hiệp phụ nữ Việt Nam, Đoàn Thanh niên Cộng\nsản Hồ Chí Minh, ban hành trong quý III năm 2013.\nVăn phòng Chính phủ thông báo để Bộ Giáo dục và Đào tạo và các cơ quan\nliên quan biết, thực hiện./.\nKT. BỘ TRƯỞNG, CHỦ NHIỆM\nNơi nhận: | PHÓ CHỦ NHIỆM\n- Như trên; | 1.\n- Thủ tướng, các Phó Thủ tướng CP (để b/c); - Các Bộ: VHTTDL, LĐTBXH, CA, TTTT; X bị tranh\n- Đài Truyền hình VN, Đài Tiếng nói VN;\n- Trung ương Hội Liên hiệp phụ nữ VN;\n- Trung ương Đoàn TNCS Hồ Chí Minh;\n- VPCP: BTCN, các PCN, Trợ lý TTgCP, các Vụ: PL, KTTH, Cổng TTĐT; | Nguyễn Khắc Định\n- Lưu: VT, KGVX(3).VM 3)"
+    }
+   ]
+  },
+  {
+   "docType": "Công văn",
+   "abstract": "V/v TNTX mặt hàng đường và tình hình buôn lậu mặt hàng đường",
+   "purpose": "Hiệp hội Mía đường Việt Nam kiến nghị không cho tạm nhập tái xuất đường. Phó Thủ tướng Hoàng Trung Hải yêu cầu ba Bộ cho ý kiến về kiến nghị; Ban Chỉ đạo 127 báo cáo tình hình buôn lậu đường. Báo cáo Thủ tướng trước ngày 20/5/2013.",
+   "length": "SHORT",
+   "orgName": "Văn phòng Chính phủ",
+   "recipients": [
+    "Bộ Công Thương",
+    "Bộ Tài chính",
+    "Bộ Nông nghiệp và Phát triển nông thôn",
+    "Ban Chỉ đạo 127 Trung ương"
+   ],
+   "references": [
+    {
+     "symbolNumber": "12842/VPCP-CN",
+     "abstract": "V/v xử lý kiến nghị về việc ban hành chính sách áp dụng Nghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT tương tự",
+     "text": "TT-TTT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 12842/VPCP-CN | Hà Nội, ngày 28 tháng 12 năm 2025\nV/v xử lý kiến nghị về việc ban\nhành chính sách áp dụng Nghị\nđịnh số 91/2025/NĐ-CP về thời\nđiểm xác định giá đất cho các\nHợp đồng BT tương tự\nKính gửi:\nĐẾN Giờ: 29 CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ - Bộ trưởng Bộ Tài chính; - Công ty CP đầu tư MHL.\nNgày: 29/12/2025\nXét đề nghị của Công ty CP đầu tư MHL (văn bản số 268/2025/MHL ngày 10\ntháng 12 năm 2025) về việc kiến nghị Chính phủ ban hành chính sách áp dụng\nNghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT\ntương tự, Phó Thủ tướng Thường trực Nguyễn Hòa Bình có ý kiến như sau:\nGiao Bộ Tài chính chủ trì, phối hợp với Bộ Nông nghiệp và Môi trường và\ncác cơ quan liên quan xem xét kiến nghị của Công ty CP đầu tư MHL tại văn bản\nnêu trên, báo cáo Chính phủ trước ngày 25 tháng 12 năm 2025.\nVăn phòng Chính phủ xin thông báo để Bộ Tài chính và các cơ quan liên\nquan biết, thực hiện./.\nNơi nhận: | KT. BỘ TRƯỞNG, CHỦ NHIỆM\n- Như trên; - TTgCP, PTTg TT Nguyễn Hòa Bình, | PHÓ CHỦ NHIỆM\nCHÍNH\nPTTg Hồ Đức Phớc,\nPTTg Trần Hồng Hà (để b/c);\n- Các Bộ: TC, NN&MT, Tư pháp;\n- UBND Thành phố Hồ Chí Minh;\nQH\n- VPCP: BTCN, PCN Nguyễn Sỹ Hiệp,\ncác Vụ: KTTH, NN, V.I, TH; Trợ lý TTg, TGĐ Cổng TTĐT; | 2 Nguyễn Sỹ Hiệp\n- Lưu: VT, CN (2). Ha 10"
+    },
+    {
+     "symbolNumber": "10032/VPCP-CN",
+     "abstract": "V/v tiếp tục rà soát, xử lý bãi trông giữ xe dưới gầm cầu, gầm đường bộ",
+     "text": "TTĐT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 10032/VPCP-CN | Hà Nội, ngày 16 tháng 10 năm 2025\nV/v tiếp tục rà soát, xử lý bãi trông giữ\nxe dưới gầm cầu, gầm đường bộ | CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ\nKính gửi: - Bộ Xây dựng, - Quy | BẾN Giờ: C Ngày: 10/10/2025\n- Chủ tịch Ủy ban nhân dấn các tỉnh, thành phố trực thuộc trung ương.\nThông là (thông thị thành số 2025)\nXét báo cáo của Bộ Xấy dựng tại văn bản số 247/BC-BXD ngày 10 tháng 10 năm\n2025 về việc rà soát bãi trống giữ xế dưới gầm cầu, gầm đường bộ, Phó Thủ tướng\nChính phủ Trần Hồng Hà cổ ý kiến nhữ sau:\nChủ tịch Ủy ban nhân dân các tỉnh, thành phố trực thuộc trung ương khẩn trương\nthực hiện các nội dung sau:\n- Rà soát ngay công tác quy hoạch bãi đỗ xe; điều chỉnh, bổ sung quy hoạch các\nbãi đỗ xe đảm bảo tính khả thi; có kế hoạch, giải pháp cụ thể, tập trung triển khai đầu\ntư các bãi đỗ xe đáp ứng tỷ lệ yêu cầu, đặc biệt là ưu tiên đầu tư ngay, kịp thời, đáp\nứng nhu cầu của người dân ở các đô thị lớn, khu tập trung đông dân cư, khu công\nnghiệp; áp dụng chuyển đổi số trong công tác quản lý khai thác bảo trì, triển khai thu\nphí không dừng tại bến xe, bãi đỗ xe trong đô thị để cải thiện quản lý giao thông, thúc\nđẩy văn minh nơi đô thị.\n- Kiểm tra, rà soát toàn bộ việc cấp phép, quản lý, khai thác, vận hành bãi đỗ xe\n(trong đó có việc sử dụng tạm thời lòng đường, via hè vào mục đích giữ phương tiện\ntham gia giao thông), đặc biệt là công tác phòng cháy chữa cháy; chấn chỉnh công\ntác cấp phép, quản lý các bãi đỗ xe của cấp phường, xã, tuyệt đối không để tồn tại\ncác bãi trông giữ xe tự phát, không đúng quy định của pháp luật.\n- Ban hành đầy đủ quy định về nội dung, trách nhiệm trong công tác quản lý\nbảo vệ kết cấu hạ tầng đường bộ trên địa bàn; tăng cường công tác tuần đường, tuần\ncầu, tuần kiểm để kịp thời phát hiện và ngăn chặn hành vi lấn, chiếm, sử dụng, xây\ndựng trái phép trong phạm vi bảo vệ kết cấu hạ tầng đường bộ, đặc biệt là khu vực\ncác gầm cầu nhằm đảm bảo trật tự an toàn giao thông, an toàn công trình đường bộ;\ntăng cường công tác thanh tra, kiểm tra công tác bảo vệ kết cấu hạ tầng đường bộ.\n- Làm tốt công tác tuyên truyền, phổ biến đến người dân nắm bắt các quy định\ncủa pháp luật về bảo vệ kết cấu hạ tầng giao thông đường bộ, đặc biệt là các hành vi\nbị nghiêm cấm.\n- Xử lý nghiêm các vi phạm liên quan đến lấn, chiếm, sử dụng, xây dựng trái\nphép trong phạm vi bảo vệ kết cấu hạ tầng đường bộ; vi phạm quy định phòng cháy\nchữa cháy và các trường hợp sử dụng gầm cầu, gầm đường bộ làm bãi trông giữ xe\ntrái phép.\n\n2\n- Xử lý nghiêm trách nhiệm của Chủ tịch Ủy ban nhân dân cấp xã nếu để xảy ra\nhiện tượng tái vi phạm việc sử dụng gầm cầu, gầm đường bộ làm bãi trông giữ xe,\ngây mất an toàn công trình đường bộ.\nVăn phòng Chính phủ thông báo để Ủy ban nhân dân các địa phương và các\ncơ quan có biết, thực hiện./.\nNơi nhận: | KT. BỘ TRƯỞNG, CHỦ NHIỆM\n- Như trên; | PHÓ CHỦ NHIỆM\n- Thủ tướng, PTTg Trần Hồng Hà (để b/c);\nCH\n- Các Bộ: CA, VHTT&DL;\n- Ủy ban ATGT Quốc gia;\n- VPCP: BTCN, PCN Nguyễn Sỹ Hiệp,\nTrợ lý TTg, TGĐ Cổng TTĐT,\ncác Vụ: TH, NC, QHĐP;\nQH\n- Lưu: VT, CN. pho | Nguyễn Sỹ Hiệp"
+    }
+   ]
+  },
+  {
+   "docType": "Công văn",
+   "abstract": "V/v Đầu tư xây dựng Nhà máy xử lý nước thải Phú Lộc, TP Đà Nẵng theo hình thức BOT",
+   "purpose": "Đồng ý nguyên tắc chỉ định nhà đầu tư theo hình thức BOT. UBND thành phố Đà Nẵng quyết định đầu tư theo thẩm quyền; Chủ tịch UBND thành phố chọn nhà đầu tư đủ năng lực, kinh nghiệm.",
+   "length": "SHORT",
+   "orgName": "Văn phòng Chính phủ",
+   "recipients": [
+    "UBND thành phố Đà Nẵng"
+   ],
+   "references": [
+    {
+     "symbolNumber": "1131/TTg-CN",
+     "abstract": "V/v cơ quan chuyên môn về xây dựng thẩm định Dự án ĐTXD Cảng hàng không quốc tế Gia Bình, tỉnh Bắc Ninh",
+     "text": "TĐT\nTHỦ TƯỚNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 1131/TTg-CN | Hà Nội, ngày 11 tháng 9 năm 2025\nV/v cơ quan chuyên môn về xây\ndựng thẩm định Dự án ĐTXD\nCảng hàng không quốc tế Gia\nBình, tỉnh Bắc Ninh\nKính gửi:\nCỔNG THÔNG TIN ĐIÊN TỬ CHÍNH PHỦ | - Bộ trưởng Bộ Công an;\nBẾN QU: (2 Ngày: 12/9/2025 - Bộ trưởng Bộ Xây dựng; - Chủ tịch Ủy ban nhân dân tỉnh Bắc Ninh.\nXét đề nghị của Bộ Xây dựng (văn bản số 9285/BXD-KTQLXD ngày 29\ntháng 8 năm 2025), Bộ Công an (các văn bản số 3580/BCA-K02 ngày 25 tháng 8\nnăm 2025, số 3931/BCA-K02 ngày 29 tháng 8 năm 2025) về việc thực hiện nhiệm\nvụ cơ quan chuyên môn về xây dựng đối với dự án đầu tư xây dựng Cảng hàng\nkhông quốc tế Gia Bình, tỉnh Bắc Ninh, Phó Thủ tướng Chính phủ Trần Hồng Hà\ncó ý kiến như sau:\n1. Đồng ý đề nghị của Bộ Xây dựng và Bộ Công an tại các văn bản nêu trên\nvề việc giao Bộ Xây dựng là cơ quan chuyên môn về xây dựng thẩm định Báo cáo\nnghiên cứu khả thi, thẩm định thiết kế xây dựng triển khai sau thiết kế cơ sở đối\nvới Dự án đầu tư xây dựng Cảng hàng không quốc tế Gia Bình, tỉnh Bắc Ninh.\n2. Bộ Xây dựng chỉ đạo cơ quan chuyên môn trực thuộc tổ chức thẩm định\nBáo cáo nghiên cứu khả thi, thẩm định thiết kế xây dựng triển khai sau thiết kế cơ\nsở đối với Dự án bảo đảm chất lượng, tiến độ theo quy định pháp luật./.\nNơi nhận: | KT. THỦ TƯỚNG\n- Như trên;\n- TTgCP, PTTg Trần Hồng Hà (để b/c);\n- Các Bộ: CA, XD, TC;\nHA\n- UBND tỉnh Bắc Ninh;\n- VPCP: BTCN, PCN Nguyễn Sỹ Hiệp,\nTrợ lý TTg, TGĐ Cổng TTĐT,\nTHỦ\ncác Vụ: KTTH, QHĐP, TH;\n- Lưu: VT, CN (2). Nvv 6b | X\nTrần Hồng Hà"
+    },
+    {
+     "symbolNumber": "12842/VPCP-CN",
+     "abstract": "V/v xử lý kiến nghị về việc ban hành chính sách áp dụng Nghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT tương tự",
+     "text": "TT-TTT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 12842/VPCP-CN | Hà Nội, ngày 28 tháng 12 năm 2025\nV/v xử lý kiến nghị về việc ban\nhành chính sách áp dụng Nghị\nđịnh số 91/2025/NĐ-CP về thời\nđiểm xác định giá đất cho các\nHợp đồng BT tương tự\nKính gửi:\nĐẾN Giờ: 29 CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ - Bộ trưởng Bộ Tài chính; - Công ty CP đầu tư MHL.\nNgày: 29/12/2025\nXét đề nghị của Công ty CP đầu tư MHL (văn bản số 268/2025/MHL ngày 10\ntháng 12 năm 2025) về việc kiến nghị Chính phủ ban hành chính sách áp dụng\nNghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT\ntương tự, Phó Thủ tướng Thường trực Nguyễn Hòa Bình có ý kiến như sau:\nGiao Bộ Tài chính chủ trì, phối hợp với Bộ Nông nghiệp và Môi trường và\ncác cơ quan liên quan xem xét kiến nghị của Công ty CP đầu tư MHL tại văn bản\nnêu trên, báo cáo Chính phủ trước ngày 25 tháng 12 năm 2025.\nVăn phòng Chính phủ xin thông báo để Bộ Tài chính và các cơ quan liên\nquan biết, thực hiện./.\nNơi nhận: | KT. BỘ TRƯỞNG, CHỦ NHIỆM\n- Như trên; - TTgCP, PTTg TT Nguyễn Hòa Bình, | PHÓ CHỦ NHIỆM\nCHÍNH\nPTTg Hồ Đức Phớc,\nPTTg Trần Hồng Hà (để b/c);\n- Các Bộ: TC, NN&MT, Tư pháp;\n- UBND Thành phố Hồ Chí Minh;\nQH\n- VPCP: BTCN, PCN Nguyễn Sỹ Hiệp,\ncác Vụ: KTTH, NN, V.I, TH; Trợ lý TTg, TGĐ Cổng TTĐT; | 2 Nguyễn Sỹ Hiệp\n- Lưu: VT, CN (2). Ha 10"
+    }
+   ]
+  },
+  {
+   "docType": "Công văn",
+   "abstract": "V/v thực hiện chính sách, pháp luật trong lĩnh vực nghệ thuật biểu diễn",
+   "purpose": "Bộ Văn hóa, Thể thao và Du lịch chủ trì triển khai chính sách về văn học nghệ thuật, chế độ với văn nghệ sĩ; khẩn trương trình ba đề án năm 2013: Nghị định về nhuận bút, Nghị định xét tặng Nghệ sĩ nhân dân, Nghệ sĩ ưu tú, Quy hoạch ngành nghệ thuật biểu diễn đến năm 2020.",
+   "length": "MEDIUM",
+   "orgName": "Văn phòng Chính phủ",
+   "recipients": [
+    "Bộ Văn hóa, Thể thao và Du lịch"
+   ],
+   "references": [
+    {
+     "symbolNumber": "5082/VPCP-KGVX",
+     "abstract": "V/v Đề án giáo dục chuyển đổi hành vi về xây dựng gia đình và phòng, chống bạo lực gia đình đến năm 2020",
+     "text": "MĐT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 5082 /VPCP-KGVX\nV/v Đề án giáo dục chuyển đổi | Hà Nội, ngày 24 tháng 6 năm 2013\nhành vi về xây dựng gia đình và\nphòng, chống bạo lực gia đình\nđến năm 2020\nCỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ\nĐẾN Số: S150 | Kính gửi: Bộ Giáo dục và Đào tạo\nNgày: . 25/6\nXét đề nghị của Bộ Giáo dục và Đào tạo tại Tờ trình số 605/TTr-BGDĐT\nngày 14 tháng 5 năm 2013 về việc phê duyệt Đề án giáo dục chuyển đổi hành vi về\nxây dựng gia đình và phòng, chống bạo lực gia đình đến năm 2020, Phó Thủ tướng\nNguyễn Thiện Nhân có ý kiến chỉ đạo như sau:\nĐây là một nhiệm vụ hết sức quan trọng, liên quan đến toàn xã hội. Vi\nvậy, Đề án cần xác định rõ nhiệm vụ của các Bộ, ngành có liên quan trong việc\ntổ chức triển khai các nhiệm vụ của Đề án, chủ yếu gồm các Bộ, cơ quan sau\nđây: Bộ Văn hóa, Thể thao và Du lịch, Bộ Lao động - Thương binh và Xã hội,\nBộ Công an, Bộ Thông tin và Truyền thông, Đài Truyền hình Việt Nam, Đài\nTiếng nói Việt Nam, Hội Liên hiệp phụ nữ Việt Nam, Đoàn Thanh niên Cộng\nsản Hồ Chí Minh.\nTrước mắt để đạt được các mục tiêu của Đề án trong năm 2015, cần xác\nđịnh các nhiệm vụ cụ thể của Bộ Giáo dục và Đào tạo và các Bộ, cơ quan nêu\ntrên trong từng năm; nghiên cứu xây dựng một Thông tư liên tịch giữa Bộ Giáo\ndục và Đào tạo, Bộ Văn hóa, Thể thao và Du lịch, Bộ Lao động - Thương binh\nvà Xã hội, Bộ Công an, Hội Liên hiệp phụ nữ Việt Nam, Đoàn Thanh niên Cộng\nsản Hồ Chí Minh, ban hành trong quý III năm 2013.\nVăn phòng Chính phủ thông báo để Bộ Giáo dục và Đào tạo và các cơ quan\nliên quan biết, thực hiện./.\nKT. BỘ TRƯỞNG, CHỦ NHIỆM\nNơi nhận: | PHÓ CHỦ NHIỆM\n- Như trên; | 1.\n- Thủ tướng, các Phó Thủ tướng CP (để b/c); - Các Bộ: VHTTDL, LĐTBXH, CA, TTTT; X bị tranh\n- Đài Truyền hình VN, Đài Tiếng nói VN;\n- Trung ương Hội Liên hiệp phụ nữ VN;\n- Trung ương Đoàn TNCS Hồ Chí Minh;\n- VPCP: BTCN, các PCN, Trợ lý TTgCP, các Vụ: PL, KTTH, Cổng TTĐT; | Nguyễn Khắc Định\n- Lưu: VT, KGVX(3).VM 3)"
+    },
+    {
+     "symbolNumber": "12842/VPCP-CN",
+     "abstract": "V/v xử lý kiến nghị về việc ban hành chính sách áp dụng Nghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT tương tự",
+     "text": "TT-TTT\nVĂN PHÒNG CHÍNH PHỦ CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 12842/VPCP-CN | Hà Nội, ngày 28 tháng 12 năm 2025\nV/v xử lý kiến nghị về việc ban\nhành chính sách áp dụng Nghị\nđịnh số 91/2025/NĐ-CP về thời\nđiểm xác định giá đất cho các\nHợp đồng BT tương tự\nKính gửi:\nĐẾN Giờ: 29 CỔNG THÔNG TIN ĐIỆN TỬ CHÍNH PHỦ - Bộ trưởng Bộ Tài chính; - Công ty CP đầu tư MHL.\nNgày: 29/12/2025\nXét đề nghị của Công ty CP đầu tư MHL (văn bản số 268/2025/MHL ngày 10\ntháng 12 năm 2025) về việc kiến nghị Chính phủ ban hành chính sách áp dụng\nNghị định số 91/2025/NĐ-CP về thời điểm xác định giá đất cho các Hợp đồng BT\ntương tự, Phó Thủ tướng Thường trực Nguyễn Hòa Bình có ý kiến như sau:\nGiao Bộ Tài chính chủ trì, phối hợp với Bộ Nông nghiệp và Môi trường và\ncác cơ quan liên quan xem xét kiến nghị của Công ty CP đầu tư MHL tại văn bản\nnêu trên, báo cáo Chính phủ trước ngày 25 tháng 12 năm 2025.\nVăn phòng Chính phủ xin thông báo để Bộ Tài chính và các cơ quan liên\nquan biết, thực hiện./.\nNơi nhận: | KT. BỘ TRƯỞNG, CHỦ NHIỆM\n- Như trên; - TTgCP, PTTg TT Nguyễn Hòa Bình, | PHÓ CHỦ NHIỆM\nCHÍNH\nPTTg Hồ Đức Phớc,\nPTTg Trần Hồng Hà (để b/c);\n- Các Bộ: TC, NN&MT, Tư pháp;\n- UBND Thành phố Hồ Chí Minh;\nQH\n- VPCP: BTCN, PCN Nguyễn Sỹ Hiệp,\ncác Vụ: KTTH, NN, V.I, TH; Trợ lý TTg, TGĐ Cổng TTĐT; | 2 Nguyễn Sỹ Hiệp\n- Lưu: VT, CN (2). Ha 10"
+    }
+   ]
+  }
+ ],
+ "trat-search": [
+  {
+   "q": "cv ngân hàng nhà nước gửi về tuần trước"
+  },
+  {
+   "q": "tìm giúp mình công văn bộ tài chính hướng dẫn quyết toán thuế"
+  },
+  {
+   "q": "bc tháng 11 phòng khtc"
+  },
+  {
+   "q": "tờ trình xin kinh phí sửa trụ sở phòng hành chính làm năm ngoái"
+  },
+  {
+   "q": "văn bản đến từ bộ tư pháp và bộ nội vụ về sáp nhập đơn vị"
+  },
+  {
+   "q": "số 8123/NHNN-CSTT ngày 5/11"
+  },
+  {
+   "q": "mấy văn bản đến hôm kia"
+  },
+  {
+   "q": "văn bản của thủ tướng chỉ đạo về lãi suất"
+  },
+  {
+   "q": "thông báo nghỉ tết nguyên đán"
+  },
+  {
+   "q": "vb den tu bo cong an ve phong chay chua chay"
+  }
+ ]
+}

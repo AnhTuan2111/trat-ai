@@ -17,11 +17,11 @@ import re
 import threading
 from pathlib import Path
 
-from trat import ROOT
+from trat import HOME
 from trat.threads import Pool, cpu_threads
 
 # chỗ để model khi máy chủ chưa có model/releases.json, như lúc chạy ở máy cá nhân
-RELATED_DIR = ROOT / "model" / "related" / "related-bge-m3"
+RELATED_DIR = HOME / "model" / "related" / "related-bge-m3"
 MAX_LENGTH = 192
 MAX_ITEMS = 5
 # chữ đứng trước số ký hiệu của ứng viên trong văn bản đang xem, theo thứ tự xét; giống luật bước tham chiếu số ký hiệu

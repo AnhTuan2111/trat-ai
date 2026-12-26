@@ -285,5 +285,6 @@ def _join(data: dict, out: dict, head: str, parts: list[str], raw: str) -> dict:
         else:
             body.append(text)
     first = opening(data, head)
-    outline = (["Mở đầu: " + first[:90].rstrip(" :") if first else "Mở đầu"] + [p if len(p) <= 100 else p[:p.rfind(" ", 0, 100)] + "..." for p in parts])[:6]
+    short = lambda text: text if len(text) <= 100 else text[:text.rfind(" ", 0, 100)].rstrip(" ,;:") + "..."  # không cắt giữa chữ
+    outline = (["Mở đầu: " + short(first).rstrip(" :") if first else "Mở đầu"] + [short(p) for p in parts])[:6]
     return {"outline": outline, "body": "\n\n".join(([first] if first else []) + body)}

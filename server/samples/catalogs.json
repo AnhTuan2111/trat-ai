@@ -1,0 +1,30 @@
+{
+ "docTypes": [
+  "Công văn",
+  "Quyết định",
+  "Thông báo",
+  "Báo cáo",
+  "Tờ trình",
+  "Kế hoạch",
+  "Giấy mời",
+  "Công điện",
+  "Chỉ thị",
+  "Biên bản",
+  "Hợp đồng",
+  "Quy chế"
+ ],
+ "fields": [
+  "Tổ chức cán bộ",
+  "Tài chính, kế toán",
+  "Xây dựng, giao thông",
+  "Công nghệ thông tin",
+  "Pháp chế",
+  "Văn thư, lưu trữ",
+  "Thi đua, khen thưởng",
+  "Đào tạo",
+  "Mua sắm, đấu thầu",
+  "Phòng cháy, chữa cháy",
+  "Đối ngoại",
+  "An sinh xã hội"
+ ]
+}

@@ -39,6 +39,7 @@ import json
 import re
 import threading
 import time
+import traceback
 import uuid
 from datetime import date
 from pathlib import Path
@@ -48,7 +49,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from PIL import Image
 
 from trat import fill as filling
-from trat import papers, passport
+from trat import HOME, papers, passport
 from trat.docmodel import ABSTRACT_DIR, FIELDS_DIR, TYPE_DIR, DocModels, fold, signing_part, to_date
 from trat.fieldmodel import FIELD_DIR, FieldModel, name_hits, words
 from trat.formmodel import FormModel, fill, people_only, source, supports
@@ -64,7 +65,7 @@ from trat.signlayout import SCANNED_KINDS, ZoneModels, page_number
 from trat.signlayout import zones as find_zones
 from trat.textlines import to_lines
 
-from . import llm, models, releases, store
+from . import access, calls, llm, models, releases, store, upstream
 from .pagecache import PageCache
 
 router = APIRouter(prefix="/v1")
@@ -88,8 +89,8 @@ MODELS = {
 PIPELINES = {
     "trat-ocr": ["Tìm khung từng dòng chữ trên ảnh trang bằng PP-OCRv6_small_det, model tìm dòng chữ của PaddleOCR.",
                  "Dòng nghiêng hơn 10 độ, như dấu HỎA TỐC đóng chéo, được xoay thẳng trước khi đọc.",
-                 "Đọc chữ của từng dòng bằng VietOCR (kiểu vgg_seq2seq) đã train thêm trên chữ văn bản hành chính; các "
-                 "dòng của một trang đọc chung một lượt cho nhanh.",
+                 "Một model nhỏ tự train đọc mọi dòng trước. Dòng nào nó không chắc thì VietOCR (kiểu vgg_seq2seq), đã train thêm trên "
+                 "chữ văn bản hành chính, đọc lại; bản quét rõ thì phần lớn số dòng chỉ cần model nhỏ.",
                  "Ghép các dòng cùng hàng thành văn bản theo thứ tự trên trang; hai cột nằm cùng một hàng, như tên cơ "
                  "quan và quốc hiệu, nối bằng dấu “ | ”."],
     "trat-extract": ["BamiBERT bản đã train để trích thông tin đọc khoảng 896 token đầu văn bản (token là mẩu chữ model "
@@ -183,14 +184,14 @@ PIPELINES = {
                   "kết quả vào messages rồi hỏi tiếp lượt sau. Vòng lặp ấy nằm ở client, Trát chỉ chuyển tiếp.",
                   "Client gửi stream true thì Trát chuyển tiếp từng mẩu SSE của llama.cpp, nên chữ hiện dần trên màn "
                   "hình người dùng.",
-                  "Luật trả lời (được nói gì, xưng hô ra sao) do client đặt trong tin nhắn; model gộp tin nhắn system "
-                  "vào lượt người dùng đầu, nên client nên ghép luật vào chính lượt hỏi."],
+                  "Luật trả lời (được nói gì, xưng hô ra sao) do client đặt ở tin nhắn system; Trát tự ghép vào câu hỏi đầu tiên, vì để "
+                  "riêng thì Gemma hay quên gọi công cụ."],
 }
 DATA = re.compile(r"<du_lieu>\s*(.*?)\s*</du_lieu>", re.S)
 docs = DocModels()
 pages_read = PageCache()
 zone_models = ZoneModels()
-ZONES_PATH = Path(__file__).resolve().parent.parent / "model" / "signzone"
+ZONES_PATH = HOME / "model" / "signzone"
 field_model = FieldModel()
 related_model = RelatedModel()
 route_model = RouteModel()
@@ -200,8 +201,17 @@ MIN_CONFIDENCE = 0.5
 engine = None  # server/main.py gán Engine vào đây, để trang Chạy thử và /v1 dùng chung model đã nạp
 
 
+ERROR_TYPES = {400: "invalid_request_error", 401: "invalid_api_key", 403: "permission_error", 404: "invalid_request_error",
+               429: "rate_limit_error"}
+
+
 def error(status: int, message: str) -> JSONResponse:
-    return JSONResponse({"error": {"message": message, "type": "invalid_request_error"}}, status_code=status)
+    """Lỗi theo khuôn của API OpenAI, để thư viện client nào cũng đọc được lời giải thích."""
+    return JSONResponse({"error": {"message": message, "type": ERROR_TYPES.get(status, "server_error"), "code": status}}, status_code=status)
+
+
+class BadRequest(ValueError):
+    """Request sai ở phía client; lời của lỗi trả nguyên cho client với mã 400."""
 
 
 @router.get("/models")
@@ -212,7 +222,8 @@ def list_models():
 
 def read_request(body: dict) -> tuple[dict | None, list[Image.Image]]:
     """JSON giữa thẻ <du_lieu> và các ảnh của tin nhắn user cuối cùng. Không có thẻ <du_lieu> thì data là None: client
-    gọi như gọi một model OCR thường (chỉ prompt và ảnh), không theo khuôn tác vụ."""
+    gọi như gọi một model OCR thường (chỉ prompt và ảnh), không theo khuôn tác vụ. JSON hỏng hay ảnh hỏng thì BadRequest: trả kết quả
+    rỗng kèm mã 200 như trước 25/12/2026 thì client tưởng văn bản không có gì để trích."""
     user = next((m for m in reversed(body.get("messages", [])) if m.get("role") == "user"), {})
     content = user.get("content") or ""
     parts = [{"type": "text", "text": content}] if isinstance(content, str) else content
@@ -222,15 +233,22 @@ def read_request(body: dict) -> tuple[dict | None, list[Image.Image]]:
             text += part.get("text", "")
         elif part.get("type") == "image_url":
             url = (part.get("image_url") or {}).get("url", "")
-            if url.startswith("data:"):
+            if not url.startswith("data:"):
+                raise BadRequest(f"ảnh thứ {len(images) + 1} không phải dạng data:image/...;base64; Trát không tải ảnh từ địa chỉ web")
+            try:
                 images.append(Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB"))
+            except Exception as problem:
+                raise BadRequest(f"không mở được ảnh thứ {len(images) + 1}; Trát nhận ảnh PNG, JPEG mã hoá base64") from problem
     match = DATA.search(text)
     if not match:
         return None, images
     try:
-        data = json.loads(match[1])
-    except json.JSONDecodeError:
-        data = {}
+        data = json.loads(match[1].strip() or "{}", strict=False)  # chỗ xuống dòng, tab để nguyên trong chuỗi vẫn nhận
+    except json.JSONDecodeError as problem:
+        raise BadRequest(f"JSON giữa thẻ <du_lieu> bị hỏng ở dòng {problem.lineno}, ký tự {problem.colno}: {problem.msg}. Hay gặp nhất là dấu "
+                         "ngoặc kép trong văn bản chưa được escape") from problem
+    if not isinstance(data, dict):
+        raise BadRequest("phần giữa thẻ <du_lieu> phải là một object JSON")
     return data, images
 
 
@@ -244,72 +262,124 @@ def model_file(model: str, part: str):
     return FileResponse(path, media_type="application/octet-stream")
 
 
-@router.post("/chat/completions")
-def chat_completions(body: dict, request: Request):
-    model = body.get("model", "")
-    if model not in MODELS:
-        return error(400, f"không có model {model}; các model của Trát: {', '.join(MODELS)}")
-    started = time.time()
-    key_id = getattr(request.state, "api_key", "env")
-    if model == "trat-form":
+def as_text(output) -> str:
+    return output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
+
+
+def body_of(model: str, data: dict, images: list[Image.Image] = ()) -> dict:
+    """Thân request /v1 cho một tác vụ có dữ liệu."""
+    content: list[dict] = [{"type": "text", "text": "<du_lieu>" + json.dumps(data, ensure_ascii=False) + "</du_lieu>"}]
+    for image in images:
+        packed = io.BytesIO()
+        image.save(packed, "JPEG", quality=92)
+        content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(packed.getvalue()).decode()}})
+    return {"model": model, "messages": [{"role": "user", "content": content}]}
+
+
+def run_task(model: str, data: dict, images: list[Image.Image] = ()) -> dict:
+    """Kết quả của một trong mười model nhận dữ liệu; model mượn của Trát khác thì gửi sang đó (server/upstream.py)."""
+    if upstream.enabled(model):
+        return json.loads(upstream.content(body_of(model, data, images)))
+    full_threads()
+    return HANDLERS[model](data, list(images))
+
+
+def run_chat(model: str, body: dict) -> tuple[dict, str, dict]:
+    """(tin nhắn trả lời, finish_reason, usage) của trat-form, trat-chat."""
+    if model == "trat-form" and not upstream.enabled(model):
         full_threads()
         filled = quick_form(body)
         if filled is not None:
-            store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
-            return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started), "model": model,
-                    "choices": [{"index": 0, "finish_reason": "stop",
-                                 "message": {"role": "assistant", "content": json.dumps(filled, ensure_ascii=False)}}],
-                    "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
-    if model in ("trat-form", "trat-chat"):
-        # hai tác vụ này chuyển tiếp nguyên tin nhắn sang llama.cpp, không đi qua HANDLERS
-        if model == "trat-chat" and body.get("tools"):
+            return {"role": "assistant", "content": json.dumps(filled, ensure_ascii=False)}, "stop", {}
+    if upstream.enabled(model):
+        choice = upstream.ask({**body, "model": model, "stream": False})["choices"][0]
+        return choice["message"], choice.get("finish_reason") or "stop", {}
+    # hai tác vụ này chuyển tiếp nguyên tin nhắn sang llama.cpp, không đi qua HANDLERS
+    if model == "trat-chat":
+        if body.get("tools"):
             llm.remember(body["tools"], body.get("messages") or [])
-        if model == "trat-chat" and body.get("stream"):
-            try:
-                mau = llm.stream(body, model)
-                dau = next(mau, b"")
-            except llm.LlmError as e:
-                store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
-                return error(502, str(e))
-            store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
-            return StreamingResponse(itertools.chain([dau], mau), media_type="text/event-stream",
-                                     headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
-        try:
-            if model == "trat-chat":
-                answer, usage = llm.message(body)
-                answer.setdefault("role", "assistant")
-                finish = "tool_calls" if answer.get("tool_calls") else "stop"
-            else:
-                text, usage = llm.content(body)
-                answer, finish = {"role": "assistant", "content": text}, "stop"
-        except llm.LlmError as e:
-            store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
-            return error(502, str(e))
-        store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
-        return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started),
-                "model": model, "choices": [{"index": 0, "message": answer, "finish_reason": finish}],
-                "usage": {"prompt_tokens": usage.get("prompt_tokens", 0),
-                          "completion_tokens": usage.get("completion_tokens", 0),
-                          "total_tokens": usage.get("total_tokens", 0)}}
-    data, images = read_request(body)
-    full_threads()
-    try:
-        output = HANDLERS[model](data or {}, images)
-    except llm.LlmError as e:
-        store.add_call(key_id, model, round((time.time() - started) * 1000), 502)
-        return error(502, str(e))
-    except Exception:
-        store.add_call(key_id, model, round((time.time() - started) * 1000), 500)
-        raise
-    store.add_call(key_id, model, round((time.time() - started) * 1000), 200)
-    if data is None and model == "trat-ocr":
-        # client OCR thường chờ chữ thuần trong content; các trang cách nhau một dòng trống
-        content = "\n\n".join(page["text"] for page in output["pages"] if page["text"].strip())
-    else:
-        content = json.dumps(output, ensure_ascii=False)
+        answer, usage = llm.message(body)
+        answer.setdefault("role", "assistant")
+        return answer, "tool_calls" if answer.get("tool_calls") else "stop", usage
+    text, usage = llm.content(body)
+    return {"role": "assistant", "content": text}, "stop", usage
+
+
+def completion(model: str, started: float, message: dict, finish: str, usage: dict, warning: str | None = None) -> dict:
+    counts = {k: usage.get(k, 0) for k in ("prompt_tokens", "completion_tokens", "total_tokens")}
     return {"id": f"chatcmpl-{uuid.uuid4().hex[:24]}", "object": "chat.completion", "created": int(started), "model": model,
-            "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
-            "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+            "choices": [{"index": 0, "message": message, "finish_reason": finish}], "usage": counts, **({"warning": warning} if warning else {})}
+
+
+def stream_chat(body: dict, model: str, started: float, note) -> StreamingResponse | JSONResponse:
+    """Câu trả lời trat-chat theo từng mẩu SSE. Lượt gọi ghi vào lịch sử khi mẩu cuối đã gửi xong, nên thời gian là cả câu trả lời."""
+    if body.get("tools"):
+        llm.remember(body["tools"], body.get("messages") or [])
+    try:
+        chunks = llm.stream(body, model)
+        first = next(chunks, b"")
+    except llm.LlmError as problem:
+        note(502, str(problem))
+        return error(502, str(problem))
+
+    def relay():
+        said, status, why = "", 200, None
+        try:
+            for chunk in itertools.chain([first], chunks):
+                said += llm._text(chunk)
+                yield chunk
+        except llm.LlmError as problem:
+            status, why = 502, str(problem)
+        finally:
+            note(status, why, said)
+    return StreamingResponse(relay(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@router.post("/chat/completions")
+def chat_completions(body: dict, request: Request):
+    model = body.get("model", "")
+    started = time.time()
+    key_id, ip = getattr(request.state, "api_key", "env"), access.client_ip(request)
+
+    def note(status: int, why: str | None = None, response=None) -> None:
+        calls.record(key_id, model if model in MODELS else "", started, status, ip, why, body, response)
+
+    if model not in MODELS:
+        why = f"không có model {model}; các model của Trát: {', '.join(MODELS)}"
+        note(400, f"không có model {str(model)[:60]}")
+        return error(400, why)
+    refused = access.check(key_id, model, ip)
+    if refused:
+        note(*refused)
+        return error(*refused)
+    if model == "trat-chat" and body.get("stream") and not upstream.enabled(model):
+        return stream_chat(body, model, started, note)
+    warning = None
+    try:
+        if model in ("trat-form", "trat-chat"):
+            message, finish, usage = run_chat(model, body)
+        else:
+            data, images = read_request(body)
+            output = run_task(model, data or {}, images)
+            if data is None and model == "trat-ocr":
+                # client OCR thường chờ chữ thuần trong content; các trang cách nhau một dòng trống
+                output = "\n\n".join(page["text"] for page in output["pages"] if page["text"].strip())
+            elif data is None:
+                # vẫn trả 200: phép thử kết nối của client chỉ gửi một câu chào, không kèm dữ liệu
+                warning = "không thấy thẻ <du_lieu> trong tin nhắn user, nên Trát không có dữ liệu để chạy"
+            message, finish, usage = {"role": "assistant", "content": as_text(output)}, "stop", {}
+    except BadRequest as problem:
+        note(400, str(problem))
+        return error(400, str(problem))
+    except (llm.LlmError, upstream.UpstreamError) as problem:
+        note(502, str(problem))
+        return error(502, str(problem))
+    except Exception as problem:
+        traceback.print_exc()
+        note(500, f"{type(problem).__name__}: {problem}"[:300])
+        return error(500, f"Trát gặp lỗi khi chạy {model}, xem lượt gọi này ở trang Model để biết chi tiết")
+    note(200, warning, message.get("content") or message.get("tool_calls"))
+    return completion(model, started, message, finish, usage, warning)
 
 
 def suggested(value, confidence: float, reason: str) -> dict | None:
@@ -959,16 +1029,18 @@ def warmup() -> None:
     try:
         # OCR trước, vì nhiều người gọi nhất và lượt chạy đầu lâu nhất
         engine.warm(ocr_weights())
-        if docs.available(type_dir("trat-extract"), fields_dir()):
+        # model mượn của Trát khác (server/upstream.py) thì không nạp, để dành RAM
+        here = lambda model: not upstream.enabled(model)
+        if here("trat-extract") and docs.available(type_dir("trat-extract"), fields_dir()):
             docs.doc_type(type_dir("trat-extract"), "Quyết định")
             docs.fields(fields_dir(), "Số: 1/QĐ-UBND")
-        if field_model.available(field_dir()):
+        if here("trat-classify") and field_model.available(field_dir()):
             field_model.scores(field_dir(), ["Báo cáo"], ["Tín dụng"])
-        if related_model.available(related_dir()):
+        if here("trat-related") and related_model.available(related_dir()):
             related_model.scores(related_dir(), "Báo cáo tín dụng (Ngân hàng)", ["Kế hoạch tín dụng (Ngân hàng)"])
-        if route_model.available(route_dir()):
+        if here("trat-route") and route_model.available(route_dir()):
             route_model.scores(route_dir(), "Công văn của Bộ Tài chính: báo cáo tín dụng", ["Phòng Tín dụng: cho vay"])
-        if form_model.available(form_dir()):
+        if here("trat-form") and form_model.available(form_dir()):
             form_model.tag(form_dir(), "Họ và tên: Nguyễn Văn A")
         zone_models.net(zones_path())
         zone_models.scorer(initial_path())

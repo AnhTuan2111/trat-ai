@@ -9,9 +9,9 @@ from vietocr.tool.config import Cfg
 from vietocr.tool.predictor import Predictor
 from vietocr.tool.utils import download_weights
 
-from trat import ROOT
+from trat import HOME
 
-LOCAL = ROOT / "model" / "vietocr" / "base"
+LOCAL = HOME / "model" / "vietocr" / "base"
 
 
 

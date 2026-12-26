@@ -1,0 +1,2256 @@
+[
+ {
+  "id": "1.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Tập văn bản gửi chung đến cơ quan, đơn vị, tổ chức: Chủ trương, đường lối của Đảng và pháp luật của Nhà nước (hồ sơ nguyên tắc).",
+  "years": "Đến khi văn bản hết hiệu lực thi hành",
+  "note": ""
+ },
+ {
+  "id": "1.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Tập văn bản gửi chung đến cơ quan, đơn vị, tổ chức: Gửi để biết (đổi tên cơ quan, đổi trụ sở, đổi dấu, thông báo chữ ký…).",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu xây dựng chiến lược, đề án, phương án, dự án, quy hoạch, kế hoạch phát triển ngành Ngân hàng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "3",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ xây dựng, ban hành quy chế/chế độ/quy định/hướng dẫn của Ngân hàng Nhà nước và các đơn vị thuộc cơ cấu tổ chức của Ngân hàng Nhà nước.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "4",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ chỉ đạo, tổ chức thực hiện quy chế/chế độ/quy định/hướng dẫn của Ngân hàng Nhà nước và các đơn vị thuộc cơ cấu tổ chức của Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "5",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ tổ chức thực hiện chiến lược, đề án phương án, dự án, quy hoạch, kế hoạch phát triển ngành Ngân hàng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "6",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ về các Điều ước và thỏa thuận Quốc tế trong lĩnh vực Ngân hàng và các Hiệp định thương mại song phương/đa phương.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "7",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ góp vốn vào các tổ chức tài chính, tiền tệ Quốc tế và thiết lập quan hệ hợp tác giữa Ngân hàng Nhà nước với các tổ chức tài chính, tiền tệ quốc tế.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "8",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ cung cấp thông tin, số liệu cho các tổ chức tài chính, tiền tệ quốc tế và đối tác nước ngoài.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "9",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu về hoạt động của Lãnh đạo Ngân hàng Nhà nước (báo cáo, bản giải trình/thuyết trình trước Quốc hội, Chính phủ, trả lời chất vấn tại Quốc hội, bài phát biểu tại các sự kiện lớn).",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "10",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ kỷ niệm các ngày Lễ lớn, sự kiện quan trọng do Ngân hàng Nhà nước chủ trì tổ chức.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "11",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ cung cấp thông tin, giải trình ý kiến của Đại biểu Quốc hội và xử lý kiến nghị của cử tri.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "12.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ Hội nghị tổng kết, sơ kết công tác của Ngân hàng Nhà nước và ngành Ngân hàng: Tổng kết năm, nhiều năm.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "12.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ Hội nghị tổng kết, sơ kết công tác của Ngân hàng Nhà nước và ngành Ngân hàng: Sơ kết, 6 tháng.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "13.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Thông báo ý kiến, kết luận cuộc họp của Lãnh đạo: Của Lãnh đạo Ngân hàng Nhà nước.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "13.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Thông báo ý kiến, kết luận cuộc họp của Lãnh đạo: Của Lãnh đạo đơn vị, tổ chức.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "14",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu phục vụ các cuộc họp của Lãnh đạo Ngân hàng Nhà nước, đơn vị, tổ chức.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "15.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo hàng năm: Của các cơ quan gửi đến Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "15.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo hàng năm: Của Ngân hàng Nhà nước.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "15.3",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo hàng năm: Của các đơn vị thuộc cơ cấu tổ chức của Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "16.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo quý, 6 tháng, 9 tháng: Của các cơ quan gửi đến Ngân hàng Nhà nước.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "16.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo quý, 6 tháng, 9 tháng: Của Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "16.3",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo quý, 6 tháng, 9 tháng: Của các đơn vị thuộc cơ cấu tổ chức của Ngân hàng Nhà nước.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "17.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo tháng, tuần: Của các cơ quan gửi đến Ngân hàng Nhà nước.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "17.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo tháng, tuần: Của Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "17.3",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo tháng, tuần: Của các đơn vị thuộc cơ cấu tổ chức của Ngân hàng Nhà nước.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "18",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu về tư vấn pháp luật cho Thống đốc trong việc đàm phán ký kết và triển khai thực hiện các điều ước quốc tế, các hợp đồng, thoả thuận với các đối tác trong nước và nước ngoài hoặc tranh tụng với các cơ quan tư pháp và các vụ kiện, tranh chấp có yếu tố nước ngoài.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "19",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu xác minh về mặt pháp lý đối với các vụ việc liên quan đến nhiệm vụ và quyền hạn của Ngân hàng Nhà nước.",
+  "years": "30 năm",
+  "note": ""
+ },
+ {
+  "id": "20.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu về thực hiện chức năng tư vấn pháp lý đối với hoạt động của tổ chức tín dụng, doanh nghiệp, cơ quan, tổ chức, cá nhân có liên quan: Vụ việc quan trọng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "20.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu về thực hiện chức năng tư vấn pháp lý đối với hoạt động của tổ chức tín dụng, doanh nghiệp, cơ quan, tổ chức, cá nhân có liên quan: Vụ việc khác.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "21",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ kiểm tra, kiểm soát chuyên môn, nghiệp vụ các lĩnh vực ngành Ngân hàng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "22",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Hồ sơ, tài liệu về triển khai, thực hiện cơ chế thử nghiệm có kiểm soát trong lĩnh vực ngân hàng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "23",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Kế hoạch, báo cáo công tác đột xuất.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "24.1",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Công văn trao đổi công tác chuyên môn, nghiệp vụ: Của Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "24.2",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Công văn trao đổi công tác chuyên môn, nghiệp vụ: Của các đơn vị, tổ chức.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "24.3",
+  "group": "Hồ sơ, tài liệu chung ngành Ngân hàng",
+  "name": "Công văn trao đổi công tác chuyên môn, nghiệp vụ: Của các cơ quan, tổ chức gửi đến Ngân hàng Nhà nước.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "25",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về thông báo tỷ giá.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "26",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về công tác điều hành tỷ giá và phương án can thiệp thị trường trong nước.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "27",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về điều hành lãi suất.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "28",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về tiền cung ứng hàng năm.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "29.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu đề nghị vay tái cấp vốn, gia hạn vay tái cấp vốn của tổ chức tín dụng: Được chấp thuận.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "29.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu đề nghị vay tái cấp vốn, gia hạn vay tái cấp vốn của tổ chức tín dụng: Không được chấp thuận.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "30",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về lãi suất các chương trình hỗ trợ.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "31",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu về việc Ngân hàng Nhà nước mua trực tiếp tín phiếu Kho bạc Nhà nước.",
+  "years": "30 năm",
+  "note": ""
+ },
+ {
+  "id": "32",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về quản lý dự trữ bắt buộc.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "33",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ về điều hành nghiệp vụ thị trường mở và phát hành tín phiếu Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "34",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu tham gia ý kiến với các Bộ, ngành về kế hoạch, chính sách kinh tế có liên quan đến chính sách tiền tệ quốc gia.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "35",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu xử lý các kiến nghị, khó khăn, vướng mắc liên quan đến chính sách tiền tệ và hoạt động ngân hàng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "36",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Báo cáo về tài chính, kinh tế, tiền tệ của Thế giới và Việt Nam.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "37.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu cho vay đặc biệt, gia hạn cho vay đặc biệt của tổ chức tín dụng: Được chấp thuận.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "37.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu cho vay đặc biệt, gia hạn cho vay đặc biệt của tổ chức tín dụng: Không được chấp thuận.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "38",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu triển khai thực hiện cho vay đặc biệt.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "39.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Báo cáo số liệu cho vay đặc biệt: Của Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "39.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Báo cáo số liệu cho vay đặc biệt: Của tổ chức tín dụng, tổ chức khác.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "40.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Báo cáo các nghiệp vụ tái cấp vốn, cho vay có đảm bảo bằng giấy tờ có giá, chiết khấu giấy tờ có giá và các hình thức tái cấp vốn khác cho các tổ chức tín dụng: Của Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "40.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Báo cáo các nghiệp vụ tái cấp vốn, cho vay có đảm bảo bằng giấy tờ có giá, chiết khấu giấy tờ có giá và các hình thức tái cấp vốn khác cho các tổ chức tín dụng: Của tổ chức tín dụng, tổ chức khác.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "41.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu đề nghị chấp thuận cho tổ chức tín dụng, chi nhánh ngân hàng nước ngoài cho vay bằng ngoại tệ trung và dài hạn: Được chấp thuận.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "41.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu đề nghị chấp thuận cho tổ chức tín dụng, chi nhánh ngân hàng nước ngoài cho vay bằng ngoại tệ trung và dài hạn: Không được chấp thuận.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "42.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu đề nghị chấp thuận cho tổ chức tín dụng, chi nhánh ngân hàng nước ngoài cho vay bằng ngoại tệ ngắn hạn: Được chấp thuận.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "42.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu đề nghị chấp thuận cho tổ chức tín dụng, chi nhánh ngân hàng nước ngoài cho vay bằng ngoại tệ ngắn hạn: Không được chấp thuận.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "43",
+  "group": "Hồ sơ, tài liệu lĩnh vực chính sách tiền tệ",
+  "name": "Hồ sơ, tài liệu về hoạt động nhận tiền gửi, phát hành chứng chỉ tiền gửi.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "44",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ cấp, thu hồi và giám sát sử dụng mã tổ chức phát hành thẻ (mã BIN).",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "45",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ cấp, cấp lại, sửa đổi, bổ sung, thu hồi giấy phép hoạt động cung ứng dịch vụ trung gian thanh toán.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "46.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ thay đổi người đại diện theo pháp luật, thay đổi vốn điều lệ, thay đổi tỷ lệ sở hữu vốn điều lệ của chủ sở hữu; thực hiện chia, tách, hợp nhất, sáp nhập, chuyển đổi doanh nghiệp của tổ chức cung ứng dịch vụ trung gian thanh toán: Của Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "46.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ thay đổi người đại diện theo pháp luật, thay đổi vốn điều lệ, thay đổi tỷ lệ sở hữu vốn điều lệ của chủ sở hữu; thực hiện chia, tách, hợp nhất, sáp nhập, chuyển đổi doanh nghiệp của tổ chức cung ứng dịch vụ trung gian thanh toán: Của tổ chức cung ứng dịch vụ trung gian thanh toán.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "47",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ thực hiện thủ tục in, điều chuyển và duyệt cung ứng séc cho các đơn vị trong hệ thống Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "48",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ về hoạt động giám sát công tác thanh toán.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "49",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ chấp thuận tham gia thanh toán bù trừ điện tử.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "50",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ mở, đóng tài khoản thanh toán tại Ngân hàng Nhà nước.",
+  "years": "10 năm",
+  "note": "Kể từ năm đóng tài khoản thanh toán"
+ },
+ {
+  "id": "51",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ cấp phép, đình chỉ hoạt động thanh toán của các tổ chức tín dụng và các tổ chức khác.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "52",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ xử lý vướng mắc, kiến nghị phát sinh trong lĩnh vực thanh toán.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "53",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ quản lý việc sử dụng các ký hiệu mật, mã, ký hiệu nội dung nghiệp vụ, chữ ký điện tử và các ký hiệu khác dùng trong thanh toán.",
+  "years": "15 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "54",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ triển khai, phát triển các hệ thống thanh toán, quản lý việc phát hành và sử dụng các phương tiện thanh toán và dịch vụ thanh toán không dùng tiền mặt.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "55",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ, tài liệu kiểm tra theo dõi việc chấp hành cơ chế, chính sách, chế độ về thanh toán của các đơn vị, các tổ chức cung ứng dịch vụ thanh toán, các tổ chức cung ứng dịch vụ trung gian thanh toán.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "56",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ thẩm định đề án, dự án chương trình kế hoạch phát triển sản phẩm dịch vụ, phương thức thanh toán mới của các tổ chức được Ngân hàng Nhà nước chấp thuận.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "57",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ, tài liệu về công tác quản lý hoạt động chuyển đổi số ngành ngân hàng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "58",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ tham gia các hệ thống thanh toán quốc tế của ngân hàng thương mại, chi nhánh ngân hàng nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm chấm dứt việc tham gia"
+ },
+ {
+  "id": "59",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ, tài liệu về hợp tác quốc tế trong lĩnh vực thanh toán và ngân hàng số.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "60",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ tiếp nhận thông báo mẫu thẻ phát hành, ngừng phát hành thêm loại thẻ đã phát hành do các tổ chức phát hành thẻ gửi.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "61",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ đăng ký mẫu séc của các tổ chức cung ứng dịch vụ thanh toán.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "62",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ mở, đóng tài khoản thanh toán, ví điện tử cho khách hàng",
+  "years": "10 năm",
+  "note": "- Bao gồm hồ sơ, tài liệu giấy và dữ liệu điện tử. - Thời hạn lưu trữ kể từ năm đóng tài khoản thanh toán, ví điện tử"
+ },
+ {
+  "id": "62a",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ giao dịch trên tài khoản thanh toán, ví điện tử của khách hàng (Chứng từ giao dịch, lệnh thanh toán, chứng từ thu chi)",
+  "years": "10 năm",
+  "note": "- Bao gồm hồ sơ, tài liệu giấy và dữ liệu điện tử; - Thời hạn lưu trữ được tính từ ngày kết thúc kỳ kế toán năm."
+ },
+ {
+  "id": "63",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ cung ứng phương tiện, dịch vụ thanh toán.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "64",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ khách hàng phát hành thẻ.",
+  "years": "5 năm",
+  "note": "Kể từ năm chấm dứt sử dụng thẻ"
+ },
+ {
+  "id": "65",
+  "group": "Hồ sơ, tài liệu lĩnh vực thanh toán",
+  "name": "Hồ sơ quản lý đơn vị chấp nhận thẻ.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "66",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ triển khai các biện pháp của Ngân hàng Nhà nước góp phần hạn chế tín dụng đen.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "67",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ về quản lý vốn vay và giải quyết nợ của các tổ chức tiền tệ, tín dụng, ngân hàng và Chính phủ nước ngoài với Việt Nam.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "68",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ đầu tư góp vốn, liên doanh, mua cổ phần của các tổ chức tín dụng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "69",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ xử lý đề nghị áp dụng tỷ lệ dự trữ bắt buộc hỗ trợ của các tổ chức tín dụng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "70",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ kiểm tra, hướng dẫn các tổ chức tín dụng, các tổ chức khác về công tác tín dụng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "71.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ, tài liệu xử lý đề nghị chấp thuận của tổ chức tín dụng trong hoạt động tín dụng: Được chấp thuận.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "71.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ, tài liệu xử lý đề nghị chấp thuận của tổ chức tín dụng trong hoạt động tín dụng: Không được chấp thuận.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "72.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ chấp thuận cho tổ chức tín dụng cấp tín dụng vượt giới hạn trung, dài hạn: Được chấp thuận.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "72.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ chấp thuận cho tổ chức tín dụng cấp tín dụng vượt giới hạn trung, dài hạn: Không được chấp thuận.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "73.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ chấp thuận cho tổ chức tín dụng cấp tín dụng vượt giới hạn ngắn hạn: Được chấp thuận.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "73.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ chấp thuận cho tổ chức tín dụng cấp tín dụng vượt giới hạn ngắn hạn: Không được chấp thuận.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "74.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tổ chức tín dụng cấp tín dụng vượt giới hạn cho các tổ chức, cá nhân: Dài hạn.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "74.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tổ chức tín dụng cấp tín dụng vượt giới hạn cho các tổ chức, cá nhân: Trung hạn.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "74.3",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tổ chức tín dụng cấp tín dụng vượt giới hạn cho các tổ chức, cá nhân: Ngắn hạn.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "75.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tổ chức tín dụng cấp tín dụng không vượt giới hạn cho các tổ chức, cá nhân: Dài hạn.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "75.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tổ chức tín dụng cấp tín dụng không vượt giới hạn cho các tổ chức, cá nhân: Trung hạn.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "75.3",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tổ chức tín dụng cấp tín dụng không vượt giới hạn cho các tổ chức, cá nhân: Ngắn hạn.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "76.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ, tài liệu xử lý các kiến nghị, khó khăn, vướng mắc liên quan đến chính sách tín dụng, hoạt động mua, bán nợ: Của Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "76.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ, tài liệu xử lý các kiến nghị, khó khăn, vướng mắc liên quan đến chính sách tín dụng, hoạt động mua, bán nợ: Của tổ chức tín dụng, tổ chức khác.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "77",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ, tài liệu xử lý công nợ.",
+  "years": "20 năm",
+  "note": "Kể từ năm hoàn tất việc xử lý"
+ },
+ {
+  "id": "78",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ phân loại nợ và hồ sơ xử lý nợ đối với nợ xấu.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "79",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ, tài liệu về thực hiện bảo lãnh cho các tổ chức tín dụng vay vốn nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm trả hết nợ"
+ },
+ {
+  "id": "80",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Thông báo hạn mức chiết khấu giấy tờ có giá.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "81",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ ký kết các Hiệp định tín dụng quốc tế.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hiệp định"
+ },
+ {
+  "id": "82",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ bảo lãnh/chiết khấu giấy tờ có giá/bao thanh toán/các hình thức cấp tín dụng khác.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "83",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ về số liệu báo cáo thống kê hoạt động mua bán nợ của các tổ chức tín dụng, các quy định nội bộ của tổ chức tín dụng về hoạt động mua bán nợ.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "84.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ thẩm định các dự án đầu tư để cấp tín dụng của các tổ chức tín dụng: Được duyệt.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "84.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ thẩm định các dự án đầu tư để cấp tín dụng của các tổ chức tín dụng: Không được duyệt.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "85.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tham gia ý kiến với các Bộ, ban, ngành về xây dựng đề án, chương trình mục tiêu Quốc gia; Hồ sơ đề nghị cấp Giấy chứng nhận đầu tư; Hồ sơ trình cấp có thẩm quyền phê duyệt chủ trương đầu tư, quyết định đầu tư của các dự án: Được duyệt.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "85.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ tham gia ý kiến với các Bộ, ban, ngành về xây dựng đề án, chương trình mục tiêu Quốc gia; Hồ sơ đề nghị cấp Giấy chứng nhận đầu tư; Hồ sơ trình cấp có thẩm quyền phê duyệt chủ trương đầu tư, quyết định đầu tư của các dự án: Không được duyệt.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "86",
+  "group": "Hồ sơ, tài liệu lĩnh vực tín dụng",
+  "name": "Hồ sơ mua bán nợ.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "87",
+  "group": "Hồ sơ, tài liệu lĩnh vực dự báo, ổn định tiền tệ - tài chính",
+  "name": "Bảng cân đối tiền tệ chi tiết và tổng hợp của ngành Ngân hàng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "88",
+  "group": "Hồ sơ, tài liệu lĩnh vực dự báo, ổn định tiền tệ - tài chính",
+  "name": "Báo cáo số liệu và đánh giá tình hình thực hiện cán cân thanh toán quốc tế của Việt Nam trong kỳ và dự báo kỳ tiếp theo.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "89",
+  "group": "Hồ sơ, tài liệu lĩnh vực dự báo, ổn định tiền tệ - tài chính",
+  "name": "Hồ sơ theo dõi khu vực phi tài chính.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "90",
+  "group": "Hồ sơ, tài liệu lĩnh vực dự báo, ổn định tiền tệ - tài chính",
+  "name": "Hồ sơ tài liệu tổng hợp số liệu thông kê tiền tệ và cán cân thanh toán quốc tế của Việt Nam cung cấp định kỳ cho IMF.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "91",
+  "group": "Hồ sơ, tài liệu lĩnh vực dự báo, ổn định tiền tệ - tài chính",
+  "name": "Hồ sơ, tài liệu tham gia ý kiến, đề xuất các giải pháp với các bộ, ngành về vấn đề liên quan đến rủi ro có tính hệ thống trong lĩnh vực tiền tệ, tài chính.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "92",
+  "group": "Hồ sơ, tài liệu lĩnh vực dự báo, ổn định tiền tệ - tài chính",
+  "name": "Hồ sơ, tài liệu kiểm tra tổ chức tín dụng việc chấp hành quy định báo cáo thống kê của NHNN.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "93",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp/bổ sung, sửa đổi giấy phép mở và sử dụng tài khoản ngoại tệ ở nước ngoài của các doanh nghiệp thuộc diện đầu tư đặc biệt quan trọng theo Chương trình của Chính phủ; doanh nghiệp đầu tư dưới hình thức đối tác công tư (PPP) mở và sử dụng tài khoản ở nước ngoài để thực hiện các cam kết với bên nước ngoài.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "94",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ đăng ký/đăng ký thay đổi thông tin tài khoản truy cập trang tin điện tử quản lý vay, trả nợ nước ngoài không được Chính phủ bảo lãnh.",
+  "years": "10 năm",
+  "note": "Kể từ năm đóng tài khoản"
+ },
+ {
+  "id": "95.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ xác nhận đăng ký/đăng ký thay đổi khoản vay nước ngoài, khoản phát hành trái phiếu quốc tế; khoản cho vay ra nước ngoài và thu hồi nợ bảo lãnh cho người không cư trú: Được xác nhận kể từ năm khoản vay/khoản phát hành trái phiếu/khoản cho vay/khoản thu hồi nợ bảo lãnh hết hạn.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "95.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ xác nhận đăng ký/đăng ký thay đổi khoản vay nước ngoài, khoản phát hành trái phiếu quốc tế; khoản cho vay ra nước ngoài và thu hồi nợ bảo lãnh cho người không cư trú: Không được xác nhận kể từ năm Ngân hàng nhà nước có công văn từ chối xác nhận.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "96",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp, cấp lại, bổ sung, sửa đổi, thu hồi giấy phép mở và sử dụng tài khoản ngoại tệ ở nước ngoài để thực hiện khoản vay nước ngoài hoặc cung ứng dịch vụ và sử dụng ngoại tệ.",
+  "years": "10 năm",
+  "note": "Kể từ năm đóng tài khoản"
+ },
+ {
+  "id": "97",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, trình tự đề nghị Thủ tướng Chính phủ cho phép đầu tư gián tiếp ra nước ngoài đối với các trường hợp đầu tư khác theo quy định của Chính phủ.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "98",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ đăng ký hạn mức tự doanh/đăng ký hạn mức tự doanh tạm thời.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "99",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ đăng ký hạn mức nhận ủy thác/đăng ký hạn mức nhận ủy thác tạm thời.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "100",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu tham gia góp ý các dự án đầu tư nước ngoài vào Việt Nam và đầu tư trực tiếp của Việt Nam ra nước ngoài.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc dự án"
+ },
+ {
+  "id": "101",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ xác nhận đăng ký/đăng ký thay đổi giao dịch ngoại hối liên quan đến hoạt động đầu tư ra nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động đầu tư"
+ },
+ {
+  "id": "102",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu liên quan đến hoạt động thanh toán biên mậu.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "103",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ can thiệp vàng.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "104.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp giấy phép kinh doanh, sản xuất, gia công; chấp thuận thay đổi nội dung thông tin doanh nghiệp trên giấy phép kinh doanh/thủ tục tự nguyện chấm dứt hoạt động kinh doanh mua, bán vàng miếng: Được cấp phép.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "104.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp giấy phép kinh doanh, sản xuất, gia công; chấp thuận thay đổi nội dung thông tin doanh nghiệp trên giấy phép kinh doanh/thủ tục tự nguyện chấm dứt hoạt động kinh doanh mua, bán vàng miếng: Không được cấp phép.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "105",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ thiết lập/thiết lập lại quan hệ giao dịch mua, bán vàng miếng với Ngân hàng Nhà nước/thông báo thay đổi người đại diện giao dịch mua, bán vàng miếng với Ngân hàng Nhà nước của tổ chức tín dụng, doanh nghiệp.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc quan hệ giao dịch"
+ },
+ {
+  "id": "106",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp, điều chỉnh giấy phép xuất, nhập khẩu/tạm nhập vàng nguyên liệu/mang vàng khi xuất cảnh định cư ở nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "107",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp, điều chỉnh giấy chứng nhận đủ điều kiện sản xuất vàng trang sức, mỹ nghệ; thủ tục tự nguyện chấm dứt hoạt động sản xuất vàng trang sức, mỹ nghệ.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "108",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp sửa đổi, bổ sung, thu hồi giấy phép về hoạt động xuất, nhập khẩu vàng, kinh doanh mua, bán vàng của các tổ chức.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "109",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hợp đồng nhập khẩu uỷ thác vàng.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc hợp đồng"
+ },
+ {
+  "id": "110",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ đăng ký và xác nhận đủ điều kiện cung ứng dịch vụ ngoại hối trên thị trường trong nước và quốc tế.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "111",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ chấp thuận sử dụng ngoại hối trên lãnh thổ Việt Nam.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "112",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp giấy xác nhận mang ngoại tệ tiền mặt, đồng Việt Nam tiền mặt ra nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "113",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp, cấp lại, điều chỉnh, gia hạn, chuyển đổi Giấy phép, giấy phép thu, chi ngoại tệ và các hoạt động ngoại hối khác trong lĩnh vực",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động kinh doanh trò chơi điện tử có thưởng dành cho người nước ngoài và kinh doanh casino."
+ },
+ {
+  "id": "114",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ chấp thuận hoạt động xuất, nhập khẩu ngoại tệ tiền mặt của các tổ chức tín dụng.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "115",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp/thu hồi giấy chứng nhận đăng ký hoạt động nhận ủy thác đầu tư gián tiếp ra nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "116",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp giấy chứng nhận đăng ký, đăng ký thay đổi đại lý đổi ngoại tệ; chấp thuận đăng ký, thay đổi, bổ sung, gia hạn đăng ký đại lý chi, trả ngoại tệ; dịch vụ nhận và chi, trả ngoại tệ; cấp, cấp lại, điều chỉnh, gia hạn giấy chứng nhận đăng ký đại lý đổi tiền của nước có chung biên giới.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "117",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ cấp, cấp lại, bổ sung, sửa đổi, thu hồi Giấy phép mở và sử dụng tài khoản ngoại tệ ở nước ngoài .",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "118",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu về kinh doanh ngoại hối, cung ứng dịch vụ ngoại hối và sản phẩm phái sinh.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "119",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu nghiệp vụ ủy thác và đại lý, giao đại lý trong hoạt động ngoại hối của các tổ chức tín dụng, tổ chức khác.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "120",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu hoạt động kinh doanh dịch vụ ngoại hối của tổ chức tín dụng, tổ chức khác; quản lý tiền mặt, dịch vụ ngân quỹ, dịch vụ bảo quản tài sản, dịch vụ thanh toán không qua tài khoản, dịch vụ tư vấn hoạt động ngân hàng.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc dịch vụ VI.2. Hồ sơ, tài liệu nghiệp vụ quản lý dự trữ ngoại hối nhà nước"
+ },
+ {
+  "id": "121",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu liên quan đến tình hình sử dụng dự trữ ngoại hối nhà nước theo Quyết định của Thủ tướng Chính phủ.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "122",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ mua, bán ngoại tệ với Kho bạc Nhà nước, các tổ chức quốc tế và các tổ chức khác.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "123",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ thực hiện nghiệp vụ thị trường ngoại tệ liên ngân hàng.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "124",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về thực hiện nghiệp vụ đấu thầu, mua, bán vàng trên thị trường trong nước.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "125",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về tỷ giá, giá vàng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "126",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu về phương án đầu tư dự trữ ngoại hối chính thức.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "127",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hợp đồng ủy thác đầu tư của các đối tác nước ngoài.",
+  "years": "5 năm",
+  "note": "Kể từ năm chấm dứt hợp đồng VI.3. Hồ sơ, tài liệu nghiệp vụ quan hệ đại lý"
+ },
+ {
+  "id": "128",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về mã nhận dạng tổ chức hợp pháp của Ngân hàng Nhà nước.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "129",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ xử lý các vấn đề liên quan Bản điều khoản và điều kiện và mẫu chữ ký của Ngân hàng Trung ương các nước ASEAN+3 của thỏa thuận đa phương hóa sáng kiến Chiềng Mai.",
+  "years": "20 năm",
+  "note": "Kể từ năm thỏa thuận kết thúc"
+ },
+ {
+  "id": "130",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về xử lý các vấn đề phát sinh liên quan đến trái phiếu Brady Bond của Chính phủ Việt Nam.",
+  "years": "20 năm",
+  "note": "Kể từ năm đáo hạn"
+ },
+ {
+  "id": "131",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ xử lý các vấn đề pháp luật quốc tế liên quan đến đối tác giao dịch nước ngoài của Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "132",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về mẫu chữ ký của những người được ủy quyền liên quan đến việc thực hiện, thanh toán giao dịch.",
+  "years": "5 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "133",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về thiết lập, mở rộng, duy trì, chấm dứt quan hệ với các đối tác nước ngoài.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc quan hệ với đối tác"
+ },
+ {
+  "id": "134",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về hạn mức thực tế áp dụng đối với từng đối tác nước ngoài.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc quan hệ với đối tác"
+ },
+ {
+  "id": "135",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Báo cáo xếp hạng tín dụng các ngân hàng đại lý của Ngân hàng Nhà nước định kỳ, đột xuất.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "136",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ lựa chọn và ký hợp đồng thuê bao cung cấp dịch vụ của các công ty xếp hạng tín dụng quốc tế.",
+  "years": "5 năm",
+  "note": "Kể từ năm chấm dứt sử dụng dịch vụ"
+ },
+ {
+  "id": "137",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ đăng ký/thiết lập lại quan hệ giao dịch hối đoái với Ngân hàng Nhà nước của các tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.",
+  "years": "10 năm",
+  "note": "Kể từ năm chấm dứt quan hệ giao dịch"
+ },
+ {
+  "id": "138",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ thiết lập/thiết lập lại quan hệ giao dịch mua, bán vàng miếng với Ngân hàng Nhà nước; Thông báo thay đổi người đại diện giao dịch mua, bán vàng miếng với Ngân hàng Nhà nước của tổ chức tín dụng, tổ chức khác.",
+  "years": "10 năm",
+  "note": "Kể từ năm chấm dứt quan hệ giao dịch"
+ },
+ {
+  "id": "139",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ thực hiện nghiệp vụ mua, bán và xuất nhập khẩu vàng trên thị trường quốc tế.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "140",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về mua, bán vàng, bạc, đá quý, ngoại tệ trong nước.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "141",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ chuyển ngoại tệ ra nước ngoài của công dân.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "142",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu thẩm định và theo dõi việc chuyển và sử dụng vốn của các dự án đầu tư nước ngoài vào Việt Nam và đầu tư trực tiếp, gián tiếp ra nước ngoài.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc dự án"
+ },
+ {
+  "id": "143",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ, tài liệu thực hiện giao dịch với khách hàng trong dịch vụ tư vấn bảo lãnh phát hành giấy tờ có giá.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "144",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về nhận biết khách hàng và phòng, chống rửa tiền của các đối tác đầu tư dự trữ ngoại hối nhà nước.",
+  "years": "20 năm",
+  "note": "quốc tế"
+ },
+ {
+  "id": "145",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ thực hiện chuyển tiền thanh toán, xác nhận hoàn tất các giao dịch mua, bán ngoại tệ, vàng, đầu tư tiền gửi, mua bán giấy tờ có giá trên thị trường quốc tế và thị trường ngoại tệ liên ngân hàng.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "146",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ thực hiện thanh toán quốc tế cho các dự án, chương trình.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc giao dịch"
+ },
+ {
+  "id": "147",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ về vận hành hệ thống thanh toán quốc tế, xây dựng hệ thống mã khóa và các yêu cầu bảo mật.",
+  "years": "10 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "148",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ bảo trì, bảo dưỡng, nâng cấp hệ thống thanh toán SWIFT.",
+  "years": "10 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "149",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Hồ sơ mở/đóng tài khoản không kỳ hạn, tài khoản có kỳ hạn, tài khoản lưu giữ chứng khoán của Ngân hàng Nhà nước hoặc các tổ chức tín dụng tại ngân hàng nước ngoài.",
+  "years": "5 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "150",
+  "group": "Hồ sơ, tài liệu lĩnh vực ngoại hối",
+  "name": "Báo cáo tình hình ngoại tệ tại nước ngoài.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "151",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Hồ sơ thực hiện các nghiệp vụ tái cấp vốn, cho vay có bảo đảm bằng cầm cố giấy tờ có giá, chiết khấu giấy tờ có giá và các hình thức tái cấp vốn khác cho các tổ chức tín dụng.",
+  "years": "20 năm",
+  "note": "Kể từ năm thu hết nợ"
+ },
+ {
+  "id": "152",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Hồ sơ về xử lý khó khăn, vướng mắc liên quan thực hiện quy trình về nghiệp vụ thị trường mở, đấu thầu tín phiếu Ngân hàng Nhà nước, trái phiếu Chính phủ, các giấy tờ có giá, chiết khấu giấy tờ có giá, cho vay qua đêm, cho vay tái cấp vốn, chiết khấu và tái chiết khấu.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "153",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Sổ sách, giấy tờ về các phiên giao dịch thị trường mở.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc phiên giao dịch"
+ },
+ {
+  "id": "154",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Hồ sơ, tài liệu về các phiên đấu thầu tín phiếu Kho bạc, tín phiếu Ngân hàng Nhà nước.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc phiên đấu thầu"
+ },
+ {
+  "id": "155",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Hồ sơ, tài liệu về các phiên đấu thầu trái phiếu Chính phủ và các giấy tờ có giá.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc phiên đấu thầu"
+ },
+ {
+  "id": "156",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Hồ sơ cấp, thu hồi Giấy công nhận thành viên đối với các tổ chức tín dụng tham gia nghiệp vụ thị trường mở; Hồ sơ cấp, thu hồi quyền cho các",
+  "years": "5 năm",
+  "note": "Kể từ năm hết hiệu lực tổ chức tín dụng tham gia nghiệp vụ thị trường tiền tệ."
+ },
+ {
+  "id": "157",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Hồ sơ, tài liệu liên quan đến việc ký kết các hợp đồng về nghiệp vụ thị trường tiền tệ với các tổ chức tín dụng.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc hợp đồng"
+ },
+ {
+  "id": "158",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Nghiệp vụ phát hành, thanh toán, hủy trái phiếu đặc biệt.",
+  "years": "5 năm",
+  "note": "Kể từ năm đáo hạn"
+ },
+ {
+  "id": "159",
+  "group": "Hồ sơ, tài liệu lĩnh vực thị trường tiền tệ",
+  "name": "Báo cáo về nghiệp vụ thị trường tiền tệ.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "160",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Nhật ký chứng từ kế toán.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "161",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ/báo cáo/sao kê phải thu, phải trả.",
+  "years": "30 năm",
+  "note": ""
+ },
+ {
+  "id": "162",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Sổ kế toán chi tiết.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "163",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ ghi sổ, sổ thống kê giao dịch, báo cáo số dư.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "164",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ/báo cáo/sao kê nghiệp vụ thị trường mở, lưu ký giấy tờ có giá.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "165",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ/báo cáo/sao kê nghiệp vụ đầu tư, quản lý dự trữ ngoại hối.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "166",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ/ báo cáo/sao kê nghiệp vụ thanh toán.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "167",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Sổ hạch toán chi tiết nội, ngoại bảng nhờ thu.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "168",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ về tịch thu, trưng mua, tạm gửi, tạm giữ vàng bạc, ngoại tệ.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "169",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Chứng từ xuất, nhập phát hành tiền.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "170",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Sổ theo dõi về phát hành, thanh toán với ngân sách nhà nước, tạm gửi, tạm giữ tài sản.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "171",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Sổ kế toán chi tiết về phát hành tiền.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "172",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Các loại sổ sách về bảo quản quỹ tiền mặt, tài sản quý, giấy tờ có giá.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "173",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Sổ quỹ Quỹ nghiệp vụ phát hành, sổ kiểm kê quỹ, nhật ký quỹ.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "174",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Báo cáo thống kê, kiểm kê và các báo khác trong nghiệp vụ phát hành.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "175",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Sổ theo dõi ấn chỉ.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "176",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Hồ sơ, tài liệu về thực hiện các giao dịch với kho bạc Nhà nước, các tổ chức tín dụng hoạt động ở Việt Nam, các ngân hàng nước ngoài và các tổ chức tài chính tiền tệ quốc tế.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "177",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Hồ sơ về hạn mức thấu chi, cho vay qua đêm, hạn mức nợ ròng áp dụng cho thanh toán giá trị thấp trong thanh toán điện tử liên ngân hàng.",
+  "years": "5 năm",
+  "note": "Kể từ năm hết thời hạn áp dụng"
+ },
+ {
+  "id": "178",
+  "group": "Hồ sơ, tài liệu lĩnh vực kế toán nghiệp vụ ngân hàng Trung ương",
+  "name": "Hồ sơ, tài liệu về mở và theo dõi tài khoản của khách hàng.",
+  "years": "5 năm",
+  "note": "Kể từ năm đóng tài khoản"
+ },
+ {
+  "id": "179",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về thành lập, giải thể, sáp nhập các kho tiền.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "180.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ xây dựng, thực hiện kế hoạch, báo cáo hàng năm, dài hạn về in, đúc tiền: Tiền phát hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "180.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ xây dựng, thực hiện kế hoạch, báo cáo hàng năm, dài hạn về in, đúc tiền: Tiền lưu niệm.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "181",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Kế hoạch tài chính về in, đúc tiền, tiêu huỷ tiền, chi phí quản lý phát hành và chi phí khác liên quan đến hoạt động phát hành và kho quỹ.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "182",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ tiêu chuẩn kỹ thuật, khóa an toàn, yếu tố chống giả đặc biệt, công thức mực in, thông số kỹ thuật mực in, quy trình công nghệ chế bản, in, đúc, dập tiền lưu hành, giấy tờ có giá do Ngân hàng Nhà nước phát hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "183",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu thẩm định mẫu in thử, đúc thử, dập thử và phê duyệt nghiệm thu bản in, khuôn đúc, khuôn dập của tiền lưu hành, giấy tờ có giá do Ngân hàng Nhà nước phát hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "184",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu chế bản, in, đúc thử mẫu nghiên cứu, mẫu dự phòng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "185",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Bản khắc, bản in gốc, khuôn đúc gốc; Hợp đồng chế tạo bản in gốc, khuôn đúc gốc tiền phát hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "186",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ bàn giao: Bản in gốc, khuôn đúc gốc, mẫu in chuẩn (đơn hình, đa hình), mẫu đúc chuẩn, mẫu in đơn sắc, sắc biểu, tập tin thiết kế mẫu thiết kế chính thức, tập tin chế tạo bản in gốc, khuôn đúc gốc và các tài liệu liên quan của tiền lưu hành và giấy tờ có giá do Ngân hàng Nhà nước phát hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "187",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ quy trình công nghệ pha chế mực in tiền.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "188",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ ứng dụng những phát triển mới trong công nghệ bảo an vào chế bản, in đúc tiền Việt Nam đang lưu hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "189",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu về kỹ thuật thiết kế, mẫu thiết kế chính thức, mẫu in, đúc chuẩn của tiền lưu hành, giấy tờ có giá.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "190",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về các đợt thu đổi tiền cũ, phát hành tiền mới.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "191",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về phát hành, đình chỉ lưu hành các loại tiền, giấy tờ có giá.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "192",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về thu hồi, thay thế các loại tiền đình chỉ lưu hành.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "193",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ xuất, nhập các loại tiền, tài sản quý, giấy tờ có giá và các loại tài sản khác.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "194",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về đổi tiền không đủ tiêu chuẩn lưu thông.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "195",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ kiểm kê định kỳ, đột xuất kho, quỹ.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "196.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ kiểm tra các vụ việc về an toàn kho quỹ: Vụ việc nghiêm trọng, phức tạp, điển hình.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "196.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ kiểm tra các vụ việc về an toàn kho quỹ: Vụ việc khác.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "197",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về xử lý kiến nghị của các đoàn kiểm tra, kiểm toán.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "198",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về tiêu hủy bản in, khuôn đúc hỏng, thử; sản phẩm in đúc hỏng thử; nguyên liệu, vật tư phục vụ hoạt động in, đúc tiền bị hỏng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "199",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về việc tiêu huỷ các loại tiền, giấy tờ có giá.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "200",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu giám định tiền giả, tiền nghi giả, tiền không đủ tiêu chuẩn lưu thông.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "201",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ xử lý các vụ thiếu, mất tiền, tài sản tạm gửi, tạm giữ.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "202",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ kiểm tra an toàn kho quỹ định kỳ, thường xuyên, đột xuất.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "203",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ cấp giấy xác nhận xe đạt tiêu chuẩn thiết kế chở tiền cấp cho doanh nghiệp.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "204",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về kiểm tra chất lượng sản phẩm và giao nhận sản phẩm đặc biệt.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "205",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu về cấp vần seri.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "206",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về nhập khẩu hàng hoá phục vụ in tiền.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "207",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Báo cáo tồn kho nguyên vật liệu tại các cơ sở in tiền.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "208",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Báo cáo tổng hợp công tác an toàn kho quỹ hàng năm.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "209",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Nhật ký giám sát kho quỹ.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "210",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu về công tác bảo trì, bảo dưỡng thiết bị an toàn kho quỹ.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "211",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Các loại giấy tờ về điều chuyển tiền.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "212",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Sổ theo dõi ra, vào kho tiền.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "213",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Bảng kê mệnh giá tiền thu, chi; bảng kê xuất, nhập seri tiền mới.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "214",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ niêm phong, mở, giao nhận hộp chìa khóa dự phòng khóa cửa kho tiền.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "215",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ giao nhận bảo quản chìa khóa dự phòng khóa cửa gian kho, két sắt.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "216",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Báo cáo của cơ sở in, đúc tiền gửi Cục PHKQ về kết quả thí nghiệm đánh giá tiêu chuẩn kỹ thuật, chất lượng của sản phẩm in, đúc thử và sản phẩm in, đúc chính thức.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "217",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu thống kê về số lượng tiền giả thu giữ qua hệ thống ngân hàng, Kho bạc Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "218",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ, tài liệu giám sát, kiểm tra các cơ sở in đúc tiền.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "219",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ giám sát công tác tiêu huỷ tiền không đủ tiêu chuẩn lưu thông, tiền đình chỉ lưu hành; tiền in hỏng, đúc hỏng, giấy in hỏng, kim loại đúc tiền hỏng hàng năm tại các cơ sở in đúc tiền; giám sát an toàn tài sản khác của Ngân hàng Nhà nước.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "220",
+  "group": "Hồ sơ, tài liệu lĩnh vực phát hành và kho quỹ",
+  "name": "Hồ sơ về công tác tổng kiểm kê, tài sản quý, giấy tờ có giá định kỳ tại các kho tiền Trung ương.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "221",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ, tài liệu kiểm tra việc thực hiện các đề án, phương án cơ cấu lại các tổ chức tín dụng và các tổ chức khác có hoạt động ngân hàng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "222.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ cấp, sửa đổi, bổ sung/chấp thuận gia hạn thời hạn hoạt động giấy phép thành lập và hoạt động tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, tổ chức tài chính vi mô, quỹ tín: Được phê duyệt.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "222.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ cấp, sửa đổi, bổ sung/chấp thuận gia hạn thời hạn hoạt động giấy phép thành lập và hoạt động tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, tổ chức tài chính vi mô, quỹ tín: Không được phê duyệt.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "223",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ về mua, bán, chia, tách, hợp nhất, sáp nhập, giải thể, phá sản, chuyển đổi hình thức pháp lý các tổ chức tín dụng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "224",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận nâng cấp, chuyển đổi mô hình/tổ chức lại các tổ chức tín dụng, quỹ tín dụng nhân dân.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "225",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ thu hồi giấy phép thành lập, hoạt động và thanh lý/gia hạn thanh lý tài sản của các tổ chức tín dụng và các chi nhánh, Văn phòng đại diện của các tổ chức tín dụng nước ngoài tại Việt Nam, Quỹ tín dụng nhân dân.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "226",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận tạm ngừng giao dịch từ 05 ngày trở lên trừ trường hợp tạm dừng trong trường hợp bất khả kháng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "227",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ về cho phép các tổ chức tín dụng Việt Nam thành lập các công ty trực thuộc hạch toán độc lập.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "228",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ, tài liệu về hoạt động của Hội, Tổ chức phi Chính phủ do các tổ chức tín dụng thành lập.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "229",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận thành lập, thu hồi, tự nguyện chấm dứt hoạt động, giải thể chi nhánh, phòng giao dịch, văn phòng đại diện, đơn vị sự nghiệp; chi nhánh Văn phòng đại diện và các hình thức khác ở trong nước và nước ngoài của tổ chức",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động tín dụng, chi nhánh ngân hàng nước ngoài, ngân hàng Hợp tác xã, Quỹ tín dụng nhân dân."
+ },
+ {
+  "id": "230",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận thay đổi tên; mức vốn được cấp; chuyển nhượng cổ phần; địa điểm đặt trụ sở chính; nội dung hoạt động; gia hạn thời gian hoạt động của chi nhánh ngân hàng nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động"
+ },
+ {
+  "id": "231",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận đủ điều kiện khai trương hoạt động của tổ chức tín dụng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "232",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ, tài liệu về xếp hạng tổ chức tín dụng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "233",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ cho phép các tổ chức tín dụng Việt Nam góp vốn thành lập tổ chức tín dụng liên doanh ở nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm kết thúc hoạt động góp vốn"
+ },
+ {
+  "id": "234",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận mua bán, chuyển nhượng phần vốn góp; góp vốn mua cổ phần, liên doanh với các chủ đầu tư nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm chấp thuận"
+ },
+ {
+  "id": "235",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận hoạt động mua nợ.",
+  "years": "20 năm",
+  "note": "Kể từ năm chấp thuận"
+ },
+ {
+  "id": "236",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận áp dụng chính sách dự phòng rủi ro của ngân hàng nước ngoài để phân loại nợ, cam kết ngoại bảng, trích lập và sử dụng dự phòng để xử lý rủi ro.",
+  "years": "20 năm",
+  "note": "Kể từ năm chấp thuận"
+ },
+ {
+  "id": "237",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận phân loại nợ, cam kết ngoại bảng theo phương pháp định tính.",
+  "years": "20 năm",
+  "note": "Kể từ năm chấp thuận"
+ },
+ {
+  "id": "238",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ thông báo danh sách bầu, bổ nhiệm các chức danh Chủ tịch và thành viên HĐQT, Chủ tịch và thành viên HĐTV, Trưởng ban và thành viên Ban kiểm soát, Tổng giám đốc (Giám đốc) của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "239",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ chấp thuận danh sách/nhân sự dự kiến được bầu, bổ nhiệm là thành viên hội đồng quản trị, thành viên hội đồng thành viên, thành viên ban kiểm soát, Tổng giám đốc (Giám đốc) của các tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, ngân hàng Hợp tác xã, Quỹ tín dụng nhân dân, tổ chức tài chính vi mô.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc nhiệm kỳ"
+ },
+ {
+  "id": "240",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ cấp lại bản sao giấy phép từ sổ gốc cho các tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, văn phòng đại diện của tổ chức tín dụng, tổ chức nước ngoài khác có hoạt động ngân hàng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "241",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ áp dụng can thiệp sớm, kiểm soát đặc biệt tổ chức tín dụng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "242",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ cơ cấu lại, xử lý nợ xấu của các tổ chức tín dụng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "243.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ giám sát, kiểm tra; hồ sơ xử lý sau giám sát, kiểm tra: Vụ việc nghiêm trọng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "243.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ giám sát, kiểm tra; hồ sơ xử lý sau giám sát, kiểm tra: Vụ việc khác.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "244",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ, tài liệu phục vụ công tác kiểm tra của các cơ quan nhà nước có thẩm quyền.",
+  "years": "30 năm",
+  "note": ""
+ },
+ {
+  "id": "245",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ xử lý các sự cố rủi ro thị trường tiền tệ.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "246",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Văn bản về thông báo, cảnh báo, khuyến nghị, tiếp xúc với đối tượng giám sát ngân hàng.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "247",
+  "group": "Hồ sơ, tài liệu lĩnh vực quản lý, giám sát an toàn hoạt động các tổ chức tín dụng",
+  "name": "Hồ sơ, tài liệu của đối tượng giám sát ngân hàng về thực hiện, chấp hành, khắc phục những cảnh báo, khuyến nghị qua hoạt động giám sát ngân",
+  "years": "5 năm",
+  "note": "hàng."
+ },
+ {
+  "id": "248",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ thực hiện nhiệm vụ của Ban chỉ đạo phòng, chống rửa tiền; Ban chỉ đạo phòng, chống khủng bố quốc gia; Ban chỉ đạo phòng, chống khủng bố ngành Ngân hàng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "249.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ triển khai, thực hiện các Nghị quyết của Hội đồng Bảo an Liên hợp quốc liên quan đến khủng bố, tài trợ khủng bố: Của Ngân hàng Nhà nước.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "249.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ triển khai, thực hiện các Nghị quyết của Hội đồng Bảo an Liên hợp quốc liên quan đến khủng bố, tài trợ khủng bố: Của tổ chức tín dụng, tổ chức khác.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "250",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ triển khai, thực hiện nghĩa vụ thành viên của Việt Nam trong các tổ chức quốc tế về phòng, chống rửa tiền, phòng chống tài trợ khủng bố.",
+  "years": "50 năm",
+  "note": ""
+ },
+ {
+  "id": "251",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ xử lý, cung cấp thông tin phòng, chống rửa tiền, tài trợ khủng bố và tội phạm khác liên quan đến rửa tiền.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "252",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Văn bản cảnh báo, khuyến nghị về những vấn đề liên quan đến hoạt động tội phạm rửa tiền, tài trợ khủng bố và tội phạm khác liên quan đến rửa tiền.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "253.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ kiểm tra công tác phòng, chống rửa tiền, phòng, chống tài trợ khủng bố: Vụ việc nghiêm trọng.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "253.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ kiểm tra công tác phòng, chống rửa tiền, phòng, chống tài trợ khủng bố: Vụ việc khác.",
+  "years": "15 năm",
+  "note": ""
+ },
+ {
+  "id": "254",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ trao đổi thông tin tình báo tài chính với các cơ quan nước ngoài về rửa tiền, tài trợ khủng bố.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "255",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ, báo cáo giao dịch đáng ngờ về phòng, chống rửa tiền; phòng, chống tài trợ khủng bố và phòng, chống tài trợ phổ biến vũ khí hủy diệt hàng loạt do NHNN phân tích, chuyển giao, lưu trữ.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "257",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Hồ sơ, tài liệu thiết kế hệ thống công nghệ thông tin về phòng, chống rửa tiền.",
+  "years": "10 năm",
+  "note": "Kể từ năm hệ thống dừng hoạt động/thay thế hoàn toàn"
+ },
+ {
+  "id": "258",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Quy trình, kỹ thuật bảo quản dữ liệu điện tử về phòng, chống rửa tiền.",
+  "years": "10 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "259",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Báo cáo đánh giá rủi ro về rửa tiền, tài trợ khủng bố, tài trợ phổ biến vũ khí hủy diệt hàng loạt.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "260",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Báo cáo Kiểm soát, kiểm toán nội bộ về phòng, chống rửa tiền, tài trợ khủng bố, tài trợ phổ biến vũ khí hủy diệt hàng loạt.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "261",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Quy định nội bộ về phòng, chống rửa tiền, tài trợ khủng bố, tài trợ phổ biến vũ khí hủy diệt hàng loạt.",
+  "years": "10 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "262",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Thông tin, hồ sơ, tài liệu nhận biết khách hàng, giao dịch của khách hàng.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc giao dịch/đóng tài khoản/chấmdứt mối quan hệ kinh doanh"
+ },
+ {
+  "id": "263",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Kết quả phân tích, đánh giá của đối tượng báo cáo đối với khách hàng, giao dịch phục vụ mục đích phòng, chống rửa tiền.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc giao dịch/đóng tài khoản/chấmdứt mối quan hệ kinh doanh"
+ },
+ {
+  "id": "264",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Thông tin, hồ sơ, tài liệu khác liên quan đến khách hàng, giao dịch.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc giao dịch/đóng tài khoản/chấmdứt mối quan hệ kinh doanh"
+ },
+ {
+  "id": "265",
+  "group": "Hồ sơ, tài liệu lĩnh vực phòng, chống rửa tiền",
+  "name": "Báo cáo giao dịch có giá trị lớn phải báo cáo, Báo cáo giao dịch đáng ngờ, Báo cáo giao dịch chuyển tiền điện tử và thông tin, hồ sơ, tài liệu kèm theo giao dịch báo cáo tại đối tượng báo cáo.",
+  "years": "5 năm",
+  "note": "Kể từ năm kết thúc giao dịch/đóng tài khoản/chấmdứt mối quan hệ kinh doanh"
+ },
+ {
+  "id": "266",
+  "group": "Hồ sơ, tài liệu lĩnh vực thông tin tín dụng",
+  "name": "Hồ sơ thiết kế, phân tích nghiệp vụ của hệ thống thông tin tín dụng.",
+  "years": "20 năm",
+  "note": "Kể từ năm hệ thống dừng hoạt động/ thay thế hoàn toàn"
+ },
+ {
+  "id": "267",
+  "group": "Hồ sơ, tài liệu lĩnh vực thông tin tín dụng",
+  "name": "Quy trình nghiệp vụ về thu thập, xử lý phân tích, lưu trữ và cung cấp thông tin tín dụng.",
+  "years": "10 năm",
+  "note": "Kể từ năm quy trình hết hiệu lực thi hành"
+ },
+ {
+  "id": "268",
+  "group": "Hồ sơ, tài liệu lĩnh vực thông tin tín dụng",
+  "name": "Hồ sơ cấp/ cấp lại/ thay đổi nội dung/thu hồi Giấy chứng nhận đủ điều kiện hoạt động cung ứng dịch vụ thông tin tín dụng của công ty thông tin thông tin tín dụng.",
+  "years": "20 năm",
+  "note": "Kể từ năm hết hiệu lực"
+ },
+ {
+  "id": "269",
+  "group": "Hồ sơ, tài liệu lĩnh vực thông tin tín dụng",
+  "name": "Hồ sơ, tài liệu xử lý tổ chức, cá nhân vi phạm các quy định trong hoạt động thông tin tín dụng.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "270",
+  "group": "Hồ sơ, tài liệu lĩnh vực thông tin tín dụng",
+  "name": "Hồ sơ thiết kế, tài liệu phân tích phục vụ cổng thông tin vay trả nợ nước ngoài.",
+  "years": "20 năm",
+  "note": "Kể từ năm dừng hoạt động/ thay thế hoàn toàn"
+ },
+ {
+  "id": "271",
+  "group": "Hồ sơ, tài liệu lĩnh vực thông tin tín dụng",
+  "name": "Hồ sơ, tài liệu chấp thuận tham gia hoạt động thông tin tín dụng của các tổ chức tự nguyện.",
+  "years": "10 năm",
+  "note": "Kể từ năm kết thúc hoạt đông"
+ },
+ {
+  "id": "272",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ về quản lý, sử dụng nguồn vốn bảo hiểm tiền gửi.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "273",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ chi trả tiền bảo hiểm cho người được bảo hiểm tiền gửi.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "274",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ tham gia quản lý, thanh lý tài sản và thu hồi số tiền bảo hiểm phải trả của tổ chức tham gia bảo hiểm tiền gửi theo quy định của pháp luật.",
+  "years": "Vĩnh viễn",
+  "note": ""
+ },
+ {
+  "id": "275",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ tổng hợp, phân tích và xử lý thông tin về tổ chức tham gia bảo hiểm tiền gửi, phát hiện và kiến nghị Ngân hàng Nhà nước Việt Nam xử lý kịp thời những vi phạm quy định về an toàn hoạt động ngân hàng, rủi ro gây mất an toàn trong hệ thống ngân hàng.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "276",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ tham gia vào quá trình kiểm soát đặc biệt đối với tổ chức tham gia bảo hiểm tiền gửi.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "277.1",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ cấp, cấp lại và thu hồi Chứng nhận tham gia bảo hiểm tiền gửi: Của Bảo hiểm tiền gửi Việt Nam.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "277.2",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ cấp, cấp lại và thu hồi Chứng nhận tham gia bảo hiểm tiền gửi: Của tổ chức tín dụng.",
+  "years": "5 năm",
+  "note": ""
+ },
+ {
+  "id": "278",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ vay đặc biệt Ngân hàng Nhà nước trong trường hợp số tiền trong quỹ dự phòng nghiệp vụ của Bảo hiểm tiền gửi Việt Nam không đủ để chi trả cho người gửi tiền theo phương án phá sản đã được phê duyệt.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "279",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ tính và thu phí bảo hiểm tiền gửi đối với tổ chức tham gia bảo hiểm tiền gửi theo quy định của Luật bảo hiểm tiền gửi và các văn bản pháp luật có liên quan.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "280",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ theo dõi và kiểm tra việc chấp hành các quy định pháp luật về bảo hiểm tiền gửi.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "281",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ tham gia vào quá trình kiểm soát đặc biệt đối với tổ chức tham gia bảo hiểm tiền gửi theo quy định của Ngân hàng Nhà nước; tham gia quản lý, thanh lý tài sản và thu hồi số tiền bảo hiểm phải trả của tổ chức tham gia bảo hiểm tiền gửi theo quy định của pháp luật.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "282",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ chuyển nhượng, cho thuê, thế chấp, cầm cố tài sản thuộc quyền quản lý theo quy định pháp luật.",
+  "years": "20 năm",
+  "note": ""
+ },
+ {
+  "id": "283",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ tuyên truyền chính sách, pháp luật về bảo hiểm tiền gửi.",
+  "years": "10 năm",
+  "note": ""
+ },
+ {
+  "id": "284",
+  "group": "Hồ sơ, tài liệu lĩnh vực bảo hiểm tiền gửi",
+  "name": "Hồ sơ yêu cầu tổ chức tham gia bảo hiểm tiền gửi cung cấp thông tin về tiền gửi được bảo hiểm theo định kỳ hay đột xuất.",
+  "years": "10 năm",
+  "note": ""
+ }
+]
