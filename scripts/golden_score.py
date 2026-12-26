@@ -79,33 +79,44 @@ def retention(cases: list, rows: dict, wrong) -> dict:
 
 
 def related(cases: list, rows: dict, wrong) -> dict:
-    right = false = wanted = silent = nothing = 0
+    right = false = unclear = wanted = silent = nothing = 0
     for case in cases:
         labels = {c["id"]: c["label"] for c in case["candidates"]}
         got = [labels[item["id"]] for item in (rows[case["id"]]["out"] or {}).get("items", [])]
         relevant = min(5, list(labels.values()).count("R"))
         right += got.count("R")
         false += got.count("0")
+        unclear += got.count("U")
         wanted += relevant
         if not relevant:
             nothing += 1
             silent += "0" not in got
         if got.count("0") or got.count("R") < relevant:
             wrong(case["id"], case["doc"]["abstract"][:90], f"đúng {got.count('R')}/{relevant}, nhầm {got.count('0')}")
-    return {"precision": [right, right + false], "recall": [right, wanted], "quiet_when_none": [silent, nothing]}
+    # precision bỏ qua gợi ý nhãn U (chưa rõ liên quan hay không); precision_strict tính chúng là sai, nên đây mới là
+    # số nói đúng cái người dùng thấy trên màn hình (issue #69)
+    return {"precision": [right, right + false], "precision_strict": [right, right + false + unclear],
+            "recall": [right, wanted], "quiet_when_none": [silent, nothing]}
 
 
 def summary(cases: list, rows: dict, wrong) -> dict:
     right = false = missed = 0
+    right_all = missed_all = wanted_all = 0
     for case in cases:
         got = {a["deadline"] for a in (rows[case["id"]]["out"] or {}).get("actions", []) if a.get("deadline")}
         want, loose = set(case["strict"]), set(case["loose"])
         right += len(got & want)
         false += len(got - want - loose)
         missed += len(want - got)
+        right_all += len(got & (want | loose))
+        missed_all += len((want | loose) - got)
+        wanted_all += len(want | loose)
         if got - want - loose or want - got:
             wrong(case["id"], "sai", sorted(got - want - loose), "sót", sorted(want - got))
-    return {"deadline_right": right, "wrong": false, "missed": missed}
+    # deadline_right chỉ đếm thời hạn ghi rõ ngày; thời hạn chỉ ghi tháng, quý, năm hay ngày diễn ra sự kiện nằm trong
+    # nhóm loose, trước đây không tính sai cũng không tính sót, nên bản tóm tắt sót chúng mà điểm vẫn tròn (issue #69)
+    return {"deadline_right": right, "wrong": false, "missed": missed,
+            "deadline_right_all": [right_all, wanted_all], "missed_all": missed_all}
 
 
 SCORERS = {"search": search, "route": route, "route_gov": route, "retention": retention, "related": related,

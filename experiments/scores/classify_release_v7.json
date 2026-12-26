@@ -1,0 +1,12 @@
+[
+ {
+  "name": "Loại văn bản đúng khi đã có dự thảo",
+  "value": 0.9636,
+  "detail": "golden 110 văn bản, gửi trích yếu kèm chữ của dự thảo: 106/110. Số đo ở v6, phần này vẫn dùng model type của trat-extract v4 (md5 e658f078), không train lại"
+ },
+ {
+  "name": "Loại văn bản đúng khi chỉ có trích yếu",
+  "value": 0.8091,
+  "detail": "golden 110 văn bản: 89/110, v6 được 85/110 trên cùng bộ. Đo bằng bench_classify.py, model abstract md5 f71b8c41"
+ }
+]
