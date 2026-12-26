@@ -166,43 +166,57 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 | `test_papers` | test của `trat/papers.py`: giấy nào đi đường này, bỏ giá trị model tự nghĩ ra, số thẻ không thành số hộ chiếu |
 | `test_passport` | test của `trat/passport.py`: số kiểm tra, mã máy, trang đọc hỏng mã máy, nhiều hộ chiếu trong một tệp, không nhận nhầm tờ khai; chạy trong CI |
 | `test_llm` | test của `server/llm.py` (`trat-form`, `trat-chat`) |
+| `test_server` | test quyền của key, lịch sử lượt gọi, báo lỗi `/v1`, đổi bản, tạm dừng, lần chạy thử; cần đủ thư viện của máy chủ và `httpx` nên chạy ở máy, không có trong CI |
 
 ## Web
 
 - `server/` dùng FastAPI, `web/` dựng bằng React; lệnh `npm run build` của web build ra `web/dist/`, và FastAPI phục vụ
   luôn trang này. `start.ps1` nạp `.env` rồi bật server.
-- Bốn trang: Chạy thử (`/api/files`, `/api/try`, `server/playground.py`), Model (`/api/models`,
-  `/api/models/<model>`; trang Benchmark cũ gộp vào đây), API key (`/api/keys`, `/api/calls/recent`) và Docs (chữ viết
-  sẵn trong `web/src/pages/Docs.tsx`, khuôn request, response theo `server/provider.py`). Số liệu của trang Model và API
-  key tính trong 30 ngày từ bảng `api_calls`, thời gian là trung bình các lần gọi thành công.
-- Chạy thử dựng đầu vào như hệ thống quản lý văn bản dựng rồi gọi chính các hàm của provider. Với `trat-sign-layout`,
-  trang gửi trang 1, trang đang xem và hai trang cuối. Kết quả có `regions`: các vùng tô lên trang theo phần trăm trang,
-  mỗi vùng mang key trùng với dòng kết quả bên phải. `trat-extract`, `trat-classify` không trả vị trí theo trường, nên
-  `playground.locate` dò dòng chữ chứa giá trị của từng trường trên dòng OCR (bản scan) hay dòng lớp text (PDF có chữ)
-  của trang đầu và trang cuối; provider `/v1` không trả thêm gì.
+- Bốn trang: Chạy thử (`/try/<model>/<tệp hay đầu vào>`, `web/src/pages/try`, `server/api_try.py`), Model và API key
+  (`web/src/pages/admin`, `server/api_admin.py`), Docs (`web/src/pages/docs`: chữ của từng model ở `content.ts`, code mẫu ở
+  `code.ts`, viết theo `server/provider.py`; điểm và thời gian lấy từ `/api/models`, `/api/stats` chứ không chép vào web).
+- Chạy thử có đủ 12 model, mỗi model một màn nhập và một màn kết quả riêng. `trat-ocr`, `trat-extract`, `trat-summary`,
+  `trat-sign-layout`, `trat-form` chạy trên kho tệp dùng chung; các model còn lại nhận dữ liệu người thử nhập, mỗi model một danh sách
+  (bảng `inputs`). Danh mục, nơi nhận, bảng thời hạn, tiêu chí, khuôn biểu mẫu, công cụ của trò chuyện dùng chung cho mọi lần thử,
+  sửa trên web thì lưu ở bảng `settings`, chưa sửa thì lấy bộ mẫu trong `server/samples`.
+- Mỗi lần chạy thử là một dòng trong bảng `trials`, chạy trên luồng nền (`server/trials.py`, hai lần cùng lúc): trang hỏi lại nửa giây
+  một lần để hiện từng bước, dừng được giữa hai bước, xong thì giữ cả kết quả nên mở lại, so hai lần và chấm (bảng `marks`) được.
+  Máy chủ khởi động lại thì lần đang chạy thành "đã dừng". Chạy thử không ghi vào `api_calls` và vẫn chạy khi model bị tạm dừng.
+- `server/playground.py` dựng đầu vào như hệ thống quản lý văn bản dựng rồi gọi chính các hàm của provider. Chữ OCR của mỗi trang cất
+  cạnh tệp theo bản `trat-ocr` (`ocr-<trang>-<bản>.json`), model khác dùng lại chứ không đọc lần nữa. `trat-summary` trên tệp chạy
+  `trat-extract` trước để có số, ngày, cơ quan cho câu mở. Kết quả có `regions`: các vùng tô lên trang theo phần trăm trang, mỗi vùng
+  mang key trùng với dòng kết quả bên phải. Model không trả vị trí của giá trị, nên `playground.locate`, `find_value` dò dòng chữ chứa giá
+  trị ấy; provider `/v1` không trả thêm gì.
+- Trang Model và API key tính số liệu từ bảng `api_calls` (`server/calls.py`): theo giờ trong hôm nay hay theo ngày trong 7, 30 ngày,
+  chia theo model, theo key, kèm lịch sử từng lượt lọc được và tải được CSV. Đổi bản đang chạy (`releases.set_active`) chỉ được với bản còn
+  tệp trên ổ và khác tệp với bản đang chạy; `trat-chat` không đổi trên web được vì phải khởi động lại pod llama.cpp. Tạm dừng một model
+  thì `/v1` trả 503.
 - Component và token màu của web khớp một-một với file Figma Trat-AI: `web/src/tokens.css` là bộ biến "Trát" (chỉ có
-  bản sáng) và ba effect style Elevation/1, /2, /3, `web/src/components/ui.tsx` là các component cùng tên ở trang
-  Components. Sửa một bên thì sửa cả bên kia.
-- Phông: chữ thường Be Vietnam Pro, số và mã JetBrains Mono, tên `trat-*` ở tiêu đề Comforter Brush (nét bút lông, làm
-  đậm bằng viền 0,025em cùng màu chữ, lớp `.font-brand`). Cả ba đóng gói qua `@fontsource` nên chạy không cần mạng. Chữ
-  Trát cạnh con dấu là hình SVG (`web/src/components/TratWordmark.tsx`, dựng bằng `tools/make_logo.py`, tệp chỉ có ở máy
-  tôi, không có trong Git):
-  gõ chữ này bằng Comforter Brush thì nét ngang của chữ T đè mất dấu sắc, nên hình vẽ nâng dấu sắc lên trên nét ngang.
-- Trang chi tiết model hiện mọi phiên bản trong `model/releases.json`, mới nhất lên đầu và mở sẵn, các bản cũ thu gọn.
-- Chuyển động theo kiểu iOS: mục đang chọn ở menu trên, Tabs, hàng chip, mục lục Docs và danh sách tệp có lớp nền trượt
+  bản sáng) và ba effect style Elevation/1, /2, /3; `web/src/components/ui.tsx`, `kit.tsx` là các component cùng tên ở trang
+  Components, `Paper.tsx` là trang giấy có vùng tô, `Json.tsx` là khung JSON. Sửa một bên thì sửa cả bên kia.
+- Phông: chữ thường Be Vietnam Pro, số và mã JetBrains Mono, chữ xem trước khi ghi lên văn bản Tinos. Cả ba đóng gói qua
+  `@fontsource` nên chạy không cần mạng. Chữ Trát cạnh con dấu là hình SVG vẽ từ nét phông bút lông Comforter Brush
+  (`web/src/components/TratWordmark.tsx`, dựng bằng `tools/make_logo.py`, tệp chỉ có ở máy tôi, không có trong Git): gõ bằng phông
+  ấy thì nét ngang của chữ T đè mất dấu sắc, nên hình vẽ nâng dấu sắc lên trên nét ngang.
+- Chuyển động theo kiểu iOS: mục đang chọn ở menu trên, Tabs và mục lục Docs có lớp nền trượt
   sang mục mới (`web/src/components/useSlidePill.ts`, chạy bằng `clip-path`), nội dung mới hiện lên từ thấp 6px
   (`.page-enter`); bật giảm chuyển động thì chỉ còn mờ dần.
-- Dữ liệu của các trang (danh sách model, chi tiết từng model, key, lần gọi gần đây, tệp) được tải sẵn ngay khi vào app
-  và giữ trong bộ nhớ của tab (`web/src/cache.ts`); mở một trang thì `useLoad` vẽ bản đã có rồi hỏi lại máy chủ ngầm.
-  Trang Chạy thử nhớ tệp, model, trang đang xem và kết quả khi rời đi.
-- Ghi số, ngày ở Chạy thử khi chọn `trat-sign-layout` (issue #52, `web/src/pages/fill.tsx`): kết quả có thêm `fill`, tính
-  trên tệp gốc nên đọc được phông từng ký tự của PDF. Ô model, các hàng chữ của trang đầu lưu ở `app_data/files/<id>/fill.json`;
+- Danh sách model, key, tệp và số liệu hôm nay được tải sẵn ngay khi vào app và giữ trong bộ nhớ của tab
+  (`web/src/cache.ts`); mở một trang thì `useLoad` vẽ bản đã có rồi hỏi lại máy chủ ngầm. Địa chỉ trang giữ đủ chỗ đang xem
+  (model, tệp, lần chạy, tab, lượt gọi), nên tải lại hay gửi link vẫn về chỗ cũ.
+- Ghi số, ngày ở Chạy thử khi chọn `trat-sign-layout` (issue #52, `web/src/pages/try/fill.tsx`): kết quả có thêm `fill`, tính
+  trên tệp gốc nên đọc được phông từng ký tự của PDF. Ô model, các hàng chữ của trang đầu lưu cùng lần chạy (`fill_state`);
   mỗi lần người dùng đổi số, ngày, ký hiệu, địa danh hay kéo ô thì trang gọi `/api/fill/check` để tính lại chữ sẽ ghi và gợi
-  ý. Ngày, tháng, năm chọn từ bảng (bảng ngày chỉ có những ngày tháng đó có); thiếu một trong ba thì chưa ghi dòng ngày.
+  ý. Ngày, tháng, năm chọn từ bảng (bảng ngày chỉ có những ngày tháng đó có), ô nào in sẵn thì khoá riêng ô ấy; thiếu một trong ba thì
+  chưa ghi dòng ngày.
   `/api/fill` ghi ra `filled.pdf` (hay `filled.png` với ảnh) cạnh tệp gốc, ảnh trang của bản đó lấy qua
   `/api/files/<id>/pages/<n>.png?filled=1`, tải về ở `/api/files/<id>/filled`, Hoàn tác là `DELETE /api/fill/<id>`. Chạy
   lại model thì bỏ bản đã ghi. Chữ xem trước trên trang vẽ bằng Tinos (`@fontsource/tinos`) cùng cỡ, kiểu, màu với chữ sẽ ghi.
-- Tệp tải lên, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`).
+- Tệp tải lên, lần chạy thử, API key (bản băm SHA-256) và lịch sử gọi `/v1` lưu trong SQLite ở `app_data/` (`server/store.py`);
+  database tạo bởi bản cũ được thêm cột còn thiếu lúc mở.
+- `TRAT_HOME` trỏ `model/` và `app_data/` sang thư mục khác, để thử bản mới trên bản sao dữ liệu. `TRAT_UPSTREAM_URL` cho máy thiếu model
+  hay thiếu RAM mượn model của một Trát khác qua `/v1` (`server/upstream.py`); mặc định chỉ `trat-ocr`, `trat-sign-layout`, `trat-search` chạy
+  tại chỗ.
 - Đặt `TRAT_ADMIN_PASSWORD` thì mọi đường `/api` cần đăng nhập (`server/auth.py`): một tài khoản lấy từ biến môi trường,
   cookie phiên ký bằng HMAC, không lưu ở server. Để trống thì không cần đăng nhập.
 - Train và chấm điểm không có trên web: chạy các lệnh trong `scripts/` ở máy train
@@ -212,7 +226,14 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 
 - `server/provider.py` mở `/v1/models` và `/v1/chat/completions` theo chuẩn API của OpenAI. Hệ thống thêm Trát làm
   một kết nối model rồi chọn model `trat-*` cho từng tác vụ. Key là `TRAT_API_TOKEN` hay key tạo trên trang API key;
-  mỗi request ghi một dòng vào bảng `api_calls` (giờ, key, model, thời gian, mã lỗi, không có nội dung).
+  mỗi request ghi một dòng vào bảng `api_calls` (giờ, key, model, bản model, địa chỉ gọi, thời gian, mã lỗi kèm lý do, không có
+  nội dung).
+- Mỗi key đặt được: các model được gọi, số lượt mỗi ngày (chỉ đếm lượt đã chạy), ngày hết hạn, địa chỉ được gọi, tạm khoá; đổi chuỗi key
+  thì chuỗi cũ còn dùng 24 giờ (`server/access.py`). Địa chỉ gọi lấy từ `X-Real-IP` khi `TRAT_PROXY=1`. Key bật "lưu nội dung"
+  thì request và response giữ 7 ngày ở bảng `api_contents`, ảnh thay bằng chuỗi giữ chỗ; mặc định tắt.
+- Lỗi trả về theo khuôn OpenAI (`error.message`, `type`, `code`): 400 cho tên model sai, JSON hỏng, ảnh không mở được hay ảnh gửi bằng
+  địa chỉ web; 401, 403, 429 cho key; 500 khi model lỗi; 503 khi model tạm dừng. Thiếu thẻ `<du_lieu>` ở model cần dữ liệu thì vẫn trả
+  200 kèm trường `warning`, vì hệ thống gọi tới kiểm tra kết nối bằng một câu chào.
 - Request có JSON giữa thẻ `<du_lieu>` thì Trát trả JSON theo khuôn tác vụ. Request không có thẻ đó, như client gọi
   một model OCR thường (prompt cộng ảnh), thì `trat-ocr` trả chữ thuần trong `content`, các trang cách nhau một dòng
   trống.
@@ -355,7 +376,8 @@ Mọi lệnh chạy từ thư mục gốc của repo.
 - Lúc khởi động, `provider.warmup` nạp model, cho OCR đọc thử một trang tự vẽ và chạy thử các model đọc chữ. Trong lúc đó
   `/api/health` trả 503 nên Kubernetes chưa chuyển request nào vào pod; nạp quá 540 giây thì vẫn báo sẵn sàng.
 - `deploy/k8s/trat-llm.yaml` chạy llama.cpp với Gemma 4 E2B cho `trat-form`, `trat-chat`: initContainer tải tệp GGUF
-  từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động; chưa có PVC riêng cho tệp này.
+  từ Hugging Face vào ổ tạm của pod mỗi lần pod khởi động; chưa có PVC riêng cho tệp này. Bước ấy cũng tải adapter của `trat-chat`
+  từ pod Trát: chờ tới ba phút, chưa được thì giữ bản tải lần trước.
   `deploy/llm/Dockerfile` là cách đóng model vào image, chưa dùng vì chưa đẩy được image này lên registry.
 - `deploy/compose.yaml` chạy cùng image trên một máy Docker, gắn các thư mục đó bằng bind mount.
 - `.gitlab-ci.yml`: merge request chỉ chạy bước kiểm tra; commit trên `main` thì build image bằng Docker của máy chủ

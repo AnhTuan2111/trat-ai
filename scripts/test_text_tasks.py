@@ -56,6 +56,14 @@ def test_opening_and_fit() -> None:
     assert summary.request({"text": "ngắn"}) is None
 
 
+def test_org_case() -> None:
+    cases = {"THỦ TƯỚNG CHÍNH PHỦ": "Thủ tướng Chính phủ", "BỘ XÂY DỰNG": "Bộ Xây dựng", "NGÂN HÀNG NHÀ NƯỚC VIỆT NAM": "Ngân hàng Nhà nước Việt Nam",
+             "ỦY BAN NHÂN DÂN TỈNH HƯNG YÊN": "Ủy ban nhân dân tỉnh Hưng Yên", "UBND": "UBND", "UBND TỈNH NGHỆ AN": "UBND tỉnh Nghệ An", "Bộ Tài chính": "Bộ Tài chính",
+             "VĂN PHÒNG CHÍNH PHỦ": "Văn phòng Chính phủ", "ỦY BAN NHÂN DÂN PHƯỜNG HỒNG HÀ": "Ủy ban nhân dân phường Hồng Hà"}
+    for name, want in cases.items():
+        assert summary.org_case(name) == want, summary.org_case(name)
+
+
 def test_draft() -> None:
     # không có ý chính thì model viết cả bài theo trích yếu và văn bản tham khảo
     data = {"docType": "Công văn", "abstract": "V/v hoàn thiện Kế hoạch trước ngày 24/11/2026", "orgName": "Văn phòng Chính phủ",
