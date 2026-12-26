@@ -48,13 +48,16 @@ spec:
             - |
               set -e
               EXPECTED=3106738272
-              # adapter LoRA của trat-chat nằm ở ổ của pod Trát, tải qua API; chưa phát hành hay Trát chưa lên thì chạy Gemma gốc
-              if curl -fsS --retry 5 --retry-delay 5 --retry-connrefused -H "Authorization: Bearer $TRAT_API_TOKEN" \
-                -o /models/chat-lora.part http://trat:8000/v1/models/trat-chat/files/lora; then
-                mv /models/chat-lora.part /models/chat-lora.gguf
-              else
-                rm -f /models/chat-lora.part /models/chat-lora.gguf; echo "no chat adapter, running the base model"
-              fi
+              # adapter LoRA của trat-chat nằm ở ổ của pod Trát, tải qua API. Node khởi động lại thì hai pod lên cùng lúc mà Trát nạp model
+              # mất một hai phút, nên chờ tới ba phút; vẫn chưa được thì giữ bản tải lần trước. Ngày 25/12/2026 bản cũ của đoạn này chỉ chờ
+              # 25 giây rồi xoá adapter, trò chuyện chạy bằng Gemma gốc, chậm gấp hai mươi lần. Trát trả 404 mới là chưa phát hành adapter.
+              CODE=$(curl -sS --retry 36 --retry-delay 5 --retry-connrefused -H "Authorization: Bearer $TRAT_API_TOKEN" \
+                -o /models/chat-lora.part -w '%{http_code}' http://trat:8000/v1/models/trat-chat/files/lora || true)
+              case "$CODE" in
+                200) mv /models/chat-lora.part /models/chat-lora.gguf; echo "chat adapter downloaded" ;;
+                404) rm -f /models/chat-lora.part /models/chat-lora.gguf; echo "no chat adapter released, running the base model" ;;
+                *) rm -f /models/chat-lora.part; echo "Trat answered $CODE, keeping the adapter from last time" ;;
+              esac
               if [ -f /models/model.gguf ] && [ "$(stat -c%s /models/model.gguf)" = "$EXPECTED" ]; then
                 echo "model already present, skipping download"
                 exit 0

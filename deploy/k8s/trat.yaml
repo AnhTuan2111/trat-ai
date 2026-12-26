@@ -88,6 +88,9 @@ spec:
             # máy chủ llama.cpp chạy model của trat-form, trat-chat (server/llm.py, deploy/k8s/trat-llm.yaml)
             - name: TRAT_LLM_URL
               value: http://trat-llm:8080
+            # request từ ngoài đều qua Ingress, Ingress ghi địa chỉ thật của bên gọi vào X-Real-IP (server/access.py)
+            - name: TRAT_PROXY
+              value: "1"
           resources:
             requests:            # phần node giữ chắc cho pod; lúc rảnh Trát gần như không dùng CPU
               cpu: "3"
